@@ -1,5 +1,18 @@
 [
     {
+        "titulo": "Qwen/Qwen3-4B-Instruct-2507",
+        "enlace": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+        "descripcion": "[text-generation] transformers, safetensors, qwen3 — by ",
+        "lenguaje": "Python",
+        "estrellas": "1077",
+        "fuente": "HuggingFace Models",
+        "tipo": "herramienta",
+        "_downloads": 12137150,
+        "_likes": 1077,
+        "_pipeline": "text-generation",
+        "_source_type": "hf_model"
+    },
+    {
         "titulo": "YuyaoTechnology/MatterSeek",
         "enlace": "https://huggingface.co/spaces/YuyaoTechnology/MatterSeek",
         "descripcion": "[static space] static, region:us",
@@ -1696,19 +1709,6 @@
         "_downloads": 16346646,
         "_likes": 20,
         "_pipeline": "text-generation",
-        "_source_type": "hf_model"
-    },
-    {
-        "titulo": "timm/efficientnet_b3.ra2_in1k",
-        "enlace": "https://huggingface.co/timm/efficientnet_b3.ra2_in1k",
-        "descripcion": "[image-classification] timm, pytorch, safetensors — by ",
-        "lenguaje": "Python",
-        "estrellas": "5",
-        "fuente": "HuggingFace Models",
-        "tipo": "herramienta",
-        "_downloads": 11984066,
-        "_likes": 5,
-        "_pipeline": "image-classification",
         "_source_type": "hf_model"
     }
 ]
