@@ -23,7 +23,12 @@
     "Krisp",
     "SAM 2",
     "Firecrawl",
-    "Notion Q&A"
+    "Notion Q&A",
+    "ComfyUI",
+    "Gemini",
+    "AdCreative.ai",
+    "Reclaim.ai",
+    "MiniMax-H3"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -49,7 +54,12 @@
     "https://krisp.ai",
     "https://github.com/facebookresearch/sam2",
     "https://firecrawl.dev",
-    "https://www.notion.so"
+    "https://www.notion.so",
+    "https://github.com/comfyanonymous/ComfyUI",
+    "https://gemini.google.com",
+    "https://www.adcreative.ai",
+    "https://reclaim.ai",
+    "https://huggingface.co/Comfy-Org/MiniMax-H3"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -61,7 +71,9 @@
     "mattpocock to tickets",
     "othmanadi planning with files",
     "mattpocock domain modeling",
-    "gotalab cc sdd"
+    "gotalab cc sdd",
+    "weizhena deep research skills",
+    "blader humanizer"
   ],
   "sent_resources": [
     "pdf24",
@@ -88,9 +100,14 @@
     "tailwindlabs tailwindcss",
     "ruvnet ruview",
     "words api",
-    "locationiq"
+    "locationiq",
+    "reportgpt",
+    "blynk cloud",
+    "strapi",
+    "node best practices",
+    "calendarific"
   ],
-  "last_run": "2026-11-29T01:44:58.481993",
-  "total_runs": 5,
+  "last_run": "2026-11-29T11:12:53.933864",
+  "total_runs": 6,
   "db_exhausted": false
 }

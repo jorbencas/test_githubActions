@@ -3604,5 +3604,69 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "texto_gen",
+    "tool": "Qwen3-0.6B",
+    "body": "Un modelo de lenguaje grande (LLM) de tamaño reducido, optimizado para tareas de generación de texto y comprensión de lenguaje natural.",
+    "workflow": "Carga el modelo en tu entorno de desarrollo -> Provee un prompt de texto -> Recibe la respuesta generada por el modelo.",
+    "combinaciones": [
+      "fine_tuning",
+      "embeddings",
+      "llm_workflow"
+    ],
+    "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "restricciones": "Requiere conocimientos de programación (Python, Transformers) y recursos computacionales para su ejecución.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "paraphrase-multilingual-MiniLM-L12-v2",
+    "body": "Un modelo de transformadores diseñado para generar embeddings de oraciones multilingües y calcular la similitud semántica entre textos.",
+    "workflow": "Carga el modelo -> Codifica tus oraciones a embeddings -> Compara los vectores resultantes para medir similitud.",
+    "combinaciones": [
+      "nlp",
+      "retrieval_rag",
+      "vector_db"
+    ],
+    "url": "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "restricciones": "Requiere conocimientos de programación (Python, Sentence-Transformers) y recursos de CPU/GPU.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "all-mpnet-base-v2",
+    "body": "Un modelo de transformadores preentrenado para generar embeddings de oraciones de alta calidad y realizar tareas de similitud de texto.",
+    "workflow": "Carga el modelo -> Convierte fragmentos de texto en vectores numéricos -> Utiliza los embeddings para búsqueda, clasificación o agrupación.",
+    "combinaciones": [
+      "nlp",
+      "retrieval_rag",
+      "vector_db"
+    ],
+    "url": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
+    "restricciones": "Requiere conocimientos de programación (Python, Sentence-Transformers) para su implementación.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "texto_gen",
+    "tool": "Qwen3-8B",
+    "body": "Un modelo de lenguaje grande (LLM) avanzado, diseñado para generar texto coherente y relevante, y responder a preguntas complejas.",
+    "workflow": "Integra el modelo en tu aplicación o script -> Define la tarea de generación de texto -> Recibe contenido textual de alta calidad.",
+    "combinaciones": [
+      "fine_tuning",
+      "embeddings",
+      "llm_workflow"
+    ],
+    "url": "https://huggingface.co/Qwen/Qwen3-8B",
+    "restricciones": "Requiere conocimientos de programación (Python, Transformers) y recursos computacionales significativos (GPU) para un rendimiento óptimo.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
   }
 ]
