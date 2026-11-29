@@ -32185,12 +32185,431 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "d3fb85bb84273d44"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f2b3a1c9",
+        "titulo": "Sistema de Gestión de Inventario y Trazabilidad para Apicultores Artesanales",
+        "descripcion_corta": "App móvil offline para apicultores que registra colmenas, extracciones y lotes de miel, sincronizando datos al recuperar conexión.",
+        "descripcion_detallada": "Permite a apicultores artesanales gestionar su inventario de colmenas, registrar extracciones de miel, asociar lotes de producción a colmenas específicas y lotes de venta. Funciona offline y sincroniza datos automáticamente cuando hay conexión, crucial para zonas rurales. Resuelve la falta de conectividad y la necesidad de trazabilidad simple.",
+        "nivel": "junior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de aplicaciones móviles multiplataforma (iOS y Android) con una sola base de código.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar la app móvil para Android e iOS de manera eficiente, reutilizando lógica y UI."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js, ideal para construir APIs RESTful.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Sirve como backend ligero para la API de sincronización y gestión de datos de forma centralizada."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Base de datos relacional embebida, ligera y sin servidor.",
+              "version_sugerida": "5.0.0",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Se utiliza en la aplicación móvil para el almacenamiento de datos offline, garantizando la persistencia incluso sin conexión."
+            },
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos PostgreSQL en el backend, proporcionando abstracción y seguridad en el acceso a datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto potente y de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Almacena de forma robusta los datos sincronizados de las aplicaciones móviles y permite consultas complejas para la gestión centralizada."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.9",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Permite empaquetar la API y su base de datos para un despliegue consistente y aislado en cualquier entorno."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript con enfoque en simplicidad.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Se utiliza para escribir pruebas unitarias y de integración para la lógica del backend y la aplicación móvil."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de colmenas, extracciones y lotes de miel",
+          "Sincronización automática de datos al recuperar conexión a internet",
+          "Asociación de lotes de miel a colmenas específicas",
+          "Gestión de lotes de venta con información de origen",
+          "Visualización de inventario de colmenas y miel"
+        ],
+        "casos_uso": [
+          "Un apicultor registra una nueva extracción mientras está en una zona sin cobertura móvil",
+          "La aplicación sincroniza automáticamente los datos de extracción al regresar a la zona con cobertura",
+          "El apicultor consulta el historial de extracciones de una colmena específica",
+          "Se genera un registro de trazabilidad para un lote de miel vendido a un cliente",
+          "Visualización rápida del estado y número de colmenas activas"
+        ],
+        "reglas_negocio": [
+          "Cada lote de miel debe estar asociado a una única colmena",
+          "La extracción de miel solo se puede registrar si la colmena está activa",
+          "La sincronización de datos solo ocurre cuando hay conexión a internet activa",
+          "El usuario debe tener una cuenta para poder registrar y acceder a sus datos"
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript/TypeScript",
+          "Familiaridad con React Native para desarrollo móvil",
+          "Comprensión de conceptos de bases de datos relacionales"
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de sincronización de datos offline/online",
+          "Manejo de conflictos de datos si se editan registros en varios dispositivos sin sincronizar",
+          "Posible pérdida de datos si el dispositivo móvil falla antes de la sincronización (mitigado con SQLite)",
+          "Curva de aprendizaje de React Native para desarrolladores no familiarizados"
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "c23ef1554b423ded"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "38244dcaa95e0e4e"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0",
+        "titulo": "Sistema de Monitorización y Alerta de Calidad de Agua para Comunidades Rurales",
+        "descripcion_corta": "Web app para ONGs que monitoriza la calidad del agua de pozos comunitarios vía sensores IoT y alerta sobre parámetros anómalos.",
+        "descripcion_detallada": "Permite a ONGs o gobiernos locales monitorizar la calidad del agua (pH, turbidez, cloro residual) de múltiples pozos en comunidades rurales. Recibe datos de sensores IoT, los almacena, grafica y genera alertas automáticas por email/SMS si los parámetros exceden umbrales seguros. Facilita la toma de decisiones para intervenciones.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python 3.7+ basado en tipado estándar de Python.",
+              "version_sugerida": "0.104.1",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona una API robusta para recibir datos de sensores y servir datos a la interfaz web, con validación automática de modelos Pydantic."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Framework de Python para crear y compartir hermosas aplicaciones web personalizadas para Machine Learning y ciencia de datos.",
+              "version_sugerida": "1.28.0",
+              "url_docs": "https://streamlit.io/",
+              "por_que": "Permite crear rápidamente una interfaz web interactiva para visualizar datos, gráficos y gestionar alertas sin necesidad de frontend complejo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y Object Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.0.23",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Facilita la interacción con la base de datos PostgreSQL, permitiendo una gestión segura y eficiente de los datos de calidad del agua."
+            },
+            {
+              "nombre": "Paho-MQTT",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT ligero para Python.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.eclipse.org/paho/components/python/",
+              "por_que": "Se utiliza para que el backend se suscriba a los tópicos MQTT donde los sensores IoT publican los datos de calidad del agua."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto potente y de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Almacena de forma fiable los datos históricos de calidad del agua, parámetros de los pozos y configuración de alertas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "infraestructura",
+              "descripcion": "Un broker de código abierto para MQTT versión 5.0 y 3.1.1.",
+              "version_sugerida": "2.0.17",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Actúa como el intermediario central para la comunicación entre los sensores IoT y el backend de la aplicación, manejando el protocolo MQTT."
+            },
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.9",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Permite empaquetar la API, la base de datos y el broker MQTT para un despliegue y gestión simplificados."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de pruebas unitarias y de integración para la API de FastAPI y la lógica de procesamiento de datos."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Twilio",
+              "categoria": "otros",
+              "descripcion": "Plataforma de comunicaciones en la nube que permite enviar SMS y realizar llamadas.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.twilio.com/",
+              "por_que": "Se integra con el backend para enviar alertas de calidad de agua por SMS a los administradores o responsables de la comunidad."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Recepción y almacenamiento de datos de calidad de agua (pH, turbidez, cloro)",
+          "Visualización de datos históricos y gráficos en tiempo real",
+          "Configuración de umbrales de alerta personalizables por pozo",
+          "Generación de alertas automáticas (email/SMS) ante parámetros anómalos",
+          "Gestión de múltiples pozos de agua y comunidades"
+        ],
+        "casos_uso": [
+          "Un técnico de la ONG recibe una alerta SMS porque el nivel de cloro en un pozo ha caído por debajo del mínimo seguro",
+          "El responsable de la comunidad consulta la web app para ver el historial de calidad del agua de su pozo",
+          "Se configuran nuevos umbrales de alerta para un pozo recién instalado",
+          "La ONG puede generar informes sobre la calidad del agua en diferentes comunidades a lo largo del tiempo",
+          "Visualización del estado de los sensores en un mapa interactivo"
+        ],
+        "reglas_negocio": [
+          "Los datos de sensores deben ser validados antes de ser almacenados",
+          "Los umbrales de alerta deben ser configurables por el usuario administrador",
+          "Las alertas solo se envían si un parámetro excede el umbral durante un período de tiempo definido (para evitar falsos positivos)",
+          "Solo usuarios autenticados pueden configurar o ver datos sensibles"
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 8,
+        "prerequisitos": [
+          "Conocimientos de Python y FastAPI",
+          "Experiencia con bases de datos SQL (PostgreSQL)",
+          "Comprensión de protocolos IoT como MQTT",
+          "Familiaridad con la creación de interfaces web sencillas (Streamlit)"
+        ],
+        "riesgos": [
+          "Fiabilidad y calibración de los sensores IoT en entornos rurales",
+          "Gestión de la conectividad intermitente de los sensores",
+          "Escalabilidad del broker MQTT y la base de datos ante un gran número de sensores",
+          "Seguridad de la transmisión de datos desde los sensores al backend"
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:01:00Z",
+        "hash_unicidad": "6f72f584d50ab1cc"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "38244dcaa95e0e4e"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1l2m3n4",
+        "titulo": "Sistema de Gestión y Optimización de Rutas de Entrega para Pequeños Comercios Locales",
+        "descripcion_corta": "App web que optimiza rutas de reparto para pequeños comercios, considerando múltiples paradas y ventanas horarias.",
+        "descripcion_detallada": "Ayuda a pequeños comercios (floristerías, panaderías, farmacias) a planificar rutas de entrega eficientes. Permite ingresar múltiples direcciones de entrega, definir ventanas horarias y restricciones (ej. 'no entregar antes de las 10 AM'). La app calcula la ruta óptima minimizando tiempo y distancia, y puede generar un mapa visual para el repartidor.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go.",
+              "version_sugerida": "1.9.1",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Proporciona una API RESTful robusta y de alto rendimiento para gestionar pedidos, clientes y cálculos de rutas."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Biblioteca de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Se utiliza para crear una interfaz de usuario interactiva y reactiva que permita a los usuarios ingresar y visualizar rutas de entrega."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "OSRM (Open Source Routing Machine)",
+              "categoria": "libreria",
+              "descripcion": "Motor de enrutamiento de código abierto para alta disponibilidad y rendimiento.",
+              "version_sugerida": "5.27.0",
+              "url_docs": "https://project-osrm.org/",
+              "por_que": "Proporciona la funcionalidad principal de cálculo de rutas optimizadas entre múltiples puntos, considerando el tráfico y la distancia."
+            },
+            {
+              "nombre": "Leaflet",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca JavaScript de código abierto para mapas interactivos móviles.",
+              "version_sugerida": "1.9.4",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Se usa en el frontend para mostrar la ruta optimizada sobre un mapa interactivo, permitiendo al repartidor visualizar el trayecto."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL con PostGIS",
+              "categoria": "base_datos",
+              "descripcion": "Extensión espacial para PostgreSQL que permite almacenar y consultar datos geográficos.",
+              "version_sugerida": "16",
+              "url_docs": "https://postgis.net/",
+              "por_que": "Almacena de forma eficiente las direcciones, coordenadas geográficas, pedidos y rutas calculadas, permitiendo consultas geoespaciales."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker y Docker Compose",
+              "categoria": "infraestructura",
+              "descripcion": "Herramientas para la creación, despliegue y ejecución de aplicaciones en contenedores.",
+              "version_sugerida": "24.0.9",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Facilita la configuración y el despliegue del backend (API, OSRM, DB) y el frontend, asegurando un entorno de desarrollo y producción consistente."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "OSRM Routing Engine",
+              "categoria": "ia_ml",
+              "descripcion": "Algoritmos de optimización de rutas (variante del TSP - Traveling Salesperson Problem) con consideraciones de tráfico y tiempo.",
+              "version_sugerida": "5.27.0",
+              "url_docs": "https://project-osrm.org/",
+              "por_que": "Implementa algoritmos heurísticos y exactos para resolver el problema de optimización de rutas (Vehicle Routing Problem con ventanas de tiempo), que es un problema NP-hard, encontrando soluciones prácticas y eficientes."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Ginkgo y Gomega",
+              "categoria": "testing",
+              "descripcion": "Framework de testing BDD (Behavior-Driven Development) para Go.",
+              "version_sugerida": "2.13.0",
+              "url_docs": "https://onsi.github.io/ginkgo/",
+              "por_que": "Permite escribir pruebas expresivas y estructuradas para la lógica del backend, incluyendo la integración con OSRM y la base de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingreso de múltiples paradas de entrega con direcciones",
+          "Definición de ventanas horarias y restricciones por parada",
+          "Cálculo de la ruta de entrega óptima (minimización de distancia/tiempo)",
+          "Visualización de la ruta en un mapa interactivo",
+          "Gestión de múltiples rutas y repartidores"
+        ],
+        "casos_uso": [
+          "Una floristería planifica las entregas del día, ingresando 15 direcciones con ventanas horarias específicas",
+          "El repartidor recibe la ruta optimizada en su móvil y sigue las indicaciones del mapa",
+          "El comercio ajusta la ruta añadiendo una entrega de última hora",
+          "Se pueden agrupar entregas por zonas geográficas para optimizar aún más",
+          "Generación de un historial de rutas completadas"
+        ],
+        "reglas_negocio": [
+          "Las ventanas horarias de entrega deben respetarse siempre que sea posible",
+          "El cálculo de la ruta debe priorizar la minimización del tiempo total de viaje",
+          "Cada repartidor solo debe tener asignada una ruta activa a la vez",
+          "Las direcciones de entrega deben ser geocodificadas para su uso en el cálculo de rutas"
+        ],
+        "por_que_ia": "El problema central de optimizar rutas de entrega con múltiples paradas y ventanas horarias es una variante compleja del Problema del Viajante de Comercio (TSP) y el Problema de Ruteo de Vehículos (VRP). OSRM utiliza algoritmos avanzados (heurísticos y metaheurísticos) para encontrar soluciones eficientes a estos problemas NP-hard, lo cual es crucial para minimizar tiempos y costos de entrega.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "API de geocodificación (ej. Nominatim, Google Geocoding API) para convertir direcciones en coordenadas",
+          "Servicios de mapas (ej. OpenStreetMap) para la visualización"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida con Go y la creación de APIs",
+          "Conocimientos avanzados de algoritmos de optimización (TSP/VRP)",
+          "Dominio de bases de datos geoespaciales (PostGIS)",
+          "Experiencia con frameworks frontend como React"
+        ],
+        "riesgos": [
+          "Complejidad de la implementación y configuración de OSRM",
+          "Rendimiento del cálculo de rutas con un gran número de paradas o repartidores",
+          "Precisión de la geocodificación y los datos de tráfico en tiempo real",
+          "Manejo de casos límite y restricciones complejas en la optimización de rutas"
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:02:00Z",
+        "hash_unicidad": "184c4caefc1635aa"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "38244dcaa95e0e4e"
+      }
     }
   ],
   "ultimos_hashes": [
-    "b4d5e6f789012345",
-    "a9f8e7d6c5b4a3f2",
-    "f2d8c1a7b3e4f5a6",
     "b5c6d7e8f9012345",
     "c2d3e4f5a6b78901",
     "f0e1d2c3b4a56789",
@@ -32287,8 +32706,11 @@
     "ffc69b04ddda8e67",
     "eb1361c4b1d6c409",
     "ca5eb15a11d012c4",
-    "582ed8c481344f59"
+    "582ed8c481344f59",
+    "c23ef1554b423ded",
+    "6f72f584d50ab1cc",
+    "184c4caefc1635aa"
   ],
-  "total_generados": 231,
-  "fecha_ultima_generacion": "2026-11-28T16:35:43.912309"
+  "total_generados": 234,
+  "fecha_ultima_generacion": "2026-11-29T01:00:36.086734"
 }
