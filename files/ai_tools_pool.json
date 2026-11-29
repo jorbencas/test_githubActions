@@ -3668,5 +3668,66 @@
     "dific": 3,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "retrieval_rag",
+    "tool": "BGE Re-ranker v2-m3",
+    "body": "Un modelo de re-ranker multilingüe optimizado para clasificar y mejorar la relevancia de resultados de búsqueda o RAG.",
+    "workflow": "Vectorizar documentos -> Buscar candidatos iniciales -> Rerankear con el modelo -> Mostrar resultados más relevantes.",
+    "combinaciones": [
+      "embeddings",
+      "nlp"
+    ],
+    "url": "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "restricciones": "Requiere implementación local o acceso a API, recursos computacionales.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "ai_image_search",
+    "tool": "CLIP ViT Base Patch32",
+    "body": "Un modelo de OpenAI para clasificación de imágenes de cero-shot, capaz de entender el contenido visual a partir de descripciones de texto.",
+    "workflow": "Proporcionar una imagen y etiquetas de texto -> El modelo predice la categoría más probable de la imagen.",
+    "combinaciones": [
+      "multimodal_agents",
+      "nlp"
+    ],
+    "url": "https://huggingface.co/openai/clip-vit-base-patch32",
+    "restricciones": "Requiere implementación local o acceso a API, recursos computacionales.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "code_gen",
+    "tool": "Qwen3 Coder 30B A3B Instruct GGUF",
+    "body": "Un modelo de lenguaje grande (LLM) optimizado para la generación de código y asistencia de programación, distribuido en formato GGUF para inferencia eficiente.",
+    "workflow": "Cargar el modelo GGUF localmente -> Ingresar prompt de código -> Generar, completar o refactorizar código.",
+    "combinaciones": [
+      "ia_local",
+      "llm_workflow"
+    ],
+    "url": "https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "restricciones": "Requiere una GPU compatible y software de inferencia (ej. llama.cpp) para uso local.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "Nomic Embed Text v1.5",
+    "body": "Un modelo de embedding de texto diseñado para calcular la similitud entre oraciones y generar representaciones vectoriales densas para tareas de NLP.",
+    "workflow": "Proporcionar texto de entrada -> El modelo genera un vector de embedding -> Usar el vector para búsqueda semántica o cálculo de similitud.",
+    "combinaciones": [
+      "vector_db",
+      "retrieval_rag",
+      "nlp"
+    ],
+    "url": "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5",
+    "restricciones": "Requiere implementación local o acceso a API, recursos computacionales.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
   }
 ]
