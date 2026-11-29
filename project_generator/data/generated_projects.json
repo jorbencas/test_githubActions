@@ -32607,12 +32607,437 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "38244dcaa95e0e4e"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3b1a7d8",
+        "titulo": "Sistema de Gestión de Huertos Urbanos Comunitarios con Predicción de Plagas",
+        "descripcion_corta": "App web para que vecinos gestionen huertos comunitarios, compartan recursos y reciban alertas de plagas basadas en datos históricos y meteorológicos.",
+        "descripcion_detallada": "Plataforma web que permite a los miembros de huertos urbanos registrar sus parcelas, cultivos, y aplicar tratamientos. El sistema predice la probabilidad de plagas comunes (ej. pulgón, mildiu) basándose en datos de sensores locales (si disponibles), pronóstico meteorológico y patrones históricos, permitiendo acciones preventivas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web para construir la API RESTful del sistema, ofreciendo alto rendimiento y validación automática de datos.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ideal para la API backend por su velocidad, validación de datos con Pydantic y generación automática de documentación OpenAPI, simplificando la integración con el frontend."
+            },
+            {
+              "nombre": "Leaflet",
+              "categoria": "framework",
+              "descripcion": "Librería JavaScript para mapas interactivos, ideal para visualizar la ubicación de los huertos y parcelas.",
+              "version_sugerida": "1.9.4",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Permite mostrar de forma interactiva los huertos urbanos en un mapa, facilitando la organización y visualización espacial de los recursos comunitarios."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Librería para validación de datos y gestión de configuraciones, usada extensivamente por FastAPI.",
+              "version_sugerida": "2.5.3",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Define esquemas de datos claros para las entradas y salidas de la API, asegurando la integridad de los datos y facilitando el desarrollo frontend."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para manipulación y análisis de datos.",
+              "version_sugerida": "2.1.4",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Esencial para el procesamiento de datos históricos de plagas y datos meteorológicos, permitiendo la agregación y preparación para el modelo de predicción."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería para machine learning, utilizada para el modelo de predicción de plagas.",
+              "version_sugerida": "1.3.2",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Proporciona algoritmos eficientes y fáciles de usar para entrenar un modelo de clasificación o regresión que prediga la probabilidad de plagas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional robusto y escalable.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacena de forma confiable datos de usuarios, parcelas, cultivos, tratamientos y datos históricos de plagas/clima, permitiendo consultas complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para el desarrollo, envío y ejecución de aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Permite empaquetar la aplicación y sus dependencias, asegurando un entorno de desarrollo y producción consistente y facilitando el despliegue."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Modelo de Clasificación/Regresión",
+              "categoria": "ia_ml",
+              "descripcion": "Algoritmo de Machine Learning para predecir la probabilidad de aparición de plagas.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Identifica patrones en datos históricos y meteorológicos para predecir riesgos de plagas, permitiendo al usuario tomar acciones preventivas tempranas."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de pruebas unitarias y de integración para la API y la lógica de negocio, asegurando la robustez del sistema."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y visualización de parcelas de huertos urbanos en mapa interactivo.",
+          "Gestión de cultivos, siembras y tratamientos aplicados.",
+          "Predicción de probabilidad de plagas comunes basada en datos históricos y meteorológicos.",
+          "Sistema de alertas personalizadas para riesgos de plagas.",
+          "Foro o tablón de anuncios para intercambio de recursos y consejos entre usuarios."
+        ],
+        "casos_uso": [
+          "Un usuario consulta la probabilidad de mildiu en su parcela para decidir cuándo aplicar un fungicida ecológico.",
+          "Varios miembros del huerto discuten en el foro sobre cómo compartir herramientas de poda.",
+          "El sistema alerta a los usuarios de una zona sobre un alto riesgo de pulgón la próxima semana.",
+          "Un nuevo miembro registra su parcela y comienza a seguir las recomendaciones de siembra."
+        ],
+        "reglas_negocio": [
+          "Solo usuarios registrados pueden registrar parcelas o aplicar tratamientos.",
+          "Los tratamientos registrados deben ser ecológicos o de bajo impacto ambiental.",
+          "Las predicciones de plagas se actualizan diariamente con datos meteorológicos.",
+          "Se requiere un mínimo de 5 años de datos históricos para entrenar el modelo de predicción inicial."
+        ],
+        "por_que_ia": "La IA se usa para analizar patrones complejos en datos históricos de plagas y condiciones meteorológicas, permitiendo predecir la probabilidad de brotes futuros y así ofrecer alertas tempranas y accionables a los agricultores urbanos.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "API de pronóstico meteorológico (ej. OpenWeatherMap)",
+          "Datos históricos de plagas (si disponibles públicamente o aportados por usuarios)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y FastAPI.",
+          "Comprensión básica de Machine Learning y procesamiento de datos.",
+          "Familiaridad con bases de datos relacionales (SQL).",
+          "Experiencia con desarrollo frontend (HTML, CSS, JavaScript)."
+        ],
+        "riesgos": [
+          "Disponibilidad y calidad de los datos históricos de plagas y meteorológicos.",
+          "Precisión del modelo de predicción de plagas puede variar.",
+          "Adopción por parte de la comunidad de huertos urbanos.",
+          "Gestión de la privacidad de los datos de los usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-18T10:00:00Z",
+        "hash_unicidad": "a6384a8a2255ca7f"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "7316e0c62e396df0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g9h8i7j6",
+        "titulo": "Sistema de Gestión de Inventario y Mantenimiento para Talleres de Reparación de Bicicletas Eléctricas",
+        "descripcion_corta": "App web para talleres de e-bikes, gestiona inventario de repuestos, historial de reparaciones y planifica mantenimiento preventivo de baterías.",
+        "descripcion_detallada": "Solución web integral para talleres especializados en bicicletas eléctricas. Permite llevar un control detallado del inventario de componentes (baterías, motores, frenos), registrar cada reparación con piezas usadas y tiempo, y programar mantenimientos preventivos, especialmente para el ciclo de vida de las baterías.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework minimalista de Node.js para construir APIs web.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una estructura simple y flexible para crear la API RESTful necesaria para gestionar inventario y reparaciones."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería para construir interfaces de usuario interactivas.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite desarrollar un frontend dinámico y reactivo para la gestión del inventario y las órdenes de reparación, con componentes reutilizables."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Mongoose",
+              "categoria": "libreria",
+              "descripcion": "Librería de modelado de objetos para MongoDB y Node.js.",
+              "version_sugerida": "8.0.4",
+              "url_docs": "https://mongoosejs.com/",
+              "por_que": "Facilita la interacción con la base de datos MongoDB, definiendo esquemas para los datos de inventario, clientes y reparaciones."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.6.2",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica la comunicación entre el frontend React y la API backend Express.js para obtener y enviar datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Flexible para almacenar datos de inventario (piezas con atributos variables) y registros de reparación detallados, permitiendo esquemas evolutivos."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Proporciona un entorno para escribir y ejecutar pruebas unitarias y de integración para el código JavaScript tanto del backend como del frontend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Gestión de inventario de repuestos (stock, precios, proveedores).",
+          "Registro detallado de órdenes de reparación (cliente, bici, problema, solución, piezas).",
+          "Historial de mantenimiento por bicicleta eléctrica.",
+          "Planificación y recordatorios de mantenimiento preventivo para baterías.",
+          "Generación de informes básicos de ventas de repuestos y servicios."
+        ],
+        "casos_uso": [
+          "El mecánico busca rápidamente si tiene en stock una batería específica para una e-bike.",
+          "Se registra una reparación completa, actualizando el stock de piezas usadas y el historial de la bici.",
+          "El taller recibe un recordatorio para contactar a un cliente cuya batería necesita mantenimiento.",
+          "Se genera un informe de las 10 piezas más vendidas el último mes."
+        ],
+        "reglas_negocio": [
+          "El stock de piezas se actualiza automáticamente al registrar una reparación o entrada de mercancía.",
+          "Cada orden de reparación debe asociarse a un cliente y una bicicleta eléctrica registrada.",
+          "Los mantenimientos preventivos de baterías se programan según ciclos recomendados por fabricante (ej. cada 6 meses).",
+          "Los precios de los repuestos se definen por el administrador del taller."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript, Node.js y Express.js.",
+          "Familiaridad con React para el desarrollo frontend.",
+          "Comprensión de bases de datos NoSQL (MongoDB).",
+          "Nociones de diseño de APIs RESTful."
+        ],
+        "riesgos": [
+          "Curva de aprendizaje para el personal del taller con la nueva herramienta.",
+          "Integración con sistemas de inventario existentes (si los hubiera).",
+          "Mantenimiento y actualizaciones del software."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-18T10:00:00Z",
+        "hash_unicidad": "d73d97d43abfcc61"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "7316e0c62e396df0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "p1o2n3m4",
+        "titulo": "Sistema de Gestión de Datos de Ensayos Clínicos de Pequeña Escala con Soporte Offline",
+        "descripcion_corta": "App robusta para investigadores que registra datos de ensayos clínicos en campo, con sincronización offline y validación de datos estructurada.",
+        "descripcion_detallada": "Aplicación diseñada para investigadores que realizan ensayos clínicos en ubicaciones remotas o con conectividad intermitente. Permite la entrada de datos estructurados (variables, mediciones, observaciones) de forma offline, con validación en tiempo real y sincronización segura cuando la conexión se restablece. Soporta múltiples ensayos y participantes.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "rust",
+          "frameworks": [
+            {
+              "nombre": "Actix-web",
+              "categoria": "framework",
+              "descripcion": "Framework web asíncrono y de alto rendimiento para Rust.",
+              "version_sugerida": "0.14.4",
+              "url_docs": "https://actix.rs/",
+              "por_que": "Proporciona un backend robusto y eficiente para la API de sincronización de datos, aprovechando las garantías de seguridad de memoria de Rust."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "Framework de UI de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "3.16.5",
+              "url_docs": "https://docs.flutter.dev/",
+              "por_que": "Permite desarrollar una aplicación móvil multiplataforma (iOS/Android) con una interfaz fluida y offline-first, ideal para la recolección de datos en campo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Diesel",
+              "categoria": "libreria",
+              "descripcion": "ORM (Object-Relational Mapper) para Rust, enfocado en la seguridad y el rendimiento.",
+              "version_sugerida": "2.1.0",
+              "url_docs": "https://diesel.rs/",
+              "por_que": "Facilita la interacción segura y eficiente con la base de datos PostgreSQL en el backend, asegurando la integridad de los datos de los ensayos."
+            },
+            {
+              "nombre": "sqflite (Flutter)",
+              "categoria": "libreria",
+              "descripcion": "Plugin de Flutter para interactuar con bases de datos SQLite locales.",
+              "version_sugerida": "2.3.0",
+              "url_docs": "https://pub.dev/packages/sqflite",
+              "por_que": "Permite almacenar los datos de los ensayos de forma persistente y local en el dispositivo móvil, habilitando la funcionalidad offline."
+            },
+            {
+              "nombre": "drift (Flutter)",
+              "categoria": "libreria",
+              "descripcion": "Un ORM reactivo y persistente para Dart/Flutter, que soporta SQLite.",
+              "version_sugerida": "2.11.0",
+              "url_docs": "https://drift.simonbinder.eu/",
+              "por_que": "Proporciona una abstracción de alto nivel sobre sqflite, facilitando la gestión de la base de datos local, la validación y las migraciones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional robusto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Backend para almacenar de forma segura y estructurada todos los datos de los ensayos clínicos, garantizando consistencia y transaccionalidad."
+            },
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Motor de base de datos SQL embebido ligero.",
+              "version_sugerida": "3.44.0",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Base de datos local en el dispositivo móvil para la persistencia de datos offline, crucial para la operación en entornos sin conectividad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para el desarrollo, envío y ejecución de aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la configuración del entorno de desarrollo y el despliegue del backend de la API, asegurando la reproducibilidad."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Rust test framework",
+              "categoria": "testing",
+              "descripcion": "Framework de testing integrado en Rust.",
+              "version_sugerida": null,
+              "url_docs": "https://doc.rust-lang.org/stable/book/ch11-01-writing-tests.html",
+              "por_que": "Permite escribir pruebas unitarias y de integración para la lógica del backend en Rust, aprovechando las características del lenguaje."
+            },
+            {
+              "nombre": "Flutter testing",
+              "categoria": "testing",
+              "descripcion": "Herramientas de testing integradas en Flutter (Unit, Widget, Integration tests).",
+              "version_sugerida": null,
+              "url_docs": "https://docs.flutter.dev/testing",
+              "por_que": "Esencial para verificar la funcionalidad de la UI, la lógica de negocio en el cliente móvil y el proceso de sincronización de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Diseño de formularios de entrada de datos personalizables para diferentes ensayos.",
+          "Captura de datos offline con persistencia local en SQLite.",
+          "Validación de datos en tiempo real en el cliente móvil (tipos, rangos, obligatorios).",
+          "Mecanismo de sincronización robusto para subir datos a un backend centralizado.",
+          "Gestión de múltiples ensayos clínicos y participantes.",
+          "Auditoría de cambios en los datos registrados."
+        ],
+        "casos_uso": [
+          "Un investigador en una zona rural registra mediciones de pacientes en su tablet sin conexión a internet.",
+          "Al recuperar la señal, la aplicación sincroniza automáticamente todos los datos nuevos y validados.",
+          "El investigador diseña un nuevo formulario para un ensayo sobre diabetes gestacional.",
+          "El administrador del sistema revisa el historial de auditoría de un registro de paciente crítico."
+        ],
+        "reglas_negocio": [
+          "Los datos de pacientes son sensibles y deben ser encriptados tanto en tránsito como en reposo.",
+          "La validación de datos debe seguir las especificaciones del protocolo del ensayo clínico.",
+          "La sincronización solo ocurre cuando hay una conexión segura establecida.",
+          "Solo usuarios autorizados pueden diseñar o modificar formularios de ensayo.",
+          "Se mantiene un registro inmutable de todas las entradas y modificaciones de datos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Especificaciones de protocolos de ensayos clínicos.",
+          "Normativas de privacidad de datos de salud (ej. HIPAA)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia sólida en desarrollo backend con Rust y Actix-web.",
+          "Experiencia avanzada en desarrollo móvil con Flutter y gestión de bases de datos locales (SQLite/Drift).",
+          "Comprensión profunda de patrones de arquitectura offline-first y sincronización de datos.",
+          "Conocimientos de seguridad de aplicaciones (encriptación, autenticación, autorización)."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de la sincronización de datos conflictivos.",
+          "Asegurar el cumplimiento estricto de las normativas de privacidad y seguridad de datos de salud.",
+          "Rendimiento de la base de datos local en dispositivos con recursos limitados.",
+          "Curva de aprendizaje del stack Rust/Flutter para el equipo."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-18T10:00:00Z",
+        "hash_unicidad": "ee70d0a961c1057d"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "7316e0c62e396df0"
+      }
     }
   ],
   "ultimos_hashes": [
-    "b5c6d7e8f9012345",
-    "c2d3e4f5a6b78901",
-    "f0e1d2c3b4a56789",
     "b9a8c7d6e5f43210",
     "e3b0c44298fc1234",
     "c7b8a9d0e1f23456",
@@ -32709,8 +33134,11 @@
     "582ed8c481344f59",
     "c23ef1554b423ded",
     "6f72f584d50ab1cc",
-    "184c4caefc1635aa"
+    "184c4caefc1635aa",
+    "a6384a8a2255ca7f",
+    "d73d97d43abfcc61",
+    "ee70d0a961c1057d"
   ],
-  "total_generados": 234,
-  "fecha_ultima_generacion": "2026-11-29T01:00:36.086734"
+  "total_generados": 237,
+  "fecha_ultima_generacion": "2026-11-29T12:54:47.669773"
 }
