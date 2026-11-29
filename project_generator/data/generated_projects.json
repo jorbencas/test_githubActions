@@ -33035,10 +33035,160 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "7316e0c62e396df0"
       }
+    },
+    {
+      "proyecto": {
+        "id": "e5f6a7b8",
+        "titulo": "Plataforma de Gestión de Comunidades de Aprendizaje con Mentoría Adaptativa",
+        "descripcion_corta": "Web para cursos online que fomenta la colaboración y asigna mentores según el progreso del estudiante, mejorando la retención.",
+        "descripcion_detallada": "Plataforma web que va más allá de un LMS básico. Facilita la creación de comunidades alrededor de cursos, permitiendo debates, intercambio de recursos y proyectos grupales. Utiliza IA para analizar el progreso del estudiante y su interacción, asignando mentores (humanos o virtuales) de forma adaptativa.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Backend escalable y modular para la API principal de la plataforma.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura basada en módulos y patrones como Inversión de Control y DI, ideal para construir aplicaciones complejas y mantenibles, especialmente con microservicios."
+            },
+            {
+              "nombre": "Next.js",
+              "categoria": "framework",
+              "descripcion": "Frontend SSR/SPA para la interfaz de usuario de la plataforma educativa.",
+              "version_sugerida": "13.x",
+              "url_docs": "https://nextjs.org/docs",
+              "por_que": "Permite renderizado del lado del servidor para mejor SEO y performance inicial, además de rutas dinámicas y optimización de imágenes, crucial para una experiencia de usuario fluida."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "LangChain",
+              "categoria": "libreria",
+              "descripcion": "Orquestación de modelos de lenguaje para la creación de 'mentores virtuales' y análisis de texto.",
+              "version_sugerida": "0.1.x",
+              "url_docs": "https://python.langchain.com/docs/get_started/introduction",
+              "por_que": "Facilita la integración de LLMs para generar respuestas contextualizadas, resumir discusiones y asistir en la asignación de mentores humanos, actuando como capa de abstracción."
+            },
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript con soporte para múltiples bases de datos.",
+              "version_sugerida": "0.2.x",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Permite trabajar con bases de datos relacionales de forma orientada a objetos en TypeScript, facilitando la gestión del modelo de datos de usuarios, cursos y comunidades."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL para almacenar datos flexibles como foros, mensajes y perfiles de usuario.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.mongodb.com/manual/",
+              "por_que": "Su flexibilidad en el esquema es ideal para datos semi-estructurados como publicaciones de foros y logs de actividad, permitiendo iteraciones rápidas en el modelo de datos."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "base_datos",
+              "descripcion": "Almacenamiento en memoria para caché y gestión de sesiones.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://redis.io/docs/latest/",
+              "por_que": "Mejora el rendimiento general de la aplicación al servir datos frecuentemente accedidos desde memoria y gestionar el estado de las sesiones de usuario de forma eficiente."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Orquestación de contenedores para escalar la aplicación y gestionar microservicios.",
+              "version_sugerida": "1.27+",
+              "url_docs": "https://kubernetes.io/docs/home/",
+              "por_que": "Proporciona alta disponibilidad, escalabilidad automática y gestión simplificada de despliegues de microservicios en un entorno de producción."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación de progreso y asignación de mentor",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos que analizan la actividad del usuario (participación en foros, finalización de lecciones) para predecir su nivel de dificultad y asignar un mentor adecuado.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permite una intervención personalizada para estudiantes en riesgo de abandono, asignando mentores humanos o guiando a un 'mentor virtual' (LLM) para resolver dudas específicas."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing unificado para frontend y backend TypeScript.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/docs/getting-started",
+              "por_que": "Proporciona una experiencia de desarrollo consistente con soporte para pruebas unitarias, de integración y end-to-end, además de mockeo y snapshots."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y gestión de comunidades de aprendizaje por curso",
+          "Foros de discusión y compartición de recursos",
+          "Seguimiento detallado del progreso del estudiante",
+          "Sistema de mentoría adaptativa (humana y virtual)",
+          "Recomendaciones de contenido y rutas de aprendizaje personalizadas",
+          "Evaluación de la efectividad de la mentoría"
+        ],
+        "casos_uso": [
+          "Un estudiante atascado en un módulo recibe automáticamente una sugerencia de un mentor humano o un bot de ayuda.",
+          "Los instructores monitorizan la actividad de la comunidad y el progreso general de los estudiantes.",
+          "Los estudiantes colaboran en proyectos grupales dentro de la plataforma.",
+          "La IA identifica patrones de aprendizaje exitosos para refinar el currículo.",
+          "Un mentor revisa el progreso de sus asignados y proporciona feedback personalizado."
+        ],
+        "reglas_negocio": [
+          "La asignación de mentores se basa en la dificultad percibida del estudiante, su ritmo y la disponibilidad de mentores.",
+          "Los estudiantes pueden solicitar mentoría explícitamente.",
+          "El contenido del foro es moderado para asegurar la calidad y el respeto.",
+          "Los mentores virtuales (LLM) no deben dar información confidencial ni diagnósticos médicos/legales.",
+          "El progreso se actualiza automáticamente al completar lecciones, ejercicios o participar activamente."
+        ],
+        "por_que_ia": "La IA analiza el comportamiento y el progreso del estudiante para predecir dificultades, recomendar recursos y asignar mentores (humanos o virtuales) de forma personalizada, mejorando la experiencia educativa y la tasa de finalización.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida en desarrollo backend con TypeScript/Node.js (NestJS)",
+          "Experiencia en desarrollo frontend moderno (React/Next.js)",
+          "Conocimientos de arquitectura de microservicios y orquestación (Kubernetes)",
+          "Comprensión de LLMs, prompt engineering y frameworks de IA (LangChain)"
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de asignación de mentores y la interacción IA-humano.",
+          "Escalabilidad de la plataforma para manejar un gran número de usuarios y comunidades.",
+          "Privacidad y seguridad de los datos de los estudiantes.",
+          "Costos asociados al uso de APIs de LLMs.",
+          "Mantener la calidad y efectividad de la mentoría virtual a largo plazo."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "b65a1b1e62ea5345"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "fcffe4f573d70695"
+      }
     }
   ],
   "ultimos_hashes": [
-    "b9a8c7d6e5f43210",
     "e3b0c44298fc1234",
     "c7b8a9d0e1f23456",
     "f4b1e0a7d3c9f8e2",
@@ -33137,8 +33287,9 @@
     "184c4caefc1635aa",
     "a6384a8a2255ca7f",
     "d73d97d43abfcc61",
-    "ee70d0a961c1057d"
+    "ee70d0a961c1057d",
+    "b65a1b1e62ea5345"
   ],
-  "total_generados": 237,
-  "fecha_ultima_generacion": "2026-11-29T12:54:47.669773"
+  "total_generados": 238,
+  "fecha_ultima_generacion": "2026-11-29T22:26:42.399680"
 }
