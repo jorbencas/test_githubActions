@@ -18,7 +18,12 @@
     "dlt",
     "Docker",
     "Subtitle Edit + Whisper",
-    "Character.AI"
+    "Character.AI",
+    "OpenCode + Documentation",
+    "Krisp",
+    "SAM 2",
+    "Firecrawl",
+    "Notion Q&A"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -39,7 +44,12 @@
     "https://dlthub.com",
     "https://www.docker.com",
     "https://www.nikse.dk/subtitleedit",
-    "https://character.ai"
+    "https://character.ai",
+    "https://opencode.ai",
+    "https://krisp.ai",
+    "https://github.com/facebookresearch/sam2",
+    "https://firecrawl.dev",
+    "https://www.notion.so"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -49,7 +59,9 @@
     "mattpocock improve codebase architecture",
     "wenyuchiou ai research skills",
     "mattpocock to tickets",
-    "othmanadi planning with files"
+    "othmanadi planning with files",
+    "mattpocock domain modeling",
+    "gotalab cc sdd"
   ],
   "sent_resources": [
     "pdf24",
@@ -71,9 +83,14 @@
     "google fonts",
     "prismml eng bonsai demo",
     "cockpit",
-    "hkuds deeptutor"
+    "hkuds deeptutor",
+    "html2pdf",
+    "tailwindlabs tailwindcss",
+    "ruvnet ruview",
+    "words api",
+    "locationiq"
   ],
-  "last_run": "2026-11-27T03:21:38.604646",
-  "total_runs": 4,
+  "last_run": "2026-11-29T01:44:58.481993",
+  "total_runs": 5,
   "db_exhausted": false
 }
