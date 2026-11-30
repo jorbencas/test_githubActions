@@ -3729,5 +3729,85 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "texto_gen",
+    "tool": "Qwen3-4B-Instruct",
+    "body": "Es un modelo de lenguaje grande (LLM) de 4 billones de parámetros diseñado para la generación de texto e instrucciones detalladas.",
+    "workflow": "Descarga el modelo -> Implementa con Transformers -> Genera texto o responde a instrucciones.",
+    "combinaciones": [
+      "llm_workflow",
+      "ia_local",
+      "api_ai"
+    ],
+    "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "restricciones": "Requiere conocimientos técnicos y recursos computacionales para su implementación.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "img_gen",
+    "tool": "Z-Image-Turbo Gradio Space",
+    "body": "Z-Image-Turbo es un espacio de Gradio que proporciona una interfaz interactiva para la generación y posible procesamiento de imágenes.",
+    "workflow": "Accede al espacio de Gradio -> Introduce tu prompt o configura parámetros -> Genera la imagen.",
+    "combinaciones": [
+      "gradio",
+      "prompt_playground",
+      "img_edit"
+    ],
+    "url": "https://huggingface.co/spaces/mrfakename/Z-Image-Turbo",
+    "restricciones": "Rendimiento puede variar según la carga del servidor de Hugging Face.",
+    "dific": 1,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Spaces"
+  },
+  {
+    "cat": "nlp",
+    "tool": "XLM-RoBERTa Base",
+    "body": "XLM-RoBERTa Base es un modelo de lenguaje preentrenado por Facebook AI, diseñado para tareas de 'fill-mask' y comprensión del lenguaje en múltiples idiomas.",
+    "workflow": "Descarga el modelo -> Cárgalo en tu framework (PyTorch/TF) -> Úsalo para completar texto o entender el contexto.",
+    "combinaciones": [
+      "embeddings",
+      "bert",
+      "ia_local"
+    ],
+    "url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+    "restricciones": "Requiere conocimientos de programación y ML para su implementación.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "BGE-Large-EN-v1.5",
+    "body": "BGE-Large-EN-v1.5 es un modelo de embeddings de frases de BAAI, optimizado para la extracción de características y la creación de representaciones vectoriales de texto en inglés.",
+    "workflow": "Carga el modelo -> Pasa texto en inglés -> Obtén embeddings vectoriales para búsqueda o comparación.",
+    "combinaciones": [
+      "nlp",
+      "vector_db",
+      "retrieval_rag"
+    ],
+    "url": "https://huggingface.co/BAAI/bge-large-en-v1.5",
+    "restricciones": "Requiere conocimientos de programación para su implementación.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "translation_ai",
+    "tool": "T5-Small",
+    "body": "T5-Small de Google es un modelo de lenguaje preentrenado optimizado para tareas de traducción y otras tareas de lenguaje natural.",
+    "workflow": "Carga el modelo -> Introduce texto en un idioma -> Recibe la traducción en el idioma deseado.",
+    "combinaciones": [
+      "nlp",
+      "ia_local",
+      "api_ai"
+    ],
+    "url": "https://huggingface.co/google-t5/t5-small",
+    "restricciones": "Requiere conocimientos de programación y ML para su implementación.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
   }
 ]
