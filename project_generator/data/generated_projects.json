@@ -33587,12 +33587,396 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "d452adfb89ac701f"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f67890",
+        "titulo": "Plataforma de Gestión de Alquileres de Equipamiento Deportivo Comunitario",
+        "descripcion_corta": "Web app para clubes deportivos que gestiona reservas de equipos (raquetas, balones) y espacios (canchas), optimizando uso y previniendo conflictos.",
+        "descripcion_detallada": "Los clubes deportivos a menudo luchan por organizar el préstamo de equipamiento y la reserva de espacios. Esta plataforma centraliza la disponibilidad en tiempo real, permite reservas anticipadas, gestiona listas de espera y notifica a los usuarios sobre confirmaciones o cancelaciones. Reduce la fricción administrativa y maximiza la utilización de recursos.",
+        "nivel": "junior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Interfaz de usuario declarativa y basada en componentes para crear la experiencia web.",
+              "version_sugerida": "^18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite construir interfaces interactivas y reutilizables, ideal para un catálogo de equipos y un calendario de reservas."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js para construir APIs.",
+              "version_sugerida": "^4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una base robusta y simple para crear la API RESTful que servirá los datos a la interfaz de React."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Prisma",
+              "categoria": "libreria",
+              "descripcion": "ORM moderno para Node.js y TypeScript, con migración de esquemas y autocompletado.",
+              "version_sugerida": "^5.5.0",
+              "url_docs": "https://www.prisma.io/",
+              "por_que": "Simplifica las interacciones con la base de datos SQL, ofreciendo seguridad de tipos y un flujo de trabajo de migración eficiente."
+            },
+            {
+              "nombre": "date-fns",
+              "categoria": "libreria",
+              "descripcion": "Librería moderna para la manipulación de fechas en JavaScript.",
+              "version_sugerida": "^2.30.0",
+              "url_docs": "https://date-fns.org/",
+              "por_que": "Facilita la gestión de fechas y horas en las reservas, calculando disponibilidades y rangos de tiempo."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto y objeto.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Ofrece robustez, transacciones ACID, y soporte para tipos de datos avanzados si se necesitan extensiones futuras."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Asegura un entorno de desarrollo y producción consistente, facilitando la implementación y el aislamiento."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript para aplicaciones web.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de la aplicación y la API de manera sencilla."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Listar equipos y espacios deportivos disponibles",
+          "Reservar equipos y espacios por franjas horarias",
+          "Gestión de disponibilidad en tiempo real",
+          "Notificaciones automáticas de confirmación/cancelación",
+          "Historial de reservas por usuario"
+        ],
+        "casos_uso": [
+          "Un socio reserva una cancha de tenis para el sábado por la mañana.",
+          "El club verifica qué raquetas están disponibles para préstamo.",
+          "Un usuario es notificado si su reserva de balón de baloncesto es cancelada por un evento.",
+          "El administrador puede ver qué equipos están prestados y cuándo deben ser devueltos.",
+          "Se genera una lista de espera para un espacio muy demandado."
+        ],
+        "reglas_negocio": [
+          "Los usuarios solo pueden reservar equipos/espacios si están disponibles.",
+          "No se permiten reservas solapadas para el mismo recurso.",
+          "Los usuarios deben estar registrados para realizar reservas.",
+          "Los administradores pueden cancelar reservas con notificación.",
+          "Los equipos tienen un tiempo máximo de préstamo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de HTML, CSS y JavaScript.",
+          "Entendimiento de APIs RESTful.",
+          "Familiaridad con conceptos de bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Manejo de concurrencia en reservas (múltiples usuarios intentando reservar lo mismo a la vez).",
+          "Complejidad en la lógica de disponibilidad de equipos que pueden ser devueltos tarde.",
+          "Diseño de interfaz de usuario intuitiva para la gestión de calendarios complejos.",
+          "Seguridad de los datos de los usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-10T10:00:00Z",
+        "hash_unicidad": "0f8ec107cf5311ea"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ea59a5eb63c43a7c"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "b2c3d4e5f678901a",
+        "titulo": "Sistema de Gestión de Comida Compartida para Eventos y Oficinas",
+        "descripcion_corta": "Web app para organizar la aportación de comida en eventos o para compañeros de oficina, evitando duplicados y asegurando variedad.",
+        "descripcion_detallada": "En eventos o al organizar comidas compartidas en la oficina, es común que varias personas traigan lo mismo o falten elementos clave. Esta plataforma permite a los organizadores definir categorías (bebidas, postres, salados), y a los participantes apuntarse a traer un plato específico dentro de esas categorías, mostrando en tiempo real lo que ya está cubierto.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes, confiables y escalables.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable, ideal para gestionar la lógica del backend y las interacciones con la base de datos."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "^3.3.0",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite crear componentes reactivos y fáciles de integrar para la interfaz donde los usuarios seleccionan qué traer."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "^0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la persistencia de datos, mapeando objetos de TypeScript a tablas de base de datos relacional."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "bases_datos",
+              "descripcion": "Motor de base de datos SQL ligero, autónomo y transaccional.",
+              "version_sugerida": "3.43",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Ideal para un miniproyecto y un alcance limitado, no requiere servidor y los datos se almacenan en un archivo, simplificando la configuración."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de ES modules, rápido y extensible.",
+              "version_sugerida": "^0.34.0",
+              "url_docs": "https://vitest.dev/",
+              "por_que": "Excelente integración con Vue.js y TypeScript, con alta velocidad para tests unitarios y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Crear eventos o comidas compartidas con categorías de aportación.",
+          "Los participantes se apuntan a traer un plato específico.",
+          "Visualización en tiempo real de las aportaciones.",
+          "Alertas para evitar duplicados en la misma categoría.",
+          "Lista de comensales y sus aportaciones."
+        ],
+        "casos_uso": [
+          "Un organizador crea una cena de equipo y define 'entrante', 'plato principal', 'postre'.",
+          "Un compañero se apunta a traer 'tarta de manzana' como postre.",
+          "Otro compañero ve que ya hay dos tartas y decide traer 'helado'.",
+          "El organizador consulta la lista para ver si faltan bebidas.",
+          "Se notifica a todos los apuntados cuando se completa una categoría."
+        ],
+        "reglas_negocio": [
+          "Un participante solo puede apuntarse si el plato está libre.",
+          "No se pueden apuntar más platos que plazas disponibles por categoría.",
+          "Los organizadores pueden editar o eliminar platos propuestos.",
+          "Los platos deben ser asignados a un usuario registrado.",
+          "Los platos deben pertenecer a una categoría definida."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos de TypeScript.",
+          "Comprensión de arquitectura backend/frontend.",
+          "Bases de bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Manejo de concurrencia si muchos usuarios se apuntan a la vez.",
+          "Diseño de una interfaz clara y no confusa.",
+          "Validación correcta de las categorías y platos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-10T10:00:00Z",
+        "hash_unicidad": "1a3d52f68047fee6"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ea59a5eb63c43a7c"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c3d4e5f678901a2b",
+        "titulo": "Sistema de Sugerencia de Rutas de Senderismo Accesibles con IA",
+        "descripcion_corta": "Web app que recomienda rutas de senderismo adaptadas a personas con movilidad reducida, usando IA para analizar descripciones y datos de terreno.",
+        "descripcion_detallada": "La mayoría de las plataformas de senderismo no consideran la accesibilidad. Este sistema utiliza IA para procesar descripciones de rutas, datos topográficos y opiniones de usuarios, identificando y sugiriendo caminos adecuados para sillas de ruedas o personas con dificultades de movilidad. La IA ayuda a clasificar la accesibilidad basándose en múltiples factores.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python 3.7+ basado en tipado estándar de Python.",
+              "version_sugerida": "0.104.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Excelente rendimiento asíncrono, validación automática de datos con Pydantic y generación automática de documentación OpenAPI, ideal para servir modelos de IA y datos geoespaciales."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Framework de código abierto para crear y compartir aplicaciones web para machine learning y ciencia de datos en Python.",
+              "version_sugerida": "1.29.0",
+              "url_docs": "https://docs.streamlit.io/",
+              "por_que": "Permite crear rápidamente una interfaz web interactiva para explorar rutas y ver sugerencias, ideal para prototipado y demostración."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería de análisis y manipulación de datos para Python.",
+              "version_sugerida": "2.1.3",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Fundamental para el preprocesamiento de datos de rutas, incluyendo datos geoespaciales y textuales."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería de machine learning para Python.",
+              "version_sugerida": "1.3.2",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Proporciona herramientas para preprocesamiento de texto (TF-IDF) y modelos de clasificación/regresión sencillos para la evaluación inicial de accesibilidad."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "GeoAlchemy",
+              "categoria": "bases_datos",
+              "descripcion": "Extensiones para SQLAlchemy que soportan tipos de datos espaciales.",
+              "version_sugerida": "0.7.3",
+              "url_docs": "https://geoalchemy.readthedocs.io/",
+              "por_que": "Permite almacenar y consultar datos geoespaciales (rutas, puntos de interés) eficientemente en una base de datos relacional."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "PostGIS",
+              "categoria": "infraestructura",
+              "descripcion": "Extensión espacial para la base de datos PostgreSQL.",
+              "version_sugerida": "3.3",
+              "url_docs": "https://postgis.net/documentation/",
+              "por_que": "Proporciona un soporte robusto para datos geoespaciales, permitiendo consultas complejas basadas en ubicación y geometría."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "OpenAI API (GPT-3.5/4)",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de lenguaje grandes para procesamiento de lenguaje natural y generación.",
+              "version_sugerida": "v1",
+              "url_docs": "https://platform.openai.com/docs/api-reference",
+              "por_que": "Para analizar descripciones de rutas, extraer características de accesibilidad (pendientes, superficies, anchura) y clasificar la ruta."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de Python.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/en/latest/",
+              "por_que": "Potente y flexible para escribir tests unitarios, de integración y de modelos de ML."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Búsqueda de rutas de senderismo por ubicación y nivel de accesibilidad.",
+          "Recomendación de rutas basada en perfiles de usuario (silla de ruedas, bastón, etc.).",
+          "Análisis IA de descripciones textuales de rutas para inferir accesibilidad.",
+          "Visualización de perfiles de elevación y características del terreno.",
+          "Permitir a los usuarios reportar/confirmar la accesibilidad de una ruta."
+        ],
+        "casos_uso": [
+          "Un usuario en silla de ruedas busca rutas accesibles en la Sierra de Guadarrama.",
+          "La IA analiza la descripción de una ruta: 'camino ancho, poco desnivel, grava compacta' y la clasifica como 'accesible'.",
+          "Un senderista con bastón recibe recomendaciones de rutas con pendientes moderadas.",
+          "Un usuario reporta que una ruta marcada como 'accesible' tiene un tramo con escalones.",
+          "Se muestra un mapa interactivo con la ruta y sus puntos de interés accesibles."
+        ],
+        "reglas_negocio": [
+          "Las rutas se clasifican en niveles de accesibilidad (ej: 'totalmente accesible', 'parcialmente accesible', 'no accesible').",
+          "La recomendación prioriza rutas que coincidan con el perfil de movilidad del usuario.",
+          "Los datos geoespaciales deben ser precisos para la visualización de rutas.",
+          "Los reportes de usuarios sobre accesibilidad deben ser validados antes de actualizar la clasificación.",
+          "Se deben considerar factores como pendiente máxima, ancho del camino y tipo de superficie."
+        ],
+        "por_que_ia": "La IA se usa para interpretar descripciones textuales de rutas y datos geográficos, extrayendo características que determinan la accesibilidad. Modelos como GPT pueden procesar lenguaje natural para identificar menciones a pendientes, superficies, obstáculos, etc., de forma que un sistema basado en reglas puras no podría.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [
+          "APIs de datos geoespaciales (ej. OpenStreetMap para datos de caminos y elevación, si es necesario complementar datos).",
+          "Datasets de rutas de senderismo con descripciones."
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos sólidos de Python y librerías de ciencia de datos/ML.",
+          "Experiencia con APIs RESTful y frameworks web (FastAPI).",
+          "Comprensión de bases de datos espaciales (PostGIS).",
+          "Familiaridad con el uso de APIs de IA (OpenAI)."
+        ],
+        "riesgos": [
+          "Calidad y disponibilidad de los datos de rutas y descripciones.",
+          "Precisión y fiabilidad de la clasificación de accesibilidad por IA.",
+          "Integración compleja entre el análisis de texto IA y los datos geoespaciales.",
+          "Escalabilidad del sistema si el volumen de datos o usuarios crece mucho.",
+          "La interpretación de la accesibilidad puede ser subjetiva y variar entre usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-10T10:00:00Z",
+        "hash_unicidad": "c1374d076110ecea"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ea59a5eb63c43a7c"
+      }
     }
   ],
   "ultimos_hashes": [
-    "e0f9a8b7c6d5e4f3",
-    "b2c3d4e5f67890a1",
-    "c3d4e5f67890a1b2",
     "f4a7b8c9d0e1f234",
     "b1c2d3e4f567890a",
     "f8a7b6c5d4e3f2a1",
@@ -33689,8 +34073,11 @@
     "b65a1b1e62ea5345",
     "c01ee5e446f5a423",
     "a9f553137f314978",
-    "8068787d688c1af9"
+    "8068787d688c1af9",
+    "0f8ec107cf5311ea",
+    "1a3d52f68047fee6",
+    "c1374d076110ecea"
   ],
-  "total_generados": 241,
-  "fecha_ultima_generacion": "2026-11-30T20:45:37.112355"
+  "total_generados": 244,
+  "fecha_ultima_generacion": "2026-12-01T13:59:17.087678"
 }
