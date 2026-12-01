@@ -3809,5 +3809,69 @@
     "dific": 3,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "bge-small-en-v1.5",
+    "body": "Un modelo de embeddings de lenguaje pequeño en inglés, optimizado para la extracción de características y la similaridad semántica de sentencias.",
+    "workflow": "Texto en inglés -> Modelo bge-small-en-v1.5 -> Vector de embedding para búsqueda o clasificación.",
+    "combinaciones": [
+      "nlp",
+      "retrieval_rag",
+      "bert"
+    ],
+    "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+    "restricciones": "Requiere PyTorch o ONNX, recursos computacionales para ejecución.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "bge-base-en-v1.5",
+    "body": "Un modelo de embeddings de lenguaje de tamaño base en inglés, optimizado para la extracción de características y la similaridad semántica de sentencias.",
+    "workflow": "Texto en inglés -> Modelo bge-base-en-v1.5 -> Vector de embedding de alta calidad.",
+    "combinaciones": [
+      "nlp",
+      "retrieval_rag",
+      "bert"
+    ],
+    "url": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+    "restricciones": "Requiere PyTorch o ONNX, más recursos que la versión 'small'.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "embeddings",
+    "tool": "multilingual-e5-small",
+    "body": "Un modelo de embeddings multilingüe compacto, diseñado para calcular la similaridad de sentencias en múltiples idiomas eficientemente.",
+    "workflow": "Texto en cualquier idioma -> Modelo multilingual-e5-small -> Vector de embedding multilingüe.",
+    "combinaciones": [
+      "nlp",
+      "translation_ai",
+      "retrieval_rag"
+    ],
+    "url": "https://huggingface.co/intfloat/multilingual-e5-small",
+    "restricciones": "Requiere PyTorch o ONNX, recursos computacionales para ejecución.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "multimodal_agents",
+    "tool": "Qwen3.6-35B-A3B-FP8",
+    "body": "Un modelo de lenguaje grande y multilingüe capaz de procesar imágenes y texto como entrada para generar respuestas de texto, ideal para tareas multimodales avanzadas.",
+    "workflow": "Imagen + Prompt de texto -> Modelo Qwen3.6 -> Descripción o respuesta de texto.",
+    "combinaciones": [
+      "texto_gen",
+      "nlp",
+      "llm_workflow"
+    ],
+    "url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B-FP8",
+    "restricciones": "Modelo muy grande, requiere GPU de alto rendimiento y VRAM considerable.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
   }
 ]
