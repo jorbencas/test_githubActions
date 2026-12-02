@@ -33974,12 +33974,474 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "ea59a5eb63c43a7c"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3a8b4c2",
+        "titulo": "Sistema de Seguimiento de Incidentes y Recursos para Brigadas de Emergencia Municipal",
+        "descripcion_corta": "App móvil offline para brigadistas: registran incidentes, recursos y estado en tiempo real; sincroniza al recuperar señal para coordinación central.",
+        "descripcion_detallada": "Las brigadas de emergencia municipal a menudo operan en zonas sin cobertura. Esta app permite registrar detalles de incidentes, asignar recursos (vehículos, personal, equipo), y actualizar el estado operativo de forma offline. Al recuperar la conectividad, los datos se sincronizan automáticamente con una plataforma central para una visión global y toma de decisiones rápida.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "web"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma (iOS/Android) con una única base de código.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite a los brigadistas usar la misma aplicación en sus dispositivos personales o corporativos, agilizando la implementación y el mantenimiento."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework backend robusto para construir la API RESTful y la lógica de negocio del sistema central.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular, soporte para TypeScript, y herramientas para gestionar la concurrencia y la seguridad de las comunicaciones entre móvil y backend."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Construcción de la interfaz web para la central de coordinación.",
+              "version_sugerida": "^18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario interactiva y reactiva para visualizar y gestionar los incidentes reportados por las brigadas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos NoSQL embebida en el móvil para almacenamiento offline y sincronización.",
+              "version_sugerida": "12.x",
+              "url_docs": "https://realm.io/docs/react-native/latest/",
+              "por_que": "Es ideal para aplicaciones móviles que requieren persistencia de datos robusta y sincronización bidireccional eficiente, manejando la complejidad del modo offline."
+            },
+            {
+              "nombre": "PouchDB",
+              "categoria": "libreria",
+              "descripcion": "Alternativa a Realm para sincronización offline-first con CouchDB o bases compatibles.",
+              "version_sugerida": "^8.0.0",
+              "url_docs": "https://pouchdb.com/",
+              "por_que": "Ofrece una alternativa robusta y bien documentada para la sincronización offline, especialmente si se desea una solución open-source compatible con bases de datos distribuidas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional principal para el backend, gestionando datos de incidentes, personal y recursos.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Ofrece ACID compliance, soporte para datos geoespaciales (PostGIS) que podrían ser útiles para la ubicación de incidentes, y escalabilidad para un volumen de datos creciente."
+            },
+            {
+              "nombre": "CouchDB (Opcional)",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL compatible con PouchDB para la replicación de datos.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://couchdb.apache.org/",
+              "por_que": "Facilita la sincronización bidireccional con las aplicaciones móviles si se opta por PouchDB, permitiendo una arquitectura distribuida."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización de la aplicación backend y base de datos para facilitar el despliegue y la gestión.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Asegura la reproducibilidad del entorno de desarrollo y producción, simplificando la orquestación de servicios (backend, DB) con Docker Compose."
+            },
+            {
+              "nombre": "NGINX",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso para la API y la aplicación web.",
+              "version_sugerida": "1.25.x",
+              "url_docs": "https://nginx.org/en/docs/",
+              "por_que": "Maneja las peticiones entrantes, balanceo de carga (si es necesario), terminación SSL y servir archivos estáticos de forma eficiente."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript y TypeScript, utilizado tanto en el frontend móvil como en el backend.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Proporciona una suite completa para pruebas unitarias, de integración y end-to-end, con un buen soporte para entornos asíncronos y TypeScript."
+            },
+            {
+              "nombre": "React Native Testing Library",
+              "categoria": "testing",
+              "descripcion": "Librería para testear componentes de React Native de forma más cercana a la experiencia del usuario.",
+              "version_sugerida": "^13.5.0",
+              "url_docs": "https://testing-library.com/docs/react-native-testing-library/intro/",
+              "por_que": "Fomenta la escritura de tests robustos que no se rompan ante cambios superficiales en la implementación del UI."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de incidentes con geolocalización y adjuntos (fotos, notas) en modo offline.",
+          "Asignación y seguimiento de recursos (personal, vehículos, equipo) en tiempo real.",
+          "Actualización de estado operativo de brigadistas y unidades.",
+          "Sincronización automática de datos al recuperar conectividad.",
+          "Panel de control web para visualización centralizada y gestión de incidentes.",
+          "Notificaciones push para alertas críticas y actualizaciones de estado."
+        ],
+        "casos_uso": [
+          "Un brigadista reporta un incendio forestal desde una zona sin señal móvil, adjuntando fotos y ubicación.",
+          "El coordinador central ve el nuevo incidente en el mapa y asigna la brigada más cercana y recursos disponibles.",
+          "El jefe de brigada actualiza el estado de 'controlado' a 'extinguido' mientras se desplaza a otra zona con poca cobertura.",
+          "La aplicación sincroniza todos los cambios automáticamente cuando la brigada regresa a la base.",
+          "Se genera un informe post-incidente consolidando toda la información registrada."
+        ],
+        "reglas_negocio": [
+          "Los datos registrados offline deben ser priorizados sobre los datos antiguos en caso de conflicto de sincronización.",
+          "Solo personal autorizado puede asignar o modificar el estado de recursos críticos.",
+          "Los incidentes deben incluir obligatoriamente una ubicación geográfica o una descripción detallada si la geolocalización falla.",
+          "Las actualizaciones de estado se registran con timestamp y usuario.",
+          "Las notificaciones de alerta solo se envían para incidentes de alta prioridad definidos por el sistema."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 16,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil multiplataforma (React Native).",
+          "Experiencia en desarrollo backend con Node.js/TypeScript y APIs RESTful.",
+          "Comprensión de bases de datos relacionales (PostgreSQL) y NoSQL.",
+          "Familiaridad con patrones de diseño para aplicaciones offline-first."
+        ],
+        "riesgos": [
+          "Complejidad en la sincronización de datos offline, especialmente en escenarios de alta concurrencia o conflictos.",
+          "Gestión de la vida útil de la batería en dispositivos móviles con uso intensivo.",
+          "Seguridad de los datos sensibles transmitidos y almacenados.",
+          "Adaptabilidad a diferentes versiones de sistemas operativos móviles y sus APIs.",
+          "Curva de aprendizaje para la librería de base de datos offline elegida."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-04T10:00:00Z",
+        "hash_unicidad": "2492f3de585c8171"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "fe4c3a945a0f5df8"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "a9b8c7d6",
+        "titulo": "Sistema de Gestión de Donaciones y Requerimientos para Bancos de Alimentos Locales",
+        "descripcion_corta": "Web app para que bancos de alimentos registren donaciones recibidas y publiquen requerimientos urgentes; donantes pueden ver y asignar sus aportes.",
+        "descripcion_detallada": "Los bancos de alimentos a menudo luchan con la gestión de donaciones (alimentos, productos de higiene) y la comunicación de necesidades urgentes. Esta aplicación web centraliza el registro de donaciones (quién, qué, cuánto, cuándo) y permite publicar listados de requerimientos. Los donantes registrados pueden ver el estado de sus donaciones y asignar sus aportes a requerimientos específicos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web ligero para construir la API y la aplicación web.",
+              "version_sugerida": "2.3.x",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para un miniproyecto, permite una rápida iteración y un control granular sobre los componentes, con una curva de aprendizaje suave."
+            },
+            {
+              "nombre": "Bootstrap",
+              "categoria": "framework",
+              "descripcion": "Framework CSS para el diseño frontend rápido y responsivo de la interfaz web.",
+              "version_sugerida": "5.3.x",
+              "url_docs": "https://getbootstrap.com/",
+              "por_que": "Proporciona componentes UI predefinidos y un sistema de grid que agiliza la creación de una interfaz limpia y usable sin necesidad de mucho diseño CSS."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM (Object-Relational Mapper) para interactuar con la base de datos.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Abstrae las consultas SQL, permitiendo trabajar con objetos Python y facilitando la migración de la base de datos si fuera necesario."
+            },
+            {
+              "nombre": "WTForms",
+              "categoria": "libreria",
+              "descripcion": "Librería para la gestión de formularios en Flask.",
+              "version_sugerida": "3.1.x",
+              "url_docs": "https://flask-wtf.readthedocs.io/",
+              "por_que": "Simplifica la creación, validación y renderizado de formularios HTML, mejorando la seguridad y la experiencia de usuario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional ligera, ideal para desarrollo y despliegues pequeños.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "No requiere un servidor de base de datos separado, facilitando la configuración y el despliegue del proyecto."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Ofrece una sintaxis clara, fixtures potentes y una gran comunidad para escribir pruebas unitarias y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de donaciones por parte del banco de alimentos (tipo, cantidad, fecha, origen).",
+          "Publicación de requerimientos urgentes por parte del banco de alimentos (ítem, cantidad, urgencia).",
+          "Autenticación y gestión de perfiles para donantes.",
+          "Asignación de donaciones a requerimientos por parte de donantes registrados.",
+          "Visualización del estado de donaciones y requerimientos.",
+          "Notificaciones básicas (email) para confirmación de donaciones/asignaciones."
+        ],
+        "casos_uso": [
+          "Un banco de alimentos recibe una donación de 100kg de arroz y la registra en el sistema.",
+          "El banco de alimentos publica un requerimiento urgente de 50 cajas de leche.",
+          "Un donante registrado ve el requerimiento de leche y asigna parte de su donación (o una nueva donación) a este requerimiento.",
+          "El banco de alimentos verifica la asignación y actualiza el estado del requerimiento.",
+          "Un donante consulta el historial de sus donaciones y a qué requerimientos fueron asignadas."
+        ],
+        "reglas_negocio": [
+          "Las donaciones solo pueden ser asignadas a requerimientos abiertos y activos.",
+          "La cantidad asignada de una donación no puede exceder la cantidad total de la donación.",
+          "Los requerimientos tienen un nivel de urgencia (baja, media, alta) que puede influir en su visibilidad.",
+          "Solo usuarios autenticados como 'donantes' pueden asignar donaciones a requerimientos.",
+          "Los administradores del banco de alimentos pueden modificar o cerrar requerimientos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo web.",
+          "Comprensión de conceptos de bases de datos relacionales y ORM.",
+          "Familiaridad con HTML, CSS y JavaScript para el frontend."
+        ],
+        "riesgos": [
+          "Escalabilidad limitada de SQLite para un gran número de donaciones/requerimientos.",
+          "Gestión de la seguridad de las credenciales de los donantes.",
+          "Posible complejidad en la lógica de asignación de donaciones si hay múltiples requerimientos y donaciones.",
+          "Necesidad de una buena interfaz de usuario para que no sea abrumador para los usuarios menos técnicos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-04T10:00:00Z",
+        "hash_unicidad": "bfe0ed6dbafb388c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "fe4c3a945a0f5df8"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c1d2e3f4",
+        "titulo": "Sistema de Monitorización de Biodiversidad y Salud del Suelo para Agricultores Orgánicos",
+        "descripcion_corta": "App móvil para agricultores orgánicos: registran observaciones de insectos, plantas y toman muestras de suelo; analizan datos para optimizar prácticas.",
+        "descripcion_detallada": "Los agricultores orgánicos dependen de un ecosistema saludable y suelo fértil. Esta aplicación permite registrar observaciones de biodiversidad (insectos beneficiosos/plagas, cobertura vegetal) y tomar muestras de suelo (con campos para pH, humedad, nutrientes). Los datos se analizan para ofrecer recomendaciones sobre prácticas de manejo y mejorar la salud del suelo a largo plazo.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework backend de alto rendimiento para construir la API RESTful.",
+              "version_sugerida": "0.105.x",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ideal para el manejo de datos y la integración con modelos de IA, gracias a su alto rendimiento, validación automática de datos con Pydantic y generación de documentación OpenAPI."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Framework para crear aplicaciones web de data science y machine learning de forma rápida.",
+              "version_sugerida": "1.29.x",
+              "url_docs": "https://docs.streamlit.io/",
+              "por_que": "Permite a los agricultores visualizar fácilmente los datos recopilados, los resultados de los análisis y las recomendaciones, sin necesidad de una interfaz web compleja."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería fundamental para la manipulación y análisis de datos tabulares.",
+              "version_sugerida": "2.1.x",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Esencial para procesar los datos de observaciones y muestras de suelo, realizar agregaciones y prepararlos para el análisis de IA."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería para machine learning, utilizada para el análisis de patrones y la generación de recomendaciones.",
+              "version_sugerida": "1.3.x",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Proporciona algoritmos eficientes para clasificación (ej. identificar plagas), regresión (ej. predecir rendimiento) y clustering (ej. agrupar tipos de suelo)."
+            },
+            {
+              "nombre": "OpenCV",
+              "categoria": "libreria",
+              "descripcion": "Librería para procesamiento de imágenes, útil para análisis visual de insectos o plantas.",
+              "version_sugerida": "4.8.x",
+              "url_docs": "https://opencv.org/documentation/",
+              "por_que": "Permite realizar análisis de imagen básicos para ayudar a identificar especies o detectar signos de enfermedad en plantas registradas por el usuario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL con PostGIS",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional robusta con extensiones geoespaciales para almacenar datos de parcelas y observaciones.",
+              "version_sugerida": "15.x (PostGIS 3.x)",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Permite almacenar y consultar datos geográficos eficientemente, lo cual es crucial para la ubicación de observaciones y la gestión de parcelas agrícolas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización de la API backend, base de datos y modelos de IA.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Facilita el despliegue y la gestión de los diferentes componentes del sistema, incluyendo la ejecución de modelos de IA en un entorno controlado."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación de imágenes (insectos/plantas)",
+              "categoria": "ia_ml",
+              "descripcion": "Utilizar modelos pre-entrenados (ej. MobileNetV2) o entrenar modelos personalizados para identificar especies de insectos y plantas a partir de fotos.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Ayuda a los agricultores a identificar rápidamente plagas, insectos beneficiosos o tipos de cobertura vegetal, proporcionando información clave para la toma de decisiones."
+            },
+            {
+              "nombre": "Análisis de correlación (suelo-rendimiento)",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de regresión para predecir el impacto de las condiciones del suelo y las prácticas de manejo en el rendimiento de los cultivos.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permite a los agricultores optimizar sus prácticas basándose en datos históricos y las características de su suelo, buscando mejorar la productividad de forma sostenible."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Esencial para probar la lógica de negocio, las APIs de FastAPI y los modelos de machine learning."
+            },
+            {
+              "nombre": "Pytest-cov",
+              "categoria": "testing",
+              "descripcion": "Plugin de Pytest para medir la cobertura de código.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://pytest-cov.readthedocs.io/",
+              "por_que": "Ayuda a asegurar que la mayor parte del código esté cubierta por tests, garantizando la calidad y fiabilidad del sistema."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "React Native",
+              "categoria": "otros",
+              "descripcion": "Desarrollo de la aplicación móvil para agricultores.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite a los agricultores registrar datos fácilmente desde el campo, incluso con conectividad limitada, usando sus dispositivos móviles."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Registro de observaciones de biodiversidad (insectos, aves, cobertura vegetal) con fotos y geolocalización.",
+          "Registro de muestras de suelo (pH, humedad, textura, nutrientes percibidos).",
+          "Visualización de datos y tendencias en un dashboard interactivo (Streamlit).",
+          "Análisis de IA para identificar posibles plagas o desbalances en el ecosistema.",
+          "Recomendaciones personalizadas para manejo del suelo y control biológico.",
+          "Gestión de parcelas y ciclos de cultivo."
+        ],
+        "casos_uso": [
+          "Un agricultor registra una foto de un insecto en su campo; la IA sugiere que es un 'pulgon' (plaga) y recomienda un insecto depredador.",
+          "El agricultor introduce los resultados de un test de pH del suelo, y el sistema sugiere enmiendas para optimizarlo.",
+          "Se visualiza un mapa de las observaciones de biodiversidad, mostrando áreas con alta presencia de polinizadores.",
+          "El sistema analiza datos históricos de suelo y rendimiento para predecir el impacto de la rotación de cultivos.",
+          "Un agricultor consulta recomendaciones para mejorar la retención de agua en su suelo basándose en su textura y el clima local."
+        ],
+        "reglas_negocio": [
+          "Las recomendaciones de IA se basan únicamente en los datos registrados por el usuario y modelos validados.",
+          "Las mediciones de suelo deben incluir al menos el pH y la textura para análisis avanzados.",
+          "Las observaciones de biodiversidad deben incluir una foto o descripción detallada para ser válidas para la IA.",
+          "Los datos del agricultor son privados y solo se utilizan para generar sus propias recomendaciones.",
+          "El sistema debe permitir la exportación de datos en formatos comunes (CSV, JSON)."
+        ],
+        "por_que_ia": "La IA se utiliza para automatizar la identificación de organismos (plagas/beneficiosos) a partir de imágenes y para analizar correlaciones complejas entre las condiciones del suelo, las prácticas agrícolas y el rendimiento del cultivo, proporcionando así recomendaciones predictivas y personalizadas que un agricultor por sí solo tardaría mucho en deducir.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Conocimientos sólidos de Python para backend y data science.",
+          "Experiencia con frameworks web como FastAPI y bibliotecas de ML como Scikit-learn.",
+          "Familiaridad con el desarrollo móvil (React Native) y bases de datos geoespaciales (PostGIS).",
+          "Comprensión de los principios de la agricultura orgánica y la salud del suelo."
+        ],
+        "riesgos": [
+          "Precisión de los modelos de IA, especialmente con imágenes de baja calidad o especies poco comunes.",
+          "Variabilidad en la calidad y consistencia de los datos registrados por los agricultores.",
+          "Necesidad de una interfaz de usuario intuitiva que facilite el registro de datos complejos.",
+          "Mantenimiento y reentrenamiento de los modelos de IA a medida que se recopilan más datos.",
+          "Integración efectiva de las recomendaciones de IA en un flujo de trabajo agrícola práctico."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-04T10:00:00Z",
+        "hash_unicidad": "e09b0f6216dfff38"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "fe4c3a945a0f5df8"
+      }
     }
   ],
   "ultimos_hashes": [
-    "f4a7b8c9d0e1f234",
-    "b1c2d3e4f567890a",
-    "f8a7b6c5d4e3f2a1",
     "c1a2b3d4e5f67890",
     "1a2b3c4d5e6f7890",
     "d4e5f67890123456",
@@ -34076,8 +34538,11 @@
     "8068787d688c1af9",
     "0f8ec107cf5311ea",
     "1a3d52f68047fee6",
-    "c1374d076110ecea"
+    "c1374d076110ecea",
+    "2492f3de585c8171",
+    "bfe0ed6dbafb388c",
+    "e09b0f6216dfff38"
   ],
-  "total_generados": 244,
-  "fecha_ultima_generacion": "2026-12-01T13:59:17.087678"
+  "total_generados": 247,
+  "fecha_ultima_generacion": "2026-12-02T13:30:36.266623"
 }
