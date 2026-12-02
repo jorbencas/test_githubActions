@@ -238,7 +238,7 @@ class WebExtractor(BaseExtractor):
             t_raw = i.get_text(strip=True)
             if len(t_raw) < 5:
                 continue
-            is_english = any(x in target for x in ["wired", "verge", "techcrunch", "github", "openai", "astro.build"])
+            is_english = any(x in target for x in ["wired", "verge", "techcrunch", "engadget", "github", "openai", "astro.build"])
             if ContentFilter.coincide_con_keywords(t_raw) or is_english:
                 img_url = ""
                 parent = i.find_parent(["article", "div", "section"])

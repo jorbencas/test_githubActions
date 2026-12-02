@@ -382,6 +382,7 @@ FUENTES = {
     "Android Authority": {"url": "https://www.androidauthority.com/", "selector": "h3 a"},
     "The Next Web": {"url": "https://thenextweb.com/topic/artificial-intelligence", "selector": "article h2 a"},
     "InfoWorld": {"url": "https://www.infoworld.com/category/artificial-intelligence/", "selector": "article a[href]"},
+    "Engadget": {"url": "https://www.engadget.com/", "selector": "article.article-block h1 a, article.article-block h3 a", "rss": "https://www.engadget.com/rss.xml", "quick": True, "tipo": "noticia"},
     # ── Blogs de desarrollo ──
     "LogRocket": {"url": "https://blog.logrocket.com/", "selector": "a[class*='card']"},
     "Smashing Magazine": {"url": "https://www.smashingmagazine.com/articles/", "selector": "article h2 a"},
@@ -453,7 +454,6 @@ FUENTES = {
     "TechCrunch": {"rss": "https://techcrunch.com/feed/", "quick": True},
     "Wired": {"rss": "https://www.wired.com/feed/rss", "quick": True},
     "Ars Technica": {"rss": "https://feeds.arstechnica.com/arstechnica/index", "quick": True},
-    "Engadget": {"rss": "https://www.engadget.com/rss.xml", "quick": True},
     "ZDNet": {"rss": "https://www.zdnet.com/news/rss.xml", "quick": True},
     "CNET": {"rss": "https://www.cnet.com/rss/news/", "quick": True},
     "Tom's Hardware": {"rss": "https://www.tomshardware.com/feeds/all", "quick": True},
