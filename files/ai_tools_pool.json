@@ -3873,5 +3873,69 @@
     "dific": 3,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "nlp",
+    "tool": "MS-MARCO-MiniLM-L6-v2",
+    "body": "MS-MARCO-MiniLM-L6-v2 es un modelo de Hugging Face especializado en el ranking y la clasificación de texto para tareas de relevancia y búsqueda.",
+    "workflow": "Consulta y documentos -> Modelo MS-MARCO -> Puntuaciones de relevancia para ranking.",
+    "combinaciones": [
+      "embeddings",
+      "retrieval_rag",
+      "ai_search"
+    ],
+    "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2",
+    "restricciones": "Requiere implementación de código para su integración en aplicaciones.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "asr",
+    "tool": "WhisperKit CoreML",
+    "body": "WhisperKit CoreML es una implementación optimizada del modelo Whisper para el reconocimiento automático de voz en dispositivos Apple utilizando CoreML.",
+    "workflow": "Audio de voz en dispositivo Apple -> Modelo WhisperKit CoreML -> Transcripción de texto.",
+    "combinaciones": [
+      "whisper",
+      "transcripcion",
+      "apps_movil"
+    ],
+    "url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
+    "restricciones": "Optimizado para dispositivos Apple con CoreML, requiere implementación de código.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "stable_diff",
+    "tool": "Stable Diffusion v1.5 (Comfy-Org Archive)",
+    "body": "Es una versión archivada del modelo Stable Diffusion v1.5 optimizada para la generación de imágenes con la interfaz ComfyUI.",
+    "workflow": "Prompt de texto -> ComfyUI -> Generación de imagen con Stable Diffusion.",
+    "combinaciones": [
+      "comfyui",
+      "img_gen",
+      "ia_local"
+    ],
+    "url": "https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive",
+    "restricciones": "Requiere ComfyUI y una GPU compatible para su ejecución local.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "predictivo_ai",
+    "tool": "MobileNetV3 Small 100",
+    "body": "MobileNetV3 Small 100 es un modelo de Hugging Face diseñado para la clasificación de imágenes de manera eficiente, ideal para dispositivos con recursos limitados.",
+    "workflow": "Imagen de entrada -> Modelo MobileNetV3 -> Clasificación de la imagen en categorías predefinidas.",
+    "combinaciones": [
+      "apps_movil",
+      "embeddings",
+      "fine_tuning"
+    ],
+    "url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+    "restricciones": "Requiere implementación de código y conocimientos de aprendizaje automático para su uso.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
   }
 ]
