@@ -34439,12 +34439,387 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "fe4c3a945a0f5df8"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f8a3b1c9",
+        "titulo": "Gestor de Mantenimiento de Equipos de Cocina Profesional con Historial Offline",
+        "descripcion_corta": "App móvil para chefs y técnicos de cocina que registra mantenimientos preventivos y correctivos de equipos, funcionando offline y sincronizando datos al recuperar conexión.",
+        "descripcion_detallada": "Permite a cocineros y técnicos documentar el estado y las reparaciones de hornos, freidoras y otros equipos de cocina, incluso sin conexión. Registra historial de fallos y mantenimientos por equipo, útil para auditorías sanitarias y planificación de compras.",
+        "nivel": "junior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite construir apps nativas para iOS y Android desde una única base de código, ideal para equipos con experiencia web.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Facilita el desarrollo multiplataforma con una curva de aprendizaje moderada y acceso a un gran ecosistema de librerías."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js, simplifica la creación de APIs RESTful.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una base robusta y escalable para la API que servirá los datos de la aplicación móvil."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos SQL embebida, ligera y sin servidor, ideal para almacenamiento local en dispositivos móviles.",
+              "version_sugerida": "5.0.0",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Permite el funcionamiento offline de la app, guardando registros localmente hasta que haya conectividad."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.6.8",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las peticiones HTTP desde la app móvil a la API backend para la sincronización de datos."
+            }
+          ],
+          "bases_datos": [],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, fácil de usar y con soporte para snapshots.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de la aplicación móvil y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de mantenimientos y reparaciones por equipo",
+          "Sincronización automática de datos al recuperar conexión",
+          "Historial detallado de intervenciones por equipo",
+          "Búsqueda y filtrado de equipos y mantenimientos",
+          "Gestión de inventario de repuestos básicos"
+        ],
+        "casos_uso": [
+          "Un chef registra una reparación de horno mientras no hay Wi-Fi en la cocina.",
+          "Un técnico anota el mantenimiento preventivo de una freidora y la información se sube al servidor al salir del local.",
+          "El gerente revisa el historial de reparaciones de una lavavajillas para decidir su reemplazo.",
+          "Se genera un informe de mantenimientos realizados en el último mes para auditoría sanitaria."
+        ],
+        "reglas_negocio": [
+          "Los mantenimientos solo se pueden registrar para equipos existentes en el sistema.",
+          "La sincronización de datos debe ser bidireccional y manejar conflictos básicos.",
+          "Los usuarios deben autenticarse para acceder a la aplicación.",
+          "Cada registro de mantenimiento debe incluir fecha, tipo (preventivo/correctivo) y descripción."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript/TypeScript y React.",
+          "Comprensión de APIs RESTful.",
+          "Familiaridad con bases de datos SQL."
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de sincronización de datos offline.",
+          "Manejo de diferentes versiones de la app y esquemas de BD móvil.",
+          "Seguridad de los datos transmitidos y almacenados.",
+          "Posible fragmentación de dispositivos y versiones de SO Android/iOS."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-08T10:00:00Z",
+        "hash_unicidad": "aed9f58c53be28c7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6e9265190678bb2d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g2h4j6l8",
+        "titulo": "Sistema de Gestión de Riesgos y Simulacros para Comunidades de Vecinos",
+        "descripcion_corta": "Plataforma web para administradores de fincas que permite documentar riesgos (incendios, inundaciones) y planificar simulacros de evacuación con registro de participación.",
+        "descripcion_detallada": "Ayuda a administradores de fincas a identificar, catalogar y mitigar riesgos en edificios residenciales. Facilita la creación y seguimiento de planes de emergencia y simulacros de evacuación, registrando la asistencia y lecciones aprendidas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python 3.7+, basado en type hints de Python y Pydantic.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece alto rendimiento, validación automática de datos (Pydantic) y generación de documentación interactiva (Swagger UI), ideal para la API del sistema."
+            },
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "framework",
+              "descripcion": "Toolkit SQL y ORM (Object Relational Mapper) para Python, permite interactuar con bases de datos relacionales de forma eficiente.",
+              "version_sugerida": "2.0.27",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una abstracción robusta para interactuar con la base de datos, facilitando la gestión de modelos de datos complejos y transacciones."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Alembic",
+              "categoria": "libreria",
+              "descripcion": "Herramienta de migraciones de bases de datos para SQLAlchemy.",
+              "version_sugerida": "1.13.1",
+              "url_docs": "https://alembic.sqlalchemy.org/",
+              "por_que": "Gestiona de forma controlada los cambios en el esquema de la base de datos a medida que evoluciona la aplicación."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones basada en type hints de Python.",
+              "version_sugerida": "2.5.3",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Esencial para FastAPI, asegura que los datos de entrada y salida de la API cumplan con el formato esperado, mejorando la robustez."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Ofrece fiabilidad, escalabilidad y soporte para tipos de datos complejos (JSONB), adecuado para almacenar información estructurada y semi-estructurada de riesgos y simulacros."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.9",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Permite empaquetar la aplicación y su base de datos en contenedores para un despliegue consistente y simplificado en cualquier entorno."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que facilita la escritura de tests simples y complejos.",
+              "version_sugerida": "7.4.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Proporciona un entorno potente para escribir tests unitarios, de integración y funcionales para la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y categorización de riesgos por edificio (incendio, fuga de gas, etc.)",
+          "Creación y programación de simulacros de evacuación",
+          "Registro de asistencia y feedback de participantes en simulacros",
+          "Generación de planes de emergencia básicos",
+          "Dashboard con resumen de riesgos y estado de simulacros"
+        ],
+        "casos_uso": [
+          "Un administrador documenta un riesgo de acumulación de agua en el garaje de un edificio.",
+          "Se planifica un simulacro de incendio para el próximo mes, invitando a los residentes.",
+          "Tras el simulacro, se registran las incidencias (ej. rutas de evacuación bloqueadas) y lecciones aprendidas.",
+          "Un administrador consulta el historial de simulacros para evaluar la preparación de los residentes."
+        ],
+        "reglas_negocio": [
+          "Cada riesgo debe estar asociado a un edificio específico.",
+          "Los simulacros deben tener una fecha de inicio y fin definidas.",
+          "Solo los administradores de fincas pueden crear y gestionar riesgos y simulacros.",
+          "Los participantes de un simulacro pueden ser tanto residentes como personal de emergencia (opcional)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos sólidos de Python y principios de desarrollo backend.",
+          "Experiencia con bases de datos relacionales y ORM.",
+          "Comprensión de patrones de diseño para APIs."
+        ],
+        "riesgos": [
+          "La complejidad de los planes de emergencia puede requerir más personalización de la esperada.",
+          "La adopción por parte de administradores de fincas puede ser lenta si la UI no es intuitiva.",
+          "Cumplimiento normativo en materia de seguridad y protección de datos.",
+          "Escalabilidad si se gestionan muchos edificios y simulacros simultáneamente."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-08T10:00:01Z",
+        "hash_unicidad": "ebc07913107cc0b5"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6e9265190678bb2d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1m3o5q7",
+        "titulo": "Optimizador de Rotación de Cultivos y Nutrientes para Granjas Ecológicas Pequeñas",
+        "descripcion_corta": "Herramienta web para agricultores orgánicos que sugiere rotaciones de cultivo y planes de fertilización basados en el tipo de suelo y las necesidades de nutrientes, minimizando insumos externos.",
+        "descripcion_detallada": "Ayuda a pequeños agricultores a planificar la siembra de forma sostenible, optimizando la salud del suelo y reduciendo la dependencia de fertilizantes sintéticos. Utiliza datos del suelo y conocimiento agronómico para recomendar rotaciones y enmiendas orgánicas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto nivel para Python que fomenta el desarrollo rápido y el diseño limpio y pragmático.",
+              "version_sugerida": "4.2.10",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona un ecosistema completo (ORM, admin, autenticación) ideal para construir rápidamente la interfaz web y la lógica de negocio del sistema."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "framework",
+              "descripcion": "Biblioteca de aprendizaje automático de código abierto para Python.",
+              "version_sugerida": "1.3.2",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Permite implementar modelos de ML para predecir la disponibilidad de nutrientes y el impacto de rotaciones, basándose en datos históricos y características del suelo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de manipulación y análisis de datos.",
+              "version_sugerida": "2.1.4",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Fundamental para cargar, limpiar y preprocesar los datos del suelo y de los cultivos, y para preparar los datos para los modelos de ML."
+            },
+            {
+              "nombre": "NumPy",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca para la computación numérica en Python.",
+              "version_sugerida": "1.26.2",
+              "url_docs": "https://numpy.org/",
+              "por_que": "Proporciona soporte para arrays y matrices multidimensionales, esencial para las operaciones matemáticas en los modelos de ML y el análisis de datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Adecuado para almacenar datos geográficos (si se añaden), información detallada de cultivos, tipos de suelo y resultados de análisis, con capacidad para consultas complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Celery",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema distribuido de colas de tareas asíncronas.",
+              "version_sugerida": "5.3.4",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Permite ejecutar cálculos de optimización y entrenamiento de modelos de ML de forma asíncrona, sin bloquear la interfaz de usuario."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Regresión Lineal / Bosques Aleatorios",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de ML supervisado para predecir valores continuos (ej. disponibilidad de nutrientes).",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Para predecir la cantidad de nitrógeno, fósforo y potasio disponibles en el suelo tras ciertos cultivos y enmiendas, y estimar el impacto en el siguiente cultivo."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Para asegurar la corrección de la lógica de negocio, las predicciones del modelo y las operaciones de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de tipo de suelo y análisis de laboratorio",
+          "Base de datos de cultivos con requerimientos nutricionales y beneficios de rotación",
+          "Motor de recomendación de secuencias de cultivo",
+          "Generación de plan de fertilización orgánica",
+          "Visualización del balance de nutrientes a lo largo del tiempo"
+        ],
+        "casos_uso": [
+          "Un agricultor introduce los resultados de su último análisis de suelo y el tipo de cultivo anterior.",
+          "El sistema sugiere una rotación de leguminosas seguida de hortalizas de hoja para reponer nitrógeno.",
+          "Se genera un plan de aplicación de compost y estiércol para el próximo ciclo.",
+          "El agricultor consulta el historial de rotaciones para asegurar la diversidad de cultivos."
+        ],
+        "reglas_negocio": [
+          "Se priorizan las rotaciones que mejoren la estructura del suelo y fijen nitrógeno.",
+          "Las recomendaciones de fertilización deben basarse en fuentes orgánicas disponibles.",
+          "El sistema debe advertir sobre posibles desequilibrios nutricionales.",
+          "Los datos de cultivos y suelos deben ser validados antes de usarse en predicciones."
+        ],
+        "por_que_ia": "Se utiliza IA (modelos de regresión/clasificación) para predecir la disponibilidad de nutrientes en el suelo basándose en el cultivo anterior, el tipo de suelo y las enmiendas orgánicas aplicadas. Esto permite optimizar la rotación de cultivos y la fertilización, reduciendo la necesidad de insumos externos y mejorando la salud del suelo a largo plazo.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 7,
+        "prerequisitos": [
+          "Conocimientos de Python, Django y desarrollo web.",
+          "Experiencia con librerías de ciencia de datos (Pandas, NumPy) y ML (Scikit-learn).",
+          "Comprensión de conceptos básicos de agronomía y salud del suelo.",
+          "Familiaridad con bases de datos relacionales."
+        ],
+        "riesgos": [
+          "La precisión de las predicciones de ML depende fuertemente de la calidad y cantidad de los datos de entrada.",
+          "La variabilidad climática puede afectar significativamente los resultados de los cultivos y la disponibilidad de nutrientes.",
+          "La adopción por parte de agricultores puede requerir educación sobre los beneficios de la rotación y la fertilización orgánica.",
+          "Integrar conocimiento agronómico experto en modelos de ML puede ser un desafío."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-08T10:00:02Z",
+        "hash_unicidad": "715f0d2071edc92d"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6e9265190678bb2d"
+      }
     }
   ],
   "ultimos_hashes": [
-    "c1a2b3d4e5f67890",
-    "1a2b3c4d5e6f7890",
-    "d4e5f67890123456",
     "f7d3a1b9c8e0f2a1",
     "b8c9d0e1f2a3b4c5",
     "d5a1b2c3d4e5f6a7",
@@ -34541,8 +34916,11 @@
     "c1374d076110ecea",
     "2492f3de585c8171",
     "bfe0ed6dbafb388c",
-    "e09b0f6216dfff38"
+    "e09b0f6216dfff38",
+    "aed9f58c53be28c7",
+    "ebc07913107cc0b5",
+    "715f0d2071edc92d"
   ],
-  "total_generados": 247,
-  "fecha_ultima_generacion": "2026-12-02T13:30:36.266623"
+  "total_generados": 250,
+  "fecha_ultima_generacion": "2026-12-03T17:46:29.000322"
 }
