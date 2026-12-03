@@ -383,6 +383,7 @@ FUENTES = {
     "The Next Web": {"url": "https://thenextweb.com/topic/artificial-intelligence", "selector": "article h2 a"},
     "InfoWorld": {"url": "https://www.infoworld.com/category/artificial-intelligence/", "selector": "article a[href]"},
     "Engadget": {"url": "https://www.engadget.com/", "selector": "article.article-block h1 a, article.article-block h3 a", "rss": "https://www.engadget.com/rss.xml", "quick": True, "tipo": "noticia"},
+    "MarcArea": {"rss": "https://marcarea.com/weblog/feed/atom/posts", "quick": True, "tipo": "noticia"},
     # ── Blogs de desarrollo ──
     "LogRocket": {"url": "https://blog.logrocket.com/", "selector": "a[class*='card']"},
     "Smashing Magazine": {"url": "https://www.smashingmagazine.com/articles/", "selector": "article h2 a"},
