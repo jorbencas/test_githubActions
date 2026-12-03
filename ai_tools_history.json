@@ -38,7 +38,12 @@
     "Datadog",
     "PandasAI",
     "Zed",
-    "OBS Studio"
+    "OBS Studio",
+    "ComfyUI Wan-2.2",
+    "Anki + flashcards IA",
+    "Qwen3",
+    "Qwen3-VL-8B-Instruct",
+    "Meshy"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -79,7 +84,12 @@
     "https://www.datadoghq.com",
     "https://github.com/sinai-project/pandas-ai",
     "https://zed.dev",
-    "https://obsproject.com"
+    "https://obsproject.com",
+    "https://github.com/Comfy-Org/ComfyUI",
+    "https://apps.ankiweb.net",
+    "https://huggingface.co/Qwen/Qwen3-14B",
+    "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+    "https://www.meshy.ai"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -97,7 +107,9 @@
     "mattpocock setup pre commit",
     "mattpocock wait what",
     "codejunkie99 agentic stack",
-    "mattpocock code review"
+    "mattpocock code review",
+    "bergside awesome design skills",
+    "mattpocock grill me"
   ],
   "sent_resources": [
     "pdf24",
@@ -139,9 +151,14 @@
     "dn checker",
     "fullhunt",
     "engadget",
-    "domainsdb info"
+    "domainsdb info",
+    "kraken",
+    "tinacms",
+    "jbeder yaml cpp",
+    "tailscale tailscale",
+    "warp"
   ],
-  "last_run": "2026-12-02T00:41:10.961973",
-  "total_runs": 8,
+  "last_run": "2026-12-03T01:16:18.598187",
+  "total_runs": 9,
   "db_exhausted": false
 }
