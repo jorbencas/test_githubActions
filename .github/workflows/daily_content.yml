@@ -88,6 +88,10 @@ jobs:
           git config --local user.name "GitHub Actions"
           git add files/ai_tools_pool.json
           if [ -f ai_tools_history.json ]; then git add ai_tools_history.json; fi
-          git diff --quiet && git diff --staged --quiet || git commit -m "[bot] update ai tools history + pool"
-          git pull --rebase origin master
-          git push origin master
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "[bot] update ai tools history + pool"
+            git pull --rebase origin master
+            git push origin master
+          fi

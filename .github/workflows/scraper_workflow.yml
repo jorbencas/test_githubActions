@@ -67,7 +67,7 @@ jobs:
           git config user.name jorbencas
           git config user.email jorbencas@gmail.com
           git add src/content/auto-news/ || true
-          git diff --quiet && git diff --staged --quiet && echo "No hay cambios" && exit 0
+          git diff --staged --quiet && echo "No hay cambios" && exit 0
           git commit -m "[news] actualización semanal automática"
           git pull --rebase origin main
           git push origin main
@@ -78,6 +78,10 @@ jobs:
           git config user.name jorbencas
           git config user.email jorbencas@gmail.com
           git add .
-          git diff --quiet && git diff --staged --quiet || git commit -m "[bot] update tech news + tools"
-          git pull --rebase origin master
-          git push origin master
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "[bot] update tech news + tools"
+            git pull --rebase origin master
+            git push origin master
+          fi

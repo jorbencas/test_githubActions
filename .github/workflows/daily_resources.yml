@@ -69,7 +69,7 @@ jobs:
           git config user.name jorbencas
           git config user.email jorbencas@gmail.com
           git add src/content/posts/resources*.mdx
-          git diff --quiet && git diff --staged --quiet && echo "No hay cambios" && exit 0
+          git diff --staged --quiet && echo "No hay cambios" && exit 0
           git commit -m "[recursos] actualización automática de recursos"
           git pull --rebase origin main
           git push origin main
@@ -81,6 +81,10 @@ jobs:
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
           git add files/herramientas.json files/publicapis_apis.json files/herramientas_merged.json
-          git diff --quiet && git diff --staged --quiet || git commit -m "[bot] update tools + publicapis data"
-          git pull --rebase origin master
-          git push origin master
+          if git diff --staged --quiet; then
+            echo "Sin cambios"
+          else
+            git commit -m "[bot] update tools + publicapis data"
+            git pull --rebase origin master
+            git push origin master
+          fi
