@@ -35240,12 +35240,417 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a5bdd6f6f7c09da6"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3b1a2c4",
+        "titulo": "Gestor de Inventario y Rotación de Medicamentos para Farmacias Comunitarias",
+        "descripcion_corta": "App móvil offline para farmacéuticos que registra lotes, caducidades y stock de medicamentos, sincronizando al recuperar conexión.",
+        "descripcion_detallada": "El farmacéutico registra entradas y salidas de medicamentos, escaneando códigos de barras y especificando lotes/caducidades. La app permite búsquedas rápidas y genera alertas de stock bajo o caducidad próxima. Diseñada para uso en zonas con conectividad intermitente.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de aplicaciones móviles multiplataforma (iOS/Android) con una única base de código.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar la app móvil para Android e iOS de forma eficiente, reutilizando lógica y UI."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y robusta para la API backend, facilitando la gestión de la lógica de negocio y la integración con la base de datos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Base de datos relacional embebida, ligera y sin servidor.",
+              "version_sugerida": "5.0.0",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Ideal para el almacenamiento local offline en la aplicación móvil, con sincronización posterior."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "^1.6.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las llamadas HTTP desde la aplicación móvil a la API backend para la sincronización de datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto de código abierto.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusta para la gestión de inventario en el backend, soporta consultas complejas y escalabilidad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción consistentes para la API y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript divertido, sencillo y exhaustivo.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Framework estándar para testing unitario y de integración en React Native y NestJS."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de entradas/salidas de medicamentos",
+          "Escaneo de códigos de barras para identificación rápida",
+          "Gestión de lotes y fechas de caducidad",
+          "Alertas automáticas de stock bajo y caducidad próxima",
+          "Sincronización de datos bidireccional con el backend",
+          "Búsqueda avanzada de medicamentos por nombre, lote o caducidad"
+        ],
+        "casos_uso": [
+          "Un farmacéutico en una zona rural registra medicamentos sin conexión a internet.",
+          "La aplicación alerta al farmacéutico sobre medicamentos que caducan en 30 días.",
+          "El stock de un medicamento se actualiza automáticamente al venderlo.",
+          "El farmacéutico consulta rápidamente la disponibilidad de un medicamento específico.",
+          "Los datos se sincronizan al llegar a una zona con cobertura, actualizando el inventario central."
+        ],
+        "reglas_negocio": [
+          "Los medicamentos deben tener asociado un lote y una fecha de caducidad.",
+          "Las alertas de caducidad se disparan a 30 días vista.",
+          "El stock no puede ser negativo.",
+          "La sincronización solo ocurre si hay conexión a internet y el backend responde correctamente.",
+          "Solo usuarios autenticados pueden registrar y consultar datos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de código de barras de medicamentos (opcional)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native",
+          "Fundamentos de desarrollo backend con Node.js/TypeScript y NestJS",
+          "Comprensión de bases de datos relacionales (PostgreSQL)",
+          "Experiencia con SQLite para almacenamiento local"
+        ],
+        "riesgos": [
+          "Complejidad en la sincronización de datos offline/online.",
+          "Rendimiento de la app móvil con grandes volúmenes de datos.",
+          "Seguridad de los datos sensibles de medicamentos.",
+          "Manejo de diferentes formatos de códigos de barras.",
+          "Validación de datos inconsistentes entre móvil y backend."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "464491cc0b94ce31"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "3420d3e231f6c9f5"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0",
+        "titulo": "Plataforma Colaborativa de Diseño de Espacios Verdes Urbanos",
+        "descripcion_corta": "Web app para ciudadanos y urbanistas que permite diseñar participativamente parques y jardines, integrando IA para sugerencias.",
+        "descripcion_detallada": "Permite a los usuarios dibujar sobre un mapa base, añadir elementos (árboles, bancos, caminos) y votar diseños propuestos por otros. Una IA sugiere especies de plantas adecuadas al clima y suelo, o distribuciones optimizadas de elementos.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web Python de alto nivel que fomenta el desarrollo rápido y el diseño limpio y pragmático.",
+              "version_sugerida": "4.2.x",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona una estructura robusta y segura para la API REST y la gestión de usuarios, modelos de datos y lógica de negocio."
+            },
+            {
+              "nombre": "OpenLayers",
+              "categoria": "framework",
+              "descripcion": "Librería JavaScript para mapas interactivos en páginas web.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://openlayers.org/en/latest/apidoc/",
+              "por_que": "Permite la creación de un editor de mapas interactivo donde los usuarios pueden dibujar y añadir elementos de diseño."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GeoDjango",
+              "categoria": "libreria",
+              "descripcion": "Extensión de Django que añade soporte para datos geoespaciales.",
+              "version_sugerida": "4.2.x",
+              "url_docs": "https://docs.djangoproject.com/en/stable/ref/contrib/gis/",
+              "por_que": "Facilita el almacenamiento y consulta de datos espaciales (polígonos de parques, ubicaciones de elementos) en la base de datos."
+            },
+            {
+              "nombre": "Shapely",
+              "categoria": "libreria",
+              "descripcion": "Librería de manipulación y análisis de geometría plana.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://shapely.readthedocs.io/",
+              "por_que": "Usada por GeoDjango para operaciones geométricas sobre los diseños de los usuarios."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostGIS",
+              "categoria": "base_datos",
+              "descripcion": "Extensión espacial para el gestor de bases de datos PostgreSQL.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://postgis.net/",
+              "por_que": "Permite almacenar y consultar eficientemente datos geoespaciales, esencial para el diseño de parques y la geolocalización de elementos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Nginx",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso de alto rendimiento.",
+              "version_sugerida": "1.24.x",
+              "url_docs": "https://nginx.org/en/docs/",
+              "por_que": "Sirve los archivos estáticos de la aplicación web y actúa como proxy para la API backend."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ia_ml",
+              "descripcion": "Biblioteca de aprendizaje automático para Python.",
+              "version_sugerida": "1.2.x",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Usada para entrenar modelos de recomendación de plantas basadas en clima y suelo, y para optimizar la disposición de elementos."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/en/stable/",
+              "por_que": "Facilita la escritura de tests unitarios, de integración y end-to-end para la API y la lógica de la IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Editor de mapas interactivo para diseñar espacios verdes",
+          "Catálogo de elementos urbanos y especies vegetales",
+          "Sistema de votación y comentarios para diseños propuestos",
+          "Recomendaciones de plantas por IA según ubicación y clima",
+          "Sugerencias de IA para optimizar la disposición de elementos (bancos, caminos)",
+          "Visualización 3D básica de los diseños"
+        ],
+        "casos_uso": [
+          "Ciudadanos proponen mejoras para un parque local dibujando ideas en la plataforma.",
+          "Un urbanista utiliza la plataforma para generar un diseño base y lo refina con sugerencias de IA.",
+          "La IA recomienda árboles nativos que prosperarán en el clima específico de la zona.",
+          "Los usuarios votan los diseños que consideran más funcionales y estéticos.",
+          "Se genera un informe con los elementos y plantas seleccionados para un proyecto de paisajismo."
+        ],
+        "reglas_negocio": [
+          "Los diseños deben estar dentro de los límites geográficos definidos.",
+          "Cada elemento añadido debe tener metadatos (tipo, material, etc.).",
+          "Las sugerencias de IA deben basarse en datos geográficos y climáticos validados.",
+          "Los usuarios deben registrarse para poder guardar y votar diseños.",
+          "Se debe mantener un historial de versiones de cada diseño."
+        ],
+        "por_que_ia": "La IA se usa para asistir a los usuarios, tanto a ciudadanos sin experiencia como a urbanistas, sugiriendo plantas adecuadas al entorno y optimizando la distribución de elementos para mejorar la funcionalidad y estética del espacio verde.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "API de datos climáticos (OpenWeatherMap)",
+          "API de geolocalización (OpenStreetMap)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida en desarrollo web fullstack con Python/Django",
+          "Conocimientos avanzados de GIS y bases de datos espaciales (PostGIS)",
+          "Experiencia con librerías JavaScript de mapas (OpenLayers)",
+          "Comprensión de principios de Machine Learning y su aplicación (Scikit-learn)"
+        ],
+        "riesgos": [
+          "Complejidad de la integración entre el editor de mapas y la API.",
+          "Rendimiento de las consultas geoespaciales con muchos datos.",
+          "Precisión y utilidad de las sugerencias de IA.",
+          "Escalabilidad de la plataforma con múltiples usuarios concurrentes.",
+          "Gestión de derechos de autor y licencias de mapas base."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "b5644dc704e90cf9"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "3420d3e231f6c9f5"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1l2m3n4",
+        "titulo": "Sistema de Gestión de Consumo y Mantenimiento de Equipos de Lavandería Pública",
+        "descripcion_corta": "App web y móvil para gestores de lavanderías comunitarias, monitoriza uso, costes y notifica mantenimientos.",
+        "descripcion_detallada": "Permite registrar el consumo de agua, electricidad y detergente por máquina, y programar/registrar tareas de mantenimiento. Genera informes de costes y eficiencia, y notifica al gestor sobre averías o mantenimientos pendientes.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "mobile"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js.",
+              "version_sugerida": "4.18.x",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una base sólida y sencilla para construir la API RESTful que gestionará los datos de consumo y mantenimiento."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir aplicaciones móviles nativas usando React.",
+              "version_sugerida": "^0.72.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar una aplicación móvil multiplataforma para que los gestores puedan registrar datos y recibir notificaciones fácilmente."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Librería de gráficos para JavaScript.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://www.chartjs.org/",
+              "por_que": "Para visualizar de forma clara los datos de consumo y costes en la interfaz web."
+            },
+            {
+              "nombre": "Moment.js",
+              "categoria": "libreria",
+              "descripcion": "Librería para parsear, validar, manipular y mostrar fechas.",
+              "version_sugerida": "2.29.x",
+              "url_docs": "https://momentjs.com/",
+              "por_que": "Simplifica la gestión de fechas y horas para el registro de consumos y programaciones de mantenimiento."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Flexible para almacenar datos de consumo y mantenimiento, permitiendo esquemas variables por máquina o tipo de evento."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing JavaScript.",
+              "version_sugerida": "^10.2.0",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Para realizar pruebas unitarias y de integración de la API Express y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de consumo de agua y electricidad por máquina",
+          "Seguimiento de uso de detergente y otros consumibles",
+          "Programación y registro de tareas de mantenimiento preventivo",
+          "Notificaciones push sobre mantenimientos próximos o averías",
+          "Generación de informes de costes y eficiencia por máquina/periodo",
+          "Dashboard visual con métricas clave"
+        ],
+        "casos_uso": [
+          "El gestor registra el fin de un ciclo de lavado y el consumo asociado.",
+          "El sistema notifica al gestor que una máquina requiere una revisión técnica en 2 semanas.",
+          "Se genera un informe mensual para evaluar qué máquinas son menos eficientes.",
+          "El gestor marca una tarea de mantenimiento como completada.",
+          "La app móvil permite registrar rápidamente una avería detectada por un usuario."
+        ],
+        "reglas_negocio": [
+          "Cada máquina debe tener un identificador único.",
+          "El consumo debe registrarse en unidades (kWh, litros, kg).",
+          "Las notificaciones de mantenimiento se basan en ciclos de uso o tiempo.",
+          "Los informes de costes deben incluir precios de consumibles y energía.",
+          "Solo gestores autorizados pueden modificar registros de mantenimiento y consumo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de precios de energía (opcional, para cálculo de costes más preciso)"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web con Node.js/Express",
+          "Experiencia básica con React Native",
+          "Familiaridad con bases de datos NoSQL (MongoDB)",
+          "Comprensión de APIs RESTful"
+        ],
+        "riesgos": [
+          "Integración simple entre la API y la app móvil.",
+          "Diseño de UI/UX intuitivo para el registro de datos.",
+          "Gestión de la concurrencia si varias personas registran datos a la vez.",
+          "Definición clara de las unidades de medida y consumibles.",
+          "Escalabilidad de MongoDB con muchos registros de consumo."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "2ed3f2026512d29b"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "3420d3e231f6c9f5"
+      }
     }
   ],
   "ultimos_hashes": [
-    "e8f9a0b1c2d3e4f5",
-    "f2a1b0c9d8e7f6a5",
-    "d353a8b1c2d4e5f6",
     "a0b1c2d3e4f56789",
     "b4c5d6e7f8901234",
     "c6d7e8f901234567",
@@ -35342,8 +35747,11 @@
     "715f0d2071edc92d",
     "221e6a541605eabc",
     "239a40300e528563",
-    "0faeb3363e68d004"
+    "0faeb3363e68d004",
+    "464491cc0b94ce31",
+    "b5644dc704e90cf9",
+    "2ed3f2026512d29b"
   ],
-  "total_generados": 253,
-  "fecha_ultima_generacion": "2026-12-04T10:05:48.192950"
+  "total_generados": 256,
+  "fecha_ultima_generacion": "2026-12-04T20:15:31.112200"
 }
