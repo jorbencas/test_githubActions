@@ -43,7 +43,12 @@
     "Anki + flashcards IA",
     "Qwen3",
     "Qwen3-VL-8B-Instruct",
-    "Meshy"
+    "Meshy",
+    "Ideogram",
+    "Axolotl",
+    "Whimsical AI",
+    "Flux (Black Forest Labs)",
+    "Midjourney"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -89,7 +94,12 @@
     "https://apps.ankiweb.net",
     "https://huggingface.co/Qwen/Qwen3-14B",
     "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
-    "https://www.meshy.ai"
+    "https://www.meshy.ai",
+    "https://ideogram.ai",
+    "https://github.com/axolotl-ai-cloud/axolotl",
+    "https://whimsical.com",
+    "https://huggingface.co/black-forest-labs",
+    "https://www.midjourney.com"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -109,7 +119,9 @@
     "codejunkie99 agentic stack",
     "mattpocock code review",
     "bergside awesome design skills",
-    "mattpocock grill me"
+    "mattpocock grill me",
+    "calesthio openmontage",
+    "danny avila librechat"
   ],
   "sent_resources": [
     "pdf24",
@@ -156,9 +168,14 @@
     "tinacms",
     "jbeder yaml cpp",
     "tailscale tailscale",
-    "warp"
+    "warp",
+    "sportmonks cricket",
+    "himitsushell",
+    "econdb",
+    "apilayer aviationstack",
+    "hubblesite"
   ],
-  "last_run": "2026-12-03T01:16:18.598187",
-  "total_runs": 9,
+  "last_run": "2026-12-04T14:08:07.709176",
+  "total_runs": 10,
   "db_exhausted": false
 }
