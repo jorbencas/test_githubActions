@@ -48,7 +48,12 @@
     "Axolotl",
     "Whimsical AI",
     "Flux (Black Forest Labs)",
-    "Midjourney"
+    "Midjourney",
+    "Canva AI",
+    "Vapi",
+    "PolyAI",
+    "Figma AI",
+    "ViT-base-patch16-224"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -99,7 +104,12 @@
     "https://github.com/axolotl-ai-cloud/axolotl",
     "https://whimsical.com",
     "https://huggingface.co/black-forest-labs",
-    "https://www.midjourney.com"
+    "https://www.midjourney.com",
+    "https://www.canva.com",
+    "https://vapi.ai",
+    "https://poly.ai",
+    "https://www.figma.com",
+    "https://huggingface.co/google/vit-base-patch16-224"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -121,7 +131,9 @@
     "bergside awesome design skills",
     "mattpocock grill me",
     "calesthio openmontage",
-    "danny avila librechat"
+    "danny avila librechat",
+    "mattpocock prototype",
+    "zhayujie cowagent"
   ],
   "sent_resources": [
     "pdf24",
@@ -173,9 +185,14 @@
     "himitsushell",
     "econdb",
     "apilayer aviationstack",
-    "hubblesite"
+    "hubblesite",
+    "ogulcancelik herdr",
+    "scraper api",
+    "wpjack",
+    "apiip",
+    "brainz"
   ],
-  "last_run": "2026-12-04T14:08:07.709176",
-  "total_runs": 10,
+  "last_run": "2026-12-04T22:14:39.329945",
+  "total_runs": 11,
   "db_exhausted": false
 }
