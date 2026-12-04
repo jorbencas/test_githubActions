@@ -34817,12 +34817,432 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "6e9265190678bb2d"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f2b9c1a0",
+        "titulo": "Sistema de Gestión de Permisos de Uso de Espacios Públicos para Eventos",
+        "descripcion_corta": "Plataforma web para ayuntamientos que permite a ciudadanos y organizadores solicitar y gestionar permisos para eventos en plazas, parques y calles, agilizando el proceso y la coordinación.",
+        "descripcion_detallada": "Este sistema optimiza la solicitud y aprobación de permisos para eventos en espacios públicos. Los ciudadanos pueden solicitar permisos para eventos (fiestas, mercados, etc.), adjuntando documentación. El ayuntamiento gestiona las solicitudes, aprueba o rechaza, y coordina con otros departamentos (policía, limpieza). Permite visualizar eventos en un mapa y gestionar aforos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Backend API para la gestión de solicitudes, usuarios y eventos.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento asíncrono y validación automática de datos con Pydantic, ideal para manejar múltiples solicitudes y notificaciones."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Frontend de la aplicación web para la visualización de eventos y gestión de solicitudes.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Componentes reutilizables y manejo eficiente del estado para una interfaz de usuario interactiva y responsive."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Manejo robusto de esquemas de base de datos relacionales y transacciones complejas."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos para la API y modelos de negocio.",
+              "version_sugerida": "2.5.0",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Integrado con FastAPI, asegura la integridad de los datos entrantes y salientes."
+            },
+            {
+              "nombre": "Leaflet",
+              "categoria": "libreria",
+              "descripcion": "Visualización interactiva de mapas para mostrar ubicaciones de eventos.",
+              "version_sugerida": "1.9.4",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Ligera y flexible para mostrar ubicaciones geográficas de los espacios públicos y eventos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional para almacenar información de solicitudes, eventos, usuarios y espacios.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte para datos geoespaciales (PostGIS) y transacciones ACID, crucial para la fiabilidad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación API y frontend para despliegue.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura un entorno de desarrollo y producción consistente y simplifica el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API y lógica de negocio.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Fixtures flexibles y descubrimiento automático de tests para una cobertura robusta."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Solicitud de permisos para eventos en espacios públicos vía web",
+          "Flujo de aprobación multi-etapa con notificaciones",
+          "Visualización de eventos aprobados en un mapa interactivo",
+          "Gestión de documentación adjunta a las solicitudes",
+          "Permisos de rol para administradores y solicitantes"
+        ],
+        "casos_uso": [
+          "Un ciudadano solicita permiso para una verbena popular en una plaza.",
+          "Un organizador de eventos pide usar un parque para un concierto.",
+          "El departamento de cultura aprueba o rechaza solicitudes, asignando recursos.",
+          "Se consulta un calendario de eventos para evitar solapamientos.",
+          "Se sube un plano de distribución de puestos para un mercado artesanal."
+        ],
+        "reglas_negocio": [
+          "Los permisos deben solicitarse con al menos 15 días de antelación.",
+          "Eventos simultáneos en el mismo espacio están prohibidos.",
+          "Los organizadores deben cumplir normativas de seguridad y aforo.",
+          "Los permisos son revocables en caso de incumplimiento.",
+          "La aprobación final recae en el responsable del departamento correspondiente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de geolocalización (opcional, para validación de direcciones)",
+          "Sistema de autenticación de usuarios (ej. OAuth2 para ayuntamientos)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web fullstack (Python/FastAPI, JS/React)",
+          "Comprensión de bases de datos relacionales y ORM",
+          "Familiaridad con sistemas de control de versiones (Git)"
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de roles y permisos de acceso.",
+          "Integración con sistemas de gestión de ayuntamientos existentes.",
+          "Escalabilidad para manejar picos de solicitudes durante festivales.",
+          "Validación robusta de la documentación adjunta."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "221e6a541605eabc"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a5bdd6f6f7c09da6"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g3h4i5j6",
+        "titulo": "Optimizador de Suministro Eléctrico para Pequeños Negocios con Paneles Solares",
+        "descripcion_corta": "Sistema web que ayuda a pequeños negocios con paneles solares a predecir su consumo, optimizar el uso de energía y reducir costes, integrando datos de producción y tarifas eléctricas.",
+        "descripcion_detallada": "Este sistema está diseñado para tiendas minoristas, cafeterías y pequeños talleres que han invertido en paneles solares. Analiza patrones históricos de consumo y previsiones de producción solar para recomendar cuándo consumir energía de la red, cuándo usar baterías (si existen) o cuándo vender excedentes, basándose en las tarifas eléctricas cambiantes.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "API RESTful para la ingesta de datos de consumo/producción y servir predicciones.",
+              "version_sugerida": "3.0.0",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Framework ligero y flexible, ideal para construir APIs de datos y microservicios."
+            },
+            {
+              "nombre": "Dash (Plotly)",
+              "categoria": "framework",
+              "descripcion": "Interfaz web interactiva para visualizar datos, predicciones y recomendaciones.",
+              "version_sugerida": "2.14.0",
+              "url_docs": "https://plotly.com/dash/",
+              "por_que": "Permite crear dashboards analíticos potentes con componentes de visualización interactivos usando Python."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y análisis de series temporales de datos de consumo y producción.",
+              "version_sugerida": "2.1.0",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Estándar de facto para el manejo de datos tabulares y series temporales en Python."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Modelos de Machine Learning para predicción de consumo y producción solar.",
+              "version_sugerida": "1.3.0",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Algoritmos robustos y fáciles de usar para regresión y predicción."
+            },
+            {
+              "nombre": "APScheduler",
+              "categoria": "libreria",
+              "descripcion": "Planificación de tareas para la ingesta periódica de datos y reentrenamiento de modelos.",
+              "version_sugerida": "3.10.0",
+              "url_docs": "https://apscheduler.readthedocs.io/",
+              "por_que": "Ejecución programada de scripts de análisis y predicción."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos de series temporales para almacenar datos de consumo y producción.",
+              "version_sugerida": "2.7",
+              "url_docs": "https://docs.influxdata.com/",
+              "por_que": "Optimizada para almacenar y consultar grandes volúmenes de datos con marca de tiempo."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Grafana",
+              "categoria": "infraestructura",
+              "descripcion": "Visualización de métricas y dashboards en tiempo real.",
+              "version_sugerida": "10.0",
+              "url_docs": "https://grafana.com/",
+              "por_que": "Integración sencilla con InfluxDB para monitorización y alertas."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Regresión Lineal/Random Forest",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos predictivos para estimar el consumo eléctrico y la producción solar.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Adecuados para datos de series temporales con patrones estacionales y tendencias."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Testing unitario y de integración para la API y los modelos de datos.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests para la lógica de predicción y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingesta de datos de consumo y producción solar (manual o API)",
+          "Predicción de consumo y producción a corto plazo (horas/días)",
+          "Recomendaciones de optimización de uso energético basadas en tarifas",
+          "Visualización de datos históricos y predicciones en dashboards",
+          "Configuración de alertas sobre picos de consumo o tarifas altas"
+        ],
+        "casos_uso": [
+          "Una cafetería decide cuándo activar su lavavajillas industrial basándose en la predicción de energía solar.",
+          "Una tienda de ropa ajusta su sistema de iluminación y climatización para aprovechar tarifas eléctricas bajas.",
+          "El propietario de un pequeño taller consulta la app antes de usar maquinaria pesada.",
+          "Se monitoriza la eficiencia de los paneles solares a lo largo del tiempo.",
+          "El sistema alerta si el consumo de la red supera un umbral esperado."
+        ],
+        "reglas_negocio": [
+          "Las predicciones se actualizan cada hora.",
+          "Las tarifas eléctricas se configuran manualmente o vía API externa (si disponible).",
+          "El sistema diferencia entre consumo de red, solar y de baterías.",
+          "Las recomendaciones priorizan el ahorro económico.",
+          "Los datos históricos deben tener una resolución mínima de 15 minutos."
+        ],
+        "por_que_ia": "Se utiliza IA para predecir el consumo eléctrico del negocio y la producción de energía solar, basándose en datos históricos y factores externos como el clima y la hora del día. Esto permite generar recomendaciones de optimización de costes efectivas.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de datos meteorológicos (para predecir producción solar)",
+          "API de tarifas eléctricas (si la compañía las ofrece)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python para análisis de datos (Pandas, Scikit-learn)",
+          "Experiencia con APIs RESTful y bases de datos de series temporales",
+          "Comprensión de conceptos básicos de energía y tarifas eléctricas"
+        ],
+        "riesgos": [
+          "Precisión de las predicciones limitada por la calidad y cantidad de datos históricos.",
+          "Dificultad para integrar datos de sistemas de monitorización solar dispares.",
+          "Cambios frecuentes en las estructuras de tarifas eléctricas.",
+          "La falta de baterías limita las opciones de optimización."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:05:00Z",
+        "hash_unicidad": "239a40300e528563"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a5bdd6f6f7c09da6"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k7l8m9n0",
+        "titulo": "Gestor de Inventario y Mantenimiento para Equipos de Alquiler de Material Deportivo",
+        "descripcion_corta": "App móvil offline para personal de centros deportivos que gestiona el inventario de material de alquiler (esquís, bicicletas, kayaks), registra su estado y planifica mantenimiento.",
+        "descripcion_detallada": "Esta aplicación móvil permite al personal de un centro de alquiler de material deportivo (ej. una estación de esquí o un club náutico) registrar y rastrear cada artículo (esquí, tabla, bicicleta). Permite registrar el estado del equipo al alquilarlo/devolverlo, marcarlo para mantenimiento, y ver su historial de uso y reparaciones. Funciona offline y sincroniza al recuperar conexión.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma (iOS/Android).",
+              "version_sugerida": "0.71.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una única base de código para iOS y Android, reduciendo el tiempo de desarrollo."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "API RESTful para la sincronización de datos y gestión centralizada.",
+              "version_sugerida": "4.18.0",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Framework minimalista y flexible para Node.js, fácil de integrar con bases de datos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm DB",
+              "categoria": "libreria",
+              "descripcion": "Base de datos local en el móvil para almacenamiento offline.",
+              "version_sugerida": "10.0",
+              "url_docs": "https://www.mongodb.com/docs/realm/sdk/react-native/",
+              "por_que": "Sincronización automática y manejo de datos offline/online de forma transparente."
+            },
+            {
+              "nombre": "React Navigation",
+              "categoria": "libreria",
+              "descripcion": "Manejo de la navegación entre pantallas en la app móvil.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://reactnavigation.org/",
+              "por_que": "Solución estándar y robusta para la navegación en aplicaciones React Native."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones a la API de sincronización.",
+              "version_sugerida": "1.5.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las llamadas a la API y el manejo de respuestas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB (Atlas)",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos NoSQL en la nube para la sincronización de datos.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/cloud/atlas",
+              "por_que": "Flexibilidad del esquema y escalabilidad para almacenar información de inventario y logs."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para componentes de React Native y lógica JS.",
+              "version_sugerida": "29.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Estándar para testing en el ecosistema React/React Native."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de artículos de alquiler con QR/código de barras",
+          "Check-in/Check-out de artículos con registro de estado (daños)",
+          "Historial de mantenimiento y reparaciones por artículo",
+          "Modo offline con sincronización automática al recuperar conexión",
+          "Búsqueda y filtrado de inventario"
+        ],
+        "casos_uso": [
+          "Un empleado escanea el esquí de un cliente al alquilarlo, anotando arañazos previos.",
+          "Al devolver una bicicleta, se registra un pinchazo y se marca para reparación.",
+          "Se consulta el historial de una tabla de surf para decidir si necesita una reparación mayor.",
+          "El encargado de mantenimiento ve una lista de equipos pendientes de revisión.",
+          "El sistema notifica si un equipo excede su ciclo de uso recomendado."
+        ],
+        "reglas_negocio": [
+          "Cada artículo tiene un identificador único.",
+          "El estado del equipo se clasifica (OK, Dañado Leve, Dañado Grave, Mantenimiento).",
+          "El mantenimiento preventivo se programa cada X usos o Y tiempo.",
+          "Los registros de estado se asocian a un empleado y una fecha/hora.",
+          "Los datos se sincronizan al menos una vez al día."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Servicio de códigos QR/barras"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native",
+          "Comprensión de bases de datos NoSQL y sincronización",
+          "Familiaridad con APIs RESTful"
+        ],
+        "riesgos": [
+          "Gestión de conflictos de sincronización si varios usuarios modifican el mismo ítem offline.",
+          "Complejidad en la configuración inicial de tipos de equipos y sus mantenimientos.",
+          "Rendimiento de la base de datos local con grandes volúmenes de inventario.",
+          "Dependencia de la calidad de la red para la sincronización."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:10:00Z",
+        "hash_unicidad": "0faeb3363e68d004"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a5bdd6f6f7c09da6"
+      }
     }
   ],
   "ultimos_hashes": [
-    "f7d3a1b9c8e0f2a1",
-    "b8c9d0e1f2a3b4c5",
-    "d5a1b2c3d4e5f6a7",
     "e8f9a0b1c2d3e4f5",
     "f2a1b0c9d8e7f6a5",
     "d353a8b1c2d4e5f6",
@@ -34919,8 +35339,11 @@
     "e09b0f6216dfff38",
     "aed9f58c53be28c7",
     "ebc07913107cc0b5",
-    "715f0d2071edc92d"
+    "715f0d2071edc92d",
+    "221e6a541605eabc",
+    "239a40300e528563",
+    "0faeb3363e68d004"
   ],
-  "total_generados": 250,
-  "fecha_ultima_generacion": "2026-12-03T17:46:29.000322"
+  "total_generados": 253,
+  "fecha_ultima_generacion": "2026-12-04T10:05:48.192950"
 }
