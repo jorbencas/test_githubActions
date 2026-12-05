@@ -53,7 +53,11 @@
     "Vapi",
     "PolyAI",
     "Figma AI",
-    "ViT-base-patch16-224"
+    "ViT-base-patch16-224",
+    "Cursor",
+    "BGE Re-ranker v2-m3",
+    "Examplifier",
+    "OpenPose"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -109,7 +113,11 @@
     "https://vapi.ai",
     "https://poly.ai",
     "https://www.figma.com",
-    "https://huggingface.co/google/vit-base-patch16-224"
+    "https://huggingface.co/google/vit-base-patch16-224",
+    "https://www.cursor.com",
+    "https://huggingface.co/BAAI/bge-reranker-v2-m3",
+    "https://github.com",
+    "https://github.com/CMU-Perceptual-Computing-Lab/openpose"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -133,7 +141,9 @@
     "calesthio openmontage",
     "danny avila librechat",
     "mattpocock prototype",
-    "zhayujie cowagent"
+    "zhayujie cowagent",
+    "mattpocock migrate to shoehorn",
+    "k dense ai scientific agent skills"
   ],
   "sent_resources": [
     "pdf24",
@@ -190,9 +200,14 @@
     "scraper api",
     "wpjack",
     "apiip",
-    "brainz"
+    "brainz",
+    "bytedance deer flow",
+    "supertokens",
+    "django",
+    "yorukot superfile",
+    "desec"
   ],
-  "last_run": "2026-12-04T22:14:39.329945",
-  "total_runs": 11,
+  "last_run": "2026-12-05T05:05:18.029086",
+  "total_runs": 12,
   "db_exhausted": false
 }
