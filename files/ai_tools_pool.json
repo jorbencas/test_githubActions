@@ -3937,5 +3937,67 @@
     "dific": 3,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "agentes",
+    "tool": "Awesome LLM Apps",
+    "body": "Colección de aplicaciones RAG y agentes de IA de código abierto.",
+    "workflow": "GitHub -> Clonar -> Desplegar",
+    "combinaciones": [
+      "retrieval_rag",
+      "llm_workflow",
+      "langchain"
+    ],
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "restricciones": "Requiere conocimientos de programación y dependencias locales",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Search"
+  },
+  {
+    "cat": "asr",
+    "tool": "Wav2Vec2 Large XLSR 53 Japanese",
+    "body": "Modelo de reconocimiento automático de voz en japonés.",
+    "workflow": "Audio en japonés -> Modelo -> Texto",
+    "combinaciones": [
+      "nlp",
+      "audio_edit"
+    ],
+    "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "restricciones": "Requiere biblioteca Transformers y potencia de cálculo",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "seguridad",
+    "tool": "Infisical",
+    "body": "Plataforma de código abierto para la gestión de secretos y seguridad en agentes de IA.",
+    "workflow": "Configuración -> Almacenamiento seguro -> Inyección en app",
+    "combinaciones": [
+      "devops",
+      "agentes",
+      "sistemas"
+    ],
+    "url": "https://infisical.com",
+    "restricciones": "Auto-hospedaje gratuito, planes gestionados de pago",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "ia_local",
+    "tool": "OMLX",
+    "body": "Servidor de inferencia LLM con caché SSD para Apple Silicon gestionado desde la barra de menús.",
+    "workflow": "Modelo GGUF -> OMLX -> Chat local",
+    "combinaciones": [
+      "ollama",
+      "ia_server"
+    ],
+    "url": "https://omlx.ai",
+    "restricciones": "Exclusivo para ordenadores Mac con Apple Silicon",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
   }
 ]
