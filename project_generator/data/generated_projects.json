@@ -35648,11 +35648,284 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "3420d3e231f6c9f5"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f8e9a0b1c2d3e4f5",
+        "titulo": "Sistema de Gestión de Rotación de Turnos para Personal Sanitario con Restricciones Legales",
+        "descripcion_corta": "App para hospitales que optimiza la asignación de turnos al personal médico cumpliendo normativas de descanso y especialidad, reduciendo errores humanos y agotamiento.",
+        "descripcion_detallada": "La plataforma aborda la complejidad de crear horarios de turnos para personal sanitario, considerando horas máximas de trabajo, descansos obligatorios entre turnos, compatibilidad de especialidades y preferencias del personal. Utiliza un motor de optimización para generar horarios eficientes y justos, con una interfaz web para la administración y una app móvil para consulta y solicitud de cambios por parte del personal.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "mobile"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web ASGI moderno para construir APIs rápidas, con validación de datos y documentación automática.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Permite un desarrollo rápido de la API backend, alta concurrencia gracias a su naturaleza asíncrona y validación de datos robusta con Pydantic."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir aplicaciones móviles nativas para iOS y Android con JavaScript/TypeScript.",
+              "version_sugerida": "0.70.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar la aplicación móvil para personal y administración con una única base de código, agilizando el desarrollo y el mantenimiento."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "orm",
+              "descripcion": "SQL toolkit y Object Relational Mapper para Python.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una abstracción potente y flexible para interactuar con la base de datos relacional, facilitando la gestión de modelos y consultas complejas."
+            },
+            {
+              "nombre": "PuLP",
+              "categoria": "solver",
+              "descripcion": "Librería de Python para modelado y resolución de problemas de Programación Lineal (LP) y Entera (IP).",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://coin-or.github.io/pulp/",
+              "por_que": "Esencial para el motor de optimización que genera los horarios de turnos, permitiendo definir las restricciones y objetivos de manera programática."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base de datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto de código abierto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta transacciones ACID, tipos de datos avanzados como JSONB para metadatos flexibles, y es robusto para almacenar información compleja de personal y horarios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "contenedores",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción consistentes, facilita el despliegue y la gestión de la API y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests concisos y potentes, con fixtures y parametrización para cubrir todos los escenarios de la lógica de negocio y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Generación automática de horarios de turnos basada en reglas complejas.",
+          "Gestión de personal con perfiles, especialidades y preferencias.",
+          "Validación de cumplimiento de normativas laborales y descansos.",
+          "Solicitud y aprobación de cambios de turno vía app móvil.",
+          "Visualización de horarios en calendario personal e institucional.",
+          "Notificaciones sobre cambios y proximidad de turnos."
+        ],
+        "casos_uso": [
+          "El jefe de enfermería genera el horario mensual del personal de la UCI cumpliendo 11h de descanso entre turnos.",
+          "Una enfermera solicita un cambio de turno a través de la app móvil para asistir a un curso.",
+          "El sistema alerta al supervisor si un turno propuesto viola las horas máximas de trabajo semanales.",
+          "El personal puede consultar su horario futuro en cualquier momento desde su móvil.",
+          "La administración puede ver la carga de trabajo por especialidad y día."
+        ],
+        "reglas_negocio": [
+          "Todo turno debe respetar un mínimo de X horas de descanso respecto al anterior.",
+          "El número máximo de horas trabajadas por semana no debe exceder Y.",
+          "Un profesional solo puede cubrir turnos de su especialidad o una compatible.",
+          "Las solicitudes de cambio de turno deben ser aprobadas por un supervisor.",
+          "Se priorizan las preferencias de turno registradas por el personal, si es posible."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 18,
+        "prerequisitos": [
+          "Conocimiento de Python, FastAPI y React Native.",
+          "Comprensión de principios de optimización y programación lineal.",
+          "Entendimiento de normativas laborales sanitarias (ej. convenio colectivo)."
+        ],
+        "riesgos": [
+          "Complejidad de la lógica de optimización y cumplimiento de todas las reglas.",
+          "Resistencia al cambio por parte del personal acostumbrado a métodos manuales.",
+          "Gestión de casos excepcionales no contemplados en el modelo inicial.",
+          "Integración con sistemas de RRHH o nómina existentes.",
+          "Seguridad y privacidad de los datos del personal."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "b0a3dd4d18e15afe"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "69761e5288da298d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "m5n6o7p8q9r0s1t2",
+        "titulo": "Asistente de Tutoría Adaptativa para Estudiantes de Programación con Feedback en Tiempo Real",
+        "descripcion_corta": "Plataforma que analiza el código de estudiantes en tiempo real, detecta errores comunes y proporciona retroalimentación instantánea y personalizada para mejorar el aprendizaje.",
+        "descripcion_detallada": "Este asistente va más allá de un simple validador de sintaxis. Utiliza IA para comprender la intención del código, identificar patrones de error comunes en principiantes y ofrecer explicaciones y sugerencias adaptadas al nivel y progreso del estudiante. El objetivo es acelerar la curva de aprendizaje en programación.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web ligero para Python.",
+              "version_sugerida": "2.3.0",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para construir la API backend que servirá al modelo de IA y a la interfaz web, permitiendo flexibilidad y control."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.2.0",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite crear una interfaz de usuario reactiva y fácil de usar para que los estudiantes escriban y reciban feedback sobre su código."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "manipulacion_datos",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Fundamental para preprocesar datos de código, analizar patrones de error y preparar datasets para el entrenamiento del modelo de IA."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ml",
+              "descripcion": "Librería para aprendizaje automático en Python.",
+              "version_sugerida": "1.2.0",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Se utiliza para modelos de clasificación y clustering de errores de código, y para la evaluación de métricas del modelo."
+            },
+            {
+              "nombre": "Tree-sitter",
+              "categoria": "parser",
+              "descripcion": "Árbol de sintaxis incremental para muchos lenguajes.",
+              "version_sugerida": "0.20.0",
+              "url_docs": "https://tree-sitter.github.io/",
+              "por_que": "Permite analizar la estructura del código de forma robusta, yendo más allá de la simple expresión regular para identificar errores semánticos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base de datos",
+              "descripcion": "Motor de base de datos SQL ligero y embebido.",
+              "version_sugerida": "3.42.0",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Suficiente para almacenar datos de entrenamiento, perfiles de estudiantes y logs de interacción en un entorno de desarrollo y pruebas."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [
+            {
+              "nombre": "Modelos de Lenguaje (Embeddings)",
+              "categoria": "embedding",
+              "descripcion": "Representaciones vectoriales de código para capturar semántica.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permiten representar fragmentos de código como vectores para realizar comparaciones de similitud y clasificación de errores."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Unittest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing unitario para Python.",
+              "version_sugerida": "3.11",
+              "url_docs": "https://docs.python.org/3/library/unittest.html",
+              "por_que": "Integrado en Python, es adecuado para la verificación de los componentes individuales del backend y los modelos de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Análisis de código en tiempo real para lenguajes como Python y JavaScript.",
+          "Detección de errores lógicos y conceptuales comunes en estudiantes.",
+          "Generación de feedback personalizado y contextualizado.",
+          "Sugerencias de corrección y explicaciones detalladas de los errores.",
+          "Seguimiento del progreso del estudiante y adaptación de la dificultad.",
+          "Integración con entornos de desarrollo (IDE) o plataformas de aprendizaje."
+        ],
+        "casos_uso": [
+          "Un estudiante escribe un bucle `for` incorrecto en Python y el sistema le indica que su condición de parada es errónea.",
+          "El asistente detecta que el estudiante está usando una variable antes de inicializarla y le ofrece una explicación sobre el alcance de las variables.",
+          "Tras varios errores similares, el sistema adapta la siguiente lección para reforzar el concepto mal entendido.",
+          "Un instructor puede revisar las interacciones de un estudiante para identificar áreas de dificultad persistente.",
+          "El sistema sugiere refactorizar un bloque de código repetido para mejorar la legibilidad."
+        ],
+        "reglas_negocio": [
+          "El feedback debe ser constructivo y orientado al aprendizaje.",
+          "El sistema debe soportar al menos Python y JavaScript inicialmente.",
+          "La privacidad del código del estudiante debe ser garantizada.",
+          "El nivel de detalle del feedback se adapta a la complejidad del error y al progreso del estudiante.",
+          "El sistema debe ser capaz de distinguir entre errores de sintaxis y errores lógicos/conceptuales."
+        ],
+        "por_que_ia": "La IA es fundamental para analizar la estructura y la semántica del código escrito por estudiantes, identificar patrones de error comunes que van más allá de la sintaxis básica, y generar explicaciones y sugerencias de corrección personalizadas y contextualizadas.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 24,
+        "prerequisitos": [
+          "Sólidos conocimientos de Python y Machine Learning.",
+          "Experiencia con librerías de procesamiento de lenguaje natural y análisis de código.",
+          "Comprensión de los principios de la pedagogía en programación.",
+          "Experiencia con frameworks web (Flask) y frontend (Vue.js)."
+        ],
+        "riesgos": [
+          "Dificultad para lograr alta precisión en la detección de errores conceptuales complejos.",
+          "La necesidad de grandes datasets de código de estudiantes para entrenar modelos efectivos.",
+          "El rendimiento computacional para análisis en tiempo real puede ser un cuello de botella.",
+          "Mantener la relevancia y utilidad del feedback a medida que los lenguajes y las buenas prácticas evolucionan.",
+          "Integración fluida en flujos de trabajo de desarrollo existentes."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "ia_generativa",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "7473f61902479c97"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "69761e5288da298d"
+      }
     }
   ],
   "ultimos_hashes": [
-    "a0b1c2d3e4f56789",
-    "b4c5d6e7f8901234",
     "c6d7e8f901234567",
     "0b8e7c1a2d3f4567",
     "2f3e4d5c6b7a8901",
@@ -35750,8 +36023,10 @@
     "0faeb3363e68d004",
     "464491cc0b94ce31",
     "b5644dc704e90cf9",
-    "2ed3f2026512d29b"
+    "2ed3f2026512d29b",
+    "b0a3dd4d18e15afe",
+    "7473f61902479c97"
   ],
-  "total_generados": 256,
-  "fecha_ultima_generacion": "2026-12-04T20:15:31.112200"
+  "total_generados": 258,
+  "fecha_ultima_generacion": "2026-12-05T05:49:43.800439"
 }
