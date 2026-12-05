@@ -57,7 +57,12 @@
     "Cursor",
     "BGE Re-ranker v2-m3",
     "Examplifier",
-    "OpenPose"
+    "OpenPose",
+    "Opus Clip",
+    "Sourcery",
+    "HeyGen",
+    "LangGraph / LlamaIndex agents",
+    "OpenMontage"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -117,7 +122,12 @@
     "https://www.cursor.com",
     "https://huggingface.co/BAAI/bge-reranker-v2-m3",
     "https://github.com",
-    "https://github.com/CMU-Perceptual-Computing-Lab/openpose"
+    "https://github.com/CMU-Perceptual-Computing-Lab/openpose",
+    "https://www.opus.pro",
+    "https://sourcery.ai",
+    "https://www.heygen.com",
+    "https://www.langchain.com/langgraph",
+    "https://github.com/OpenMontageInc/OpenMontage"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -143,7 +153,9 @@
     "mattpocock prototype",
     "zhayujie cowagent",
     "mattpocock migrate to shoehorn",
-    "k dense ai scientific agent skills"
+    "k dense ai scientific agent skills",
+    "initializ forge",
+    "mvanhorn last30days skill"
   ],
   "sent_resources": [
     "pdf24",
@@ -205,9 +217,14 @@
     "supertokens",
     "django",
     "yorukot superfile",
-    "desec"
+    "desec",
+    "sec edgar data",
+    "transport for los angeles us",
+    "font squirrel",
+    "asana",
+    "google cloud vision"
   ],
-  "last_run": "2026-12-05T05:05:18.029086",
-  "total_runs": 12,
+  "last_run": "2026-12-05T14:52:20.596132",
+  "total_runs": 13,
   "db_exhausted": false
 }
