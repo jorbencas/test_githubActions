@@ -3999,5 +3999,37 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "fine_tuning",
+    "tool": "Unsloth",
+    "body": "Herramienta local para entrenar y ejecutar LLMs y modelos de difusión de forma optimizada y rápida.",
+    "workflow": "Carga de Dataset -> Entrenamiento Local -> Exportación GGUF",
+    "combinaciones": [
+      "fine_tuning",
+      "ia_local",
+      "llm_workflow"
+    ],
+    "url": "https://unsloth.ai/docs",
+    "restricciones": "Requiere GPU dedicada compatible con CUDA o hardware optimizado.",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "ia_local",
+    "tool": "Strata",
+    "body": "Motor de inferencia para ejecutar grandes modelos de IA en cualquier hardware de consumo con instalación en un clic.",
+    "workflow": "Descarga de modelo -> Instalación -> Inferencia local",
+    "combinaciones": [
+      "ia_local",
+      "llm_workflow",
+      "sistemas"
+    ],
+    "url": "https://github.com/Niko1221/Strata",
+    "restricciones": "El rendimiento depende de la memoria RAM y hardware disponible.",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
   }
 ]
