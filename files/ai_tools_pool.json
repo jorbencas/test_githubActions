@@ -4031,5 +4031,21 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "audio_voice_clone",
+    "tool": "VoiceStudio",
+    "body": "Herramienta de código abierto y local para clonación de voz, diseño de voz, doblaje y transcripción.",
+    "workflow": "Grabación de audio -> Clonación -> Generación de voz",
+    "combinaciones": [
+      "audio_tts",
+      "transcripcion",
+      "ia_local"
+    ],
+    "url": "https://voicestudio.sh",
+    "restricciones": "Requiere hardware local compatible para ejecución óptima",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
   }
 ]
