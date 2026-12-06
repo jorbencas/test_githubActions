@@ -36612,11 +36612,278 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "83bb91f5661c2395"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Calidad del Aire Interior para Oficinas Pequeñas",
+        "descripcion_corta": "App web para oficinas pequeñas que monitoriza la calidad del aire (CO2, VOCs) y notifica para ventilar, mejorando la salud y productividad.",
+        "descripcion_detallada": "Este sistema permite a las PYMES controlar su ambiente de trabajo. Sensores IoT envían datos a una API central, que los procesa y muestra en un dashboard web. Se activan alertas si los niveles de CO2 o VOCs superan umbrales seguros, indicando la necesidad de ventilar. El objetivo es un entorno laboral más saludable y eficiente.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web asíncrono de alto rendimiento para construir APIs robustas y fáciles de mantener.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ideal para manejar datos en tiempo real de sensores IoT y servir un dashboard web interactivo con baja latencia."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario interactivas.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite crear un dashboard responsive y dinámico para visualizar métricas de calidad del aire y gestionar alertas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Paho-MQTT",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT ligero para Python, facilitando la comunicación con sensores IoT.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.eclipse.org/paho/clients/python/",
+              "por_que": "Protocolo estándar y eficiente para la ingesta de datos desde dispositivos IoT con bajo ancho de banda."
+            },
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Librería de gráficos para JavaScript, fácil de usar y con buena documentación.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://www.chartjs.org/",
+              "por_que": "Para visualizar de forma clara y atractiva los datos históricos y en tiempo real de CO2 y VOCs en el dashboard."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos de series temporales optimizada para almacenar y consultar datos de sensores.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://docs.influxdata.com/",
+              "por_que": "Excelente para manejar grandes volúmenes de datos de series temporales como lecturas de sensores, con consultas eficientes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "broker_mqtt",
+              "descripcion": "Broker MQTT ligero y de código abierto para la mensajería IoT.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Actúa como centro de comunicación entre los sensores IoT y la API backend, gestionando la publicación y suscripción de mensajes."
+            },
+            {
+              "nombre": "Docker",
+              "categoria": "contenedor",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la gestión de dependencias, la reproducibilidad del entorno y el despliegue de la API y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que facilita la escritura de pruebas simples y complejas.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite crear tests unitarios y de integración para la API y la lógica de procesamiento de datos de sensores."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de CO2 y VOCs",
+          "Alertas configurables por umbrales",
+          "Dashboard web interactivo",
+          "Historial de datos de calidad del aire",
+          "Gestión de múltiples sensores por oficina"
+        ],
+        "casos_uso": [
+          "Una oficina notifica a sus empleados para ventilar cuando el CO2 aumenta",
+          "El responsable de instalaciones revisa el historial para identificar patrones de mala ventilación",
+          "Los empleados se sienten más cómodos y productivos en un ambiente controlado",
+          "La empresa cumple con normativas de salud laboral sobre calidad del aire"
+        ],
+        "reglas_negocio": [
+          "El umbral de alerta para CO2 es de 1000 ppm",
+          "El umbral de alerta para VOCs es de 500 ppb",
+          "Los datos se almacenan durante 30 días",
+          "Solo los administradores pueden configurar umbrales y ver todos los datos"
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Sensores de CO2 y VOCs compatibles con MQTT (ej. ESP32 con BME680)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y JavaScript.",
+          "Familiaridad con conceptos de IoT y MQTT.",
+          "Acceso a sensores de calidad del aire."
+        ],
+        "riesgos": [
+          "Problemas de conectividad de los sensores IoT.",
+          "Precisión y calibración de los sensores.",
+          "Escalabilidad de la base de datos de series temporales.",
+          "Seguridad de los datos transmitidos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "56ecfeebcc6e61f9"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5c62eddcebebdf97"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "1a2b3c4d5e6f",
+        "titulo": "Sistema de Gestión de Inventario y Rotación de Libros para Bibliotecas Escolares Pequeñas",
+        "descripcion_corta": "App web para bibliotecas escolares que gestiona inventario, préstamos y sugerencias de lectura personalizadas, mejorando el acceso al conocimiento.",
+        "descripcion_detallada": "Este sistema optimiza la gestión de bibliotecas en colegios. Permite registrar libros, gestionar préstamos y devoluciones, y generar reportes de popularidad. Una característica clave es la sugerencia de lecturas a estudiantes basada en sus préstamos previos y el catálogo disponible. El objetivo es fomentar la lectura y facilitar la labor del bibliotecario.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web ligero y flexible para Python.",
+              "version_sugerida": "2.3.x",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para construir la API backend de forma rápida y modular, permitiendo añadir funcionalidades gradualmente."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.x",
+              "url_docs": "https://react.dev/",
+              "por_que": "Para crear una interfaz de administración y consulta para bibliotecarios y estudiantes, interactiva y fácil de usar."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "SQL toolkit y Object Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Facilita la interacción con la base de datos relacional, mapeando objetos Python a tablas de base de datos."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería de machine learning para Python.",
+              "version_sugerida": "1.3.x",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Para implementar el modelo de recomendación de libros basado en el historial de préstamos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Motor de base de datos relacional embebido, ligero y sin servidor.",
+              "version_sugerida": "3.40.x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Suficiente para bibliotecas escolares pequeñas, fácil de configurar y mantener, sin necesidad de un servidor de BD separado."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [
+            {
+              "nombre": "Filtrado Colaborativo Simple",
+              "categoria": "ia_ml",
+              "descripcion": "Técnica de recomendación que predice la preferencia de un usuario basándose en las preferencias de usuarios similares.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Proporciona recomendaciones de libros personalizadas a los estudiantes basadas en los préstamos de otros estudiantes con gustos similares."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que facilita la escritura de pruebas simples y complejas.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite crear tests unitarios para la API y tests de integración para la lógica de préstamos y recomendaciones."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y catalogación de libros (ISBN, título, autor, género)",
+          "Gestión de préstamos y devoluciones con fechas límite",
+          "Búsqueda avanzada de libros en el catálogo",
+          "Recomendaciones de libros personalizadas para estudiantes",
+          "Reportes de libros más prestados y menos prestados"
+        ],
+        "casos_uso": [
+          "Un estudiante busca un libro específico y lo pide prestado.",
+          "El bibliotecario registra la devolución y verifica si hay multas.",
+          "El sistema sugiere a un estudiante leer 'El Principito' basándose en sus préstamos previos.",
+          "El bibliotecario identifica libros que no se han prestado en un año para darlos de baja o promocionarlos."
+        ],
+        "reglas_negocio": [
+          "Cada estudiante puede tener un máximo de 3 libros prestados.",
+          "El periodo de préstamo es de 14 días, renovable una vez.",
+          "Los libros deben ser devueltos en buen estado.",
+          "Las recomendaciones se basan en un mínimo de 5 préstamos previos."
+        ],
+        "por_que_ia": "El componente de IA implementa un sistema de recomendación de libros (filtrado colaborativo) para sugerir lecturas personalizadas a los estudiantes basándose en el comportamiento de préstamo de usuarios similares, fomentando así el descubrimiento de nuevos títulos y el hábito lector.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "API de ISBN para obtener metadatos de libros (opcional, para auto-completar registro)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos de Python, Flask y SQL.",
+          "Fundamentos de React y JavaScript.",
+          "Comprensión básica de algoritmos de recomendación."
+        ],
+        "riesgos": [
+          "Poca cantidad de datos de préstamos iniciales para generar recomendaciones efectivas.",
+          "Mantenimiento de la base de datos SQLite con un gran número de libros.",
+          "Complejidad en la gestión de usuarios y roles (estudiante, bibliotecario).",
+          "El modelo de recomendación puede volverse obsoleto rápidamente."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "b289433e87600fcd"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5c62eddcebebdf97"
+      }
     }
   ],
   "ultimos_hashes": [
-    "dbf5ef9de4d0787e",
-    "35cfbec8408c1903",
     "a5dc214b01de7af3",
     "16376cad7c88a4a6",
     "23900ee568e8d1ec",
@@ -36714,8 +36981,10 @@
     "532a2dd178661202",
     "ac96137d8579c1d6",
     "5411ebb4c8677086",
-    "fb6a0fd0e83aabef"
+    "fb6a0fd0e83aabef",
+    "56ecfeebcc6e61f9",
+    "b289433e87600fcd"
   ],
-  "total_generados": 263,
-  "fecha_ultima_generacion": "2026-12-06T01:26:28.805928"
+  "total_generados": 265,
+  "fecha_ultima_generacion": "2026-12-06T12:51:02.851133"
 }
