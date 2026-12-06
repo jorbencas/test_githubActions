@@ -36203,12 +36203,418 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "f8a62e5dbc4490fc"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Recetas Médicas Electrónicas para Farmacias Comunitarias",
+        "descripcion_corta": "App móvil offline para farmacéuticos que captura, valida y archiva recetas electrónicas; sincroniza automáticamente al tener conexión.",
+        "descripcion_detallada": "Esta aplicación permite a los farmacéuticos registrar y verificar recetas médicas electrónicas incluso sin conexión a internet, mitigando errores de transcripción y asegurando el cumplimiento normativo. El flujo principal consiste en la captura de la receta (escaneo o entrada manual), validación contra un catálogo de medicamentos y posología, y almacenamiento local seguro. Al recuperar la conexión, los datos se sincronizan con un backend centralizado para su archivo histórico y auditoría.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite desarrollar la aplicación móvil multiplataforma (iOS/Android) compartiendo gran parte del código base.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Ideal para aplicaciones móviles que requieren acceso a hardware (cámara) y manejo de estado offline, con una comunidad robusta."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework de Node.js progresivo para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable (inspirada en Angular) para la API, facilitando la gestión de la lógica de negocio y la integración con la base de datos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil embebida y reactiva, optimizada para rendimiento y sincronización.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://realm.io/",
+              "por_que": "Permite el almacenamiento seguro y eficiente de datos en el dispositivo, con capacidades de sincronización robustas para el modo offline."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "^1.6.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica la realización de peticiones HTTP desde la aplicación móvil hacia la API de backend para la sincronización de datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto, conocido por su robustez y extensibilidad.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacenará de forma segura y estructurada la información de las recetas, pacientes y medicamentos, permitiendo consultas complejas y auditoría."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita el despliegue consistente de la API y la base de datos en cualquier entorno, asegurando la reproducibilidad."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript para todo tipo de aplicaciones.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir pruebas unitarias y de integración para la lógica de la aplicación móvil y la API de backend de forma estructurada."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Captura offline de recetas médicas (escaneo/manual)",
+          "Validación automática de medicamentos y dosis contra catálogo",
+          "Almacenamiento local seguro de datos (cifrado)",
+          "Sincronización automática de datos al recuperar conexión",
+          "Búsqueda y filtrado de recetas históricas",
+          "Generación de reportes de dispensación"
+        ],
+        "casos_uso": [
+          "Farmacéutico registra receta en zona con baja/nula cobertura móvil.",
+          "Farmacéutico valida posología de un medicamento complejo offline.",
+          "Sistema alerta sobre posibles interacciones o contraindicaciones.",
+          "Auditoría verifica el historial de dispensación de recetas.",
+          "Farmacéutico busca rápidamente recetas antiguas para resolver dudas de pacientes."
+        ],
+        "reglas_negocio": [
+          "Las recetas solo pueden ser registradas por usuarios autenticados con rol de farmacéutico.",
+          "El catálogo de medicamentos y sus interacciones se actualiza periódicamente desde una fuente autorizada.",
+          "Los datos de pacientes y recetas deben cumplir con normativas de privacidad (ej. HIPAA, GDPR).",
+          "La sincronización de datos solo ocurre cuando hay una conexión de red estable.",
+          "Las recetas marcadas como inválidas deben ser revisadas manualmente por un supervisor."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Catálogo oficial de medicamentos (ej. Vademécum)",
+          "API de validación de fármacos (si existe)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Comprensión de desarrollo backend con Node.js/NestJS.",
+          "Manejo de bases de datos relacionales (PostgreSQL).",
+          "Conceptos de diseño de APIs RESTful."
+        ],
+        "riesgos": [
+          "Complejidad en la sincronización de datos offline/online ante conflictos.",
+          "Seguridad de los datos sensibles del paciente almacenados localmente.",
+          "Mantenimiento del catálogo de medicamentos actualizado y preciso.",
+          "Curva de aprendizaje de Realm DB para desarrolladores no familiarizados.",
+          "Dependencia de la calidad de la entrada manual o del escaneo de recetas."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "manual",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "ac96137d8579c1d6"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "83bb91f5661c2395"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f1e2d3c4b5a6",
+        "titulo": "Plataforma Colaborativa de Planificación de Eventos Comunitarios Locales",
+        "descripcion_corta": "Web app para ayuntamientos y asociaciones que facilita la organización conjunta de eventos, centralizando tareas, recursos y comunicaciones.",
+        "descripcion_detallada": "Permite a múltiples organizaciones y voluntarios de un municipio colaborar en la planificación de eventos (fiestas patronales, mercados, etc.), asignando responsabilidades, gestionando inventario de recursos (mesas, sillas, escenarios) y facilitando la comunicación interna. La plataforma actúa como un centro de mando unificado, evitando duplicidades y asegurando que todos los implicados tengan acceso a la información actualizada.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web ligero y flexible para Python.",
+              "version_sugerida": "2.3.0",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para un proyecto de alcance limitado, permite desarrollar rápidamente la API y la lógica principal sin mucha sobrecarga."
+            },
+            {
+              "nombre": "Jinja2",
+              "categoria": "framework",
+              "descripcion": "Motor de plantillas para Python.",
+              "version_sugerida": "3.1.0",
+              "url_docs": "https://jinja.palletsprojects.com/",
+              "por_que": "Se usa para renderizar las vistas HTML dinámicas de la aplicación web, integrándose bien con Flask."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y Object Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Abstrae el acceso a la base de datos, permitiendo definir modelos de datos en Python y simplificando las operaciones CRUD."
+            },
+            {
+              "nombre": "Bootstrap",
+              "categoria": "libreria",
+              "descripcion": "Framework front-end popular para construir sitios web y aplicaciones responsivas.",
+              "version_sugerida": "5.3.0",
+              "url_docs": "https://getbootstrap.com/",
+              "por_que": "Proporciona componentes UI predefinidos y un sistema de grid responsive, acelerando el desarrollo del front-end sin necesidad de un framework JS complejo."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos relacional embebida, autocontenida y sin servidor.",
+              "version_sugerida": "3.41.0",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Suficiente para la escala de un miniproyecto y un único despliegue, simplifica la configuración y el mantenimiento al no requerir un servidor de BD separado."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de pruebas unitarias y de integración para la API y la lógica de negocio de Flask."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y gestión de eventos (nombre, fecha, lugar, descripción).",
+          "Creación y asignación de tareas a usuarios/roles.",
+          "Inventario de recursos del evento (cantidad, estado, asignación).",
+          "Sistema de mensajería interna para coordinadores.",
+          "Visualización de calendario de eventos y tareas pendientes.",
+          "Gestión de roles y permisos de usuario (organizador, voluntario)."
+        ],
+        "casos_uso": [
+          "El ayuntamiento publica un evento y asigna la tarea de 'gestión de permisos' a un concejal.",
+          "Una asociación pide prestadas 10 sillas y un escenario del inventario municipal.",
+          "Los voluntarios reciben notificaciones sobre las tareas asignadas.",
+          "Un coordinador revisa el estado de todas las tareas del evento 'Feria de Abril'.",
+          "Se consulta la disponibilidad de recursos para un nuevo evento antes de confirmarlo."
+        ],
+        "reglas_negocio": [
+          "Solo usuarios con rol 'organizador' pueden crear o modificar eventos.",
+          "Los recursos solo pueden ser asignados a un evento a la vez.",
+          "Las tareas solo pueden ser asignadas a usuarios registrados en la plataforma.",
+          "El sistema debe notificar al creador del evento cuando una tarea crítica esté retrasada.",
+          "Los recursos deben ser marcados como 'disponibles' una vez finalizado el evento."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de geolocalización (opcional, para mapas de eventos)",
+          "API del calendario municipal (opcional)"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo web.",
+          "Comprensión de HTML, CSS y un framework front-end simple (Bootstrap).",
+          "Nociones de bases de datos relacionales (SQLite).",
+          "Manejo de APIs RESTful."
+        ],
+        "riesgos": [
+          "Baja adopción por parte de las organizaciones locales si la interfaz no es intuitiva.",
+          "Gestión de permisos y roles puede volverse compleja si no se diseña bien.",
+          "La falta de un backend robusto puede limitar la escalabilidad a largo plazo.",
+          "Dependencia de la entrada manual y actualización de datos por parte de los usuarios.",
+          "Potenciales conflictos si múltiples usuarios intentan modificar el mismo recurso simultáneamente sin locking."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:01:00Z",
+        "hash_unicidad": "5411ebb4c8677086"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "83bb91f5661c2395"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c1b2a3d4e5f6",
+        "titulo": "Sistema de Monitorización de Consumo Energético y Sugerencia de Optimización para Hogares Inteligentes",
+        "descripcion_corta": "Dashboard web que visualiza datos de consumo eléctrico de dispositivos IoT y sugiere ajustes para reducir gasto.",
+        "descripcion_detallada": "Este sistema se conecta a dispositivos IoT compatibles (termostatos, enchufes inteligentes) para recopilar datos de consumo energético en tiempo real. Presenta esta información en un dashboard interactivo y utiliza un modelo simple de IA para identificar patrones de alto consumo y proponer acciones de ahorro personalizadas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "API web moderna y rápida para construir APIs con Python 3.7+ basado en type hints estándar de Python.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento asíncrono ideal para manejar flujos de datos IoT, validación automática de esquemas con Pydantic y generación de documentación OpenAPI."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Framework de Python para crear y compartir aplicaciones web para ciencia de datos y machine learning.",
+              "version_sugerida": "1.20.0",
+              "url_docs": "https://streamlit.io/",
+              "por_que": "Permite crear rápidamente un dashboard interactivo y visualizaciones de datos sin necesidad de experiencia en front-end tradicional."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería de manipulación y análisis de datos.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Esencial para el procesamiento, limpieza y análisis de las series temporales de datos de consumo energético."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería de machine learning para Python.",
+              "version_sugerida": "1.3.0",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Proporciona algoritmos eficientes para el modelado de patrones de consumo y la generación de sugerencias de optimización."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos de series temporales de código abierto diseñada para almacenar y consultar grandes volúmenes de datos con marca de tiempo.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://docs.influxdata.com/",
+              "por_que": "Optimizada para el almacenamiento y consulta eficiente de datos de series temporales provenientes de dispositivos IoT."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "MQTT Broker (ej. Mosquitto)",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor que implementa el protocolo MQTT para la mensajería publish/subscribe.",
+              "version_sugerida": "2.0.1",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Protocolo ligero ideal para la comunicación entre dispositivos IoT y el backend de la aplicación, manejando eficientemente el flujo de datos en tiempo real."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Prophet (de Meta)",
+              "categoria": "ia_ml",
+              "descripcion": "Librería para predecir tendencias en series temporales.",
+              "version_sugerida": "1.1.0",
+              "url_docs": "https://facebook.github.io/prophet/",
+              "por_que": "Permite modelar y predecir patrones de consumo energético, identificando anomalías y tendencias estacionales para optimizar sugerencias."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la creación de pruebas unitarias y de integración para la API y los modelos de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Conexión y recolección de datos de dispositivos IoT compatibles (MQTT).",
+          "Visualización en tiempo real del consumo energético por dispositivo y total.",
+          "Gráficos interactivos de consumo histórico (diario, semanal, mensual).",
+          "Identificación de picos de consumo anómalos.",
+          "Generación de sugerencias personalizadas para reducir el gasto energético.",
+          "Alertas configurables por umbrales de consumo."
+        ],
+        "casos_uso": [
+          "Un usuario ve que el aire acondicionado consume más de lo esperado y recibe una sugerencia para usarlo en horarios de menor tarifa.",
+          "El sistema detecta un consumo inusualmente alto en la nevera y alerta al usuario de una posible avería.",
+          "El usuario consulta su consumo mensual y compara con meses anteriores.",
+          "Se configuran alertas para recibir una notificación si el consumo supera X kWh en un día.",
+          "La IA sugiere programar el termostato para reducir la temperatura automáticamente durante la noche."
+        ],
+        "reglas_negocio": [
+          "El sistema solo puede conectarse a dispositivos IoT que soporten el protocolo MQTT y autenticación segura.",
+          "Los datos de consumo se almacenan durante un periodo configurable (ej. 1 año).",
+          "Las sugerencias de optimización deben ser claras, accionables y basadas en datos históricos.",
+          "El usuario debe poder habilitar/deshabilitar la recolección de datos para dispositivos específicos.",
+          "Las alertas solo se enviarán si el usuario las ha configurado explícitamente."
+        ],
+        "por_que_ia": "La IA se utiliza para identificar patrones complejos en los datos de series temporales de consumo energético, permitiendo detectar anomalías que un análisis simple no captaría y generar recomendaciones de optimización personalizadas y predictivas.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Protocolos de comunicación IoT (MQTT)",
+          "Documentación de dispositivos IoT compatibles"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con Python y frameworks web como FastAPI.",
+          "Conocimientos de bases de datos de series temporales (InfluxDB).",
+          "Comprensión de protocolos de comunicación IoT (MQTT).",
+          "Fundamentos de machine learning y análisis de series temporales."
+        ],
+        "riesgos": [
+          "Compatibilidad limitada con diversos dispositivos IoT del mercado.",
+          "La precisión de las sugerencias de IA depende de la calidad y cantidad de datos recopilados.",
+          "La configuración inicial de conexión a dispositivos IoT puede ser compleja para usuarios no técnicos.",
+          "Escalabilidad del broker MQTT y la base de datos de series temporales a medida que aumenta el número de usuarios y dispositivos.",
+          "Privacidad y seguridad de los datos de consumo energético recopilados."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:02:00Z",
+        "hash_unicidad": "fb6a0fd0e83aabef"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "83bb91f5661c2395"
+      }
     }
   ],
   "ultimos_hashes": [
-    "2f3e4d5c6b7a8901",
-    "a3b4c5d6e7f89012",
-    "c7d8e9f012345678",
     "dbf5ef9de4d0787e",
     "35cfbec8408c1903",
     "a5dc214b01de7af3",
@@ -36305,8 +36711,11 @@
     "b0a3dd4d18e15afe",
     "7473f61902479c97",
     "7851692959c292a7",
-    "532a2dd178661202"
+    "532a2dd178661202",
+    "ac96137d8579c1d6",
+    "5411ebb4c8677086",
+    "fb6a0fd0e83aabef"
   ],
-  "total_generados": 260,
-  "fecha_ultima_generacion": "2026-12-05T16:46:25.700166"
+  "total_generados": 263,
+  "fecha_ultima_generacion": "2026-12-06T01:26:28.805928"
 }
