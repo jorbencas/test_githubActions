@@ -36881,11 +36881,288 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "5c62eddcebebdf97"
       }
+    },
+    {
+      "proyecto": {
+        "id": "c6d7e8f9a0b1",
+        "titulo": "Sistema de Gestión y Trazabilidad de Suministros Médicos para Centros de Atención Primaria",
+        "descripcion_corta": "App para centros de salud que rastrea lotes de medicamentos y consumibles, asegurando stock y previniendo caducidades.",
+        "descripcion_detallada": "Permite al personal de centros de atención primaria registrar la entrada y salida de medicamentos y consumibles médicos, asociándolos a lotes y fechas de caducidad. Genera alertas de stock bajo y proximidad de caducidad, optimizando la gestión y reduciendo pérdidas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para el desarrollo de aplicaciones móviles multiplataforma.",
+              "version_sugerida": "0.70.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar una única base de código para iOS y Android, agilizando el desarrollo y el mantenimiento de la aplicación móvil."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para la construcción de aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "9.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y organizada, con soporte para TypeScript y patrones como Inversión de Control, ideal para la API backend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.2.40",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos relacional desde NestJS, con soporte para migraciones y entidades."
+            },
+            {
+              "nombre": "Zustand",
+              "categoria": "libreria",
+              "descripcion": "Pequeña librería de gestión de estado para React y React Native.",
+              "version_sugerida": "4.0.0",
+              "url_docs": "https://github.com/pmndrs/zustand",
+              "por_que": "Proporciona una forma simple y eficiente de gestionar el estado global de la aplicación móvil."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional robusto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Ideal para almacenar datos estructurados como lotes, caducidades y niveles de stock, con capacidades de consulta eficientes."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "29.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Es el framework de testing estándar en el ecosistema de React Native y Node.js, permitiendo testing unitario y de integración."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Expo",
+              "categoria": "otros",
+              "descripcion": "Plataforma y herramientas para aplicaciones React Native.",
+              "version_sugerida": "48.0",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Simplifica el desarrollo y la configuración de proyectos React Native, especialmente para quienes no desean manejar compilaciones nativas complejas."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Registro de entrada/salida de suministros médicos por lote.",
+          "Notificaciones de stock bajo y lotes próximos a caducar.",
+          "Generación de inventario detallado por centro y tipo de suministro.",
+          "Escaneo de códigos de barras/QR para rápida identificación de lotes.",
+          "Informes de rotación y pérdidas por caducidad."
+        ],
+        "casos_uso": [
+          "Una enfermera registra la entrada de una nueva caja de jeringuillas, escaneando el código del lote.",
+          "El sistema alerta al farmacéutico del centro sobre 5 lotes de paracetamol que caducan en 30 días.",
+          "El responsable del centro consulta el inventario para verificar si hay suficiente material para una campaña de vacunación.",
+          "Se escanea un código QR en un paquete de guantes para registrar su salida para un paciente.",
+          "Se genera un informe mensual de los suministros que han caducado y deben ser desechados."
+        ],
+        "reglas_negocio": [
+          "Los lotes de medicamentos deben tener una fecha de caducidad válida.",
+          "El stock mínimo para cada suministro debe ser configurable por el administrador.",
+          "Las alertas de caducidad se activan 60 días antes de la fecha límite.",
+          "Los registros de entrada y salida deben ser inmutables una vez confirmados.",
+          "Solo personal autorizado puede registrar movimientos de inventario."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 7,
+        "prerequisitos": [
+          "Experiencia con desarrollo móvil multiplataforma (React Native).",
+          "Conocimientos de TypeScript y desarrollo backend con Node.js/NestJS.",
+          "Familiaridad con ORMs y bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Resistencia del personal a adoptar un nuevo sistema digital.",
+          "Necesidad de integración con sistemas de gestión hospitalaria existentes.",
+          "Cumplimiento de normativas de protección de datos de salud (GDPR, HIPAA).",
+          "Costes de mantenimiento de dispositivos móviles y licencias."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:01Z",
+        "hash_unicidad": "bb2868798735a6b1"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "410db09cfa287787"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g2h3i4j5k6l7",
+        "titulo": "Plataforma de Colaboración para Diseño de Experiencias de Usuario (UX) en Proyectos de Software",
+        "descripcion_corta": "Web para equipos de diseño y desarrollo que facilita la co-creación de wireframes y prototipos interactivos, mejorando la comunicación.",
+        "descripcion_detallada": "Permite a diseñadores y desarrolladores colaborar en tiempo real en la creación y anotación de wireframes y prototipos. La plataforma centraliza el feedback, facilita la iteración rápida y mantiene un historial de versiones, mejorando la alineación entre equipos y acortando ciclos de diseño.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "testing"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "Next.js",
+              "categoria": "framework",
+              "descripcion": "Framework de React para renderizado del lado del servidor y generación de sitios estáticos.",
+              "version_sugerida": "13.0",
+              "url_docs": "https://nextjs.org/",
+              "por_que": "Ofrece renderizado eficiente, enrutamiento basado en el sistema de archivos y optimización de imágenes, ideal para una aplicación web colaborativa con alto rendimiento."
+            },
+            {
+              "nombre": "Node.js con Express.js",
+              "categoria": "framework",
+              "descripcion": "Entorno de ejecución de JavaScript y framework web para construir APIs.",
+              "version_sugerida": "18.0 (Node), 4.18.0 (Express)",
+              "url_docs": "https://nodejs.org/,%20https://expressjs.com/",
+              "por_que": "Base sólida para la API RESTful que soporta las funcionalidades de colaboración en tiempo real y gestión de proyectos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "React",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Componentes reutilizables y un modelo de programación declarativo para la interfaz de usuario interactiva y dinámica."
+            },
+            {
+              "nombre": "Socket.IO",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca para comunicación bidireccional en tiempo real entre clientes y servidor.",
+              "version_sugerida": "4.0",
+              "url_docs": "https://socket.io/",
+              "por_que": "Esencial para la funcionalidad de colaboración en tiempo real, permitiendo la actualización instantánea de cambios en wireframes y prototipos."
+            },
+            {
+              "nombre": "Lodash",
+              "categoria": "libreria",
+              "descripcion": "Utilidades para JavaScript.",
+              "version_sugerida": "4.17.0",
+              "url_docs": "https://lodash.com/",
+              "por_que": "Simplifica la manipulación de arrays, objetos y otros tipos de datos en el frontend y backend."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Flexible para almacenar estructuras de diseño (wireframes, prototipos) que pueden variar en complejidad y atributos, y escalable para múltiples proyectos y usuarios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "AWS (EC2, S3, RDS/DocumentDB)",
+              "categoria": "infraestructura",
+              "descripcion": "Servicios de computación en la nube.",
+              "version_sugerida": null,
+              "url_docs": "https://aws.amazon.com/",
+              "por_que": "Proporciona escalabilidad y fiabilidad para alojar la aplicación web, almacenar activos de diseño y la base de datos de proyectos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Cypress",
+              "categoria": "testing",
+              "descripcion": "Framework de testing end-to-end para aplicaciones web.",
+              "version_sugerida": "12.0",
+              "url_docs": "https://www.cypress.io/",
+              "por_que": "Permite probar la aplicación web completa, incluyendo la colaboración en tiempo real y la interacción del usuario, de forma robusta."
+            },
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing rápido para aplicaciones JavaScript/TypeScript.",
+              "version_sugerida": "1.0",
+              "url_docs": "https://vitest.dev/",
+              "por_que": "Optimizado para el ecosistema Vite/Next.js, facilita el testing unitario y de integración del frontend y backend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Edición colaborativa de wireframes y prototipos en tiempo real.",
+          "Sistema de comentarios y anotaciones contextuales sobre elementos de diseño.",
+          "Gestión de versiones de diseños y posibilidad de revertir cambios.",
+          "Plantillas de diseño y librerías de componentes reutilizables.",
+          "Integración con herramientas de gestión de proyectos (ej. Jira)."
+        ],
+        "casos_uso": [
+          "Un diseñador crea un wireframe y un desarrollador añade comentarios sobre la viabilidad técnica en tiempo real.",
+          "El equipo de producto revisa las iteraciones de un prototipo y deja feedback anotado directamente sobre los elementos.",
+          "Se genera un enlace de vista previa para compartir con stakeholders externos sin necesidad de login.",
+          "Un diseñador utiliza una plantilla predefinida para iniciar rápidamente el diseño de una pantalla de login.",
+          "Se compara visualmente dos versiones de un prototipo para identificar diferencias clave."
+        ],
+        "reglas_negocio": [
+          "Los cambios en los diseños se guardan automáticamente cada 30 segundos.",
+          "Solo los miembros de un proyecto pueden editar sus diseños.",
+          "El historial de versiones se conserva durante un mínimo de 90 días.",
+          "Los comentarios deben estar asociados a un elemento específico del diseño.",
+          "Se permite la exportación de diseños en formatos estándar (PNG, SVG, JSON)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida en desarrollo frontend con React y TypeScript.",
+          "Conocimientos de desarrollo backend con Node.js/Express.js y APIs REST.",
+          "Comprensión de arquitecturas de aplicaciones en tiempo real (WebSockets).",
+          "Experiencia con bases de datos NoSQL (MongoDB) y despliegue en la nube (AWS)."
+        ],
+        "riesgos": [
+          "Complejidad técnica de la sincronización en tiempo real a gran escala.",
+          "Gestión eficiente de múltiples proyectos y miles de usuarios simultáneos.",
+          "Posible resistencia a la adopción por parte de equipos acostumbrados a herramientas desktop.",
+          "Mantener un rendimiento óptimo a medida que la plataforma crece.",
+          "Seguridad de los datos de diseño y de los proyectos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:02Z",
+        "hash_unicidad": "80d3aaa2a78bf3bd"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "410db09cfa287787"
+      }
     }
   ],
   "ultimos_hashes": [
-    "a5dc214b01de7af3",
-    "16376cad7c88a4a6",
     "23900ee568e8d1ec",
     "c7e40f822fc8aa01",
     "be5b9cf00de8c438",
@@ -36983,8 +37260,10 @@
     "5411ebb4c8677086",
     "fb6a0fd0e83aabef",
     "56ecfeebcc6e61f9",
-    "b289433e87600fcd"
+    "b289433e87600fcd",
+    "bb2868798735a6b1",
+    "80d3aaa2a78bf3bd"
   ],
-  "total_generados": 265,
-  "fecha_ultima_generacion": "2026-12-06T12:51:02.851133"
+  "total_generados": 267,
+  "fecha_ultima_generacion": "2026-12-06T22:37:00.861005"
 }
