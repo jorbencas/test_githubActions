@@ -37567,11 +37567,281 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "9707a2044aef2725"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Optimizador de Rutas de Recogida para Comerciantes Ambulantes",
+        "descripcion_corta": "App móvil offline para que vendedores ambulantes optimicen sus rutas diarias de recogida de pedidos, minimizando tiempo y combustible.",
+        "descripcion_detallada": "Comerciantes ambulantes a menudo recorren rutas ineficientes para recoger productos de múltiples proveedores. Esta app permite registrar proveedores y pedidos, y genera una ruta optimizada que minimiza la distancia y el tiempo, funcionando offline y sincronizando los datos una vez hay conexión.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite desarrollar aplicaciones móviles nativas para iOS y Android desde una única base de código.",
+              "version_sugerida": "0.73.x",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Desarrollo rápido multi-plataforma y acceso a funcionalidades nativas del dispositivo."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js, ideal para crear APIs RESTful.",
+              "version_sugerida": "4.18.x",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "API sencilla para la sincronización de datos y gestión de usuarios si fuera necesario."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Base de datos SQL ligera y embebida, ideal para almacenamiento local en dispositivos móviles.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Almacenamiento persistente de rutas, pedidos y proveedores en el dispositivo, funcionando offline."
+            },
+            {
+              "nombre": "react-native-maps",
+              "categoria": "libreria",
+              "descripcion": "Componentes para integrar mapas interactivos en aplicaciones React Native.",
+              "version_sugerida": "1.0.x",
+              "url_docs": "https://github.com/react-native-maps/react-native-maps",
+              "por_que": "Visualización de la ruta optimizada en un mapa y geolocalización del usuario."
+            },
+            {
+              "nombre": "tsparticles",
+              "categoria": "libreria",
+              "descripcion": "Librería para crear efectos de partículas animados, usada aquí para un feedback visual simple.",
+              "version_sugerida": "2.x.x",
+              "url_docs": "https://particles.js.org/",
+              "por_que": "Añade un toque visual atractivo durante la carga o al completar una ruta, sin impacto funcional."
+            }
+          ],
+          "bases_datos": [],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, ideal para pruebas unitarias y de integración.",
+              "version_sugerida": "29.x.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite testear la lógica de optimización de rutas y la gestión de datos locales de manera aislada."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de proveedores y pedidos",
+          "Generación de ruta optimizada basada en distancia",
+          "Visualización de ruta en mapa interactivo",
+          "Sincronización de datos con API cuando hay conexión",
+          "Cálculo de distancia y tiempo estimado de viaje"
+        ],
+        "casos_uso": [
+          "Un vendedor de frutas registra sus paradas de recogida para el día.",
+          "La app recalcula la ruta más corta para visitar 5 proveedores.",
+          "El vendedor navega la ruta optimizada sin necesidad de datos móviles.",
+          "Al volver a zona con cobertura, los nuevos pedidos se suben al sistema central.",
+          "El vendedor puede ver el historial de rutas y pedidos anteriores."
+        ],
+        "reglas_negocio": [
+          "Los datos se guardan localmente hasta la sincronización.",
+          "La ruta se recalcula si se añaden o eliminan paradas.",
+          "Se prioriza la minimización de distancia total sobre el tiempo si son comparables.",
+          "El usuario debe confirmar cada parada completada.",
+          "La sincronización solo ocurre si hay conexión a Internet."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Mapbox API (o similar) para cálculo de distancias y visualización de mapas offline."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript/TypeScript y desarrollo móvil.",
+          "Comprensión de algoritmos de optimización de rutas (ej. Nearest Neighbor simple)."
+        ],
+        "riesgos": [
+          "Dificultad en la implementación del modo offline y sincronización robusta.",
+          "Precisión del cálculo de distancias y tiempos sin conexión a servicios en tiempo real.",
+          "Limitaciones de librerías de mapas para uso offline avanzado.",
+          "Curva de aprendizaje de React Native para desarrolladores no familiarizados."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-21T10:00:00Z",
+        "hash_unicidad": "92bfbb9564b5c8f3"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9428068199b98434"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f6e5d4c3b2a1",
+        "titulo": "Sistema de Verificación de Identidad para Trabajadores Agrícolas Remotos",
+        "descripcion_corta": "App móvil que permite a trabajadores agrícolas registrarse y verificar su identidad con biometría y geolocalización para acceder a beneficios.",
+        "descripcion_detallada": "Muchas veces, los trabajadores agrícolas (temporeros, jornaleros) tienen dificultades para acceder a beneficios sociales o laborales por falta de documentación o identificación formal. Esta app permite un registro biométrico (huella dactilar/facial), captura de ubicación precisa y validación contra un registro centralizado.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto nivel para Python que fomenta el desarrollo rápido y el diseño limpio.",
+              "version_sugerida": "4.2.x",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Backend robusto y seguro para la gestión de usuarios, datos biométricos y validación, con ORM potente."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "Kit de herramientas de UI de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "3.16.x",
+              "url_docs": "https://flutter.dev/docs",
+              "por_que": "Desarrollo rápido de una app móvil multiplataforma con acceso a sensores y capacidades biométricas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "OpenCV",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de visión por computadora y procesamiento de imágenes.",
+              "version_sugerida": "4.x.x",
+              "url_docs": "https://opencv.org/documentation/",
+              "por_que": "Procesamiento de imágenes de reconocimiento facial (si se usa esa biometría) y validación de fotos de documentos."
+            },
+            {
+              "nombre": "PySextractor",
+              "categoria": "libreria",
+              "descripcion": "Herramienta para extraer información de documentos mediante OCR y plantillas.",
+              "version_sugerida": "null",
+              "url_docs": "https://github.com/aragonlabs/pysextractor",
+              "por_que": "Extracción de datos de documentos de identidad para validación inicial y enriquecimiento."
+            },
+            {
+              "nombre": "geopy",
+              "categoria": "libreria",
+              "descripcion": "Python client for several geographic coordinate systems calculation libraries.",
+              "version_sugerida": "2.x.x",
+              "url_docs": "https://geopy.readthedocs.io/",
+              "por_que": "Cálculo de distancias y verificación de que la geolocalización del registro está dentro de un área permitida."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacionales de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacenamiento seguro y escalable de datos de usuarios, registros biométricos (hashes) y metadatos de ubicación."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita el despliegue y la gestión del backend y la base de datos en un entorno consistente."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Reconocimiento Facial (Librerías)",
+              "categoria": "ia_ml",
+              "descripcion": "Algoritmos para detectar y verificar rostros humanos en imágenes.",
+              "version_sugerida": "null",
+              "url_docs": "https://developer.apple.com/documentation/localauthentication",
+              "por_que": "Verificación biométrica de la identidad del trabajador, asegurando que la persona que se registra es quien dice ser."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Pruebas unitarias y de integración para la lógica del backend, incluyendo la validación de datos y la seguridad."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de usuario con datos personales y foto.",
+          "Captura de huella dactilar o reconocimiento facial.",
+          "Geolocalización del punto de registro.",
+          "Validación contra base de datos central de trabajadores registrados.",
+          "Generación de un identificador único verificado."
+        ],
+        "casos_uso": [
+          "Un nuevo trabajador agrícola se registra usando su móvil en el campo.",
+          "La app captura su huella y ubicación, enviándola al servidor.",
+          "El servidor valida la biometría y la ubicación contra registros existentes.",
+          "Se otorga un ID de trabajador verificado para acceder a programas de ayuda.",
+          "El empleador puede verificar la identidad del trabajador a través de una interfaz web (futura extensión)."
+        ],
+        "reglas_negocio": [
+          "El registro solo es válido si la geolocalización está dentro de un perímetro definido.",
+          "Los datos biométricos se almacenan como hashes seguros, no como datos crudos.",
+          "Cada registro exitoso genera un token de verificación temporal.",
+          "Los datos de identificación solo se pueden registrar una vez por persona.",
+          "La validación biométrica debe tener una tasa de falsos positivos/negativos muy baja."
+        ],
+        "por_que_ia": "El reconocimiento facial o de huella dactilar es fundamental para la verificación biométrica segura y escalable de la identidad de los trabajadores.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Servicios de geocodificación inversa para validar la zona de registro."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia con Python/Django y desarrollo móvil con Flutter.",
+          "Comprensión de APIs RESTful y bases de datos relacionales.",
+          "Conocimientos básicos de seguridad y privacidad de datos."
+        ],
+        "riesgos": [
+          "Privacidad y seguridad de los datos biométricos y de ubicación.",
+          "Fiabilidad de la biometría en condiciones de campo (suciedad, poca luz).",
+          "Necesidad de una infraestructura de backend robusta y escalable.",
+          "Complejidad en la integración de librerías biométricas nativas en Flutter.",
+          "Dependencia de la conectividad a Internet para la validación en tiempo real."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-21T10:00:00Z",
+        "hash_unicidad": "ca0989f0c2d6d4fc"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9428068199b98434"
+      }
     }
   ],
   "ultimos_hashes": [
-    "ffa6e9bf553a5d2e",
-    "30fc267cc850b7a2",
     "a0df219f523b1810",
     "8a6672b56c054b88",
     "084b5c6d9a9dde62",
@@ -37669,8 +37939,10 @@
     "80d3aaa2a78bf3bd",
     "44d093904a9d2356",
     "6aae0e52685fcad7",
-    "c65eea691c6ed580"
+    "c65eea691c6ed580",
+    "92bfbb9564b5c8f3",
+    "ca0989f0c2d6d4fc"
   ],
-  "total_generados": 270,
-  "fecha_ultima_generacion": "2026-12-07T05:56:41.559932"
+  "total_generados": 272,
+  "fecha_ultima_generacion": "2026-12-07T21:20:44.163169"
 }
