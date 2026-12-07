@@ -37160,12 +37160,416 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "410db09cfa287787"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Optimizador de Carga de Vehículos de Reparto Urbano con IA",
+        "descripcion_corta": "App móvil para repartidores que optimiza la carga del vehículo y la ruta, reduciendo tiempos y consumo de combustible en entregas urbanas.",
+        "descripcion_detallada": "Plataforma móvil que, basándose en las dimensiones, peso y prioridad de los paquetes, junto con la ruta y restricciones del tráfico en tiempo real, sugiere la disposición óptima de la carga en el vehículo de reparto. El objetivo es minimizar los viajes y maximizar la eficiencia.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "API RESTful para gestionar rutas, paquetes y optimización de carga.",
+              "version_sugerida": "0.110.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento asíncrono, validación de datos con Pydantic, y generación automática de documentación OpenAPI."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma para repartidores.",
+              "version_sugerida": "0.74.1",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar para iOS y Android con una única base de código, ideal para un MVP rápido."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "ortools",
+              "categoria": "libreria",
+              "descripcion": "Librería de Google para optimización combinatoria, usada para la disposición de paquetes.",
+              "version_sugerida": "9.10.10170",
+              "url_docs": "https://developers.google.com/optimization/",
+              "por_que": "Ofrece algoritmos eficientes para problemas de empaquetado y ruteo, clave para la optimización de carga."
+            },
+            {
+              "nombre": "geopy",
+              "categoria": "libreria",
+              "descripcion": "Librería para realizar geocodificación y calcular distancias entre puntos.",
+              "version_sugerida": "2.4.1",
+              "url_docs": "https://geopy.readthedocs.io/",
+              "por_que": "Necesaria para calcular distancias en la optimización de rutas y estimar tiempos de entrega."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar información de paquetes, vehículos y rutas.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte robusto para consultas geoespaciales (con PostGIS) y fiabilidad para datos transaccionales."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la API y la base de datos para despliegue y entornos consistentes.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Facilita el desarrollo local, el despliegue en producción y asegura la reproducibilidad del entorno."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API y lógica de negocio.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests claros, parametrizables y con buen soporte para fixtures."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingreso de datos de paquetes (dimensiones, peso, prioridad)",
+          "Generación de layout de carga óptimo del vehículo",
+          "Cálculo y visualización de ruta de entrega optimizada",
+          "Sincronización de datos de carga y ruta con la API",
+          "Vista de mapa interactiva para el repartidor",
+          "Registro de entregas completadas"
+        ],
+        "casos_uso": [
+          "Repartidor recibe lista de paquetes y su ubicación en el vehículo",
+          "Repartidor navega la ruta optimizada en su móvil",
+          "Sistema recalcula ruta si hay un imprevisto",
+          "Gerente de flota revisa métricas de eficiencia de carga y ruta",
+          "Gestión de inventario de vehículos y sus capacidades"
+        ],
+        "reglas_negocio": [
+          "No sobrecargar el vehículo por peso o volumen",
+          "Priorizar entregas urgentes en la ruta",
+          "Considerar ventanas horarias de entrega",
+          "Actualizar estado de entrega en tiempo real",
+          "Validar datos de entrada de paquetes (ej. dimensiones positivas)"
+        ],
+        "por_que_ia": "La IA se utiliza para resolver el complejo problema de optimización combinatoria de empaquetado (bin packing) y ruteo vehicular, buscando la disposición física de los paquetes en el vehículo y el orden de entrega que minimicen el tiempo total y la distancia recorrida.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de geolocalización y mapas (ej. OpenStreetMap con Nominatim/Oturz, o Google Maps Platform)",
+          "APIs de tráfico en tiempo real (si se quiere mayor precisión)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python para backend y librerías de optimización.",
+          "Experiencia con React Native para desarrollo móvil.",
+          "Comprensión de algoritmos de optimización y ruteo.",
+          "Familiaridad con bases de datos relacionales y geoespaciales."
+        ],
+        "riesgos": [
+          "Complejidad de los algoritmos de optimización puede llevar a tiempos de cómputo elevados.",
+          "Precisión de las APIs de mapas y tráfico puede afectar la optimización de ruta.",
+          "Adaptación a diferentes tipos y tamaños de vehículos de reparto.",
+          "Manejo de escenarios dinámicos (cambios de última hora en pedidos o rutas).",
+          "Rendimiento de la app móvil en dispositivos de gama baja."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-07-25T10:00:00Z",
+        "hash_unicidad": "44d093904a9d2356"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9707a2044aef2725"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "x7y8z9a0b1c2",
+        "titulo": "Sistema de Gestión de Huella de Carbono Personal para Pequeñas Empresas",
+        "descripcion_corta": "Web app que permite a pequeñas empresas calcular, visualizar y reducir su huella de carbono de forma sencilla y guiada.",
+        "descripcion_detallada": "Plataforma web que guía a pequeñas empresas a través de un cuestionario interactivo para recopilar datos sobre consumo energético, transporte, residuos, etc. Utiliza factores de emisión estándar para calcular la huella de carbono y ofrece recomendaciones personalizadas para su reducción.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "Next.js",
+              "categoria": "framework",
+              "descripcion": "Framework fullstack para la aplicación web, SSR y API routes.",
+              "version_sugerida": "14.1.0",
+              "url_docs": "https://nextjs.org/",
+              "por_que": "Facilita el desarrollo frontend y backend con una configuración mínima, ideal para un MVP rápido."
+            },
+            {
+              "nombre": "Tailwind CSS",
+              "categoria": "libreria",
+              "descripcion": "Framework CSS para un diseño rápido y responsivo.",
+              "version_sugerida": "3.3.5",
+              "url_docs": "https://tailwindcss.com/",
+              "por_que": "Permite estilizar la aplicación de forma eficiente y consistente, acelerando el desarrollo UI."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Librería para la visualización de datos y gráficos.",
+              "version_sugerida": "4.4.0",
+              "url_docs": "https://www.chartjs.org/",
+              "por_que": "Esencial para mostrar la huella de carbono calculada y las proyecciones de reducción de forma clara."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos ligera para almacenar datos de empresas y cálculos.",
+              "version_sugerida": "3.43.2",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Simple de configurar y usar, suficiente para un proyecto de alcance limitado y baja concurrencia."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación Next.js.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Integración sencilla con Next.js, ideal para testing unitario y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Cuestionario guiado para recopilación de datos de actividad empresarial",
+          "Cálculo automático de huella de carbono por categorías (energía, transporte, etc.)",
+          "Visualización de resultados mediante gráficos interactivos",
+          "Generación de informe de huella de carbono",
+          "Sugerencias personalizadas para reducir emisiones",
+          "Seguimiento de la evolución de la huella de carbono"
+        ],
+        "casos_uso": [
+          "Una pequeña oficina calcula su huella de carbono anual",
+          "La empresa identifica sus principales fuentes de emisión",
+          "Se proponen medidas de ahorro energético y reducción de residuos",
+          "Se genera un informe para cumplir con posibles normativas o para marketing 'verde'",
+          "Se comparan los resultados con periodos anteriores"
+        ],
+        "reglas_negocio": [
+          "Utilizar factores de emisión actualizados y de fuentes reconocidas (ej. DEFRA, EPA)",
+          "Permitir la entrada de datos en diferentes unidades (kWh, litros, km, kg)",
+          "Los cálculos deben ser transparentes y replicables",
+          "Las recomendaciones deben ser prácticas para pequeñas empresas",
+          "Los datos de las empresas deben ser privados y seguros"
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Bases de datos de factores de emisión de GEI (ej. DEFRA, EPA, IPCC)",
+          "Guías de cálculo de huella de carbono para empresas"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de TypeScript y desarrollo web con React/Next.js.",
+          "Comprensión de los conceptos de huella de carbono y emisiones de GEI.",
+          "Familiaridad con librerías de gráficos."
+        ],
+        "riesgos": [
+          "La precisión de los factores de emisión puede variar y afectar el cálculo.",
+          "La recopilación de datos puede ser tediosa para el usuario si no está bien diseñada.",
+          "Las recomendaciones pueden ser genéricas si no se profundiza en el análisis.",
+          "Mantener actualizadas las bases de datos de factores de emisión."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-07-25T10:00:01Z",
+        "hash_unicidad": "6aae0e52685fcad7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9707a2044aef2725"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f9e8d7c6b5a4",
+        "titulo": "Asistente de Mantenimiento Preventivo para Equipos Industriales con Detección de Anomalías",
+        "descripcion_corta": "Sistema IoT que monitoriza vibración y temperatura de maquinaria industrial, prediciendo fallos y generando alertas tempranas.",
+        "descripcion_detallada": "Solución que integra sensores (acelerómetros, termopares) en maquinaria crítica. Los datos se transmiten a una plataforma central que, mediante modelos de IA, detecta patrones anómalos que preceden a fallos, permitiendo al personal de mantenimiento actuar antes de que ocurra una avería costosa.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "API RESTful de alto rendimiento para la ingesta y procesamiento de datos de sensores.",
+              "version_sugerida": "1.22.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Excelente rendimiento y bajo consumo de memoria, ideal para manejar grandes volúmenes de datos en tiempo real."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GOMP",
+              "categoria": "libreria",
+              "descripcion": "Librería para el procesamiento de señales y análisis de vibraciones.",
+              "version_sugerida": "v1.1.0",
+              "url_docs": "https://github.com/mjibson/go-dsp",
+              "por_que": "Ofrece herramientas para análisis de frecuencia (FFT) y filtrado, crucial para detectar anomalías en vibraciones."
+            },
+            {
+              "nombre": "SciPy",
+              "categoria": "libreria",
+              "descripcion": "Librería científica fundamental para el preprocesamiento de datos y la experimentación con modelos de ML.",
+              "version_sugerida": "1.11.4",
+              "url_docs": "https://scipy.org/",
+              "por_que": "Proporciona funciones optimizadas para álgebra lineal, transformadas y optimización, útiles en el análisis de datos de sensores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos de series temporales optimizada para datos de sensores IoT.",
+              "version_sugerida": "2.13.0",
+              "url_docs": "https://www.timescale.com/",
+              "por_que": "Altamente eficiente para almacenar y consultar grandes volúmenes de datos de series temporales, con funciones específicas para IoT."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "MQTT Broker (Eclipse Mosquitto)",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor de mensajería ligero para la comunicación entre dispositivos IoT y la API.",
+              "version_sugerida": "2.0.18",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Protocolo estándar y eficiente para IoT, ideal para la transmisión de datos de sensores con baja latencia y ancho de banda."
+            },
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Orquestación de contenedores para desplegar y escalar la API, la base de datos y los modelos de ML.",
+              "version_sugerida": "1.28",
+              "url_docs": "https://kubernetes.io/",
+              "por_que": "Permite la gestión robusta, escalabilidad y alta disponibilidad de los servicios en producción."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Isolation Forest",
+              "categoria": "ia_ml",
+              "descripcion": "Algoritmo de ML para la detección de anomalías en series temporales.",
+              "version_sugerida": "Scikit-learn 1.3.2",
+              "url_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html",
+              "por_que": "Eficaz para identificar puntos de datos inusuales sin necesidad de supervisión explícita, ideal para datos de sensores."
+            },
+            {
+              "nombre": "Autoencoder (TensorFlow/Keras)",
+              "categoria": "ia_ml",
+              "descripcion": "Red neuronal para aprender representaciones de datos normales y detectar desviaciones.",
+              "version_sugerida": "2.15.0",
+              "url_docs": "https://www.tensorflow.org/tutorials/generative/autoencoder",
+              "por_que": "Capaz de modelar patrones complejos en los datos de vibración y temperatura para una detección de anomalías más precisa."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Go para la API y lógica de procesamiento.",
+              "version_sugerida": "Go 1.21",
+              "url_docs": "https://go.dev/blog/testing",
+              "por_que": "Integrado en el lenguaje, permite pruebas unitarias y de integración eficientes."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingesta de datos de vibración y temperatura vía MQTT",
+          "Almacenamiento eficiente de series temporales en TimescaleDB",
+          "Detección de anomalías en datos de sensores usando ML",
+          "Generación de alertas predictivas sobre posibles fallos",
+          "Dashboard de visualización del estado de la maquinaria",
+          "Historial de eventos y alertas"
+        ],
+        "casos_uso": [
+          "Un técnico de mantenimiento recibe una alerta sobre una bomba que presenta vibraciones anómalas",
+          "El sistema identifica un patrón de calentamiento inusual en un motor eléctrico",
+          "Se programa una intervención de mantenimiento antes de que ocurra una parada no planificada",
+          "Análisis histórico para identificar tendencias de desgaste en equipos",
+          "Monitorización continua de la salud de la maquinaria crítica en una planta"
+        ],
+        "reglas_negocio": [
+          "Los umbrales de alerta deben ser configurables por el usuario",
+          "Los datos de sensores deben ser validados antes de su procesamiento",
+          "El sistema debe ser escalable para soportar miles de sensores",
+          "Se deben registrar todas las alertas generadas y las acciones tomadas",
+          "La latencia en la detección de anomalías críticas debe ser mínima"
+        ],
+        "por_que_ia": "La IA es fundamental para identificar patrones complejos y sutiles en los datos de vibración y temperatura que indican un riesgo inminente de fallo. Algoritmos como Isolation Forest o Autoencoders pueden detectar anomalías que serían difíciles o imposibles de detectar con reglas simples basadas en umbrales fijos.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Sensores IoT (acelerómetros, termopares) compatibles con protocolos de bajo consumo (ej. LoRaWAN, Zigbee) o Wi-Fi.",
+          "Plataformas de visualización de datos (ej. Grafana) para dashboards."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida en Go y desarrollo de APIs de alto rendimiento.",
+          "Conocimiento de sistemas IoT, protocolos de comunicación (MQTT) y hardware de sensores.",
+          "Profundo entendimiento de machine learning, especialmente en detección de anomalías y series temporales.",
+          "Experiencia con bases de datos de series temporales (TimescaleDB) y orquestación (Kubernetes)."
+        ],
+        "riesgos": [
+          "La calidad y calibración de los sensores son críticas para la fiabilidad del sistema.",
+          "El ruido en los datos puede generar falsas alarmas o enmascarar problemas reales.",
+          "Entrenar y mantener modelos de ML precisos requiere datos históricos y experiencia.",
+          "La integración con sistemas de mantenimiento existentes (CMMS) puede ser compleja.",
+          "La seguridad de los dispositivos IoT y la red es un desafío importante."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-07-25T10:00:02Z",
+        "hash_unicidad": "c65eea691c6ed580"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9707a2044aef2725"
+      }
     }
   ],
   "ultimos_hashes": [
-    "23900ee568e8d1ec",
-    "c7e40f822fc8aa01",
-    "be5b9cf00de8c438",
     "ffa6e9bf553a5d2e",
     "30fc267cc850b7a2",
     "a0df219f523b1810",
@@ -37262,8 +37666,11 @@
     "56ecfeebcc6e61f9",
     "b289433e87600fcd",
     "bb2868798735a6b1",
-    "80d3aaa2a78bf3bd"
+    "80d3aaa2a78bf3bd",
+    "44d093904a9d2356",
+    "6aae0e52685fcad7",
+    "c65eea691c6ed580"
   ],
-  "total_generados": 267,
-  "fecha_ultima_generacion": "2026-12-06T22:37:00.861005"
+  "total_generados": 270,
+  "fecha_ultima_generacion": "2026-12-07T05:56:41.559932"
 }
