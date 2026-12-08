@@ -76,7 +76,12 @@
     "Tailscale",
     "Stable Diffusion WebUI",
     "Supabase",
-    "NextChat"
+    "NextChat",
+    "Florence-2-base",
+    "Synthesia",
+    "MatterSeek",
+    "Snyk",
+    "DeepSeek-V3.2"
   ],
   "sent_urls": [
     "https://quizlet.com/es",
@@ -155,7 +160,12 @@
     "https://tailscale.com",
     "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
     "https://supabase.com",
-    "https://github.com/ChatGPTNextWeb/NextChat"
+    "https://github.com/ChatGPTNextWeb/NextChat",
+    "https://huggingface.co/microsoft/Florence-2-base",
+    "https://www.synthesia.io",
+    "https://huggingface.co/spaces/YuyaoTechnology/MatterSeek",
+    "https://snyk.io",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3.2"
   ],
   "sent_skills": [
     "mattpocock resolving merge conflicts",
@@ -189,7 +199,9 @@
     "mattpocock to questionnaire",
     "snailsploit claude red",
     "pacifio atlas",
-    "affaan m ecc"
+    "affaan m ecc",
+    "sickn33 agentic awesome skills",
+    "nexu io html anything"
   ],
   "sent_resources": [
     "pdf24",
@@ -271,9 +283,14 @@
     "hunter",
     "significant gravitas autogpt",
     "freecodecamp",
-    "portkey"
+    "portkey",
+    "jira",
+    "testing library",
+    "tech interview handbook",
+    "microenv",
+    "learn git branching"
   ],
-  "last_run": "2026-12-07T17:50:12.008197",
-  "total_runs": 16,
+  "last_run": "2026-12-08T05:53:44.661205",
+  "total_runs": 17,
   "db_exhausted": false
 }
