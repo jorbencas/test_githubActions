@@ -37839,11 +37839,261 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "9428068199b98434"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f6e5d4c3b2a1",
+        "titulo": "Monitor Inteligente de Consumo de Agua para Comunidades de Vecinos con Alertas",
+        "descripcion_corta": "App mobile para que los vecinos de una comunidad monitoricen su consumo de agua individual y colectivo, recibiendo alertas de fugas o consumos anómalos. ¡Ahorra agua y dinero!",
+        "descripcion_detallada": "Aplicación móvil que conecta con contadores de agua inteligentes (o permite ingreso manual) para que cada vecino y la comunidad puedan visualizar su consumo en tiempo real. Incluye un sistema de alertas inteligente que notifica al usuario y/o administrador sobre posibles fugas o consumos inusualmente altos, fomentando el ahorro y la detección temprana de problemas. La interfaz muestra gráficos comparativos entre vecinos y el promedio comunitario.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python.",
+              "version_sugerida": "0.100.x",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ideal para una API sencilla que sirva datos de consumo a la app móvil y gestione las alertas, aprovechando su validación automática de datos con Pydantic."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "SDK de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://docs.flutter.dev/",
+              "por_que": "Permite desarrollar rápidamente una app móvil multiplataforma (iOS/Android) con una UI atractiva y reactiva para visualizar datos de consumo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "SQL toolkit y Object Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una forma robusta y flexible de interactuar con la base de datos SQLite/PostgreSQL para almacenar y consultar datos de consumo."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Utilizada en el backend para procesar series temporales de consumo y aplicar lógica de detección de anomalías."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "bases_datos",
+              "descripcion": "Motor de base de datos SQL embebido, ligero y sin servidor.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Suficiente para un miniproyecto, fácil de desplegar y gestionar, ideal para almacenar datos de consumo de una comunidad de vecinos sin complejidad adicional."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests unitarios y de integración para la API de FastAPI y la lógica de procesamiento de datos en Python."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Visualización de consumo de agua individual y colectivo.",
+          "Registro manual o integración básica con contadores inteligentes.",
+          "Detección de fugas y consumos anómalos.",
+          "Sistema de notificaciones push para alertas.",
+          "Comparativa de consumo entre vecinos y promedio comunitario."
+        ],
+        "casos_uso": [
+          "Un vecino recibe una alerta de posible fuga en su domicilio y puede actuar rápidamente.",
+          "El administrador de la comunidad recibe una alerta sobre un consumo excesivo en una zona común.",
+          "Los vecinos se conciencian sobre su consumo al compararlo con otros.",
+          "Identificar patrones de consumo para proponer medidas de ahorro."
+        ],
+        "reglas_negocio": [
+          "Se considera consumo anómalo un aumento superior al 50% respecto a la media histórica del usuario.",
+          "Las alertas de fuga se disparan si el consumo es superior a X litros/hora de forma continua.",
+          "El administrador puede configurar umbrales de alerta personalizados.",
+          "Los datos de consumo se actualizan diariamente (o más frecuente si hay integración)."
+        ],
+        "por_que_ia": "La detección de consumos anómalos y fugas puede beneficiarse de algoritmos de detección de outliers y análisis de series temporales, que van más allá de simples umbrales fijos. Esto permite identificar patrones sutiles que podrían indicar problemas.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Documentación de APIs de contadores de agua inteligentes (si se implementa integración)."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y FastAPI.",
+          "Experiencia desarrollando con Flutter.",
+          "Entendimiento de bases de datos SQL."
+        ],
+        "riesgos": [
+          "Dependencia de la disponibilidad y estandarización de APIs de contadores inteligentes.",
+          "La entrada manual de datos puede ser propensa a errores.",
+          "La configuración de alertas puede ser compleja para usuarios no técnicos.",
+          "Privacidad de datos de consumo de los vecinos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "cbf4c27d8e867bfb"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4248cbef3fe46168"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "123456abcdef",
+        "titulo": "Plataforma de Gestión de Eventos Culturales Pequeños con Colaboración de Artistas",
+        "descripcion_corta": "Web app para organizar eventos culturales (conciertos, exposiciones) de pequeña escala, facilitando la comunicación y gestión de artistas, espacios y recursos. ¡Centraliza tu creatividad!",
+        "descripcion_detallada": "Una plataforma web que permite a organizadores independientes o pequeñas asociaciones gestionar eventos culturales. El diferenciador es la funcionalidad integrada para la colaboración directa con artistas: permite publicar convocatorias, gestionar inscripciones, comunicarse centralizadamente y asignar roles/recursos. Simplifica la logística de eventos de menor envergadura, desde la programación hasta la gestión de permisos básicos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "bot"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework de aplicación web minimalista y flexible para Node.js.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona la base para construir la API RESTful que gestionará los datos del evento, artistas y recursos."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite desarrollar un frontend interactivo y fácil de usar para organizadores y artistas, con gestión de formularios y visualización de calendarios."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Sequelize",
+              "categoria": "libreria",
+              "descripcion": "Promised-based Node.js ORM for the SQL and PostgreSQL, MySQL, MariaDB, SQLite and Microsoft SQL Server.",
+              "version_sugerida": "6.x",
+              "url_docs": "https://sequelize.org/",
+              "por_que": "Facilita la interacción con la base de datos PostgreSQL mediante modelos de datos, simplificando las operaciones CRUD para eventos, artistas y espacios."
+            },
+            {
+              "nombre": "Telegram Bot API",
+              "categoria": "libreria",
+              "descripcion": "Interfaz para interactuar con Telegram bots.",
+              "version_sugerida": "null",
+              "url_docs": "https://core.telegram.org/bots/api",
+              "por_que": "Permite enviar notificaciones automáticas a artistas y organizadores sobre cambios en eventos o nuevas convocatorias."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Adecuado para almacenar información estructurada de eventos, artistas, espacios, horarios y recursos, permitiendo consultas complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Nginx",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso de alto rendimiento.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://nginx.org/en/docs/",
+              "por_que": "Sirve la aplicación frontend y actúa como proxy inverso para la API de Express.js, gestionando el tráfico y la seguridad básica."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing JavaScript.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Permite escribir tests unitarios y de integración para la API de Express.js y los componentes de Vue.js."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y gestión de eventos culturales (nombre, fecha, lugar, descripción).",
+          "Publicación de convocatorias para artistas y gestión de inscripciones.",
+          "Comunicación centralizada entre organizadores y artistas.",
+          "Asignación de recursos (espacios, equipo técnico) a eventos.",
+          "Calendario integrado de eventos y disponibilidad de artistas/espacios.",
+          "Notificaciones automáticas vía Telegram Bot."
+        ],
+        "casos_uso": [
+          "Un músico independiente se inscribe a una convocatoria para tocar en un festival local.",
+          "Un organizador gestiona la programación de un ciclo de cine, asignando salas y horarios.",
+          "Un colectivo de arte busca artistas para una exposición colaborativa.",
+          "Un pequeño teatro gestiona la logística de múltiples obras simultáneamente."
+        ],
+        "reglas_negocio": [
+          "Las convocatorias tienen fechas de inicio y fin claras.",
+          "Los artistas solo pueden inscribirse a eventos abiertos a su disciplina.",
+          "Los recursos (espacios, equipos) solo pueden asignarse a un evento a la vez.",
+          "Los organizadores pueden aceptar o rechazar inscripciones de artistas."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia con JavaScript, Node.js y Express.js.",
+          "Conocimientos de Vue.js o un framework similar.",
+          "Familiaridad con bases de datos relacionales y ORMs.",
+          "Comprensión básica de la API de Telegram."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de roles y permisos entre organizadores y artistas.",
+          "Dificultad para integrar con sistemas de venta de entradas externos.",
+          "La comunicación vía bot de Telegram puede ser limitada para interacciones complejas.",
+          "Escalabilidad si los eventos crecen mucho en tamaño o número de participantes."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "4a4d1e2790b85c34"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4248cbef3fe46168"
+      }
     }
   ],
   "ultimos_hashes": [
-    "a0df219f523b1810",
-    "8a6672b56c054b88",
     "084b5c6d9a9dde62",
     "acd2294808c8b740",
     "faa9869bf55675f8",
@@ -37941,8 +38191,10 @@
     "6aae0e52685fcad7",
     "c65eea691c6ed580",
     "92bfbb9564b5c8f3",
-    "ca0989f0c2d6d4fc"
+    "ca0989f0c2d6d4fc",
+    "cbf4c27d8e867bfb",
+    "4a4d1e2790b85c34"
   ],
-  "total_generados": 272,
-  "fecha_ultima_generacion": "2026-12-08T09:38:06.768580"
+  "total_generados": 274,
+  "fecha_ultima_generacion": "2026-12-08T23:00:21.773893"
 }
