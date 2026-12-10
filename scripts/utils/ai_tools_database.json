@@ -2809,6 +2809,171 @@
       ],
       "url": "https://huggingface.co/spaces",
       "restricciones": "Gratis para spaces públicos."
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Google Flow",
+      "body": "Generador de vídeo con Veo 3.1 y Gemini Omni. 50 créditos gratis al día para clips cortos con audio, sin marca de agua visible (SynthID invisible). Ideal para Reels, Shorts y TikToks virales.",
+      "dific": 1,
+      "workflow": "Prompt -> clip 4-8s (Veo Lite) -> YouTube Create / CapCut para ensamblar serie",
+      "combinaciones": [
+        "video_edit",
+        "social_media_ai",
+        "thumbnail_ai"
+      ],
+      "url": "https://flow.google.com",
+      "restricciones": "50 créditos/día no acumulables; 720p en plan free; puede haber huecos por la tarde (UTC); 18+ y países soportados.",
+      "id": 208
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Dreamina",
+      "body": "Vídeo con Seedance 2.0/2.5 (CapCut). Créditos gratis a diario (p. ej. 120/día en EE.UU.) para texto-a-vídeo y animar imágenes de referencia. Muy usado para clips virales con personaje o producto.",
+      "dific": 1,
+      "workflow": "Imagen/prompt -> Seedance -> editar en CapCut -> publicar",
+      "combinaciones": [
+        "video_edit",
+        "img_gen",
+        "social_media_ai"
+      ],
+      "url": "https://dreamina.capcut.com",
+      "restricciones": "Exportación sin marca de agua de pago; créditos varían por región; uso personal en free.",
+      "id": 209
+    },
+    {
+      "cat": "video_gen",
+      "tool": "PixVerse",
+      "body": "Vídeo IA vertical 9:16 con efectos y plantillas virales. Plan Basic gratis con créditos diarios (unos 30/día + bienvenida) para Reels y TikTok; efectos de tendencia listos para exportar.",
+      "dific": 1,
+      "workflow": "Plantilla/efecto -> prompt -> clip 540p-720p -> subir a Reels/TikTok",
+      "combinaciones": [
+        "social_media_ai",
+        "video_edit",
+        "img_gen"
+      ],
+      "url": "https://pixverse.ai",
+      "restricciones": "Gratis con marca de agua y hasta ~540p; no todo el catálogo de modelos en free.",
+      "id": 210
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Meta AI Vibes",
+      "body": "Vídeos cortos virales gratis en la app Meta AI y el feed Vibes: convierte un prompt o tus fotos en clips de hasta ~10s con música. Entrada natural para Instagram/Facebook.",
+      "dific": 1,
+      "workflow": "Foto/prompt -> clip en Meta AI -> retoque en Edits/Instagram Stories",
+      "combinaciones": [
+        "img_gen",
+        "social_media_ai",
+        "video_edit"
+      ],
+      "url": "https://meta.ai",
+      "restricciones": "Disponibilidad por país; sin límite publicado; sujeto a términos de Meta; calidad según modelo.",
+      "id": 211
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Adobe Firefly",
+      "body": "Generación de vídeo gratis a diario (imágenes, vídeo y audio) dentro del flujo Adobe. Clips de ~5s listos para llevar a Premiere o Express. Buena opción comercial cuando el modelo Firefly es el generador.",
+      "dific": 2,
+      "workflow": "Prompt -> clip Firefly -> Premiere/Express -> export",
+      "combinaciones": [
+        "video_edit",
+        "img_gen",
+        "img_edit"
+      ],
+      "url": "https://firefly.adobe.com",
+      "restricciones": "Número diario de generaciones no publicado; funciones avanzadas de pago; revisar licencia según modelo (Firefly vs partners).",
+      "id": 212
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Hailuo AI",
+      "body": "MiniMax Hailuo: texto-a-vídeo e imagen-a-vídeo con personas y movimiento realistas. Créditos de bienvenida gratis para probar; plantillas y clips cortos muy usados en redes.",
+      "dific": 1,
+      "workflow": "Prompt/imagen -> clip corto -> edit + subtítulos",
+      "combinaciones": [
+        "video_edit",
+        "img2video",
+        "social_media_ai"
+      ],
+      "url": "https://hailuoai.video",
+      "restricciones": "Créditos de registro caducan pronto; marca de agua en free; no hay plan mensual free real.",
+      "id": 213
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Vidu",
+      "body": "Vídeo IA con referencias multi-objetivo y estilo anime/realista. Créditos de registro + login diario gratis para clips virales con personaje consistente.",
+      "dific": 1,
+      "workflow": "Referencias + prompt -> clip 4-8s -> serie de tomas",
+      "combinaciones": [
+        "img_gen",
+        "img2video",
+        "video_edit"
+      ],
+      "url": "https://vidu.com",
+      "restricciones": "Marca de agua en free; ~540p; créditos de login; colas en horas punta.",
+      "id": 214
+    },
+    {
+      "cat": "video_gen",
+      "tool": "CapCut AI Script-to-Video",
+      "body": "Convierte un guion en vídeo con IA dentro de CapCut (gratis, sin marca de agua en el plan free). Subtítulos, plantillas virales y música; el editor más usado por creadores de Shorts/Reels.",
+      "dific": 1,
+      "workflow": "Guion -> script-to-video -> plantilla viral -> export 9:16",
+      "combinaciones": [
+        "social_media_ai",
+        "subtitle_gen",
+        "video_edit"
+      ],
+      "url": "https://www.capcut.com",
+      "restricciones": "Música de la librería no siempre apta para monetización (YouTube); funciones IA con límites; cuenta gratuita.",
+      "id": 215
+    },
+    {
+      "cat": "img_gen",
+      "tool": "Muse (Meta)",
+      "body": "Nueva IA de Meta Superintelligence Labs (Muse Image): generación y edición de imágenes gratis a diario en meta.ai, app Meta AI, Instagram Stories (EE.UU.) y WhatsApp. Edición precisa y composición multi-referencia con uso agéntico de herramientas.",
+      "dific": 1,
+      "workflow": "Prompt/referencias -> Muse Image -> Stories/Reels o Muse Video cuando salga",
+      "combinaciones": [
+        "img_edit",
+        "video_gen",
+        "social_media_ai"
+      ],
+      "url": "https://meta.ai",
+      "restricciones": "Cupos diarios no publicados; Muse Video aún en beta/cierre con partners; disponibilidad por región y edad 18+.",
+      "id": 216
+    },
+    {
+      "cat": "video_gen",
+      "tool": "Muse Video",
+      "body": "Modelo de vídeo de Meta (Muse Video): clips de ~10s con audio nativo y alta consistencia temporal. Previsualización anunciada julio 2026; llegará a creadores y Meta AI. Ranks top en arenas de text-to-video.",
+      "dific": 2,
+      "workflow": "Prompt/imagen -> clip 10s con sonido -> unir segmentos -> feed Vibes/Instagram",
+      "combinaciones": [
+        "img_gen",
+        "audio_gen",
+        "social_media_ai"
+      ],
+      "url": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
+      "restricciones": "Cerrada/beta en partners; sin fecha pública ni precios; sincronía audio-vídeo y movimiento rápido aún con huecos.",
+      "id": 217
+    },
+    {
+      "cat": "avatar_ai",
+      "tool": "Muse Realtime Avatar",
+      "body": "Avatar en tiempo real de Meta: convierte una imagen de referencia en personaje que habla con voz y gestos sincronizados (448x768, 25 fps, ~870 ms). Rueda en EE.UU. en la app Muse (móvil, web y Mac).",
+      "dific": 2,
+      "workflow": "Selfie/referencia -> Muse Voice/Avatar -> presentación o directo",
+      "combinaciones": [
+        "video_gen",
+        "audio_voice_clone",
+        "social_media_ai"
+      ],
+      "url": "https://research.meta.ai/blog/bringing-your-muse-to-life",
+      "restricciones": "Rollout por fases (EE.UU. primero); sin API pública standalone; no disponible en todos los países.",
+      "id": 218
     }
   ]
 }
