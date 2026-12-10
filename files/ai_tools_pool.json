@@ -4047,5 +4047,52 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "ia_local",
+    "tool": "Magnitude",
+    "body": "Motor de inferencia de código abierto que distribuye modelos entre GPU, RAM y SSD para ejecutarlos en equipos cotidianos.",
+    "workflow": "Carga de modelo -> Distribución de memoria -> Inferencia local",
+    "combinaciones": [
+      "ollama",
+      "ia_server"
+    ],
+    "url": "https://magnitude.dev",
+    "restricciones": "Requiere hardware compatible con múltiples niveles de almacenamiento",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "agentes",
+    "tool": "Ruflo",
+    "body": "Entorno para desplegar enjambres multi-agente inteligentes, coordinar flujos autónomos y construir sistemas conversacionales con RAG.",
+    "workflow": "Diseño de enjambre -> Coordinación de tareas -> Ejecución autónoma",
+    "combinaciones": [
+      "llm_workflow",
+      "retrieval_rag",
+      "automatizaciones"
+    ],
+    "url": "https://cognitum.one/ruPro",
+    "restricciones": "Requiere conocimientos avanzados en arquitecturas de agentes",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
+  },
+  {
+    "cat": "agentes",
+    "tool": "Context Mode",
+    "body": "Plugin local que optimiza el contexto de los agentes de programación manteniendo las salidas de las herramientas fuera de la ventana principal.",
+    "workflow": "Ejecución de herramienta -> Indexación en SQLite -> Contexto optimizado",
+    "combinaciones": [
+      "code_refactor",
+      "editores_codigo",
+      "ide"
+    ],
+    "url": "https://contextmode.ai",
+    "restricciones": "Gratuito y local, requiere integración con CLI de agentes compatibles",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Trending Daily"
   }
 ]
