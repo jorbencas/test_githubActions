@@ -2,6 +2,9 @@
 
 Generador automático de ideas de proyectos de software funcionales, útiles y variados. Se ejecuta vía GitHub Actions (cron cada 4 h) y envía los resultados a un canal privado de Telegram.
 
+> 📖 **Documentación completa:** [Project Generator — post en el blog](https://blog-jorbencas.vercel.app/proyectos/project-generator)
+> — arquitectura, flujo interno, cuota de Gemini, migración desde devjobs y troubleshooting detallado. Este README es el atajo operativo (CLI + configuración) para quien clona el repo.
+
 > Vive en `test_githubActions/project_generator/`. Se migró desde `devjobs`; aquí ya no
 > depende de ningún otro repositorio.
 

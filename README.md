@@ -396,6 +396,7 @@ Artículos relacionados en [blog-jorbencas.vercel.app](https://blog-jorbencas.ve
 |------|-------------|
 | [Tech Pulse: Dashboard Automatizado](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) | Arquitectura completa del ecosistema |
 | [Instalación de Tech Pulse](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse) | Guía paso a paso de configuración |
+| [Project Generator](https://blog-jorbencas.vercel.app/proyectos/project-generator) | Generador de proyectos con IA → Telegram (doc canónica de `project_generator/`) |
 | [Devjobs Automation Suite](https://blog-jorbencas.vercel.app/proyectos/devjobs-automation-suite) | Pipeline de video, bots IA y scrapers |
 
 ---

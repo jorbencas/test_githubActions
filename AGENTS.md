@@ -113,7 +113,7 @@ Generador de ideas de proyectos con Gemini, enviado a un canal de Telegram. **Mi
 - IA: solo Gemini vía `google-genai` (`gemini-2.5-flash`); el fallback determinista existe pero el workflow pone `ALLOW_DETERMINISTIC_FALLBACK=false` para no enmascarar fallos
 - Anti-duplicados por hash en `data/generated_projects.json` (commiteado por el bot)
 - **Al editar el workflow**: nada de `defaults.run.working-directory` en pasos que ya prefijan rutas con `project_generator/`
-- Docs: `project_generator/README.md` + `project_generator/SECRETS.md`
+- Docs: post canónico en el blog → https://blog-jorbencas.vercel.app/proyectos/project-generator (arquitectura, cuota, troubleshooting); atajos locales: `project_generator/README.md` (CLI) + `project_generator/SECRETS.md`
 
 ## Secrets (GitHub)
 `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `GEMINI_API_KEY`, `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `EMAIL_USER`, `BLOG_TOKEN`, `UNSPLASH_ACCESS_KEY`, `TG_API_ID`, `TG_API_HASH`, `TG_SESSION_STRING`, `TELEGRAM_REPORTS_PROYECTOS_CHANNEL_ID`

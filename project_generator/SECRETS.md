@@ -3,6 +3,8 @@
 Toda la automatización vive en **este repositorio** (`jorbencas/test_githubActions`).
 El proyecto se migró desde `devjobs`; ya no hay referencias cruzadas entre repos.
 
+> 📖 Documentación completa: [Project Generator — blog](https://blog-jorbencas.vercel.app/proyectos/project-generator)
+
 Workflow: `.github/workflows/generate-projects.yml` (cron `0 */4 * * *` + `workflow_dispatch`).
 
 ## Secrets (obligatorios)

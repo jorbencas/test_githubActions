@@ -2,6 +2,25 @@
 
 ## Cambios recientes
 
+### Documentación de project_generator consolidada en el blog — 10/12/2026
+- **Problema**: la doc de `project_generator/` estaba esparcida en 7 sitios
+  (README, SECRETS, README raíz, AGENTS, contexto, .env.example y un post del
+  blog desactualizado que aún describía la arquitectura vieja cross-repo).
+- **Post canónico nuevo** en el blog: `/proyectos/project-generator`
+  (`blog/src/content/myprojects/project-generator.mdx`) — arquitectura, flujo
+  paso a paso, módulos, workflows, secrets/vars, cuota Gemini compartida con
+  ~11 workflows, CLI, resiliencia, 99 tests, migración desde devjobs,
+  troubleshooting y ejemplo JSON. Es la fuente con la información máxima.
+- **devjobs-automation-suite.mdx** (blog): sección Project Generator reescrita
+  como resumen + link al post nuevo; corregida nota de arquitectura y
+  referencias viejas (workflow_call, cron lunes, OPENAI/ANTHROPIC).
+- **Enlaces rotos del blog**: 10 enlaces `](/myprojects/` → `](/proyectos/`
+  (la colección `myprojects` se sirve en `/proyectos/`).
+- **READMEs del repo**: `project_generator/README.md` y `SECRETS.md` añaden
+  el link al post arriba (contenido local intacto como atajo operativo);
+  README raíz gana 1 fila en la tabla Blog Posts. AGENTS.md apunta al post.
+- Build del blog verificado sin errores (`npx astro build` exit 0).
+
 ### Report 🧰 Herramientas IA: nunca repetir + pool ampliado — 24/11/2026
 - **Problema**: en el report de herramientas de Telegram (cada 3 h) salían
   herramientas ya enviadas. Causas: (1) la salida de Gemini no se post-filtraba
