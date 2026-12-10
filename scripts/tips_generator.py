@@ -26,6 +26,7 @@ HISTORY_PATH = SCRIPT_DIR.parent / "tips_history.json"
 NEWS_PATH = SCRIPT_DIR.parent / "files" / "noticias_historico.json"
 TOOLS_PATH = SCRIPT_DIR.parent / "files" / "herramientas.json"
 CONCEPTS_PATH = SCRIPT_DIR / "utils" / "concepts_database.json"
+AI_TOOLS_POOL_PATH = SCRIPT_DIR.parent / "files" / "ai_tools_pool.json"
 
 sys.path.insert(0, str(SCRIPT_DIR))
 from utils.telegram_client import TelegramClient
@@ -609,7 +610,7 @@ def load_history():
     if HISTORY_PATH.exists():
         with open(HISTORY_PATH, "r", encoding="utf-8") as f:
             return json.load(f)
-    return {"sent_titles": [], "last_run": None, "total_runs": 0, "db_exhausted": False}
+    return {"sent_titles": [], "sent_ai_tools": [], "last_run": None, "total_runs": 0, "db_exhausted": False}
 
 
 def save_history(history):
@@ -665,6 +666,171 @@ def load_recent_tools(count=10):
 
 def select_random_categories(count=6):
     return random.sample(ALL_CATEGORIES, min(count, len(ALL_CATEGORIES)))
+
+
+def load_ai_tools_pool():
+    """Pool de herramientas de IA (files/ai_tools_pool.json) para trucos."""
+    if not AI_TOOLS_POOL_PATH.exists():
+        return []
+    try:
+        with open(AI_TOOLS_POOL_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def select_ai_tools_for_tricks(pool, sent_tools, count=6):
+    """Muestra de herramientas IA aún no usadas en trucos."""
+    sent = {s.lower().strip() for s in (sent_tools or []) if s}
+    available = [
+        t for t in pool
+        if t.get("tool") and t.get("tool", "").lower().strip() not in sent
+    ]
+    random.shuffle(available)
+    picked, seen = [], set()
+    for t in available:
+        name = t["tool"].lower().strip()
+        if name in seen:
+            continue
+        picked.append(t)
+        seen.add(name)
+        if len(picked) >= count:
+            break
+    return picked
+
+
+def build_ai_tool_tricks_prompt(tools, sent_titles, count=3):
+    lines = []
+    for t in tools:
+        lines.append(
+            f"- {t.get('tool', '')} [{t.get('cat', '')}]: {t.get('body', '')} | "
+            f"workflow={t.get('workflow', '')} | combinaciones={', '.join(t.get('combinaciones') or [])} | "
+            f"restricciones={t.get('restricciones', '')} | url={t.get('url', '')}"
+        )
+    tools_str = "\n".join(lines) if lines else "(sin herramientas)"
+    titles_str = "\n".join(sent_titles[:100]) if sent_titles else "(nunca)"
+    return f"""Eres un experto en herramientas de IA. Generas TRUCOS PRÁCTICOS EN ESPAÑOL sobre herramientas de IA concretas.
+
+=== HERRAMIENTAS DEL BATCH (usa SOLO estas) ===
+{tools_str}
+
+=== TRUCOS/TITULOS YA ENVIADOS (NUNCA REPETIR) ===
+{titles_str}
+
+=== REGLAS ===
+1. Genera EXACTAMENTE {count} trucos
+2. Cada truco trata UNA herramienta DIFERENTE del batch (campo "tool" exacto)
+3. NUNCA repitas título ni idea de la lista de enviados
+4. type SIEMPRE "ai_trick"
+5. cat SIEMPRE "ai"
+6. title: truco concreto y accionable (máx 12 palabras), en castellano
+7. body: 2-4 frases en castellano con el paso a paso o el atajo; SIN emojis
+8. difficulty: 1=básico, 2=intermedio, 3=avanzado
+9. Incluye mala y buena práctica (1 frase cada una)
+10. workflow: copia el workflow de la herramienta si existe, si no déjalo ""
+11. url: copia la url de la herramienta
+12. NO inventes herramientas fuera del batch
+
+=== RESPUESTA ===
+SOLO el JSON array, sin markdown:
+[{{"cat":"ai","title":"...","body":"...","mala":"...","buena":"...","difficulty":1,"type":"ai_trick","tool":"Nombre exacto","workflow":"...","url":"..."}}]"""
+
+
+def _ai_tool_trick_from_pool(item):
+    """Truco determinista a partir de los campos del pool (fallback sin Gemini)."""
+    tool = (item.get("tool") or "").strip()
+    if not tool:
+        return None
+    workflow = (item.get("workflow") or "").strip()
+    restr = (item.get("restricciones") or "").strip()
+    comb = item.get("combinaciones") or []
+    body_bits = []
+    if workflow:
+        body_bits.append(f"Flujo recomendado con {tool}: {workflow}.")
+    if comb:
+        body_bits.append(f"Combínalo con: {', '.join(str(c) for c in comb[:3])}.")
+    if restr:
+        body_bits.append(f"Ojo: {restr.rstrip('.')}.")
+    if not body_bits:
+        body_bits.append(
+            f"Aprovecha {tool} en tu flujo diario de IA; revisa su documentación "
+            f"para límites del plan gratuito y atajos de teclado o plantillas."
+        )
+    dific = item.get("dific") or item.get("difficulty") or 2
+    try:
+        dific = max(1, min(3, int(dific)))
+    except (TypeError, ValueError):
+        dific = 2
+    return {
+        "cat": "ai",
+        "type": "ai_trick",
+        "title": f"Atajo práctico con {tool}"[:80],
+        "body": " ".join(body_bits),
+        "mala": (restr[:90] or "Usar la herramienta sin mirar límites del plan.") if restr else "Usar la herramienta sin mirar límites del plan.",
+        "buena": (f"Seguir el workflow: {workflow}" if workflow else f"Leer límites y docs de {tool} antes de producir."),
+        "difficulty": dific,
+        "tool": tool,
+        "workflow": workflow,
+        "url": item.get("url", ""),
+    }
+
+
+def generate_ai_tool_tricks(count=3, sent_titles=None, sent_tools=None):
+    """Trucos sobre herramientas de IA del pool (Gemini o fallback local)."""
+    pool = load_ai_tools_pool()
+    if not pool:
+        print("⚠️  Pool de herramientas IA vacío. Sin trucos de herramientas.")
+        return []
+    tools = select_ai_tools_for_tricks(pool, sent_tools, count=max(count, 4))
+    if not tools:
+        return []
+
+    if GEMINI_API_KEY:
+        try:
+            from google import genai
+            client = genai.Client(api_key=GEMINI_API_KEY)
+            prompt = build_ai_tool_tricks_prompt(tools, sent_titles or [], count)
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+            )
+            text = (response.text or "").strip()
+            if text.startswith("```"):
+                text = text.split("\n", 1)[1] if "\n" in text else text[3:]
+                if text.endswith("```"):
+                    text = text[:-3]
+                text = text.strip()
+            tricks = json.loads(text)
+            if isinstance(tricks, list):
+                valid = []
+                tool_names = {t.get("tool", "").lower() for t in tools}
+                for t in tricks:
+                    if not all(k in t for k in ("title", "body", "tool")):
+                        continue
+                    if t.get("tool", "").lower() not in tool_names:
+                        continue
+                    t["type"] = "ai_trick"
+                    t["cat"] = t.get("cat") or "ai"
+                    if "difficulty" not in t:
+                        t["difficulty"] = 2
+                    valid.append(t)
+                if valid:
+                    print(f"✅ Gemini generó {len(valid)} trucos de herramientas IA")
+                    return valid[:count]
+        except Exception as e:
+            print(f"⚠️  Gemini trucos IA falló ({e}); usando fallback del pool")
+
+    fallback = []
+    for item in tools:
+        trick = _ai_tool_trick_from_pool(item)
+        if trick:
+            fallback.append(trick)
+        if len(fallback) >= count:
+            break
+    if fallback:
+        print(f"✅ Fallback local: {len(fallback)} trucos de herramientas IA")
+    return fallback
 
 
 def load_concepts_database():
@@ -1005,7 +1171,12 @@ def interleave_tips_tricks(tips, tricks, total=10):
 
 
 DIFFICULTY_BAR = {1: "●○○", 2: "●●○", 3: "●●●"}
-TYPE_LABEL = {"tip": "💡 Tip", "trick": "⚡ Trick", "concepto": "📘 Concepto"}
+TYPE_LABEL = {
+    "tip": "💡 Tip",
+    "trick": "⚡ Trick",
+    "concepto": "📘 Concepto",
+    "ai_trick": "⚡ Trick",
+}
 
 
 _scrape_cache = {}
@@ -1243,6 +1414,24 @@ def format_tip_message(tip, index):
     title = tip.get("title", "")
     tip_type = tip.get("type", "tip")
     label = TYPE_LABEL.get(tip_type, "💡 Tip")
+
+    if tip_type == "ai_trick":
+        tool = tip.get("tool") or nombre
+        lines = [f"{index}. {label} 🤖 *{tool}*"]
+        if title:
+            lines.append(f"   {title}")
+        body = tip.get("body", "")
+        if body:
+            lines.append(f"   {body}")
+        if tip.get("mala") and tip.get("buena"):
+            lines.append(f"   ❌ _Mala práct.:_ {tip['mala']}")
+            lines.append(f"   ✅ _Buena práct.:_ {tip['buena']}")
+        if tip.get("workflow"):
+            lines.append(f"   ⚙️ _Workflow:_ {tip['workflow']}")
+        if tip.get("url"):
+            lines.append(f"   🔗 {tip['url']}")
+        return "\n".join(lines)
+
     has_summary = tip_type == "concepto" and tip.get("summary", "").strip()
     title_part = f": {title}" if title and not has_summary else ""
     lines = [f"{index}. {label} {emoji} *{nombre}*{title_part}"]
@@ -1300,7 +1489,8 @@ def build_daily_message(tips):
     date_str = now.strftime("%d/%m/%Y")
     header = f"{greeting} — {date_str}\n{'─' * 28}"
 
-    tips_only = [t for t in tips if t.get("type") != "concepto"]
+    tips_only = [t for t in tips if t.get("type") not in ("concepto", "ai_trick")]
+    ai_tricks = [t for t in tips if t.get("type") == "ai_trick"]
     concepts_only = [t for t in tips if t.get("type") == "concepto"]
 
     body_parts = []
@@ -1310,6 +1500,14 @@ def build_daily_message(tips):
         body_parts.append(format_tip_message(tip, idx))
         body_parts.append("")
         idx += 1
+
+    if ai_tricks:
+        body_parts.append("🤖 *TRUCOS DE HERRAMIENTAS IA*")
+        body_parts.append("━" * 28)
+        for trick in ai_tricks:
+            body_parts.append(format_tip_message(trick, idx))
+            body_parts.append("")
+            idx += 1
 
     if concepts_only:
         body_parts.append("📘 *CONCEPTOS DE PROGRAMACIÓN*")
@@ -1323,11 +1521,14 @@ def build_daily_message(tips):
     tip_count = sum(1 for t in tips if t.get("type") == "tip")
     trick_count = sum(1 for t in tips if t.get("type") == "trick")
     concept_count = sum(1 for t in tips if t.get("type") == "concepto")
+    ai_trick_count = len(ai_tricks)
     footer_parts = []
     if tip_count:
         footer_parts.append(f"💡 {tip_count} tips")
     if trick_count:
         footer_parts.append(f"⚡ {trick_count} tricks")
+    if ai_trick_count:
+        footer_parts.append(f"🤖 {ai_trick_count} de herramientas IA")
     if concept_count:
         footer_parts.append(f"📘 {concept_count} conceptos")
     footer_parts.append(f"Total: {len(tips)}")
@@ -1398,6 +1599,8 @@ def main():
         print(f"   Tips en DB: {len(database['tips'])} ({db_tips_count} tips + {db_tricks_count} tricks)")
         print(f"   Conceptos en DB: {concepts_count}")
         print(f"   Tips enviados (total): {len(sent_titles)}")
+        print(f"   Herramientas IA con truco enviado: {len(history.get('sent_ai_tools', []))}")
+        print(f"   Pool herramientas IA: {len(load_ai_tools_pool())}")
         print(f"   DB agotada: {'Sí' if history.get('db_exhausted') else 'No'}")
         print(f"   Última ejecución: {history.get('last_run', 'Nunca')}")
         print(f"   Total ejecuciones: {history.get('total_runs', 0)}")
@@ -1462,14 +1665,29 @@ def main():
         tips = tips_gemini + all_concepts
         random.shuffle(tips)
 
+    # Trucos sobre herramientas de IA (pool ai_tools + Gemini/fallback)
+    ai_tool_tricks = generate_ai_tool_tricks(
+        count=3,
+        sent_titles=sent_titles,
+        sent_tools=history.get("sent_ai_tools", []),
+    )
+    if ai_tool_tricks:
+        tips = tips + ai_tool_tricks
+
     message = build_daily_message(tips)
 
     print(f"\n📋 Selección ({len(tips)}):")
     for i, tip in enumerate(tips, 1):
         emoji = CAT_EMOJI.get(tip.get("cat", ""), "?")
         src = tip.get("source", "db")
-        t = "💡" if tip.get("type") == "tip" else "⚡" if tip.get("type") == "trick" else "📘"
-        print(f"   {i}. {t} {emoji} [{tip.get('cat', '?')}] {tip['title']} ({src})")
+        t = (
+            "🤖" if tip.get("type") == "ai_trick"
+            else "💡" if tip.get("type") == "tip"
+            else "⚡" if tip.get("type") == "trick"
+            else "📘"
+        )
+        name = tip.get("tool") or tip.get("title", "?")
+        print(f"   {i}. {t} {emoji} [{tip.get('cat', '?')}] {name} ({src})")
 
     if dry_run:
         print("\n--- VISTA PREVIA (dry-run) ---\n")
@@ -1482,6 +1700,11 @@ def main():
             title = tip.get("title", "")
             if title and title not in sent_titles:
                 history["sent_titles"].append(title)
+            if tip.get("type") == "ai_trick":
+                tool = (tip.get("tool") or "").strip()
+                sent_tools_hist = history.setdefault("sent_ai_tools", [])
+                if tool and tool not in sent_tools_hist:
+                    sent_tools_hist.append(tool)
         history["last_run"] = datetime.now().isoformat()
         history["total_runs"] = history.get("total_runs", 0) + 1
         if not db_exhausted and len(database["tips"]) > 0:

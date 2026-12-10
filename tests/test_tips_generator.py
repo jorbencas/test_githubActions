@@ -1,11 +1,15 @@
 from pathlib import Path
 
 from scripts.tips_generator import (
+    _ai_tool_trick_from_pool,
+    build_ai_tool_tricks_prompt,
     build_concepts_gemini_prompt,
     build_gemini_prompt,
     build_daily_message,
     format_tip_message,
+    load_ai_tools_pool,
     load_concepts_database,
+    select_ai_tools_for_tricks,
     select_concepts_from_db,
 )
 from scripts.tools.migrate_concepts_es import (
@@ -230,3 +234,82 @@ class TestMigrateConceptsEs:
         c = _concepto("cX1")
         out = apply_migration(c, {"id": "cX1", "title": "", "language": ""})
         assert out["title"] == "Búsqueda binaria (Binary Search)"
+
+
+def _ai_trick():
+    return {
+        "type": "ai_trick",
+        "cat": "ai",
+        "title": "Transcribe y resume en un solo flujo",
+        "body": "Pasa el audio por Whisper y manda la transcripción a un LLM para el resumen.",
+        "mala": "Copiar transcripciones a mano.",
+        "buena": "Encadenar Whisper → LLM → notas.",
+        "difficulty": 2,
+        "tool": "OpenAI Whisper",
+        "workflow": "Whisper -> LLM (resumen) -> Obsidian",
+        "url": "https://openai.com/whisper",
+        "source": "ai_tools",
+    }
+
+
+class TestAiToolTricks:
+    def test_format_muestra_nombre_herramienta_y_workflow(self):
+        msg = format_tip_message(_ai_trick(), 1)
+        assert msg.startswith("1. ⚡ Trick 🤖 *OpenAI Whisper*")
+        assert "Transcribe y resume" in msg
+        assert "⚙️ _Workflow:_ Whisper -> LLM" in msg
+        assert "https://openai.com/whisper" in msg
+        assert "❌ _Mala práct.:_" in msg
+
+    def test_build_daily_message_seccion_herramientas_ia(self):
+        msg = build_daily_message([_tip(), _ai_trick(), _concepto()])
+        assert "🤖 *TRUCOS DE HERRAMIENTAS IA*" in msg
+        assert "📘 *CONCEPTOS DE PROGRAMACIÓN*" in msg
+        assert "🤖 1 de herramientas IA" in msg
+        assert "Total: 3" in msg
+
+    def test_build_daily_message_sin_ai_tricks_no_seccion(self):
+        msg = build_daily_message([_tip(), _concepto()])
+        assert "TRUCOS DE HERRAMIENTAS IA" not in msg
+
+    def test_fallback_pool_genera_trick(self):
+        item = {
+            "tool": "Runway",
+            "cat": "video_gen",
+            "body": "Genera clips.",
+            "workflow": "Prompt -> vídeo",
+            "combinaciones": ["audio_gen"],
+            "restricciones": "Plan gratuito limita exportación",
+            "url": "https://runwayml.com",
+            "dific": 2,
+        }
+        trick = _ai_tool_trick_from_pool(item)
+        assert trick["type"] == "ai_trick"
+        assert trick["tool"] == "Runway"
+        assert "Prompt -> vídeo" in trick["body"]
+        assert trick["url"] == "https://runwayml.com"
+
+    def test_select_ai_tools_excluye_enviadas(self):
+        pool = [
+            {"tool": "A", "cat": "ai"},
+            {"tool": "B", "cat": "ai"},
+            {"tool": "C", "cat": "ai"},
+        ]
+        out = select_ai_tools_for_tricks(pool, ["A"], count=3)
+        names = {t["tool"] for t in out}
+        assert "A" not in names
+        assert names == {"B", "C"}
+
+    def test_prompt_incluye_herramientas_y_castellano(self):
+        tools = [{"tool": "Whisper", "cat": "transcripcion", "body": "b", "workflow": "w", "combinaciones": [], "restricciones": "", "url": "u"}]
+        prompt = build_ai_tool_tricks_prompt(tools, ["ya enviado"], count=2)
+        assert "Whisper" in prompt
+        assert "CASTELLANO" in prompt or "castellano" in prompt
+        assert "ai_trick" in prompt
+        assert "ya enviado" in prompt
+
+    def test_load_ai_tools_pool_real(self):
+        pool = load_ai_tools_pool()
+        assert isinstance(pool, list)
+        if pool:
+            assert "tool" in pool[0]
