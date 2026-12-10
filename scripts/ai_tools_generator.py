@@ -35,6 +35,7 @@ AGENT_SKILLS_PATH = SCRIPT_DIR.parent / "files" / "agent_skills.json"
 POOL_PATH = SCRIPT_DIR.parent / "files" / "ai_tools_pool.json"
 MERGED_TOOLS_PATH = SCRIPT_DIR.parent / "files" / "herramientas_merged.json"
 PUBLICAPIS_PATH = SCRIPT_DIR.parent / "files" / "publicapis_apis.json"
+COURSES_PATH = SCRIPT_DIR.parent / "files" / "ai_courses.json"
 
 MAX_PROMOTE_PER_RUN = 10
 MAX_POOL_SIZE = 1500
@@ -77,6 +78,7 @@ def _history_default():
         "sent_urls": [],
         "sent_skills": [],
         "sent_resources": [],
+        "sent_courses": [],
         "last_run": None,
         "total_runs": 0,
         "db_exhausted": False,
@@ -345,6 +347,81 @@ def load_blog_resources_for_message(count=5, sent_titles=None):
         return result
     except Exception:
         return []
+
+
+def load_courses():
+    """Carga cursos gratuitos de IA scrapeados (files/ai_courses.json)."""
+    if not COURSES_PATH.exists():
+        return []
+    try:
+        with open(COURSES_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def select_courses_from_db(courses, sent_courses, count=3):
+    """Selecciona cursos cuya URL no se haya enviado. Nunca recicla."""
+    sent = {_norm_url(u) for u in (sent_courses or []) if _norm_url(u)}
+    available = [
+        c for c in courses
+        if c.get("enlace") and _norm_url(c.get("enlace", "")) not in sent
+    ]
+    # priorizar con certificado y variedad de fuentes
+    available.sort(key=lambda c: (1 if c.get("certificado") else 0, c.get("fuente", "")), reverse=True)
+    picked = []
+    seen_urls = set()
+    seen_fuentes = set()
+    # primero una por fuente
+    for c in available:
+        u = _norm_url(c.get("enlace", ""))
+        if u in seen_urls:
+            continue
+        fuente = c.get("fuente", "")
+        if fuente in seen_fuentes:
+            continue
+        picked.append(c)
+        seen_urls.add(u)
+        seen_fuentes.add(fuente)
+        if len(picked) >= count:
+            return picked
+    # rellenar si faltan
+    for c in available:
+        if len(picked) >= count:
+            break
+        u = _norm_url(c.get("enlace", ""))
+        if u not in seen_urls:
+            picked.append(c)
+            seen_urls.add(u)
+    return picked
+
+
+def format_course_message(course, index):
+    """Formatea un curso gratuito de IA para Telegram."""
+    titulo = course.get("titulo", "Curso")
+    desc = course.get("descripcion", "")
+    enlace = course.get("enlace", "")
+    fuente = course.get("fuente", "")
+    certificado = bool(course.get("certificado"))
+    tipo_cert = course.get("tipo_cert") or ("badge" if certificado else "none")
+
+    if certificado:
+        cert_label = "🎓 con certificado" if tipo_cert == "cert" else "🏅 con badge"
+    else:
+        cert_label = "📚 sin certificado"
+
+    head = f"{index}. 🎓 *{titulo}* — {cert_label}"
+    if fuente:
+        head += f" · {fuente}"
+    lines = [head]
+    if desc:
+        clean = re.sub(r"\s+", " ", desc).strip()
+        if _norm_name(clean) != _norm_name(titulo):
+            lines.append(f"   {clean[:150]}")
+    if enlace:
+        lines.append(f"   🔗 {enlace}")
+    return "\n".join(lines)
 
 
 def _translate_descriptions_batch(items):
@@ -871,7 +948,7 @@ def format_tool_message(tool, index):
     return "\n".join(lines)
 
 
-def build_daily_message(tools, skills=None, blog_resources=None):
+def build_daily_message(tools, skills=None, blog_resources=None, courses=None):
     greeting = _get_time_greeting(datetime.now())
     now = datetime.now()
     date_str = now.strftime("%d/%m/%Y")
@@ -900,6 +977,15 @@ def build_daily_message(tools, skills=None, blog_resources=None):
             body_parts.append("")
             body_parts.append(format_blog_resource_message(res, i))
 
+    if courses:
+        body_parts.append("")
+        body_parts.append("━" * 28)
+        body_parts.append("🎓 *CURSOS GRATUITOS DE IA*")
+        body_parts.append("━" * 28)
+        for i, course in enumerate(courses, 1):
+            body_parts.append("")
+            body_parts.append(format_course_message(course, i))
+
     body = "\n".join(body_parts)
     cats = set(t.get("cat", "") for t in tools)
     footer_parts = [f"💡 {len(tools)} herramientas"]
@@ -907,6 +993,9 @@ def build_daily_message(tools, skills=None, blog_resources=None):
         footer_parts.append(f"🎯 {len(skills)} skills")
     if blog_resources:
         footer_parts.append(f"📚 {len(blog_resources)} recursos")
+    if courses:
+        n_cert = sum(1 for c in courses if c.get("certificado"))
+        footer_parts.append(f"🎓 {len(courses)} cursos ({n_cert} con cert)")
     footer_parts.append(f"de {len(cats)} categorías")
     footer = " · ".join(footer_parts)
 
@@ -973,6 +1062,8 @@ def main():
         print(f"   Tools enviados (total): {len(sent_titles)} ({len(sent_urls)} con URL)")
         print(f"   Skills enviadas: {len(history.get('sent_skills', []))}")
         print(f"   Recursos enviados: {len(history.get('sent_resources', []))}")
+        print(f"   Cursos enviados: {len(history.get('sent_courses', []))}")
+        print(f"   Cursos en pool: {len(load_courses())}")
         print(f"   Pool agotado: {'Sí' if history.get('db_exhausted') else 'No'}")
         print(f"   Última ejecución: {history.get('last_run', 'Nunca')}")
         print(f"   Total ejecuciones: {history.get('total_runs', 0)}")
@@ -1035,8 +1126,15 @@ def main():
     blog_resources = _translate_descriptions_batch(blog_resources)
     print(f"📚 Recursos del blog: {len(blog_resources)}")
 
-    if not tools and not skills and not blog_resources:
-        print("🛑 Nada nuevo que enviar: pool, skills y recursos agotados.")
+    # Cursos gratuitos de IA (sin reciclar)
+    all_courses = load_courses()
+    courses = select_courses_from_db(
+        all_courses, history.get("sent_courses", []), count=3
+    )
+    print(f"🎓 Cursos gratuitos: {len(courses)} (de {len(all_courses)} en pool)")
+
+    if not tools and not skills and not blog_resources and not courses:
+        print("🛑 Nada nuevo que enviar: pool, skills, recursos y cursos agotados.")
         print("   Se ampliarán fuentes en la próxima ejecución (promoción de candidatos).")
         history["last_run"] = datetime.now().isoformat()
         history["total_runs"] = history.get("total_runs", 0) + 1
@@ -1044,7 +1142,7 @@ def main():
         save_history(history)
         return
 
-    message = build_daily_message(tools, skills, blog_resources)
+    message = build_daily_message(tools, skills, blog_resources, courses)
 
     print(f"\n🧰 Herramientas seleccionadas ({len(tools)}):")
     for i, tool in enumerate(tools, 1):
@@ -1053,6 +1151,9 @@ def main():
         print(f"   {i}. {emoji} [{tool.get('cat')}] {tool.get('tool')} ({src})")
     for i, skill in enumerate(skills, 1):
         print(f"   🎯 {skill.get('titulo', 'Skill')} ({skill.get('fuente', '')})")
+    for i, course in enumerate(courses, 1):
+        badge = "🎓" if course.get("certificado") else "📚"
+        print(f"   {badge} {course.get('titulo', 'Curso')} ({course.get('fuente', '')})")
 
     if dry_run:
         print("\n--- VISTA PREVIA (dry-run) ---\n")
@@ -1078,6 +1179,10 @@ def main():
             key = _norm_name(res.get("titulo", ""))
             if key and key not in history["sent_resources"]:
                 history["sent_resources"].append(key)
+        for course in courses:
+            key = _norm_url(course.get("enlace", ""))
+            if key and key not in history["sent_courses"]:
+                history["sent_courses"].append(key)
         history["last_run"] = datetime.now().isoformat()
         history["total_runs"] = history.get("total_runs", 0) + 1
         remaining_after = [t for t in pool if not es_duplicado(t, sent_names, sent_urls)]
@@ -1086,6 +1191,7 @@ def main():
             print("🔄 Pool local agotado: solo Gemini + promoción de candidatos a partir de ahora.")
         save_history(history)
         print(f"📊 Total tools enviados: {len(history['sent_titles'])}")
+        print(f"📊 Total cursos enviados: {len(history.get('sent_courses', []))}")
 
 
 if __name__ == "__main__":

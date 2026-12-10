@@ -67,7 +67,10 @@ jobs:
       - name: 📦 Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests google-genai
+          pip install requests beautifulsoup4 google-genai
+
+      - name: 🎓 Scraping cursos gratuitos de IA
+        run: python scripts/scrapers/scrape_ai_courses.py
 
       - name: 🧰 Enviar herramientas de IA
         env:
@@ -86,12 +89,12 @@ jobs:
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git add files/ai_tools_pool.json
+          git add files/ai_tools_pool.json files/ai_courses.json
           if [ -f ai_tools_history.json ]; then git add ai_tools_history.json; fi
           if git diff --staged --quiet; then
             echo "Sin cambios"
           else
-            git commit -m "[bot] update ai tools history + pool"
+            git commit -m "[bot] update ai tools history + pool + courses"
             git pull --rebase origin master
             git push origin master
           fi
