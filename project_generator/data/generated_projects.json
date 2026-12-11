@@ -38513,12 +38513,444 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "eb06e90895bbc2b4"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3a2b1c8",
+        "titulo": "Sistema de Gestión de Residuos Orgánicos para Granjas con Compostaje Inteligente",
+        "descripcion_corta": "Plataforma web para granjas que optimiza la recolección y compostaje de residuos orgánicos, reduciendo olores y maximizando el valor del compost final.",
+        "descripcion_detallada": "Un sistema web que ayuda a pequeños y medianos agricultores a gestionar sus residuos orgánicos. Permite registrar tipos y cantidades de residuos, planificar rutas de recolección internas y monitorizar parámetros clave del compostaje (temperatura, humedad) mediante sensores IoT. La IA sugiere ajustes para optimizar el proceso y la calidad del compost. Ideal para granjas que buscan valorizar sus subproductos y cumplir normativas ambientales.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web robusto para el backend, administración de datos y APIs.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/en/4.2/",
+              "por_que": "Facilita la creación rápida de un backend con ORM, autenticación y panel de admin para la gestión de residuos y granjas."
+            },
+            {
+              "nombre": "Django REST framework",
+              "categoria": "framework",
+              "descripcion": "Herramienta para construir APIs RESTful sobre Django.",
+              "version_sugerida": "3.14",
+              "url_docs": "https://www.django-rest-framework.org/",
+              "por_que": "Permite exponer los datos de residuos y sensores de forma estandarizada para la interfaz web y futuras integraciones."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.1",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Esencial para procesar datos de sensores, calcular métricas de compostaje y entrenar modelos de IA."
+            },
+            {
+              "nombre": "NumPy",
+              "categoria": "libreria",
+              "descripcion": "Librería fundamental para computación numérica.",
+              "version_sugerida": "1.26",
+              "url_docs": "https://numpy.org/doc/",
+              "por_que": "Soporte para operaciones matemáticas y de matrices sobre los datos de los sensores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional de código abierto.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta tipos de datos geoespaciales (PostGIS) si se quisiera añadir localización de residuos, y es robusto para series temporales de sensores."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Asegura un entorno de desarrollo y despliegue consistente y reproducible para el backend y la base de datos."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ia_ml",
+              "descripcion": "Librería para machine learning en Python.",
+              "version_sugerida": "1.3",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Para implementar modelos de regresión o clasificación que predigan la calidad del compost basadas en parámetros de entrada."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para la lógica de negocio y las APIs."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de tipos y volúmenes de residuos orgánicos",
+          "Planificación y optimización de rutas internas de recolección",
+          "Monitorización de parámetros de compostaje (temp, humedad) vía IoT",
+          "Sugerencias de ajuste del proceso de compostaje basadas en IA",
+          "Generación de informes de calidad del compost y residuos gestionados",
+          "Alertas de olores o condiciones anómalas"
+        ],
+        "casos_uso": [
+          "Agricultor registra estiércol y restos vegetales para compostaje.",
+          "Sistema calcula ruta óptima para recoger residuos de diferentes zonas de la granja.",
+          "Granjero consulta dashboard con datos de sensores de temperatura y humedad del compostador.",
+          "IA recomienda añadir agua o voltear el compost basándose en los datos actuales.",
+          "Granjero genera un informe de compost producido para posible venta o uso."
+        ],
+        "reglas_negocio": [
+          "Solo se admiten residuos orgánicos definidos en la base de datos.",
+          "Las rutas de recolección se priorizan por volumen y proximidad.",
+          "Las alertas de olor se disparan si la temperatura es demasiado alta o baja.",
+          "La calidad del compost se puntúa en base a su composición y madurez.",
+          "El sistema requiere al menos 3 puntos de datos de sensores por hora para predicciones fiables."
+        ],
+        "por_que_ia": "La IA se usa para predecir la calidad final del compost y optimizar las acciones de manejo (volteo, riego) basándose en los datos históricos y en tiempo real de los sensores, mejorando la eficiencia y el producto final.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Datos históricos de compostaje",
+          "APIs de proveedores de sensores IoT"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y Django",
+          "Comprensión básica de IoT y sensores",
+          "Familiaridad con conceptos de machine learning"
+        ],
+        "riesgos": [
+          "Precisión de los sensores IoT en entornos de granja.",
+          "Calidad y variabilidad de los datos de entrada de residuos.",
+          "Complejidad en la modelización de la química del compostaje.",
+          "Integración con hardware IoT diverso."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "8fd4112fa7caeefa"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e0bfcb2748a83ad1"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g9h8i7j6",
+        "titulo": "Gestor Colaborativo de Puntos de Recarga para Vehículos Eléctricos en Comunidades",
+        "descripcion_corta": "App móvil/web para gestionar y compartir puntos de recarga de VE en comunidades (vecinales, de empresas), optimizando uso y costes.",
+        "descripcion_detallada": "Una solución que permite a comunidades de vecinos, polígonos industriales o flotas de empresas gestionar de forma colaborativa sus puntos de recarga para vehículos eléctricos. Los usuarios pueden ver disponibilidad, reservar huecos, monitorizar su consumo y compartir costes. Incluye un sistema de tarificación dinámico y alertas para optimizar la carga y evitar picos de demanda.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "web"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para aplicaciones del lado del servidor.",
+              "version_sugerida": "10.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable, ideal para la API que gestiona usuarios, reservas y facturación."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2",
+              "url_docs": "https://react.dev/",
+              "por_que": "Para crear una interfaz de usuario interactiva y responsive para la web y potencialmente para la app móvil (con React Native)."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.2",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos PostgreSQL, permitiendo definir modelos y realizar consultas de forma segura y tipada."
+            },
+            {
+              "nombre": "Socket.IO",
+              "categoria": "libreria",
+              "descripcion": "Librería para comunicación en tiempo real bidireccional.",
+              "version_sugerida": "4.7",
+              "url_docs": "https://socket.io/docs/v4/",
+              "por_que": "Para notificaciones instantáneas sobre disponibilidad de puntos de recarga y estado de las reservas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto para almacenar datos de usuarios, vehículos, puntos de recarga, reservas y transacciones de facturación."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker Compose",
+              "categoria": "infraestructura",
+              "descripcion": "Herramienta para definir y ejecutar aplicaciones Docker multi-contenedor.",
+              "version_sugerida": "23.0",
+              "url_docs": "https://docs.docker.com/compose/",
+              "por_que": "Simplifica la configuración del entorno de desarrollo local con la API, la base de datos y potencialmente un broker de mensajes."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript y TypeScript.",
+              "version_sugerida": "29.7",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios, de integración y end-to-end para la aplicación completa."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "MQTT Broker (e.g., Mosquitto)",
+              "categoria": "otros",
+              "descripcion": "Servidor de mensajes ligero para IoT.",
+              "version_sugerida": "2.0",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Para recibir datos en tiempo real de los puntos de recarga (estado, consumo) de forma eficiente."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Visualización de puntos de recarga disponibles y ocupados",
+          "Sistema de reservas de huecos de carga",
+          "Monitorización de consumo individual y agregado",
+          "Cálculo y reparto de costes entre usuarios de la comunidad",
+          "Notificaciones en tiempo real sobre estado de carga y reservas",
+          "Integración con APIs de tarifas eléctricas dinámicas"
+        ],
+        "casos_uso": [
+          "Un residente reserva un punto de recarga para su coche eléctrico durante la noche.",
+          "La aplicación muestra el coste de la carga a cada usuario basado en su consumo y la tarifa eléctrica.",
+          "Un administrador de la comunidad configura los horarios de acceso y los precios.",
+          "El sistema alerta a los usuarios si hay un pico de demanda que podría disparar costes.",
+          "Un usuario recibe una notificación cuando su coche ha terminado de cargar."
+        ],
+        "reglas_negocio": [
+          "Solo usuarios autenticados de la comunidad pueden reservar puntos de recarga.",
+          "Las reservas tienen una duración máxima configurable.",
+          "El coste se calcula multiplicando kWh consumidos por la tarifa vigente.",
+          "Los picos de demanda se gestionan limitando la potencia o pausando cargas.",
+          "Los puntos de recarga se actualizan en tiempo real vía MQTT."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de tarifas eléctricas en tiempo real",
+          "APIs de fabricantes de cargadores VE (opcional)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con TypeScript y Node.js/NestJS",
+          "Conocimientos de React para la interfaz web",
+          "Familiaridad con bases de datos relacionales y ORMs",
+          "Comprensión de protocolos IoT como MQTT"
+        ],
+        "riesgos": [
+          "Integración con diversos modelos de cargadores VE y sus protocolos.",
+          "Complejidad en la lógica de reparto de costes y facturación.",
+          "Escalabilidad del sistema con un gran número de usuarios y puntos de recarga.",
+          "Seguridad en la gestión de reservas y datos de pago."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "bc12701df7cb735e"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e0bfcb2748a83ad1"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1j2i3h4",
+        "titulo": "Asistente de Mantenimiento Predictivo para Maquinaria Agrícola con Detección de Anomalías",
+        "descripcion_corta": "App móvil offline para agricultores que monitoriza el estado de maquinaria agrícola y predice fallos antes de que ocurran.",
+        "descripcion_detallada": "Una aplicación móvil robusta, con funcionamiento offline, diseñada para agricultores. Permite registrar datos de sensores de vibración, temperatura y presión de la maquinaria agrícola. Utiliza modelos de IA para detectar anomalías y predecir posibles averías, sugiriendo acciones de mantenimiento preventivo. La sincronización de datos se realiza al recuperar la conexión.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go.",
+              "version_sugerida": "1.19",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Para crear una API RESTful eficiente que sirva modelos de IA y gestione la sincronización de datos con el backend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM popular para Go.",
+              "version_sugerida": "1.25",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL en el backend."
+            },
+            {
+              "nombre": "TensorFlow Lite",
+              "categoria": "libreria",
+              "descripcion": "Versión ligera de TensorFlow para dispositivos móviles y embebidos.",
+              "version_sugerida": "2.13",
+              "url_docs": "https://www.tensorflow.org/lite",
+              "por_que": "Permite ejecutar modelos de detección de anomalías directamente en la app móvil, incluso offline."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Motor de base de datos SQL ligero y autónomo.",
+              "version_sugerida": "3.43",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Ideal para el almacenamiento local en la app móvil, permitiendo operación offline y sincronización posterior."
+            },
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Para el almacenamiento centralizado de datos históricos, modelos de IA y metadatos de maquinaria en el backend."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para contenedorizar aplicaciones.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Para gestionar el despliegue del backend, la base de datos y las herramientas de entrenamiento de modelos."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "TensorFlow",
+              "categoria": "ia_ml",
+              "descripcion": "Plataforma de código abierto para machine learning.",
+              "version_sugerida": "2.13",
+              "url_docs": "https://www.tensorflow.org/overview",
+              "por_que": "Para entrenar modelos de detección de anomalías (ej. autoencoders, Isolation Forest) sobre datos históricos de sensores."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete estándar de Go para escribir tests.",
+              "version_sugerida": "1.21",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Proporciona las herramientas básicas para tests unitarios y de integración del backend en Go."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Captura offline de datos de sensores de maquinaria agrícola (vibración, temp, presión).",
+          "Almacenamiento local seguro en SQLite con sincronización automática.",
+          "Detección de anomalías en tiempo real con modelos de IA (TFLite) en el dispositivo.",
+          "Predicción de fallos potenciales y sugerencias de mantenimiento.",
+          "Registro de historial de mantenimiento y alertas.",
+          "Dashboard web para supervisión centralizada y entrenamiento de modelos."
+        ],
+        "casos_uso": [
+          "Un agricultor opera una cosechadora en una zona sin cobertura móvil.",
+          "La app detecta vibraciones anómalas y alerta al conductor sobre un posible problema en la transmisión.",
+          "Los datos recopilados se sincronizan automáticamente cuando la máquina entra en el área de cobertura.",
+          "El técnico de mantenimiento consulta el historial y las alertas para planificar la reparación.",
+          "El modelo de IA se re-entrena periódicamente con nuevos datos para mejorar la precisión."
+        ],
+        "reglas_negocio": [
+          "La app debe funcionar completamente offline para la captura de datos.",
+          "Los datos sensibles de la maquinaria se cifran localmente.",
+          "La sincronización solo ocurre cuando hay conexión a una red segura.",
+          "Los modelos de IA se ejecutan en el dispositivo para privacidad y latencia.",
+          "Se requiere confirmación del usuario para aplicar acciones de mantenimiento sugeridas."
+        ],
+        "por_que_ia": "La IA se usa para detectar patrones anómalos en los datos de los sensores que indican un fallo inminente, permitiendo un mantenimiento proactivo y evitando costosas averías y tiempos de inactividad en el campo.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Sensores IoT específicos para maquinaria agrícola",
+          "Datos históricos de fallos de maquinaria"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 10,
+        "prerequisitos": [
+          "Experiencia avanzada con Go y desarrollo de APIs",
+          "Conocimientos sólidos de machine learning y TensorFlow/TFLite",
+          "Experiencia en desarrollo de aplicaciones móviles (Android/iOS con Go bindings o similar)",
+          "Manejo de bases de datos SQL y NoSQL"
+        ],
+        "riesgos": [
+          "Adaptación de modelos de IA a diferentes tipos y marcas de maquinaria.",
+          "Fiabilidad y precisión de los sensores en condiciones agrícolas extremas.",
+          "Complejidad de la arquitectura offline-first y sincronización robusta.",
+          "Gestión de versiones y despliegue de modelos de IA en dispositivos móviles.",
+          "Seguridad de los datos y la propiedad intelectual."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "86587f210662ea7d"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e0bfcb2748a83ad1"
+      }
     }
   ],
   "ultimos_hashes": [
-    "ec735198312f42e9",
-    "0a166b7196075033",
-    "9cb9bd1db5ee3cf4",
     "df72647e49ac63bc",
     "f92d0215ad74fcaa",
     "9b084fc1756a4784",
@@ -38615,8 +39047,11 @@
     "4a4d1e2790b85c34",
     "5e4bf4959ca8cf1d",
     "0519e5876f3c826e",
-    "62405b5d5c9e0a0a"
+    "62405b5d5c9e0a0a",
+    "8fd4112fa7caeefa",
+    "bc12701df7cb735e",
+    "86587f210662ea7d"
   ],
-  "total_generados": 277,
-  "fecha_ultima_generacion": "2026-12-10T19:11:08.106081"
+  "total_generados": 280,
+  "fecha_ultima_generacion": "2026-12-11T09:57:50.594864"
 }
