@@ -4259,5 +4259,85 @@
     "url": "https://research.meta.ai/blog/bringing-your-muse-to-life",
     "restricciones": "Rollout por fases (EE.UU. primero); sin API pública standalone; no disponible en todos los países.",
     "id": 218
+  },
+  {
+    "cat": "agentes",
+    "tool": "claude-mem",
+    "body": "Mantiene contexto persistente entre sesiones para agentes de IA mediante compresión automática.",
+    "workflow": "Sesión de agente -> Compresión con IA -> Inyección de contexto previo",
+    "combinaciones": [
+      "agentes",
+      "code_gen",
+      "llm_workflow"
+    ],
+    "url": "https://github.com/thedotmack/claude-mem",
+    "restricciones": "Requiere entorno compatible con agentes de desarrollo (Claude Code, Copilot, etc.)",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "agentes",
+    "tool": "Agent-Reach",
+    "body": "Permite a los agentes de IA buscar y leer contenido en redes sociales y plataformas web mediante CLI.",
+    "workflow": "Consulta por CLI -> Extracción de redes sociales -> Análisis por agente",
+    "combinaciones": [
+      "agentes",
+      "scraping_ai",
+      "ai_search"
+    ],
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "restricciones": "Uso mediante línea de comandos (CLI)",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "dataviz_ai",
+    "tool": "archify",
+    "body": "Convierte ideas, planes o bases de código en diagramas interactivos y explicaciones visuales.",
+    "workflow": "Análisis de código -> Generación de diagramas -> Exportación visual",
+    "combinaciones": [
+      "dataviz_ai",
+      "code_gen",
+      "grafico_conocimiento"
+    ],
+    "url": "https://github.com/tt-a1i/archify",
+    "restricciones": "Funciona como extensión o habilidad para entornos de desarrollo como Claude Code o Cursor",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "texto_gen",
+    "tool": "dsh-our-free-model",
+    "body": "Proporciona acceso gratuito e ilimitado a modelos de lenguaje avanzados sin necesidad de registro ni claves API.",
+    "workflow": "Instalación de plugin -> Selección de modelo -> Generación de texto sin registro",
+    "combinaciones": [
+      "texto_gen",
+      "gpt_api",
+      "ia_local"
+    ],
+    "url": "https://github.com/Ebony-Vinyl/dsh-our-free-model",
+    "restricciones": "Requiere el cliente o entorno específico dsh",
+    "dific": 1,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "ai_search",
+    "tool": "last30days-skill",
+    "body": "Motor de búsqueda social agéntico que investiga temas en múltiples plataformas y redes sociales.",
+    "workflow": "Consulta temática -> Búsqueda multicANAL -> Síntesis de resultados por IA",
+    "combinaciones": [
+      "ai_search",
+      "agentes",
+      "social_media_ai"
+    ],
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "restricciones": "Diseñado como habilidad para agentes de IA",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]
