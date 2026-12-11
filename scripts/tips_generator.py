@@ -27,6 +27,7 @@ NEWS_PATH = SCRIPT_DIR.parent / "files" / "noticias_historico.json"
 TOOLS_PATH = SCRIPT_DIR.parent / "files" / "herramientas.json"
 CONCEPTS_PATH = SCRIPT_DIR / "utils" / "concepts_database.json"
 AI_TOOLS_POOL_PATH = SCRIPT_DIR.parent / "files" / "ai_tools_pool.json"
+ANTIPATTERNS_PATH = SCRIPT_DIR / "utils" / "antipatterns_database.json"
 
 sys.path.insert(0, str(SCRIPT_DIR))
 from utils.telegram_client import TelegramClient
@@ -93,6 +94,7 @@ CAT_EMOJI = {
     "dotnet": "🟣",
     "oop": "🏗️",
     "design_patterns": "🧩",
+    "antipatrones": "⚠️",
     "rust_patterns": "🦀",
     "csharp_patterns": "🎮",
     "go_patterns": "🐹",
@@ -366,6 +368,7 @@ CAT_NAMES = {
     "dotnet": ".NET/C#",
     "oop": "OOP/POO",
     "design_patterns": "Patrones de diseño",
+    "antipatrones": "Antipatrones",
     "rust_patterns": "Patrones en Rust",
     "csharp_patterns": "Patrones en C#",
     "go_patterns": "Patrones en Go",
@@ -841,6 +844,67 @@ def load_concepts_database():
             return json.load(f)
     except Exception:
         return {"meta": {}, "concepts": []}
+
+
+def load_antipatterns_database():
+    """Antipatrones de programación e IA (scripts/utils/antipatterns_database.json)."""
+    if not ANTIPATTERNS_PATH.exists():
+        return {"meta": {}, "concepts": []}
+    try:
+        with open(ANTIPATTERNS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("concepts"), list):
+            return data
+        return {"meta": {}, "concepts": []}
+    except Exception:
+        return {"meta": {}, "concepts": []}
+
+
+def select_antipatterns(ap_db, sent_titles, count=2, kinds=None):
+    """Selecciona antipatrones aún no enviados; alterna programación e IA si es posible."""
+    concepts = ap_db.get("concepts") or []
+    sent = {str(s).lower().strip() for s in (sent_titles or [])}
+    available = [
+        c for c in concepts
+        if str(c.get("title", "")).lower().strip() not in sent
+    ]
+    if kinds:
+        preferred = [c for c in available if c.get("kind") in kinds]
+        if preferred:
+            available = preferred
+    if not available:
+        # fallback: reusar si ya no queda nada (mejor repetir que no mandar sección)
+        available = list(concepts)
+    random.shuffle(available)
+    picked: list[dict] = []
+    seen_titles: set[str] = set()
+
+    def _try_take(want_kind: str | None = None) -> bool:
+        for c in available:
+            if want_kind is not None and c.get("kind") != want_kind:
+                continue
+            t = c.get("title", "")
+            if t in seen_titles:
+                continue
+            picked.append(c)
+            seen_titles.add(t)
+            return True
+        return False
+
+    # 1) al menos uno de cada kind si existe
+    for want in ("programming", "ai"):
+        if len(picked) >= count:
+            break
+        _try_take(want)
+    # 2) rellenar con cualquier kind
+    while len(picked) < count:
+        if not _try_take(None):
+            break
+    for c in picked:
+        c.setdefault("type", "concepto")
+        c.setdefault("cat", "antipatrones")
+        c["source"] = c.get("source") or "db"
+    return picked[:count]
 
 
 def select_concepts_from_db(concepts_db, sent_titles, categories, count=5):
@@ -1491,7 +1555,14 @@ def build_daily_message(tips):
 
     tips_only = [t for t in tips if t.get("type") not in ("concepto", "ai_trick")]
     ai_tricks = [t for t in tips if t.get("type") == "ai_trick"]
-    concepts_only = [t for t in tips if t.get("type") == "concepto"]
+    concepts_only = [
+        t for t in tips
+        if t.get("type") == "concepto" and t.get("cat") != "antipatrones"
+    ]
+    antipatterns_only = [
+        t for t in tips
+        if t.get("type") == "concepto" and t.get("cat") == "antipatrones"
+    ]
 
     body_parts = []
     idx = 1
@@ -1509,6 +1580,14 @@ def build_daily_message(tips):
             body_parts.append("")
             idx += 1
 
+    if antipatterns_only:
+        body_parts.append("⚠️ *ANTIPATRONES (IA + PROGRAMACIÓN)*")
+        body_parts.append("━" * 28)
+        for ap in antipatterns_only:
+            body_parts.append(format_tip_message(ap, idx))
+            body_parts.append("")
+            idx += 1
+
     if concepts_only:
         body_parts.append("📘 *CONCEPTOS DE PROGRAMACIÓN*")
         body_parts.append("━" * 28)
@@ -1520,7 +1599,8 @@ def build_daily_message(tips):
     body = "\n".join(body_parts)
     tip_count = sum(1 for t in tips if t.get("type") == "tip")
     trick_count = sum(1 for t in tips if t.get("type") == "trick")
-    concept_count = sum(1 for t in tips if t.get("type") == "concepto")
+    concept_count = len(concepts_only)
+    ap_count = len(antipatterns_only)
     ai_trick_count = len(ai_tricks)
     footer_parts = []
     if tip_count:
@@ -1529,6 +1609,8 @@ def build_daily_message(tips):
         footer_parts.append(f"⚡ {trick_count} tricks")
     if ai_trick_count:
         footer_parts.append(f"🤖 {ai_trick_count} de herramientas IA")
+    if ap_count:
+        footer_parts.append(f"⚠️ {ap_count} antipatrones")
     if concept_count:
         footer_parts.append(f"📘 {concept_count} conceptos")
     footer_parts.append(f"Total: {len(tips)}")
@@ -1588,6 +1670,7 @@ def main():
 
     database = load_database()
     concepts_db = load_concepts_database()
+    antipatterns_db = load_antipatterns_database()
     history = load_history()
     sent_titles = history.get("sent_titles", [])
 
@@ -1598,6 +1681,7 @@ def main():
         print(f"📊 Estadísticas del sistema de tips:")
         print(f"   Tips en DB: {len(database['tips'])} ({db_tips_count} tips + {db_tricks_count} tricks)")
         print(f"   Conceptos en DB: {concepts_count}")
+        print(f"   Antipatrones en DB: {len(antipatterns_db.get('concepts', []))}")
         print(f"   Tips enviados (total): {len(sent_titles)}")
         print(f"   Herramientas IA con truco enviado: {len(history.get('sent_ai_tools', []))}")
         print(f"   Pool herramientas IA: {len(load_ai_tools_pool())}")
@@ -1674,6 +1758,12 @@ def main():
     if ai_tool_tricks:
         tips = tips + ai_tool_tricks
 
+    # Antipatrones de IA + programación (DB curada, sin reciclar)
+    ap_selected = select_antipatterns(antipatterns_db, sent_titles, count=2)
+    if ap_selected:
+        print(f"⚠️  Antipatrones: {len(ap_selected)}")
+        tips = tips + ap_selected
+
     message = build_daily_message(tips)
 
     print(f"\n📋 Selección ({len(tips)}):")
@@ -1681,7 +1771,8 @@ def main():
         emoji = CAT_EMOJI.get(tip.get("cat", ""), "?")
         src = tip.get("source", "db")
         t = (
-            "🤖" if tip.get("type") == "ai_trick"
+            "⚠️" if tip.get("cat") == "antipatrones"
+            else "🤖" if tip.get("type") == "ai_trick"
             else "💡" if tip.get("type") == "tip"
             else "⚡" if tip.get("type") == "trick"
             else "📘"

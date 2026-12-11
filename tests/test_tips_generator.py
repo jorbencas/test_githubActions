@@ -8,8 +8,10 @@ from scripts.tips_generator import (
     build_daily_message,
     format_tip_message,
     load_ai_tools_pool,
+    load_antipatterns_database,
     load_concepts_database,
     select_ai_tools_for_tricks,
+    select_antipatterns,
     select_concepts_from_db,
 )
 from scripts.tools.migrate_concepts_es import (
@@ -313,3 +315,63 @@ class TestAiToolTricks:
         assert isinstance(pool, list)
         if pool:
             assert "tool" in pool[0]
+
+
+def _antipatrong(kind="programming", title="Objeto dios (God Object)"):
+    return {
+        "type": "concepto",
+        "cat": "antipatrones",
+        "kind": kind,
+        "title": title,
+        "summary": "Resumen de ejemplo.",
+        "explanation": "Párrafo uno.\n\nPárrafo dos.",
+        "code_example": "class A: pass",
+        "language": "python",
+        "use_cases": ["Code review"],
+        "difficulty": 2,
+        "interview_relevant": True,
+        "interview_question": "¿Qué es?",
+        "interview_answer": "Una clase con demasiadas responsabilidades.",
+    }
+
+
+class TestAntipatterns:
+    def test_db_real_tiene_prog_y_ia(self):
+        db = load_antipatterns_database()
+        kinds = {c.get("kind") for c in db.get("concepts", [])}
+        assert "programming" in kinds
+        assert "ai" in kinds
+        assert len(db.get("concepts", [])) >= 8
+        for c in db["concepts"]:
+            assert c.get("cat") == "antipatrones"
+            assert c.get("type") == "concepto"
+            assert len(c.get("explanation", "")) > 200
+            assert c.get("title")
+
+    def test_select_no_repite_y_mezcla_kinds(self):
+        db = load_antipatterns_database()
+        sent = [db["concepts"][0]["title"]]
+        out = select_antipatterns(db, sent, count=2)
+        assert len(out) == 2
+        assert out[0]["title"] != db["concepts"][0]["title"]
+        kinds = {c.get("kind") for c in out}
+        assert kinds == {"programming", "ai"}
+
+    def test_build_daily_message_seccion_antipatrones(self):
+        ap = _antipatrong()
+        ap2 = _antipatrong(kind="ai", title="Aceptar alucinaciones sin verificación")
+        msg = build_daily_message([_tip(), ap, ap2])
+        assert "⚠️ *ANTIPATRONES (IA + PROGRAMACIÓN)*" in msg
+        assert "Objeto dios" in msg
+        assert "Aceptar alucinaciones" in msg
+        assert "⚠️ 2 antipatrones" in msg
+        assert "CONCEPTOS DE PROGRAMACIÓN" not in msg
+
+    def test_sin_antipatrones_no_seccion(self):
+        msg = build_daily_message([_tip(), _concepto()])
+        assert "ANTIPATRONES" not in msg
+
+    def test_format_antipatrong_usa_categoria(self):
+        msg = format_tip_message(_antipatrong(), 1)
+        assert "⚠️ *Antipatrones*" in msg
+        assert "Objeto dios" in msg
