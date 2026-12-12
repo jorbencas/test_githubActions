@@ -207,7 +207,6 @@ project_generator/
 │   └── main.py                    # CLI entry point
 ├── requirements.txt
 ├── .env.example
-├── SECRETS.md
 └── README.md
 
 Workflow: `.github/workflows/generate-projects.yml` (en la raíz del repo).

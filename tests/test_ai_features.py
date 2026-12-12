@@ -18,17 +18,10 @@ from scripts.ai_tools_generator import (
     _validate_promoted,
 )
 import scripts.ai_tools_generator as ai_gen
-from scripts.saludo_imagen import (
-    CONFIG,
-    load_config,
-    _greeting_for_hour,
-    _build_prompt,
-)
 
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 AI_CATS_PATH = SCRIPT_DIR / "scripts" / "utils" / "ai_categories.json"
 AI_DB_PATH = SCRIPT_DIR / "scripts" / "utils" / "ai_tools_database.json"
-SALUDO_CONFIG = SCRIPT_DIR / "scripts" / "utils" / "saludos_config.json"
 
 
 class TestAiCategories:
@@ -223,84 +216,3 @@ class TestNuncaRepiten:
         assert _validate_promoted(dict(good, cat="no_existe"), src) is None
         assert _validate_promoted(dict(good, restricciones="  "), src) is None
         assert _validate_promoted(dict(good, url="ftp://mal"), src) is None
-
-
-class TestSaludoConfig:
-    def test_config_valida(self):
-        data = json.loads(SALUDO_CONFIG.read_text(encoding="utf-8"))
-        for seccion in ("estilos", "publicos", "emociones", "materias", "festivos", "temporadas"):
-            assert seccion in data and len(data[seccion]) > 0
-
-    def test_solo_dias_y_noches(self):
-        data = json.loads(SALUDO_CONFIG.read_text(encoding="utf-8"))
-        saludos = data["meta"]["saludos"]
-        assert "Buenos días" in saludos
-        assert "Buenas noches" in saludos
-        assert "Buenas tardes" not in saludos
-
-
-class TestSaludoImagen:
-    def test_greeting_por_hora(self):
-        assert _greeting_for_hour(6) == "Buenos días"
-        assert _greeting_for_hour(11) == "Buenos días"
-        assert _greeting_for_hour(12) == "Buenas noches"
-        assert _greeting_for_hour(15) == "Buenas noches"
-        assert _greeting_for_hour(22) == "Buenas noches"
-        assert _greeting_for_hour(1) == "Buenas noches"
-
-    def test_build_prompt_sin_terror(self):
-        load_config()
-        from datetime import datetime
-
-        prompt = _build_prompt(
-            "Buenos días", "Eres la luz que ilumina el día", datetime(2026, 12, 25), "Navidad", "añevin, regalos",
-            "acuarela", "niños", "alegre", "la mañana", "invierno festivo",
-        )
-        assert "Navidad" in prompt
-        assert "buenos días" in prompt
-        # el prompt ya NO incrusta la frase: el texto se superpone luego por PIL
-        assert "Eres la luz que ilumina el día" not in prompt
-        # el prompt debe prohibir texto en la imagen y contenido de terror
-        assert "NO incluyas NINGÚN texto" in prompt
-        assert "NO terror" in prompt
-        assert "horror" in prompt.lower()
-
-    def test_build_prompt_festivo_usa_tema(self):
-        load_config()
-        from datetime import datetime
-
-        p = _build_prompt("Buenas noches", "Eres la luz que ilumina mi noche", datetime(2026, 12, 25), "Navidad",
-                          "árbol navideño", "cartoon", "mixto", "tierno", "navidad", "invierno")
-        assert "árbol navideño" in p
-        # la frase ya no va en el prompt (se superpone por PIL después)
-        assert "Eres la luz que ilumina mi noche" not in p
-
-
-class TestSaludoFallback:
-    def test_fallback_pil_genera_png(self):
-        from scripts.saludo_imagen import fallback_pil
-
-        data = fallback_pil("Buenos días", "amigo")
-        assert data is not None
-        # PNG magic number
-        assert data[:8] == b"\x89PNG\r\n\x1a\n"
-
-    def test_superponer_texto_preserva_proporciones(self):
-        from scripts.saludo_imagen import fallback_pil, _superponer_texto
-
-        raw = fallback_pil("Buenas noches", "amigo")
-        out = _superponer_texto(raw, "Eres la luz que ilumina mi noche", "Buenas noches")
-        import io
-        from PIL import Image
-        img = Image.open(io.BytesIO(out))
-        assert abs(img.width / img.height - 1.0) < 0.01  # cuadrada, sin apaisar
-        assert img.width >= 256
-
-    def test_fallback_pollinations_url_valida(self):
-        import requests as _r
-        from scripts.saludo_imagen import fallback_pollinations
-
-        data = fallback_pollinations("Buenos días", "amigo", "cafe")
-        # puede fallar por red, pero si devuelve algo debe ser JPEG
-        if data is not None:
-            assert data[:2] == b"\xff\xd8"

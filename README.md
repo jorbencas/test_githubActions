@@ -41,7 +41,6 @@ Ecosistema de automatización tech que ejecuta **18 workflows de GitHub Actions*
 | 📤 **Publicación** | Distribución multicanal (Email, Telegram, report img) | Diario / cada 30min / estrenos cada 15min | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 💡 **Tips** | Contenido generado con IA (718 tips, 73 categorías) | Cada 3 horas | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 🛠️ **Herramientas** | Auto-detección de herramientas IA (166 categorías) | Cada 3 horas | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
-| 🌅 **Saludos** | Imágenes generadas con IA | Manual (schedule ⛔ deshabilitado) | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 
 ---
 
@@ -129,12 +128,10 @@ scripts/
 ├── scrape_tvmaze_espana.py       📺 Estrenos TVMaze ES, episodio 1 (SxE1) --year --month
 ├── scrape_tvmaze_espana_future.py📺 Próximos estrenos TVMaze ES
 ├── scrape_tmdb_espana_octubre.py 🎬 Estrenos TMDb España --year --month
-├── google_calendar_filmaffinity.py 🔔 Filmaffinity → Google Calendar (workflow semanal)
 ├── scrape_october_calendar.py    📅 Lee events.json del gestor de fuentes
 ├── scrape_*_octubre*.py          🕰️ Scrapers históricos de octubre (legacy)
 ├── tips_generator.py             💡 Tips diarios de IT
 ├── ai_tools_generator.py         🛠️ Herramientas IA
-├── saludo_imagen.py              🌅 Imagen de saludo diaria
 └── solutions/                💡 Base de datos de soluciones
     ├── solutions_db.py            Lookup + generación
     └── solutions_data.py          107 soluciones curadas
@@ -218,7 +215,6 @@ public/                       🌐 Gestor de fuentes (web estática)
 | `daily_resources` | Diario 06:00 UTC | Scraping herramientas + gestión resources.mdx |
 | `daily_content` | Cada 3 horas | Tips IT + Herramientas IA via Telegram |
 | `generate-projects` | Cada 4 horas | Genera proyectos de empleo → Telegram |
-| `daily_saludo` | Manual ⛔ | Imágenes Buenos días/noches (schedule deshabilitado) |
 | `movie_scrapers` | Cada 3 horas | El nido + Nueve reinas + Los ilusos |
 | `filmaffinity_calendar` | Lun 06:00 UTC | Cartelera Filmaffinity → Google Calendar + Telegram |
 | `send_email` | Diario 09:00 UTC | Newsletter Mailgun |
@@ -246,7 +242,7 @@ public/                       🌐 Gestor de fuentes (web estática)
 | Estrenos & dedup | Movistar+, RSS, backfill, rutas (39 tests) |
 | Email templates | Placeholders, headers, secciones vídeo |
 | Pipeline imágenes | Portadas locales, WebP/AVIF |
-| AI features | 166 categorías, DB tools, saludo |
+| AI features | 166 categorías, DB tools |
 | Resources | Paginación, limpieza, dedup |
 | Solutions | Lookup, generación multi-lenguaje |
 | Utilities | JSON, URLs, dedup, AI, traducción |

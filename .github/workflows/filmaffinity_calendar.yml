@@ -9,11 +9,6 @@ on:
         required: false
         default: 'false'
         type: boolean
-      crear_todos:
-        description: 'Crear todos los eventos en Google Calendar'
-        required: false
-        default: 'false'
-        type: boolean
 
 permissions:
   contents: write
@@ -53,14 +48,6 @@ jobs:
           GOOGLE_TOKEN: ${{ secrets.GOOGLE_TOKEN }}
         run: |
           python scripts/scrapers/scrape_filmaffinity.py --enviar
-
-      - name: Crear eventos en Google Calendar
-        if: github.event.inputs.crear_todos == 'true'
-        env:
-          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
-          GOOGLE_TOKEN: ${{ secrets.GOOGLE_TOKEN }}
-        run: |
-          python scripts/google_calendar_filmaffinity.py --crear-todos
 
       - name: Commit changes
         if: always()
