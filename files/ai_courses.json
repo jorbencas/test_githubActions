@@ -1,14 +1,14 @@
 [
   {
-    "titulo": "Artificial Intelligence Course for Beginners Online",
-    "enlace": "https://www.simplilearn.com/learn-ai-basics-skillup",
-    "descripcion": "Explore the world of AI with our AI course for beginners. Learn artificial intelligence basics and essential tools to advance your knowledge and career.",
+    "titulo": "Machine Learning Courses",
+    "enlace": "https://www.simplilearn.com/courses/machine-learning",
+    "descripcion": "Explore top machine learning courses online. Learn AI, data science, deep learning, and more from industry experts",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -19,7 +19,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Niraj Lunavat",
@@ -30,7 +30,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "![Awesome",
@@ -41,7 +41,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Python",
@@ -52,7 +52,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Course site:",
@@ -63,7 +63,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Inspecting Components in JD Edwards using OCI AI Vision",
@@ -74,29 +74,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:36"
+    "ts": "2026-12-12T10:50:24"
   },
   {
-    "titulo": "Data Science: Building Machine Learning Models",
-    "enlace": "https://www.edx.org/learn/machine-learning/harvard-university-data-science-machine-learning",
-    "descripcion": "Curso Data Science: Building Machine Learning Models Harvard University 8 semanas para completar Nivel Introductorio Parte de",
-    "fuente": "edX",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "edx",
-    "ts": "2026-12-11T18:50:33"
-  },
-  {
-    "titulo": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem",
-    "enlace": "https://huggingface.co/learn/llm-course",
-    "descripcion": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem",
-    "fuente": "Hugging Face",
+    "titulo": "Ai Prompting For Everyone",
+    "enlace": "https://www.deeplearning.ai/courses/ai-prompting-for-everyone",
+    "descripcion": "Course DeepLearning.AI AI Prompting for Everyone Become an AI power user in this new course taught by Andrew Ng. From finding information to building apps, you'll develop the prompting skills that get real, useful results from today's most powerful A",
+    "fuente": "DeepLearning.AI",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
-    "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Practical Deep Learning",
@@ -107,7 +96,40 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "fastai",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "Data Science: Building Machine Learning Models",
+    "enlace": "https://www.edx.org/learn/machine-learning/harvard-university-data-science-machine-learning",
+    "descripcion": "Curso Data Science: Building Machine Learning Models Harvard University 8 semanas para completar Nivel Introductorio Parte de",
+    "fuente": "edX",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "edx",
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem",
+    "enlace": "https://huggingface.co/learn/llm-course",
+    "descripcion": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem",
+    "fuente": "Hugging Face",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "huggingface",
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Claude 101",
+    "enlace": "https://academy.claude.com/courses/claude-101",
+    "descripcion": "Claude 101 · 13 lessons · 1 quiz · 2.5 hr · Completion badge · 13 lessons · 1 quiz · 2.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Prompt Engineering for Everyone",
@@ -121,28 +143,6 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Claude 101",
-    "enlace": "https://academy.claude.com/courses/claude-101",
-    "descripcion": "Claude 101 · 13 lessons · 1 quiz · 2.5 hr · Completion badge · 13 lessons · 1 quiz · 2.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course",
-    "enlace": "https://www.deeplearning.ai/courses/tabular-foundation-models-for-data-science-agents",
-    "descripcion": "Short Course Prior Labs Tabular Foundation Models for Data Science Agents LLMs aren’t built to make predictions on tabular data. In this course, you’ll learn how tabular foundation models use in-context learning to make predictions on new datasets wi",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
     "titulo": "AI and Machine Learning Courses",
     "enlace": "https://www.simplilearn.com/courses/ai-ml",
     "descripcion": "Build expertise in AI and ML with online courses. Work on real datasets, develop ML models, and apply AI tools across practical business scenarios.",
@@ -151,7 +151,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -162,7 +162,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Artificial Intelligence",
@@ -173,7 +173,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "![License: MIT",
@@ -184,7 +184,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "LangChain",
@@ -195,7 +195,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Course site:",
@@ -206,7 +206,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Oracle Utilities & OCI SaaS Platform Relationship",
@@ -217,7 +217,18 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:36"
+    "ts": "2026-12-12T10:50:24"
+  },
+  {
+    "titulo": "Build With Andrew",
+    "enlace": "https://www.deeplearning.ai/courses/build-with-andrew",
+    "descripcion": "Course DeepLearning.AI Build with Andrew If you've never written code before, this course is for you. In less than 30 minutes, you'll learn to describe an idea in words and let AI transform it into an app for you. AI Coding 1h Beginner Learn More Sta",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Inteligencia Artificial",
@@ -228,7 +239,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-11T18:50:32"
+    "ts": "2026-12-12T10:50:18"
   },
   {
     "titulo": "Context Course Learn context engineering for code agents",
@@ -239,7 +250,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Claude Code 101",
+    "enlace": "https://academy.claude.com/courses/claude-code-101",
+    "descripcion": "Claude Code 101 · 12 lessons · 1 quiz · 1.5 hr · Completion badge · 12 lessons · 1 quiz · 1.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "AI Fundamentals",
@@ -253,37 +275,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Claude Code 101",
-    "enlace": "https://academy.claude.com/courses/claude-code-101",
-    "descripcion": "Claude Code 101 · 12 lessons · 1 quiz · 1.5 hr · Completion badge · 12 lessons · 1 quiz · 1.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Evaluating And Improving Agentic Applications",
-    "enlace": "https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications",
-    "descripcion": "Course Arize AI Evaluating and Improving Agentic Applications Build tests that show where your agent falls short, automate grading with code evaluators and validated LLM judges, and check whether each change is an improvement. Agents Evaluation and M",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "AI Automation Courses",
-    "enlace": "https://www.simplilearn.com/courses/ai-automation",
-    "descripcion": "Study AI automation online, focusing on workflow optimization, tools, and hands-on projects to apply automation in real scenarios.",
+    "titulo": "AI Coding Courses",
+    "enlace": "https://www.simplilearn.com/courses/ai-coding",
+    "descripcion": "Develop coding skills for AI applications. Study Python, key algorithms, and libraries while applying knowledge to practical AI projects.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -294,7 +294,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Big Data",
@@ -305,7 +305,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -316,7 +316,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "LangGraph",
@@ -327,7 +327,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Course site:",
@@ -338,7 +338,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2)",
@@ -349,18 +349,29 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:36"
+    "ts": "2026-12-12T10:50:24"
   },
   {
-    "titulo": "AI for Everyone: Master the Basics",
-    "enlace": "https://www.edx.org/learn/artificial-intelligence/ibm-ai-for-everyone-master-the-basics",
-    "descripcion": "Curso AI for Everyone: Master the Basics IBM 4 semanas para completar Nivel Introductorio Parte de",
+    "titulo": "Agentic Ai",
+    "enlace": "https://www.deeplearning.ai/courses/agentic-ai",
+    "descripcion": "Course DeepLearning.AI Agentic AI In this course taught by Andrew Ng, you'll build agentic AI systems that take action through iterative, multi-step workflows. Agents 9h55m Intermediate Learn More Start Now",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "CS50's Introduction to Artificial Intelligence with Python",
+    "enlace": "https://www.edx.org/learn/artificial-intelligence/harvard-university-cs50-s-introduction-to-artificial-intelligence-with-python",
+    "descripcion": "Curso CS50's Introduction to Artificial Intelligence with Python Harvard University 7 semanas para completar Nivel Introductorio Parte de",
     "fuente": "edX",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-11T18:50:32"
+    "ts": "2026-12-12T10:50:18"
   },
   {
     "titulo": "Training Agents Course Learn how language models are post-trained to work as agents",
@@ -371,7 +382,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Introduction to Claude Cowork",
+    "enlace": "https://academy.claude.com/courses/introduction-to-claude-cowork",
+    "descripcion": "Introduction to Claude Cowork · 14 lessons · 1 quiz · 2.5 hr · Completion badge · 14 lessons · 1 quiz · 2.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Neural Networks: Zero to Hero Build neural networks, language models, and a GPT from scratch while learning backpropagation, tensor computat",
@@ -385,37 +407,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Introduction to Claude Cowork",
-    "enlace": "https://academy.claude.com/courses/introduction-to-claude-cowork",
-    "descripcion": "Introduction to Claude Cowork · 14 lessons · 1 quiz · 2.5 hr · Completion badge · 14 lessons · 1 quiz · 2.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course",
-    "enlace": "https://www.deeplearning.ai/courses/loop-engineering-with-langchain-deep-agents",
-    "descripcion": "Short Course LangChain Loop Engineering with LangChain Deep Agents An agent loop lets an LLM act, observe results, and decide what to do next. In this course, you’ll learn a framework for the loops around that cycle and how to build them: a verificat",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Machine Learning Courses",
-    "enlace": "https://www.simplilearn.com/courses/machine-learning",
-    "descripcion": "Explore top machine learning courses online. Learn AI, data science, deep learning, and more from industry experts",
+    "titulo": "Artificial Intelligence Course for Beginners Online",
+    "enlace": "https://www.simplilearn.com/learn-ai-basics-skillup",
+    "descripcion": "Explore the world of AI with our AI course for beginners. Learn artificial intelligence basics and essential tools to advance your knowledge and career.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -426,7 +426,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Data science",
@@ -437,7 +437,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -448,7 +448,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Docker",
@@ -459,7 +459,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Course site:",
@@ -470,7 +470,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Oracle AI Agent Studio for Fusion Applications",
@@ -481,18 +481,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:36"
+    "ts": "2026-12-12T10:50:24"
   },
   {
-    "titulo": "CS50's Introduction to Artificial Intelligence with Python",
-    "enlace": "https://www.edx.org/learn/artificial-intelligence/harvard-university-cs50-s-introduction-to-artificial-intelligence-with-python",
-    "descripcion": "Curso CS50's Introduction to Artificial Intelligence with Python Harvard University 7 semanas para completar Nivel Introductorio Parte de",
+    "titulo": "Short Course crewAI Practical Multi AI Agents and Advanced Use Cases with crewAI Build agents that collaborate to solve complex business tasks.",
+    "enlace": "https://www.deeplearning.ai/courses/practical-multi-ai-agents-and-advanced-use-cases-with-crewai",
+    "descripcion": "Short Course crewAI Practical Multi AI Agents and Advanced Use Cases with crewAI Build agents that collaborate to solve complex business tasks. 2h49m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "AI for Everyone: Master the Basics",
+    "enlace": "https://www.edx.org/learn/artificial-intelligence/ibm-ai-for-everyone-master-the-basics",
+    "descripcion": "Curso AI for Everyone: Master the Basics IBM 4 semanas para completar Nivel Introductorio Parte de",
     "fuente": "edX",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-11T18:50:32"
+    "ts": "2026-12-12T10:50:18"
   },
   {
     "titulo": "Robotics Course This course will teach you to build robots with using LeRobot",
@@ -503,7 +514,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Introduction to Claude Tag",
+    "enlace": "https://academy.claude.com/courses/introduction-to-claude-tag",
+    "descripcion": "Introduction to Claude Tag · 11 lessons · 1 quiz · 2.5 hr · Completion badge · 11 lessons · 1 quiz · 2.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Amazon Web Services ; Amazon Fundamentals of Machine Learning and Artificial Intelligence",
@@ -517,37 +539,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Introduction to Claude Tag",
-    "enlace": "https://academy.claude.com/courses/introduction-to-claude-tag",
-    "descripcion": "Introduction to Claude Tag · 11 lessons · 1 quiz · 2.5 hr · Completion badge · 11 lessons · 1 quiz · 2.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course GuardrailsAI Safe and reliable AI via guardrails Move your LLM-powered applications beyond proof-of-concept and into production with the added cont",
-    "enlace": "https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails",
-    "descripcion": "Short Course GuardrailsAI Safe and reliable AI via guardrails Move your LLM-powered applications beyond proof-of-concept and into production with the added control of guardrails. 1h42m Beginner Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Artificial Intelligence (AI) Courses",
-    "enlace": "https://www.simplilearn.com/courses/ai",
-    "descripcion": "Explore online AI certificate programs from Duke, Columbia, Microsoft, Oxford and IITs. See fees and duration.",
+    "titulo": "AI Automation Courses",
+    "enlace": "https://www.simplilearn.com/courses/ai-automation",
+    "descripcion": "Study AI automation online, focusing on workflow optimization, tools, and hands-on projects to apply automation in real scenarios.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -558,7 +558,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Machine Learning",
@@ -569,7 +569,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -580,7 +580,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Kubernetes",
@@ -591,7 +591,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Course site:",
@@ -602,7 +602,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 1 (1Z0-1145-1-JPN)",
@@ -613,7 +613,18 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:36"
+    "ts": "2026-12-12T10:50:24"
+  },
+  {
+    "titulo": "Short Course GuardrailsAI Safe and reliable AI via guardrails Move your LLM-powered applications beyond proof-of-concept and into production with the added cont",
+    "enlace": "https://www.deeplearning.ai/courses/safe-and-reliable-ai-via-guardrails",
+    "descripcion": "Short Course GuardrailsAI Safe and reliable AI via guardrails Move your LLM-powered applications beyond proof-of-concept and into production with the added control of guardrails. 1h42m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Machine Learning and AI with Python",
@@ -624,7 +635,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-11T18:50:32"
+    "ts": "2026-12-12T10:50:18"
   },
   {
     "titulo": "a smol course This smollest course on post-training AI models",
@@ -635,7 +646,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Claude Platform 101",
+    "enlace": "https://academy.claude.com/courses/claude-platform-101",
+    "descripcion": "Claude Platform 101 · 13 lessons · 1 quiz · 1.5 hr · Completion badge · 13 lessons · 1 quiz · 1.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Introduction to Artificial Intelligence",
@@ -649,37 +671,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Claude Platform 101",
-    "enlace": "https://academy.claude.com/courses/claude-platform-101",
-    "descripcion": "Claude Platform 101 · 13 lessons · 1 quiz · 1.5 hr · Completion badge · 13 lessons · 1 quiz · 1.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course DeepLearning.AI Pydantic for LLM Workflows Build reliable LLM applications with structured outputs and validated data using Pydantic.",
-    "enlace": "https://www.deeplearning.ai/courses/pydantic-for-llm-workflows",
-    "descripcion": "Short Course DeepLearning.AI Pydantic for LLM Workflows Build reliable LLM applications with structured outputs and validated data using Pydantic. 1h50m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "AI Coding Courses",
-    "enlace": "https://www.simplilearn.com/courses/ai-coding",
-    "descripcion": "Develop coding skills for AI applications. Study Python, key algorithms, and libraries while applying knowledge to practical AI projects.",
+    "titulo": "Artificial Intelligence (AI) Courses",
+    "enlace": "https://www.simplilearn.com/courses/ai",
+    "descripcion": "Explore online AI certificate programs from Duke, Columbia, Microsoft, Oxford and IITs. See fees and duration.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -690,7 +690,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Deep learning",
@@ -701,7 +701,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -712,7 +712,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Agentic AI",
@@ -723,7 +723,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Course site:",
@@ -734,7 +734,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Using OCI Generative AI to Generate Insights from Data in EnterpriseOne Widgets",
@@ -745,7 +745,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:35"
+    "ts": "2026-12-12T10:50:23"
+  },
+  {
+    "titulo": "Short Course crewAI Multi AI Agent Systems with crewAI Automate business workflows with multi-AI agent systems. Exceed the performance of prompting a single LLM",
+    "enlace": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai",
+    "descripcion": "Short Course crewAI Multi AI Agent Systems with crewAI Automate business workflows with multi-AI agent systems. Exceed the performance of prompting a single LLM by designing and prompting a team of AI agents through natural language. 3h6m Beginner St",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Ciencia de datos",
@@ -756,7 +767,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-11T18:50:32"
+    "ts": "2026-12-12T10:50:18"
   },
   {
     "titulo": "Agents Course Learn to build and deploy your own AI agents",
@@ -767,7 +778,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Claude Code in action",
+    "enlace": "https://academy.claude.com/courses/claude-code-in-action",
+    "descripcion": "Claude Code in action · 9 lessons · 1 quiz · 1 hr · Completion badge · 9 lessons · 1 quiz · 1 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Understanding Artificial Intelligence",
@@ -781,28 +803,6 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Claude Code in action",
-    "enlace": "https://academy.claude.com/courses/claude-code-in-action",
-    "descripcion": "Claude Code in action · 9 lessons · 1 quiz · 1 hr · Completion badge · 9 lessons · 1 quiz · 1 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course crewAI Multi AI Agent Systems with crewAI Automate business workflows with multi-AI agent systems. Exceed the performance of prompting a single LLM",
-    "enlace": "https://www.deeplearning.ai/courses/multi-ai-agent-systems-with-crewai",
-    "descripcion": "Short Course crewAI Multi AI Agent Systems with crewAI Automate business workflows with multi-AI agent systems. Exceed the performance of prompting a single LLM by designing and prompting a team of AI agents through natural language. 3h6m Beginner St",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
     "titulo": "AI Tools Courses",
     "enlace": "https://www.simplilearn.com/courses/ai-tools",
     "descripcion": "Learn to use popular AI tools and platforms with online courses. Gain practical skills in deploying AI models, automating tasks, and enhancing productivity.",
@@ -811,7 +811,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -822,7 +822,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Python Language",
@@ -833,7 +833,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -844,7 +844,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Status",
@@ -855,7 +855,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -866,7 +866,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Become an OCI AI Foundations Associate (OCI Exam Subscription)",
@@ -877,7 +877,18 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:35"
+    "ts": "2026-12-12T10:50:23"
+  },
+  {
+    "titulo": "Short Course StatQuest Attention in Transformers: Concepts and Code in PyTorch Understand and implement the attention mechanism, a key element of transformer-ba",
+    "enlace": "https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch",
+    "descripcion": "Short Course StatQuest Attention in Transformers: Concepts and Code in PyTorch Understand and implement the attention mechanism, a key element of transformer-based LLMs, using PyTorch. 1h16m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Aprendizaje Automático",
@@ -888,7 +899,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-11T18:50:32"
+    "ts": "2026-12-12T10:50:18"
   },
   {
     "titulo": "Deep RL Course This course will teach you about deep reinforcement learning using libraries from the HF ecosystem",
@@ -899,7 +910,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Introduction to Model Context Protocol",
+    "enlace": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
+    "descripcion": "Introduction to Model Context Protocol · 10 lessons · 1 quiz · 1 hr · Completion badge · 10 lessons · 1 quiz · 1 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Fundamentals of Machine Learning and Artificial Intelligence",
@@ -913,37 +935,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Introduction to Model Context Protocol",
-    "enlace": "https://academy.claude.com/courses/introduction-to-model-context-protocol",
-    "descripcion": "Introduction to Model Context Protocol · 10 lessons · 1 quiz · 1 hr · Completion badge · 10 lessons · 1 quiz · 1 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Course DeepLearning.AI Generative AI for Everyoneㅤ Learn how to use generative AI's capabilities & limitations. Get an overview of real-world examples, and impa",
-    "enlace": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
-    "descripcion": "Course DeepLearning.AI Generative AI for Everyoneㅤ Learn how to use generative AI's capabilities & limitations. Get an overview of real-world examples, and impact on business & society for effective strategies. 5h1m Beginner Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Python Machine Learning Courses",
-    "enlace": "https://www.simplilearn.com/courses/python-machine-learning",
-    "descripcion": "Learn Python for machine learning with hands-on projects. Create predictive models, analyze data, and apply ML techniques to business problems.",
+    "titulo": "Free Artificial Intelligence for Business Course",
+    "enlace": "https://www.simplilearn.com/free-artificial-intelligence-for-business-course-skillup",
+    "descripcion": "Discover how AI can transform your business. This free course covers AI applications, tools, and strategies to drive business success. Start learning today!",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -954,7 +954,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "R language",
@@ -965,7 +965,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -976,7 +976,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "⭐ Star this repository",
@@ -987,7 +987,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -998,18 +998,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
-    "titulo": "Become an Oracle Agentic AI Foundations Associate (OCI Exam Subscription)",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate-oci-exam-subscription/163679",
-    "descripcion": "This Learning Path Provides Foundational Knowledge Of Agentic AI Concepts, Architectures, And Development Frameworks,&nbsp; And Prepares Learners For The Oracle Cloud Infrastructure Agentic AI Foundations Certification.&nbsp;",
+    "titulo": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
+    "enlace": "https://mylearn.oracle.com/ou/course/siebel-crm-2025-toi-siebel-ai-framework-access-large-language-models-llms/148834",
+    "descripcion": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
     "fuente": "Oracle MyLearn",
-    "certificado": true,
-    "tipo_cert": "cert",
+    "certificado": false,
+    "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:34"
+    "ts": "2026-12-12T10:50:22"
+  },
+  {
+    "titulo": "Short Course DeepLearning.AI Pydantic for LLM Workflows Build reliable LLM applications with structured outputs and validated data using Pydantic.",
+    "enlace": "https://www.deeplearning.ai/courses/pydantic-for-llm-workflows",
+    "descripcion": "Short Course DeepLearning.AI Pydantic for LLM Workflows Build reliable LLM applications with structured outputs and validated data using Pydantic. 1h50m Intermediate Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Community Computer Vision Course This course will teach you about computer vision ML using libraries and models from the",
@@ -1020,7 +1031,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Model Context Protocol: Advanced topics",
+    "enlace": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
+    "descripcion": "Model Context Protocol: Advanced topics · 11 lessons · 1 quiz · 1.5 hr · Completion badge · 11 lessons · 1 quiz · 1.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Data Scientist 1 rating From your first line of Python to models you can trust: SQL, charts, statistics, then machine learning with scikit-l",
@@ -1034,37 +1056,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Model Context Protocol: Advanced topics",
-    "enlace": "https://academy.claude.com/courses/model-context-protocol-advanced-topics",
-    "descripcion": "Model Context Protocol: Advanced topics · 11 lessons · 1 quiz · 1.5 hr · Completion badge · 11 lessons · 1 quiz · 1.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course StatQuest Attention in Transformers: Concepts and Code in PyTorch Understand and implement the attention mechanism, a key element of transformer-ba",
-    "enlace": "https://www.deeplearning.ai/courses/attention-in-transformers-concepts-and-code-in-pytorch",
-    "descripcion": "Short Course StatQuest Attention in Transformers: Concepts and Code in PyTorch Understand and implement the attention mechanism, a key element of transformer-based LLMs, using PyTorch. 1h16m Beginner Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Free Artificial Intelligence for Business Course",
-    "enlace": "https://www.simplilearn.com/free-artificial-intelligence-for-business-course-skillup",
-    "descripcion": "Discover how AI can transform your business. This free course covers AI applications, tools, and strategies to drive business success. Start learning today!",
+    "titulo": "Python Machine Learning Courses",
+    "enlace": "https://www.simplilearn.com/courses/python-machine-learning",
+    "descripcion": "Learn Python for machine learning with hands-on projects. Create predictive models, analyze data, and apply ML techniques to business problems.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -1075,7 +1075,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Mathes for AI",
@@ -1086,7 +1086,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1097,7 +1097,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "🤝 Contribute",
@@ -1108,7 +1108,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1119,18 +1119,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
-    "titulo": "Oracle Playbook for AI Excellence: Training and Assessment",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-playbook-for-ai-excellence-training-and-assessment/148016",
-    "descripcion": "Learn About The Oracle Playbook For AI Excellence And How Our Framework Optimizes People, Processes, And Systems For Successful AI Adoption And Implementation.&nbsp;",
+    "titulo": "Become an Oracle Agentic AI Foundations Associate (OCI Exam Subscription)",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate-oci-exam-subscription/163679",
+    "descripcion": "This Learning Path Provides Foundational Knowledge Of Agentic AI Concepts, Architectures, And Development Frameworks,&nbsp; And Prepares Learners For The Oracle Cloud Infrastructure Agentic AI Foundations Certification.&nbsp;",
     "fuente": "Oracle MyLearn",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:34"
+    "ts": "2026-12-12T10:50:21"
+  },
+  {
+    "titulo": "Course DeepLearning.AI AI for Everyone Learn about AI technologies and how to use them. Examine AI's societal impact, and learn to navigate this technological s",
+    "enlace": "https://www.deeplearning.ai/courses/ai-for-everyone",
+    "descripcion": "Course DeepLearning.AI AI for Everyone Learn about AI technologies and how to use them. Examine AI's societal impact, and learn to navigate this technological shift. 6h54m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Audio Course Learn to apply transformers to audio data using libraries from the HF ecosystem",
@@ -1141,7 +1152,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Introduction to subagents",
+    "enlace": "https://academy.claude.com/courses/introduction-to-subagents",
+    "descripcion": "Introduction to subagents · 4 lessons · 45 min",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Machine Learning for Musicians and Artists",
@@ -1155,37 +1177,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Introduction to subagents",
-    "enlace": "https://academy.claude.com/courses/introduction-to-subagents",
-    "descripcion": "Introduction to subagents · 4 lessons · 45 min",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Anthropic MCP: Build Rich-Context AI Apps with Anthropic Build AI apps that access tools, data, and prompts using the Model Context Protocol.",
-    "enlace": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic",
-    "descripcion": "Short Course Anthropic MCP: Build Rich-Context AI Apps with Anthropic Build AI apps that access tools, data, and prompts using the Model Context Protocol. 1h58m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Free Deep Learning Course with Certification Online",
-    "enlace": "https://www.simplilearn.com/introduction-to-deep-learning-free-course-skillup",
-    "descripcion": "Join our free deep learning course online. Learn neural networks, machine learning and AI concepts, and earn a certification to boost your career opportunities.",
+    "titulo": "Agentic AI Programs",
+    "enlace": "https://www.simplilearn.com/courses/agentic-ai",
+    "descripcion": "Learn agentic AI concepts and frameworks through online courses. Gain practical skills to design and implement intelligent AI systems with hands-on projects.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course website",
@@ -1196,7 +1196,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Matlab",
@@ -1207,7 +1207,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1218,7 +1218,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "💖 Sponsor",
@@ -1229,7 +1229,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1240,18 +1240,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
-    "titulo": "Oracle AI Agent Studio for Fusion Applications Foundations Associate: Training and Certification",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552",
-    "descripcion": "Build Your Foundation In Oracle Fusion AI Agent Studio - And Prepare For Certification! Explore How AI Agents Support Automation And Business Processes Within Oracle Fusion Applications. This Learning Path Introduces Oracle Fusion AI Agent Studio And Its Core Concepts, Including AI Agents, Workflow",
+    "titulo": "Oracle Playbook for AI Excellence: Training and Assessment",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-playbook-for-ai-excellence-training-and-assessment/148016",
+    "descripcion": "Learn About The Oracle Playbook For AI Excellence And How Our Framework Optimizes People, Processes, And Systems For Successful AI Adoption And Implementation.&nbsp;",
     "fuente": "Oracle MyLearn",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:34"
+    "ts": "2026-12-12T10:50:21"
+  },
+  {
+    "titulo": "Short Course Astronomer Orchestrating Workflows for GenAI Applications Turn your GenAI prototype into an automated pipeline using Apache Airflow",
+    "enlace": "https://www.deeplearning.ai/courses/orchestrating-workflows-for-genai-applications",
+    "descripcion": "Short Course Astronomer Orchestrating Workflows for GenAI Applications Turn your GenAI prototype into an automated pipeline using Apache Airflow 1h48m Intermediate Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Open-Source AI Cookbook A collection of open-source-powered notebooks by AI builders, for AI builders",
@@ -1262,7 +1273,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
+  },
+  {
+    "titulo": "Introduction to agent skills",
+    "enlace": "https://academy.claude.com/courses/introduction-to-agent-skills",
+    "descripcion": "Introduction to agent skills · 6 lessons · 1 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Intro to Machine Learning",
@@ -1276,37 +1298,15 @@
     "ts": "2026-12-11T18:50:31"
   },
   {
-    "titulo": "Introduction to agent skills",
-    "enlace": "https://academy.claude.com/courses/introduction-to-agent-skills",
-    "descripcion": "Introduction to agent skills · 6 lessons · 1 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course crewAI Practical Multi AI Agents and Advanced Use Cases with crewAI Build agents that collaborate to solve complex business tasks.",
-    "enlace": "https://www.deeplearning.ai/courses/practical-multi-ai-agents-and-advanced-use-cases-with-crewai",
-    "descripcion": "Short Course crewAI Practical Multi AI Agents and Advanced Use Cases with crewAI Build agents that collaborate to solve complex business tasks. 2h49m Beginner Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Agentic AI Programs",
-    "enlace": "https://www.simplilearn.com/courses/agentic-ai",
-    "descripcion": "Learn agentic AI concepts and frameworks through online courses. Gain practical skills to design and implement intelligent AI systems with hands-on projects.",
+    "titulo": "Free Deep Learning Course with Certification Online",
+    "enlace": "https://www.simplilearn.com/introduction-to-deep-learning-free-course-skillup",
+    "descripcion": "Join our free deep learning course online. Learn neural networks, machine learning and AI concepts, and earn a certification to boost your career opportunities.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course Website",
@@ -1317,7 +1317,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Neural Network",
@@ -1328,7 +1328,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1339,7 +1339,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "https://ocw.mit.edu/",
@@ -1350,7 +1350,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1361,18 +1361,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
   },
   {
-    "titulo": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
-    "enlace": "https://mylearn.oracle.com/ou/course/siebel-crm-2025-toi-siebel-ai-framework-access-large-language-models-llms/148834",
-    "descripcion": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
+    "titulo": "Oracle AI Agent Studio for Fusion Applications Foundations Associate: Training and Certification",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552",
+    "descripcion": "Build Your Foundation In Oracle Fusion AI Agent Studio - And Prepare For Certification! Explore How AI Agents Support Automation And Business Processes Within Oracle Fusion Applications. This Learning Path Introduces Oracle Fusion AI Agent Studio And Its Core Concepts, Including AI Agents, Workflow",
     "fuente": "Oracle MyLearn",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "oracle_mylearn",
+    "ts": "2026-12-12T10:50:21"
+  },
+  {
+    "titulo": "Short Course Chroma Advanced Retrieval for AI with Chroma Learn advanced retrieval techniques to improve the relevancy of retrieved results. Learn to recognize ",
+    "enlace": "https://www.deeplearning.ai/courses/advanced-retrieval-for-ai",
+    "descripcion": "Short Course Chroma Advanced Retrieval for AI with Chroma Learn advanced retrieval techniques to improve the relevancy of retrieved results. Learn to recognize poor query results and use LLMs to improve queries. 1h2m Intermediate Start",
+    "fuente": "DeepLearning.AI",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
-    "_source_type": "oracle_mylearn",
-    "ts": "2026-12-11T18:50:34"
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "ML for Games Course This course will teach you about integrating AI models your game and using AI tools in your game dev",
@@ -1383,7 +1394,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
   },
   {
     "titulo": "The AI-native SDLC playbook",
@@ -1394,18 +1405,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Agentic Ai",
-    "enlace": "https://www.deeplearning.ai/courses/agentic-ai",
-    "descripcion": "Course DeepLearning.AI Agentic AI In this course taught by Andrew Ng, you'll build agentic AI systems that take action through iterative, multi-step workflows. Agents 9h55m Intermediate Learn More Start Now",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Free Responsible AI Course: Ethical AI Practices Unveiled",
@@ -1416,7 +1416,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course Website",
@@ -1427,7 +1427,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Deep Learning",
@@ -1438,7 +1438,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "https://stanford.edu",
@@ -1449,7 +1449,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1460,7 +1460,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Generative Ai For Everyone",
+    "enlace": "https://www.deeplearning.ai/courses/generative-ai-for-everyone",
+    "descripcion": "Course DeepLearning.AI Generative AI for Everyoneㅤ Learn how to use generative AI's capabilities & limitations. Get an overview of real-world examples, and impact on business & society for effective strategies. Fine-Tuning GenAI Applications Generati",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Diffusion Course Learn about diffusion models & how to use them with diffusers",
@@ -1471,7 +1482,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
   },
   {
     "titulo": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
@@ -1482,18 +1493,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course",
-    "enlace": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant",
-    "descripcion": "Short Course Anthropic Claude Code: A Highly Agentic Coding Assistant Explore, build, and refine codebases with Claude Code. AI Coding AI in Software Development Agents Chatbots ... 2h Intermediate Learn More Start Now",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Introduction to Generative AI FREE Introduction to Generative AI 4.6 1 hrs 113.7K+ Completion Certificate Content Partner - View Course Enroll Now",
@@ -1504,7 +1504,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Course Website",
@@ -1515,7 +1515,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Neural Networks and Deep Learning",
@@ -1526,7 +1526,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "https://www.cmu.edu",
@@ -1537,7 +1537,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1548,7 +1548,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Short Course",
+    "enlace": "https://www.deeplearning.ai/courses/claude-code-a-highly-agentic-coding-assistant",
+    "descripcion": "Short Course Anthropic Claude Code: A Highly Agentic Coding Assistant Explore, build, and refine codebases with Claude Code. AI Coding AI in Software Development Agents Chatbots ... 2h Intermediate Learn More Start Now",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "ML for 3D Course Learn about 3D ML with libraries from the HF ecosystem",
@@ -1559,7 +1570,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-11T18:50:33"
+    "ts": "2026-12-12T10:50:19"
   },
   {
     "titulo": "AI Fluency: Framework and foundations",
@@ -1570,18 +1581,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Retrieval Augmented Generation",
-    "enlace": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
-    "descripcion": "Course DeepLearning.AI Retrieval Augmented Generation (RAG) Gain fundamental understanding and the practical knowledge to develop production-ready RAG applications, from architecture to deployment and evaluation. Data Processing Document Processing R",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Free AI in Education Course FREE Free AI in Education Course 4.8 3 hrs 200+ Completion Certificate View Course Enroll Now",
@@ -1592,7 +1592,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Introduction to Data-Centric AI (MIT)",
@@ -1603,7 +1603,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Deep Learning",
@@ -1614,7 +1614,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "https://www.berkeley.edu/",
@@ -1625,7 +1625,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1636,7 +1636,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Retrieval Augmented Generation",
+    "enlace": "https://www.deeplearning.ai/courses/retrieval-augmented-generation",
+    "descripcion": "Course DeepLearning.AI Retrieval Augmented Generation (RAG) Gain fundamental understanding and the practical knowledge to develop production-ready RAG applications, from architecture to deployment and evaluation. Data Processing Document Processing R",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "AI capabilities and limitations",
@@ -1647,18 +1658,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Fast Prototyping Of Genai Apps With Streamlit",
-    "enlace": "https://www.deeplearning.ai/courses/fast-prototyping-of-genai-apps-with-streamlit",
-    "descripcion": "Course Snowflake Fast Prototyping of GenAI Apps with Streamlit Prototype and deploy GenAI apps using an MVP workflow, prompt engineering, and RAG. Chatbots GenAI Applications Prompt Engineering RAG ... 9h21m Intermediate Learn More Start Now",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Generative AI for Beginners FREE Generative AI for Beginners 4.5 1 hrs 117.8K+ Completion Certificate View Course Enroll Now",
@@ -1669,7 +1669,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Lab assignments",
@@ -1680,7 +1680,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Deep Learning Tutorial",
@@ -1691,7 +1691,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "https://pll.harvard.edu",
@@ -1702,7 +1702,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:38"
+    "ts": "2026-12-12T10:50:26"
   },
   {
     "titulo": "Website",
@@ -1713,7 +1713,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Ai Python For Beginners",
+    "enlace": "https://www.deeplearning.ai/courses/ai-python-for-beginners",
+    "descripcion": "Course DeepLearning.AI AI Python for Beginners Learn Python programming with AI assistance. Gain skills writing, testing, and debugging code efficiently, and create real-world AI applications. AI Coding GenAI Applications Task Automation 11h30m Begin",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Building effective human-agent teams (beta)",
@@ -1724,18 +1735,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Neo4j Agentic Knowledge Graph Construction Build a multi-agent system that plans, designs, and constructs a knowledge graph.",
-    "enlace": "https://www.deeplearning.ai/courses/agentic-knowledge-graph-construction",
-    "descripcion": "Short Course Neo4j Agentic Knowledge Graph Construction Build a multi-agent system that plans, designs, and constructs a knowledge graph. 3h8m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Generative AI for Everyone FREE Generative AI for Everyone 4.6 2 hrs 6.1K+ Completion Certificate View Course Enroll Now",
@@ -1746,7 +1746,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Website",
@@ -1757,7 +1757,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Fast Prototyping Of Genai Apps With Streamlit",
+    "enlace": "https://www.deeplearning.ai/courses/fast-prototyping-of-genai-apps-with-streamlit",
+    "descripcion": "Course Snowflake Fast Prototyping of GenAI Apps with Streamlit Prototype and deploy GenAI apps using an MVP workflow, prompt engineering, and RAG. Chatbots GenAI Applications Prompt Engineering RAG ... 9h21m Intermediate Learn More Start Now",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "AI Fluency for Scientists (beta)",
@@ -1768,18 +1779,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Nexusflow, University of Washington Post-training of LLMs Adapt LLMs for specific tasks and behaviors using post-training techniques like SFT, DPO,",
-    "enlace": "https://www.deeplearning.ai/courses/post-training-of-llms",
-    "descripcion": "Short Course Nexusflow, University of Washington Post-training of LLMs Adapt LLMs for specific tasks and behaviors using post-training techniques like SFT, DPO, and online RL. 1h26m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   },
   {
     "titulo": "Responsible AI: Applying AI Principles with Google Cloud Responsible AI: Applying AI Principles with Google Cloud 4.6 2 hrs 6.2K+ Completion Certificate Content",
@@ -1790,7 +1790,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
+    "ts": "2026-12-12T10:52:30"
   },
   {
     "titulo": "Website",
@@ -1801,370 +1801,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
-  },
-  {
-    "titulo": "For builders 9 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-builders",
-    "descripcion": "For builders 9 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Qodo AI Code Review AI can write more code than any team can review by hand. In this hands-on course with Qodo, you'll learn how to make AI code re",
-    "enlace": "https://www.deeplearning.ai/courses/ai-code-review",
-    "descripcion": "Short Course Qodo AI Code Review AI can write more code than any team can review by hand. In this hands-on course with Qodo, you'll learn how to make AI code review effective, from running reviews early to giving the reviewer the right context. Then",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/free-ai-workflow-optimization-course-skillup",
-    "descripcion": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
-    "fuente": "simplilearn.com",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "Website",
-    "enlace": "https://web.stanford.edu/class/stats214/",
-    "descripcion": "Lista curada: README.md",
-    "fuente": "Awesome list",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
-  },
-  {
-    "titulo": "For creative work 8 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-creative-work",
-    "descripcion": "For creative work 8 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Astronomer Orchestrating Workflows for GenAI Applications Turn your GenAI prototype into an automated pipeline using Apache Airflow",
-    "enlace": "https://www.deeplearning.ai/courses/orchestrating-workflows-for-genai-applications",
-    "descripcion": "Short Course Astronomer Orchestrating Workflows for GenAI Applications Turn your GenAI prototype into an automated pipeline using Apache Airflow 1h48m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/sora-ai-course-skillup",
-    "descripcion": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
-    "fuente": "simplilearn.com",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "Website",
-    "enlace": "https://web.stanford.edu/class/ee376a/index.html",
-    "descripcion": "Lista curada: README.md",
-    "fuente": "Awesome list",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
-  },
-  {
-    "titulo": "For educators 4 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-educators",
-    "descripcion": "For educators 4 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Databricks DSPy: Build and Optimize Agentic Apps Build, debug, and optimize AI agents using DSPy and MLflow.",
-    "enlace": "https://www.deeplearning.ai/courses/dspy-build-optimize-agentic-apps",
-    "descripcion": "Short Course Databricks DSPy: Build and Optimize Agentic Apps Build, debug, and optimize AI agents using DSPy and MLflow. 59m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/ai-applications-in-healthcare-free-certification-course-skillup",
-    "descripcion": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4K+ Completion Certificate View Course Enroll Now",
-    "fuente": "simplilearn.com",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "Website",
-    "enlace": "https://www.cs.cmu.edu/~epxing/Class/10708-20/index.html",
-    "descripcion": "Lista curada: README.md",
-    "fuente": "Awesome list",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
-  },
-  {
-    "titulo": "For pKâ12 educators 10 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
-    "descripcion": "For pKâ12 educators 10 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Course Chroma Context Engineering Learn to give AI agents the right information, in the right format, at the right time. In this course built with Chroma and ta",
-    "enlace": "https://www.deeplearning.ai/courses/context-engineering",
-    "descripcion": "Course Chroma Context Engineering Learn to give AI agents the right information, in the right format, at the right time. In this course built with Chroma and taught by Jeff Huber, you’ll develop practical skills for building better agents through bet",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/ai-for-entrepreneurs-course-with-certificate-skillup",
-    "descripcion": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
-    "fuente": "simplilearn.com",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "Website",
-    "enlace": "https://web.stanford.edu/class/cs25/",
-    "descripcion": "Lista curada: README.md",
-    "fuente": "Awesome list",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
-  },
-  {
-    "titulo": "For pKâ12 Train the Trainer 4 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer",
-    "descripcion": "For pKâ12 Train the Trainer 4 lessons",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Qdrant Multi-vector Image Retrieval Build advanced retrieval systems that represent images with multiple vectors, enabling fine-grained matching be",
-    "enlace": "https://www.deeplearning.ai/courses/multi-vector-image-retrieval",
-    "descripcion": "Short Course Qdrant Multi-vector Image Retrieval Build advanced retrieval systems that represent images with multiple vectors, enabling fine-grained matching between text queries and visual content for accurate multi-modal search. 1h43m Intermediate",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "free Machine Learning courses",
-    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/machine-learning",
-    "descripcion": "free Machine Learning courses",
-    "fuente": "simplilearn.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "Website",
-    "enlace": "https://geometricdeeplearning.com/lectures/",
-    "descripcion": "Lista curada: README.md",
-    "fuente": "Awesome list",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-11T18:50:37"
-  },
-  {
-    "titulo": "For facilitators 7 lessons",
-    "enlace": "https://academy.claude.com/courses/teaching-ai-fluency",
-    "descripcion": "For facilitators 7 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Box Build AI Apps with MCP Server: Working with Box Files Build an LLM app that uses tools from the Box MCP server to discover Box files and extrac",
-    "enlace": "https://www.deeplearning.ai/courses/build-ai-apps-with-mcp-server-working-with-box-files",
-    "descripcion": "Short Course Box Build AI Apps with MCP Server: Working with Box Files Build an LLM app that uses tools from the Box MCP server to discover Box files and extract text from them. Transform it into a multi-agent system that communicates using A2A. 36m",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "free Deep Learning courses",
-    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/deep-learning",
-    "descripcion": "free Deep Learning courses",
-    "fuente": "simplilearn.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "For nonprofits 9 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-nonprofits",
-    "descripcion": "For nonprofits 9 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course SAP Knowledge Graphs for AI Agent API Discovery Construct a knowledge graph and use it to enable your AI agent to find and call the right APIs in t",
-    "enlace": "https://www.deeplearning.ai/courses/knowledge-graphs-for-ai-agent-api-discovery",
-    "descripcion": "Short Course SAP Knowledge Graphs for AI Agent API Discovery Construct a knowledge graph and use it to enable your AI agent to find and call the right APIs in the right order. 1h14m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "free Agentic AI courses",
-    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/agentic-ai",
-    "descripcion": "free Agentic AI courses",
-    "fuente": "simplilearn.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-11T18:50:43"
-  },
-  {
-    "titulo": "For small businesses 8 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-small-businesses",
-    "descripcion": "For small businesses 8 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Meta Building with Llama 4 Build multimodal and long-context GenAI applications using Llama 4 open models, API, and Llama tools.",
-    "enlace": "https://www.deeplearning.ai/courses/building-with-llama-4",
-    "descripcion": "Short Course Meta Building with Llama 4 Build multimodal and long-context GenAI applications using Llama 4 open models, API, and Llama tools. 1h20m Beginner Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "For students 5 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-students",
-    "descripcion": "For students 5 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course LangChain Long-Term Agentic Memory With LangGraph Learn to build AI agents with long-term memory with LangGraph, using LangMem for memory managemen",
-    "enlace": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
-    "descripcion": "Short Course LangChain Long-Term Agentic Memory With LangGraph Learn to build AI agents with long-term memory with LangGraph, using LangMem for memory management. 1h24m Intermediate Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Building with the Claude API",
-    "enlace": "https://academy.claude.com/courses/building-with-the-claude-api",
-    "descripcion": "Building with the Claude API · 67 lessons · 8 quizzes · 9 hr · Completion badge · 67 lessons · 8 quizzes · 9 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course Anthropic Building toward Computer Use with Anthropic Learn how an AI Assistant is built to use and accomplish tasks on computers.",
-    "enlace": "https://www.deeplearning.ai/courses/building-toward-computer-use-with-anthropic",
-    "descripcion": "Short Course Anthropic Building toward Computer Use with Anthropic Learn how an AI Assistant is built to use and accomplish tasks on computers. 1h47m Beginner Start",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
-  },
-  {
-    "titulo": "Tool use with the Messages API",
-    "enlace": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
-    "descripcion": "Tool use with the Messages API · 9 lessons · 1 quiz · 1.5 hr · Completion badge · 9 lessons · 1 quiz · 1.5 hr",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
+    "ts": "2026-12-12T10:50:25"
   },
   {
     "titulo": "Short Course DeepLearning.AI Agent Harness Engineering: Build an agent by wrapping an LLM with a harness An agent harness wraps an LLM in code that calls it in ",
@@ -2175,7 +1812,381 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For builders 9 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-builders",
+    "descripcion": "For builders 9 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/free-ai-workflow-optimization-course-skillup",
+    "descripcion": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
+    "fuente": "simplilearn.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Website",
+    "enlace": "https://web.stanford.edu/class/stats214/",
+    "descripcion": "Lista curada: README.md",
+    "fuente": "Awesome list",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Short Course Cerebras Fast LLM Inference with Cerebras This course, built in partnership with Cerebras and taught by Zhenwei Gao, Sebastian Duerr, and Sarah Chi",
+    "enlace": "https://www.deeplearning.ai/courses/fast-llm-inference-with-cerebras",
+    "descripcion": "Short Course Cerebras Fast LLM Inference with Cerebras This course, built in partnership with Cerebras and taught by Zhenwei Gao, Sebastian Duerr, and Sarah Chieng of Cerebras, shows you how to build LLM applications that respond in real time on Cere",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For creative work 8 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-creative-work",
+    "descripcion": "For creative work 8 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/sora-ai-course-skillup",
+    "descripcion": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
+    "fuente": "simplilearn.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Website",
+    "enlace": "https://web.stanford.edu/class/ee376a/index.html",
+    "descripcion": "Lista curada: README.md",
+    "fuente": "Awesome list",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Short Course Vocal Bridge Voice for AI Agents and Applications Add voice to your AI agents and applications using three integration patterns: embedded voice, vo",
+    "enlace": "https://www.deeplearning.ai/courses/voice-for-ai-agents-and-applications",
+    "descripcion": "Short Course Vocal Bridge Voice for AI Agents and Applications Add voice to your AI agents and applications using three integration patterns: embedded voice, voice layered on existing agents, and voice as a callable tool. 1h26m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For educators 4 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-educators",
+    "descripcion": "For educators 4 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/ai-applications-in-healthcare-free-certification-course-skillup",
+    "descripcion": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4K+ Completion Certificate View Course Enroll Now",
+    "fuente": "simplilearn.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Website",
+    "enlace": "https://www.cs.cmu.edu/~epxing/Class/10708-20/index.html",
+    "descripcion": "Lista curada: README.md",
+    "fuente": "Awesome list",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Short Course Google Build and Train an LLM with JAX Build and train a 20M-parameter LLM from scratch using JAX, the open-source library behind Google's Gemini, ",
+    "enlace": "https://www.deeplearning.ai/courses/build-and-train-an-llm-with-jax",
+    "descripcion": "Short Course Google Build and Train an LLM with JAX Build and train a 20M-parameter LLM from scratch using JAX, the open-source library behind Google's Gemini, and learn the core techniques powering modern AI development. 49m Intermediate Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For pKâ12 educators 10 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
+    "descripcion": "For pKâ12 educators 10 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/ai-for-entrepreneurs-course-with-certificate-skillup",
+    "descripcion": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
+    "fuente": "simplilearn.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Website",
+    "enlace": "https://web.stanford.edu/class/cs25/",
+    "descripcion": "Lista curada: README.md",
+    "fuente": "Awesome list",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Course AWS Generative AI with Large Language Models Understand the generative AI lifecycle. Describe transformer architecture powering LLMs. Apply training/tuni",
+    "enlace": "https://www.deeplearning.ai/courses/generative-ai-with-llms",
+    "descripcion": "Course AWS Generative AI with Large Language Models Understand the generative AI lifecycle. Describe transformer architecture powering LLMs. Apply training/tuning/inference methods. Hear from researchers on generative AI challenges/opportunities. 13h",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For pKâ12 Train the Trainer 4 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-pk-12-train-the-trainer",
+    "descripcion": "For pKâ12 Train the Trainer 4 lessons",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "free Machine Learning courses",
+    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/machine-learning",
+    "descripcion": "free Machine Learning courses",
+    "fuente": "simplilearn.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Website",
+    "enlace": "https://geometricdeeplearning.com/lectures/",
+    "descripcion": "Lista curada: README.md",
+    "fuente": "Awesome list",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-12T10:50:25"
+  },
+  {
+    "titulo": "Short Course Meta Building with Llama 4 Build multimodal and long-context GenAI applications using Llama 4 open models, API, and Llama tools.",
+    "enlace": "https://www.deeplearning.ai/courses/building-with-llama-4",
+    "descripcion": "Short Course Meta Building with Llama 4 Build multimodal and long-context GenAI applications using Llama 4 open models, API, and Llama tools. 1h20m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For facilitators 7 lessons",
+    "enlace": "https://academy.claude.com/courses/teaching-ai-fluency",
+    "descripcion": "For facilitators 7 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "free Deep Learning courses",
+    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/deep-learning",
+    "descripcion": "free Deep Learning courses",
+    "fuente": "simplilearn.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Short Course Anthropic MCP: Build Rich-Context AI Apps with Anthropic Build AI apps that access tools, data, and prompts using the Model Context Protocol.",
+    "enlace": "https://www.deeplearning.ai/courses/mcp-build-rich-context-ai-apps-with-anthropic",
+    "descripcion": "Short Course Anthropic MCP: Build Rich-Context AI Apps with Anthropic Build AI apps that access tools, data, and prompts using the Model Context Protocol. 1h58m Intermediate Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For nonprofits 9 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-nonprofits",
+    "descripcion": "For nonprofits 9 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "free Agentic AI courses",
+    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/agentic-ai",
+    "descripcion": "free Agentic AI courses",
+    "fuente": "simplilearn.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-12T10:52:30"
+  },
+  {
+    "titulo": "Short Course LangChain Long-Term Agentic Memory With LangGraph Learn to build AI agents with long-term memory with LangGraph, using LangMem for memory managemen",
+    "enlace": "https://www.deeplearning.ai/courses/long-term-agentic-memory-with-langgraph",
+    "descripcion": "Short Course LangChain Long-Term Agentic Memory With LangGraph Learn to build AI agents with long-term memory with LangGraph, using LangMem for memory management. 1h24m Intermediate Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For small businesses 8 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-small-businesses",
+    "descripcion": "For small businesses 8 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "Short Course Anthropic Building toward Computer Use with Anthropic Learn how an AI Assistant is built to use and accomplish tasks on computers.",
+    "enlace": "https://www.deeplearning.ai/courses/building-toward-computer-use-with-anthropic",
+    "descripcion": "Short Course Anthropic Building toward Computer Use with Anthropic Learn how an AI Assistant is built to use and accomplish tasks on computers. 1h47m Beginner Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "For students 5 lessons",
+    "enlace": "https://academy.claude.com/courses/ai-fluency-for-students",
+    "descripcion": "For students 5 lessons · 1 quiz",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "Course Chroma Context Engineering Learn to give AI agents the right information, in the right format, at the right time. In this course built with Chroma and ta",
+    "enlace": "https://www.deeplearning.ai/courses/context-engineering",
+    "descripcion": "Course Chroma Context Engineering Learn to give AI agents the right information, in the right format, at the right time. In this course built with Chroma and taught by Jeff Huber, you’ll develop practical skills for building better agents through bet",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "Building with the Claude API",
+    "enlace": "https://academy.claude.com/courses/building-with-the-claude-api",
+    "descripcion": "Building with the Claude API · 67 lessons · 8 quizzes · 9 hr · Completion badge · 67 lessons · 8 quizzes · 9 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "Short Course Qdrant Building AI Assistants with On-Device Memory AI applications that depend on the cloud to remember things need a connection and send data to ",
+    "enlace": "https://www.deeplearning.ai/courses/building-ai-assistants-with-on-device-memory",
+    "descripcion": "Short Course Qdrant Building AI Assistants with On-Device Memory AI applications that depend on the cloud to remember things need a connection and send data to a remote server. This course teaches an on-device alternative: learners build a memory sys",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
+  },
+  {
+    "titulo": "Tool use with the Messages API",
+    "enlace": "https://academy.claude.com/courses/tool-use-with-the-messages-api",
+    "descripcion": "Tool use with the Messages API · 9 lessons · 1 quiz · 1.5 hr · Completion badge · 9 lessons · 1 quiz · 1.5 hr",
+    "fuente": "Claude Academy",
+    "certificado": true,
+    "tipo_cert": "badge",
+    "gratis": true,
+    "_source_type": "claude_academy",
+    "ts": "2026-12-12T10:50:17"
+  },
+  {
+    "titulo": "Short Course SAP Knowledge Graphs for AI Agent API Discovery Construct a knowledge graph and use it to enable your AI agent to find and call the right APIs in t",
+    "enlace": "https://www.deeplearning.ai/courses/knowledge-graphs-for-ai-agent-api-discovery",
+    "descripcion": "Short Course SAP Knowledge Graphs for AI Agent API Discovery Construct a knowledge graph and use it to enable your AI agent to find and call the right APIs in the right order. 1h14m Intermediate Start",
+    "fuente": "DeepLearning.AI",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "deeplearning_ai",
+    "ts": "2026-12-12T10:50:20"
   },
   {
     "titulo": "Introduction to evals",
@@ -2186,17 +2197,6 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-11T18:50:30"
-  },
-  {
-    "titulo": "Short Course JetBrains AI Coding Workflows: From Cloud to Local Learn to take control of your AI coding workflow. Starting from a Claude Code baseline, you'll s",
-    "enlace": "https://www.deeplearning.ai/courses/ai-coding-workflows-from-cloud-to-local",
-    "descripcion": "Short Course JetBrains AI Coding Workflows: From Cloud to Local Learn to take control of your AI coding workflow. Starting from a Claude Code baseline, you'll structure work for smaller models, switch coding agents, connect to different models and pr",
-    "fuente": "DeepLearning.AI",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "deeplearning_ai",
-    "ts": "2026-12-10T19:44:57"
+    "ts": "2026-12-12T10:50:17"
   }
 ]

@@ -4339,5 +4339,21 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "monitorizacion",
+    "tool": "Beszel",
+    "body": "Herramienta ligera de monitorización de servidores con datos históricos, estadísticas de docker y alertas.",
+    "workflow": "Despliegue en Docker -> Configuración de alertas -> Monitorización web",
+    "combinaciones": [
+      "sistemas",
+      "devops",
+      "monitorizacion"
+    ],
+    "url": "https://github.com/henrygd/beszel",
+    "restricciones": "Open-source, autohospedado",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]

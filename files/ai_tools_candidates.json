@@ -1,5 +1,286 @@
 [
   {
+    "titulo": "tw93/Mole",
+    "enlace": "https://github.com/tw93/Mole",
+    "descripcion": "🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.",
+    "lenguaje": "Shell",
+    "estrellas": "77908",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "analyzer",
+      "appcleaner",
+      "clean",
+      "cleaner",
+      "cleanmymac",
+      "command-line",
+      "daisydisk",
+      "deepseek-harness"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "BurntSushi/ripgrep",
+    "enlace": "https://github.com/BurntSushi/ripgrep",
+    "descripcion": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+    "lenguaje": "Rust",
+    "estrellas": "71004",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "cli",
+      "command-line",
+      "command-line-tool",
+      "gitignore",
+      "grep",
+      "recursively-search",
+      "regex",
+      "ripgrep"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "tldr-pages/tldr",
+    "enlace": "https://github.com/tldr-pages/tldr",
+    "descripcion": "Collaborative cheatsheets for console commands 📚.",
+    "lenguaje": "Markdown",
+    "estrellas": "64407",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "android",
+      "bsd",
+      "cheatsheet",
+      "cheatsheets",
+      "cli",
+      "command-line",
+      "console",
+      "documentation"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "LeCoupa/awesome-cheatsheets",
+    "enlace": "https://github.com/LeCoupa/awesome-cheatsheets",
+    "descripcion": "👩‍💻👨‍💻 Awesome cheatsheets for popular programming languages, frameworks and development tools. They include everything you should know in one single file.",
+    "lenguaje": "JavaScript",
+    "estrellas": "46765",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "backend",
+      "bash",
+      "cheatsheet",
+      "cheatsheets",
+      "database",
+      "django",
+      "docker",
+      "feathersjs"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:database tools stars:>1000"
+  },
+  {
+    "titulo": "sqlmapproject/sqlmap",
+    "enlace": "https://github.com/sqlmapproject/sqlmap",
+    "descripcion": "Automatic SQL injection and database takeover tool",
+    "lenguaje": "Python",
+    "estrellas": "39216",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api-security",
+      "appsec",
+      "database",
+      "database-security",
+      "dbms",
+      "detection",
+      "exploitation",
+      "pentesting"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:database tools stars:>1000"
+  },
+  {
+    "titulo": "glanceapp/glance",
+    "enlace": "https://github.com/glanceapp/glance",
+    "descripcion": "A self-hosted dashboard that puts all your feeds in one place",
+    "lenguaje": "Go",
+    "estrellas": "38597",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "aggregator",
+      "dashboard",
+      "docker",
+      "feed-reader",
+      "go",
+      "homelab",
+      "homepage",
+      "monitoring"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
+    "titulo": "community-scripts/ProxmoxVE",
+    "enlace": "https://github.com/community-scripts/ProxmoxVE",
+    "descripcion": "Proxmox VE Helper-Scripts (Community Edition)",
+    "lenguaje": "Shell",
+    "estrellas": "30297",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "alpine",
+      "authentification",
+      "container",
+      "debian",
+      "docker",
+      "home-assistant",
+      "home-automation",
+      "homelab"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
+    "titulo": "henrygd/beszel",
+    "enlace": "https://github.com/henrygd/beszel",
+    "descripcion": "Lightweight server monitoring with historical data, docker stats, and alerts.",
+    "lenguaje": "Go",
+    "estrellas": "28059",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "homelab",
+      "monitoring",
+      "self-hosted"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
+    "titulo": "lissy93/dashy",
+    "enlace": "https://github.com/lissy93/dashy",
+    "descripcion": "🚀 A self-hostable personal dashboard built for you. Includes status-checking, widgets, themes, icon packs, a UI editor and tons more!",
+    "lenguaje": "Vue",
+    "estrellas": "27203",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "awesome",
+      "dashboard",
+      "docker",
+      "homelab",
+      "homepage",
+      "mit",
+      "nodejs",
+      "organization"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
+    "titulo": "prisma/prisma1",
+    "enlace": "https://github.com/prisma/prisma1",
+    "descripcion": "💾 Database Tools incl. ORM, Migrations and Admin UI (Postgres, MySQL & MongoDB) [deprecated]",
+    "lenguaje": "Scala",
+    "estrellas": "16358",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "dao",
+      "database",
+      "datamapper",
+      "graphql",
+      "orm",
+      "prisma1",
+      "serverless"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:database tools stars:>1000"
+  },
+  {
+    "titulo": "Termix-SSH/Termix",
+    "enlace": "https://github.com/Termix-SSH/Termix",
+    "descripcion": "Self-hosted, plugin-based server management.",
+    "lenguaje": "TypeScript",
+    "estrellas": "16233",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "docker",
+      "homelab",
+      "plugins",
+      "rdp",
+      "remote-desktop",
+      "self-hosted",
+      "server-management",
+      "sftp"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
+    "titulo": "stackryze/FreeDomains",
+    "enlace": "https://github.com/stackryze/FreeDomains",
+    "descripcion": "Stackryze Domains: Free Domain for Everyone, Claim yours today.",
+    "lenguaje": "JavaScript",
+    "estrellas": "15663",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "developer-tools",
+      "dns",
+      "domain",
+      "freedomain",
+      "homelab",
+      "hosting",
+      "opensource"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
+    "titulo": "dhamaniasad/awesome-postgres",
+    "enlace": "https://github.com/dhamaniasad/awesome-postgres",
+    "descripcion": "A curated list of awesome PostgreSQL software, libraries, tools and resources, inspired by awesome-mysql",
+    "lenguaje": "",
+    "estrellas": "12206",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "database",
+      "postgres",
+      "postgresql"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:database tools stars:>1000"
+  },
+  {
+    "titulo": "Node.js",
+    "enlace": "https://github.com/sindresorhus/awesome-nodejs",
+    "descripcion": "Async non-blocking event-driven JavaScript runtime built on Chrome's V8 JavaScript engine.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Frontend Development",
+    "enlace": "https://github.com/dypsilon/frontend-dev-bookmarks",
+    "descripcion": "[iOS](https://github.com/vsouza/awesome-ios#readme) - Mobile operating system for Apple phones and tablets.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
     "titulo": "thedotmack/claude-mem",
     "enlace": "https://github.com/thedotmack/claude-mem",
     "descripcion": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context back into future sessions. Works with Claude Code, OpenClaw, Codex, Gemini, Hermes, Copilot, OpenCode + More",
