@@ -38948,11 +38948,260 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "e0bfcb2748a83ad1"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f8b3c2a1",
+        "titulo": "Sistema de Gestión de Siniestros para Peritos de Seguros con Evidencia Multimedia",
+        "descripcion_corta": "App móvil offline para peritos de seguros que registra siniestros con fotos/videos, GPS y notas; sincroniza al recuperar cobertura.",
+        "descripcion_detallada": "Facilita a los peritos de seguros la documentación de siniestros en ubicaciones remotas o sin cobertura. Permite capturar evidencia multimedia (fotos, videos), geolocalización precisa y notas detalladas, todo de forma offline. Al recuperar conectividad, los datos se sincronizan automáticamente con el backend para su procesamiento.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma para iOS y Android.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite un desarrollo eficiente y compartido de la interfaz móvil para ambas plataformas, reduciendo tiempos y costos."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Construcción de la API RESTful para la gestión de siniestros y sincronización de datos.",
+              "version_sugerida": "0.108.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece alto rendimiento con Pydantic para validación de datos, generación automática de documentación OpenAPI y soporte asíncrono para manejar eficientemente la carga de multimedia."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Base de datos local en el dispositivo móvil para almacenamiento offline de siniestros.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Ideal para persistencia de datos en el dispositivo, soporta transacciones y es ligera, permitiendo la sincronización por lotes al recuperar conectividad."
+            },
+            {
+              "nombre": "Expo",
+              "categoria": "libreria",
+              "descripcion": "Framework para simplificar el desarrollo y despliegue de aplicaciones React Native.",
+              "version_sugerida": "^49.0.0",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Abstrae complejidades nativas, facilita la gestión de dependencias y la compilación, y ofrece herramientas para el desarrollo rápido."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos principal en el backend para almacenar la información de siniestros y metadatos.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusta, escalable y con soporte para tipos de datos avanzados como JSONB, permitiendo almacenar metadatos flexibles de los siniestros y relaciones complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación backend y su base de datos para un despliegue consistente.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción idénticos, simplifica la gestión de dependencias y facilita el despliegue en cualquier nube."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la lógica de la aplicación móvil y las pruebas unitarias de la API.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Estándar en el ecosistema JavaScript/TypeScript, permite escribir pruebas unitarias y de integración de manera sencilla y efectiva."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de siniestros con multimedia y GPS.",
+          "Sincronización automática de datos al recuperar conectividad.",
+          "Visualización y gestión de siniestros en un panel web.",
+          "Validación de datos en el frontend y backend.",
+          "Notificaciones push para actualizaciones de estado."
+        ],
+        "casos_uso": [
+          "Perito registra un accidente de coche en una zona rural sin cobertura.",
+          "Perito documenta daños en una vivienda tras un temporal, recolectando fotos y videos.",
+          "Perito revisa siniestros previos y su estado desde la app móvil.",
+          "Oficina centraliza y revisa la información de siniestros recibida de los peritos.",
+          "Perito adjunta croquis o bocetos hechos a mano al reporte del siniestro."
+        ],
+        "reglas_negocio": [
+          "El registro del siniestro debe incluir al menos una foto.",
+          "La geolocalización es obligatoria si hay cobertura.",
+          "Los datos sincronizados deben ser validados antes de ser aceptados.",
+          "Los usuarios deben autenticarse para acceder a la aplicación.",
+          "Los videos adjuntos no deben exceder los 60 segundos de duración."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Servicio de geolocalización nativo del dispositivo",
+          "Servicio de notificación push (FCM/APNS)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Fundamentos de desarrollo backend con FastAPI.",
+          "Comprensión de bases de datos relacionales (SQL)."
+        ],
+        "riesgos": [
+          "Problemas de sincronización de datos en redes inestables.",
+          "Gestión del almacenamiento de archivos multimedia en el dispositivo.",
+          "Seguridad en la transmisión y almacenamiento de datos sensibles.",
+          "Compatibilidad de la app con diferentes versiones de SO móvil.",
+          "Cumplimiento de normativas de protección de datos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "f0f522d31159faa0"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "565e7defbbdfb1fd"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h4d1a9",
+        "titulo": "Sistema de Gestión de Puntos de Recarga Inteligente para Vehículos Eléctricos en Comunidades",
+        "descripcion_corta": "App para vecinos que permite reservar y monitorizar el uso de puntos de recarga VE comunitarios, optimizando el consumo y costes.",
+        "descripcion_detallada": "Permite a los miembros de una comunidad de vecinos gestionar y optimizar el uso compartido de puntos de recarga para vehículos eléctricos. Los usuarios pueden ver la disponibilidad, reservar horarios, monitorizar su consumo y recibir notificaciones. El sistema busca balancear la carga y distribuir costes de forma equitativa.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "bot"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web para construir la API RESTful de gestión de puntos de recarga.",
+              "version_sugerida": "3.0.0",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Sencillo y flexible para un proyecto de alcance limitado, permitiendo una rápida iteración en el desarrollo de la API."
+            },
+            {
+              "nombre": "Telebot",
+              "categoria": "framework",
+              "descripcion": "Librería para interactuar con la API de Telegram y crear el bot de notificaciones y reservas.",
+              "version_sugerida": "4.10.0",
+              "url_docs": "https://pytotelebot.readthedocs.io/",
+              "por_que": "Simplifica la creación de un bot de Telegram para interacciones directas con los usuarios, como reservas y alertas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos relacional de forma segura y eficiente.",
+              "version_sugerida": "2.0.25",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Facilita la escritura de consultas SQL y la gestión de modelos de datos en Python, abstraendo la complejidad del driver de la base de datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos ligera para almacenar información de usuarios, puntos de recarga y reservas.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Adecuada para un proyecto junior y de alcance limitado, no requiere configuración de servidor y es fácil de integrar."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework para escribir y ejecutar pruebas unitarias y de integración para la API y el bot.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y extensible, con un sistema de fixtures que facilita la creación de entornos de prueba reproducibles para la API y el bot."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Visualización de disponibilidad de puntos de recarga.",
+          "Reserva de horarios de recarga a través de la app o bot.",
+          "Monitorización del consumo energético por usuario y punto.",
+          "Notificaciones sobre inicio/fin de recarga y reservas.",
+          "Cálculo y distribución de costes entre usuarios."
+        ],
+        "casos_uso": [
+          "Un vecino consulta la disponibilidad de un punto de recarga.",
+          "Un vecino reserva un punto de recarga para la noche.",
+          "Un vecino recibe una notificación cuando su carga ha finalizado.",
+          "La comunidad revisa el consumo total y el coste asociado de los puntos de recarga.",
+          "Un vecino recibe una alerta si detecta un uso anómalo del punto."
+        ],
+        "reglas_negocio": [
+          "Solo los residentes de la comunidad pueden usar los puntos de recarga.",
+          "Las reservas tienen una duración máxima configurable.",
+          "El sistema debe calcular el coste basado en el consumo y la tarifa eléctrica.",
+          "Los usuarios deben ser notificados 30 minutos antes del inicio de su reserva.",
+          "Los puntos de recarga se liberan automáticamente al finalizar la reserva o si no se inicia."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de Telegram para el bot."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de Python.",
+          "Entendimiento de APIs REST.",
+          "Familiaridad con bots de Telegram."
+        ],
+        "riesgos": [
+          "Gestión de concurrencia en las reservas de puntos.",
+          "Precisión en el registro del consumo energético.",
+          "Seguridad de la autenticación de usuarios.",
+          "Dependencia de la estabilidad de la API de Telegram.",
+          "Escalabilidad si la comunidad crece significativamente."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:01:00Z",
+        "hash_unicidad": "2ae9459e22b8a47c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "565e7defbbdfb1fd"
+      }
     }
   ],
   "ultimos_hashes": [
-    "df72647e49ac63bc",
-    "f92d0215ad74fcaa",
     "9b084fc1756a4784",
     "c9405bc8c0b68143",
     "850fe55959832a64",
@@ -39050,8 +39299,10 @@
     "62405b5d5c9e0a0a",
     "8fd4112fa7caeefa",
     "bc12701df7cb735e",
-    "86587f210662ea7d"
+    "86587f210662ea7d",
+    "f0f522d31159faa0",
+    "2ae9459e22b8a47c"
   ],
-  "total_generados": 280,
-  "fecha_ultima_generacion": "2026-12-11T09:57:50.594864"
+  "total_generados": 282,
+  "fecha_ultima_generacion": "2026-12-12T05:00:13.778017"
 }
