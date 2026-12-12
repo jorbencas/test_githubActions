@@ -39199,12 +39199,424 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "565e7defbbdfb1fd"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Rotación de Pacientes para Camas Hospitalarias",
+        "descripcion_corta": "App web para optimizar la asignación de camas hospitalarias, reduciendo tiempos de espera y mejorando la eficiencia del personal de enfermería.",
+        "descripcion_detallada": "Este sistema permite a los hospitales gestionar de forma dinámica la ocupación de camas. El personal puede registrar admisiones, altas y traslados, recibiendo notificaciones y sugerencias para optimizar la asignación basadas en la urgencia del paciente y la disponibilidad de recursos. Se enfoca en la agilidad y la reducción de cuellos de botella administrativos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework backend Node.js robusto para construir APIs escalables y mantenibles con un enfoque en la arquitectura modular.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una estructura sólida con inyección de dependencias y decoradores, facilitando la organización del código y la implementación de patrones de diseño."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario interactivas y declarativas.",
+              "version_sugerida": "18.x",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear componentes de UI reutilizables y gestionar el estado de la aplicación de forma eficiente para una experiencia de usuario fluida."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript, compatible con varias bases de datos relacionales.",
+              "version_sugerida": "0.2.x",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos, proporcionando una abstracción de alto nivel para las operaciones CRUD y la gestión de esquemas."
+            },
+            {
+              "nombre": "Socket.IO",
+              "categoria": "libreria",
+              "descripcion": "Librería para comunicación en tiempo real bidireccional entre navegadores y servidores.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://socket.io/",
+              "por_que": "Permite notificaciones instantáneas sobre cambios en la ocupación de camas y actualizaciones en tiempo real de la interfaz de usuario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto, potente y extensible.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Ofrece robustez, transacciones ACID, soporte para tipos de datos avanzados y escalabilidad para manejar datos hospitalarios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "20.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura la consistencia del entorno de desarrollo y producción, facilitando el despliegue y la gestión de la aplicación y su base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript con enfoque en simplicidad.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para la lógica del backend y los componentes del frontend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de admisiones, altas y traslados de pacientes.",
+          "Visualización en tiempo real del estado de ocupación de camas.",
+          "Notificaciones automáticas de disponibilidad de camas.",
+          "Algoritmo de sugerencia de asignación de camas basado en prioridad.",
+          "Gestión de perfiles de usuario (enfermero, administrador).",
+          "Historial de ocupación de camas por paciente y sala."
+        ],
+        "casos_uso": [
+          "El personal de enfermería registra rápidamente un alta para liberar una cama.",
+          "El sistema notifica al personal de admisión sobre una cama disponible en la unidad deseada.",
+          "Un administrador revisa el historial de ocupación para identificar patrones de uso.",
+          "El sistema sugiere la cama más adecuada para un paciente de urgencia.",
+          "El personal consulta la disponibilidad de camas en diferentes plantas o servicios."
+        ],
+        "reglas_negocio": [
+          "Una cama solo puede ser asignada a un paciente a la vez.",
+          "Las altas deben ser validadas por personal autorizado.",
+          "La asignación de camas puede priorizar pacientes críticos.",
+          "Solo los administradores pueden modificar la configuración de salas o tipos de cama.",
+          "Los traslados entre salas deben registrarse explícitamente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de desarrollo web (frontend y backend).",
+          "Comprensión de bases de datos relacionales y ORM.",
+          "Familiaridad con arquitecturas de microservicios o modular."
+        ],
+        "riesgos": [
+          "Integración con sistemas hospitalarios existentes (HIS) puede ser compleja.",
+          "La latencia en las notificaciones en tiempo real es crítica.",
+          "Validación de la precisión del algoritmo de sugerencia de camas.",
+          "Resistencia al cambio por parte del personal acostumbrado a métodos manuales."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "19bfad11182c022e"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a287ace3e28cff1a"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f0e9d8c7b6a5",
+        "titulo": "Plataforma Colaborativa de Gestión de Compras para Asociaciones de Agricultores",
+        "descripcion_corta": "Web app para que asociaciones de agricultores negocien y gestionen compras conjuntas de insumos agrícolas, reduciendo costes y mejorando el acceso a materiales.",
+        "descripcion_detallada": "Permite a los miembros de una asociación de agricultores proponer y votar la compra conjunta de semillas, fertilizantes, pesticidas, etc. La plataforma facilita la agregación de demandas, la búsqueda de proveedores, la negociación de precios y la gestión de pedidos y pagos, optimizando la cadena de suministro para pequeños y medianos productores.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web Python de alto nivel que fomenta el desarrollo rápido y un diseño limpio y pragmático.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Incluye un ORM potente, sistema de autenticación y panel de administración listos para usar, acelerando el desarrollo de la funcionalidad principal."
+            },
+            {
+              "nombre": "HTMX",
+              "categoria": "libreria",
+              "descripcion": "Librería que permite acceder a características modernas del navegador (AJAX, transiciones CSS) directamente desde HTML.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://htmx.org/",
+              "por_que": "Permite una experiencia de usuario dinámica sin necesidad de un framework JavaScript complejo en el frontend, simplificando el stack."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Celery",
+              "categoria": "libreria",
+              "descripcion": "Sistema de colas de tareas distribuidas para Python.",
+              "version_sugerida": "5.x",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Gestiona tareas asíncronas como el envío de notificaciones, la agregación de demandas o la generación de informes sin bloquear la interfaz principal."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para manipulación y análisis de datos.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Utilizada para el análisis de datos de compras históricas y la generación de informes de ahorro y tendencias."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta datos estructurados de asociaciones, miembros, productos y pedidos, con capacidad para consultas complejas y extensiones."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Almacén de estructuras de datos en memoria, usado como base de datos, caché y message broker.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Usado como backend de Celery para la gestión de colas de tareas y como caché para mejorar el rendimiento."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests de manera sencilla y potente, con fixtures y plugins para cubrir la lógica de negocio y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y gestión de asociaciones de agricultores.",
+          "Registro de miembros con sus datos de contacto y cultivos.",
+          "Propuesta de compras conjuntas de insumos (semillas, fertilizantes, etc.).",
+          "Sistema de votación para aprobar o rechazar propuestas de compra.",
+          "Agregación de demandas y búsqueda de proveedores.",
+          "Seguimiento de pedidos y pagos."
+        ],
+        "casos_uso": [
+          "Un grupo de agricultores decide comprar fertilizante conjuntamente para obtener mejor precio.",
+          "La plataforma muestra el ahorro potencial basado en la demanda agregada.",
+          "Un administrador de la asociación aprueba la propuesta y busca proveedores.",
+          "Los miembros reciben notificaciones sobre el estado de su pedido.",
+          "Un agricultor consulta su historial de compras y el ahorro obtenido."
+        ],
+        "reglas_negocio": [
+          "Solo los miembros de una asociación pueden participar en sus compras conjuntas.",
+          "Las propuestas de compra requieren un quórum de votos para ser aprobadas.",
+          "Los pedidos solo se confirman una vez que se alcanza el mínimo de demanda o el precio objetivo.",
+          "El sistema debe registrar quién propuso cada compra y quién votó.",
+          "Los pagos pueden ser gestionados internamente por la asociación o integrarse con pasarelas."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de desarrollo backend con Python y Django.",
+          "Comprensión de bases de datos relacionales.",
+          "Familiaridad con el desarrollo web frontend (HTML, CSS, JavaScript básico/HTMX).",
+          "Conceptos de colas de tareas y procesamiento asíncrono."
+        ],
+        "riesgos": [
+          "Lograr la adopción por parte de agricultores con menor alfabetización digital.",
+          "La complejidad en la agregación de demandas y la negociación con proveedores.",
+          "Gestión de disputas o problemas con proveedores.",
+          "La dependencia de la correcta entrada de datos por parte de los usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:01:00Z",
+        "hash_unicidad": "53b63be00c329cc3"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a287ace3e28cff1a"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c7d8e9f0a1b2",
+        "titulo": "Sistema de Diagnóstico y Seguimiento de Mantenimiento para Equipos de Panadería Artesanal",
+        "descripcion_corta": "App móvil y web para que panaderos artesanales registren el estado de sus hornos y amasadoras, recibiendo diagnósticos y planes de mantenimiento preventivo.",
+        "descripcion_detallada": "Los panaderos registran síntomas (ruidos, temperaturas anómalas, fallos) de sus equipos a través de una app móvil. El sistema utiliza reglas predefinidas y potencialmente IA para diagnosticar problemas y sugerir acciones de mantenimiento. La plataforma web permite al taller de reparación asociado gestionar las intervenciones y el historial de cada equipo.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento escrito en Go.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Ideal para construir la API RESTful del sistema, ofreciendo enrutamiento rápido y middleware para funcionalidades como autenticación y logging."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "Kit de desarrollo de UI de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://docs.flutter.dev/",
+              "por_que": "Permite desarrollar la aplicación móvil para panaderos de forma eficiente y multiplataforma, con una interfaz de usuario moderna."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM (Object-Relational Mapper) completo para Go con soporte para múltiples bases de datos.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Simplifica las interacciones con la base de datos PostgreSQL, permitiendo definir modelos de datos y realizar operaciones CRUD de forma eficiente."
+            },
+            {
+              "nombre": "TensorFlow Lite",
+              "categoria": "libreria",
+              "descripcion": "Versión ligera de TensorFlow optimizada para dispositivos móviles y embebidos.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://www.tensorflow.org/lite",
+              "por_que": "Permite ejecutar modelos de IA entrenados localmente en la aplicación móvil para diagnósticos rápidos sin conexión a internet."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacena de forma segura la información de los equipos, los registros de mantenimiento, los diagnósticos y los datos de los usuarios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "20.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita el despliegue de la API Go y la base de datos, asegurando entornos consistentes para desarrollo y producción."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación de Síntomas/Diagnóstico",
+              "categoria": "ia_ml",
+              "descripcion": "Modelo entrenado para clasificar síntomas reportados por el usuario y predecir posibles diagnósticos de fallos en equipos de panadería.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permite ofrecer diagnósticos preliminares y sugerencias de mantenimiento incluso sin conexión a internet, mejorando la experiencia del usuario."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete estándar de Go para escribir tests.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Proporciona las herramientas básicas para testing unitario y de integración en el backend Go."
+            },
+            {
+              "nombre": "Flutter Driver",
+              "categoria": "testing",
+              "descripcion": "Framework para pruebas de UI automatizadas en Flutter.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://docs.flutter.dev/testing/driver-tests",
+              "por_que": "Permite verificar la funcionalidad y la experiencia de usuario de la aplicación móvil."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de equipos de panadería (hornos, amasadoras, etc.).",
+          "App móvil para reportar síntomas y lecturas de equipos.",
+          "Diagnóstico automatizado de problemas comunes basado en síntomas.",
+          "Generación de planes de mantenimiento preventivo sugeridos.",
+          "Web para talleres de reparación: gestión de historial y órdenes de trabajo.",
+          "Notificaciones push para recordatorios de mantenimiento."
+        ],
+        "casos_uso": [
+          "Un panadero nota un ruido extraño en su amasadora y lo registra en la app móvil.",
+          "El sistema diagnostica un posible problema de rodamientos y sugiere una revisión.",
+          "El taller de reparación recibe la orden de trabajo y contacta al panadero.",
+          "El panadero recibe un recordatorio para limpiar el filtro del horno.",
+          "El taller consulta el historial completo de mantenimiento de un horno antes de repararlo."
+        ],
+        "reglas_negocio": [
+          "Cada equipo debe tener un identificador único y un modelo asociado.",
+          "Los síntomas reportados deben incluir fecha y hora.",
+          "Los diagnósticos solo son sugerencias; la validación final es del técnico o usuario.",
+          "Las órdenes de trabajo deben ser asignadas a un técnico específico.",
+          "El historial de mantenimiento es inmutable una vez registrado y validado."
+        ],
+        "por_que_ia": "El modelo de IA se entrena con datos de fallos históricos y síntomas reportados para clasificar nuevos reportes y sugerir diagnósticos y acciones de mantenimiento de forma más precisa y rápida que un sistema basado solo en reglas.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 10,
+        "prerequisitos": [
+          "Experiencia en desarrollo backend con Go.",
+          "Conocimientos de desarrollo móvil multiplataforma con Flutter.",
+          "Comprensión de bases de datos relacionales y ORM.",
+          "Nociones de machine learning y despliegue de modelos (TensorFlow Lite)."
+        ],
+        "riesgos": [
+          "La calidad y cantidad de datos históricos para entrenar el modelo de IA.",
+          "La variabilidad de los equipos de panadería artesanal puede dificultar la generalización.",
+          "Necesidad de una interfaz móvil muy intuitiva para usuarios no técnicos.",
+          "La integración entre la app móvil, la API backend y la plataforma web del taller."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "871bb2602ddd7601"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a287ace3e28cff1a"
+      }
     }
   ],
   "ultimos_hashes": [
-    "9b084fc1756a4784",
-    "c9405bc8c0b68143",
-    "850fe55959832a64",
     "1aa3ee302cc976cb",
     "103ce884978855c7",
     "7c42617a24bc1124",
@@ -39301,8 +39713,11 @@
     "bc12701df7cb735e",
     "86587f210662ea7d",
     "f0f522d31159faa0",
-    "2ae9459e22b8a47c"
+    "2ae9459e22b8a47c",
+    "19bfad11182c022e",
+    "53b63be00c329cc3",
+    "871bb2602ddd7601"
   ],
-  "total_generados": 282,
-  "fecha_ultima_generacion": "2026-12-12T05:00:13.778017"
+  "total_generados": 285,
+  "fecha_ultima_generacion": "2026-12-12T23:39:13.104011"
 }
