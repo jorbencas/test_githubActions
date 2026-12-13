@@ -39614,11 +39614,302 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a287ace3e28cff1a"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Sistema de Gestión de Calidad de Aceite de Oliva Artesanal",
+        "descripcion_corta": "App móvil para pequeños productores de aceite de oliva que registran analíticas y lotes, garantizando la calidad del producto final.",
+        "descripcion_detallada": "Aplicación móvil para pequeños productores de aceite de oliva artesanal que les permite registrar los resultados de sus análisis de calidad (acidez, índice de peróxidos, etc.) y asociarlos a lotes específicos. El sistema facilita el cumplimiento de normativas y la trazabilidad, mejorando la confianza del consumidor.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma para iOS y Android.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite compartir código entre iOS y Android, agilizando el desarrollo para un alcance máximo con un equipo junior."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Servidor API RESTful para la gestión de datos.",
+              "version_sugerida": "^4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Framework minimalista y flexible para crear endpoints API, fácil de aprender y escalar para un proyecto de alcance limitado."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Zod",
+              "categoria": "libreria",
+              "descripcion": "Validación de esquemas de datos para la API y formularios móviles.",
+              "version_sugerida": "^3.22.4",
+              "url_docs": "https://zod.dev/",
+              "por_que": "Proporciona validación de datos robusta y tipada, esencial para mantener la integridad de los datos de calidad del aceite."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones desde la app móvil a la API.",
+              "version_sugerida": "^1.5.3",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las llamadas HTTP entre la interfaz móvil y el backend, con manejo de errores y peticiones interceptadas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos local en el dispositivo móvil para operación offline.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Permite a los productores registrar datos incluso sin conexión a internet, sincronizando posteriormente con la API."
+            },
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos principal para almacenar toda la información de lotes y análisis.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Base de datos relacional robusta y escalable, adecuada para almacenar datos estructurados de calidad y trazabilidad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación API y la base de datos PostgreSQL.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura un entorno de desarrollo y producción consistente y reproducible para el backend."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la lógica de la aplicación móvil y el backend.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Framework popular y fácil de usar para pruebas unitarias y de integración en JavaScript/TypeScript."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de análisis de aceite por lote",
+          "Asociación de resultados analíticos a lotes específicos",
+          "Visualización del historial de calidad por lote",
+          "Sincronización de datos con el servidor central",
+          "Generación de reportes básicos de calidad"
+        ],
+        "casos_uso": [
+          "Productor registra acidez y peróxidos después de un análisis de laboratorio.",
+          "Productor consulta la calidad de un lote específico antes de su venta.",
+          "Productor genera un informe para cumplir con requisitos de certificación.",
+          "El sistema permite la entrada de datos sin conexión mientras se está en el campo.",
+          "Productor revisa la evolución de la calidad a lo largo de diferentes cosechas."
+        ],
+        "reglas_negocio": [
+          "Los resultados de análisis deben ser numéricos y dentro de rangos esperados.",
+          "Cada lote debe tener un identificador único.",
+          "La sincronización solo ocurre cuando hay conexión a internet.",
+          "Los datos registrados en el móvil se marcan como 'pendientes de sincronizar'.",
+          "Se requiere autenticación para acceder a los datos de lotes."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de servicios meteorológicos para correlación (futura extensión)",
+          "API de bases de datos de normativas de calidad de aceite"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de TypeScript y React Native.",
+          "Comprensión de APIs RESTful.",
+          "Familiaridad con bases de datos SQL."
+        ],
+        "riesgos": [
+          "Problemas de sincronización de datos entre móvil y servidor.",
+          "Pérdida de datos si el dispositivo se daña antes de la sincronización.",
+          "Complejidad en la interfaz de usuario para la entrada de datos numéricos.",
+          "Variabilidad en los formatos de los análisis de laboratorio."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "8c93455cd4a9616f"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6fefe87837945992"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "i8j9k0l1",
+        "titulo": "Plataforma de Colaboración para Gestión de Espacios Verdes Urbanos",
+        "descripcion_corta": "Web app para ayuntamientos y ciudadanos colaborando en el cuidado de parques y jardines, registrando incidencias y propuestas.",
+        "descripcion_detallada": "Plataforma web que conecta a los departamentos de parques y jardines de los ayuntamientos con ciudadanos interesados en el mantenimiento de espacios verdes. Permite reportar incidencias (ramas caídas, papeleras llenas), proponer mejoras (nuevas plantas, mobiliario) y visualizar el estado de los parques.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Next.js",
+              "categoria": "framework",
+              "descripcion": "Framework React para frontend con renderizado server-side y generación estática.",
+              "version_sugerida": "13.5.6",
+              "url_docs": "https://nextjs.org/",
+              "por_que": "Proporciona una base sólida para una aplicación web moderna, con optimización de rendimiento y SEO, ideal para la interfaz pública."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework para construir APIs del lado del servidor escalables y eficientes.",
+              "version_sugerida": "10.1.3",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura modular y uso de TypeScript lo hacen ideal para construir una API robusta y mantenible."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Leaflet",
+              "categoria": "libreria",
+              "descripcion": "Librería JavaScript para mapas interactivos.",
+              "version_sugerida": "1.9.3",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Para visualizar la ubicación de parques, incidencias y propuestas en un mapa interactivo."
+            },
+            {
+              "nombre": "Tailwind CSS",
+              "categoria": "libreria",
+              "descripcion": "Framework CSS utility-first para diseño rápido.",
+              "version_sugerida": "3.3.5",
+              "url_docs": "https://tailwindcss.com/",
+              "por_que": "Permite crear interfaces de usuario atractivas y responsivas de manera eficiente."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Flexible para almacenar datos semiestructurados como reportes de incidencias, propuestas y datos de parques."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación y la base de datos.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la configuración, despliegue y escalado de la aplicación y sus dependencias."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Almacén de datos en memoria para caché y colas.",
+              "version_sugerida": "7.2",
+              "url_docs": "https://redis.io/",
+              "por_que": "Mejora el rendimiento de la aplicación mediante caché y se usa para colas de notificaciones."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing rápido y compatible con Vite.",
+              "version_sugerida": "1.1.0",
+              "url_docs": "https://vitest.dev/",
+              "por_que": "Excelente para probar componentes React y lógica del frontend en un entorno moderno."
+            },
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Node.js y NestJS.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Estándar para testing en backend Node.js, cubre pruebas unitarias y de integración para la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Visualización interactiva de parques y puntos de interés",
+          "Registro de incidencias geolocalizadas con fotos y descripciones",
+          "Envío de propuestas de mejora para espacios verdes",
+          "Sistema de validación y asignación de incidencias/propuestas por parte del ayuntamiento",
+          "Notificaciones a usuarios sobre el estado de sus reportes"
+        ],
+        "casos_uso": [
+          "Un ciudadano reporta un columpio roto en un parque.",
+          "El ayuntamiento aprueba una propuesta ciudadana para instalar bancos nuevos.",
+          "Un jardinero municipal actualiza el estado de una incidencia a 'en progreso'.",
+          "Los ciudadanos pueden ver el progreso de las incidencias que han reportado.",
+          "Se pueden buscar parques por ubicación o por tipo de equipamiento."
+        ],
+        "reglas_negocio": [
+          "Las incidencias deben tener una categoría (ej. mobiliario, vegetación, limpieza).",
+          "Las propuestas ciudadanas requieren aprobación municipal para ser consideradas.",
+          "Las incidencias reportadas por ciudadanos solo pueden ser marcadas como 'resueltas' por personal del ayuntamiento.",
+          "Los usuarios deben registrarse para poder reportar incidencias o hacer propuestas.",
+          "El sistema envía notificaciones automáticas al cambiar el estado de un reporte."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de geocodificación para convertir direcciones en coordenadas.",
+          "Servicios de mapas (OpenStreetMap, Mapbox)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Sólidos conocimientos de JavaScript/TypeScript y React.",
+          "Experiencia con Node.js y el framework NestJS.",
+          "Familiaridad con bases de datos NoSQL (MongoDB).",
+          "Comprensión de APIs RESTful y diseño de interfaces de usuario."
+        ],
+        "riesgos": [
+          "Volumen de reportes y moderación por parte del ayuntamiento.",
+          "Calidad y veracidad de los reportes ciudadanos.",
+          "Integración con sistemas internos de gestión municipal.",
+          "Escalabilidad de la base de datos MongoDB con muchos reportes.",
+          "Asegurar la privacidad de los datos de los ciudadanos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "32d71858740d4d22"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6fefe87837945992"
+      }
     }
   ],
   "ultimos_hashes": [
-    "1aa3ee302cc976cb",
-    "103ce884978855c7",
     "7c42617a24bc1124",
     "214807840a22d57a",
     "ad3b5ba443047a4a",
@@ -39716,8 +40007,10 @@
     "2ae9459e22b8a47c",
     "19bfad11182c022e",
     "53b63be00c329cc3",
-    "871bb2602ddd7601"
+    "871bb2602ddd7601",
+    "8c93455cd4a9616f",
+    "32d71858740d4d22"
   ],
-  "total_generados": 285,
-  "fecha_ultima_generacion": "2026-12-12T23:39:13.104011"
+  "total_generados": 287,
+  "fecha_ultima_generacion": "2026-12-13T11:26:39.007200"
 }
