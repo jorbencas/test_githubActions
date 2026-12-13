@@ -1,5 +1,155 @@
 [
   {
+    "titulo": "Android",
+    "enlace": "https://github.com/JStumpp/awesome-android",
+    "descripcion": "Mobile operating system developed by Google.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "IoT & Hybrid Apps",
+    "enlace": "https://github.com/weblancaster/awesome-IoT-hybrid",
+    "descripcion": "[Electron](https://github.com/sindresorhus/awesome-electron#readme) - Cross-platform native desktop apps using JavaScript/HTML/CSS.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "React Native",
+    "enlace": "https://github.com/jondot/awesome-react-native",
+    "descripcion": "JavaScript framework for writing natively rendering mobile apps for iOS and Android.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Containers",
+    "enlace": "https://github.com/Friz-zy/awesome-linux-containers",
+    "descripcion": "[eBPF](https://github.com/zoidbergwill/awesome-ebpf#readme) - Virtual machine that allows you to write more efficient and powerful tracing and monitoring for Linux systems.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Arch-based Projects",
+    "enlace": "https://github.com/PandaFoss/Awesome-Arch",
+    "descripcion": "Linux distributions and projects based on Arch Linux.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "AppImage",
+    "enlace": "https://github.com/AppImageCommunity/awesome-appimage",
+    "descripcion": "Package apps in a single file that works on various mainstream Linux distributions.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Omarchy",
+    "enlace": "https://github.com/aorumbayev/awesome-omarchy",
+    "descripcion": "Opinionated Arch Linux and Hyprland desktop environment from the creator of Ruby on Rails.",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "ANALOG",
+    "enlace": "https://github.com/orangecoloured/analog",
+    "descripcion": "Minimal analytics tool. Tracks events in a span of 10-30 days. `MIT` `Nodejs/Docker`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Apache Superset",
+    "enlace": "https://superset.apache.org/",
+    "descripcion": "Modern data exploration platform for visualization and business intelligence. ([Source Code](https://github.com/apache/superset)) `Apache-2.0` `Python/K8S/Docker`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Aptabase",
+    "enlace": "https://aptabase.com/",
+    "descripcion": "Privacy first and simple analytics for mobile and desktop apps. ([Source Code](https://github.com/aptabase/aptabase)) `AGPL-3.0` `Docker`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Countly Community Edition",
+    "enlace": "https://count.ly",
+    "descripcion": "Real time mobile and web analytics, crash reporting and push notifications platform. ([Source Code](https://github.com/Countly/countly-server)) `AGPL-3.0` `Nodejs/Docker`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "d8a.tech",
+    "enlace": "https://d8a.tech",
+    "descripcion": "Data collection service that works with your existing Google Analytics setup to capture user activity and send it straight to your own private database. ([Demo](https://lookerstudio.google.com/u/0/reporting/0e4102b6-c38b",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "Druid",
+    "enlace": "https://druid.apache.org",
+    "descripcion": "Distributed, column-oriented, real-time analytics data store. ([Source Code](https://github.com/apache/druid)) `Apache-2.0` `Java/Docker`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "EDA",
+    "enlace": "https://github.com/jortilles/EDA",
+    "descripcion": "Web application for data analysis and visualization. `AGPL-3.0` `Nodejs/Docker`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
+    "titulo": "GoAccess",
+    "enlace": "http://goaccess.io/",
+    "descripcion": "Real-time web log analyzer and interactive viewer that runs in a terminal. ([Source Code](https://github.com/allinurl/goaccess)) `GPL-2.0` `C`",
+    "lenguaje": "",
+    "estrellas": "0",
+    "fuente": "Awesome list",
+    "tipo": "herramienta",
+    "_source_type": "awesome_web"
+  },
+  {
     "titulo": "tw93/Mole",
     "enlace": "https://github.com/tw93/Mole",
     "descripcion": "🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.",
@@ -2433,45 +2583,6 @@
     "_downloads": 12873043,
     "_likes": 120,
     "_pipeline": "",
-    "_source_type": "hf_model"
-  },
-  {
-    "titulo": "timm/mobilenetv3_small_100.lamb_in1k",
-    "enlace": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
-    "descripcion": "[image-classification] timm, pytorch, safetensors — by ",
-    "lenguaje": "Python",
-    "estrellas": "102",
-    "fuente": "HuggingFace Models",
-    "tipo": "herramienta",
-    "_downloads": 18115838,
-    "_likes": 102,
-    "_pipeline": "image-classification",
-    "_source_type": "hf_model"
-  },
-  {
-    "titulo": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-    "enlace": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
-    "descripcion": "[automatic-speech-recognition] transformers, pytorch, jax — by ",
-    "lenguaje": "Python",
-    "estrellas": "62",
-    "fuente": "HuggingFace Models",
-    "tipo": "herramienta",
-    "_downloads": 13047619,
-    "_likes": 62,
-    "_pipeline": "automatic-speech-recognition",
-    "_source_type": "hf_model"
-  },
-  {
-    "titulo": "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
-    "enlace": "https://huggingface.co/trl-internal-testing/tiny-Qwen2ForCausalLM-2.5",
-    "descripcion": "[text-generation] transformers, safetensors, qwen2 — by ",
-    "lenguaje": "Python",
-    "estrellas": "20",
-    "fuente": "HuggingFace Models",
-    "tipo": "herramienta",
-    "_downloads": 16346646,
-    "_likes": 20,
-    "_pipeline": "text-generation",
     "_source_type": "hf_model"
   }
 ]
