@@ -40031,11 +40031,290 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "ea4748697644968d"
       }
+    },
+    {
+      "proyecto": {
+        "id": "g9h8f7e6",
+        "titulo": "Sistema de Monitorización y Diagnóstico de Plagas para Hortelanos Urbanos",
+        "descripcion_corta": "App móvil para hortelanos urbanos que identifica plagas comunes de plantas de huerto en balcones y azoteas, ofreciendo soluciones ecológicas.",
+        "descripcion_detallada": "Una aplicación móvil permite a los hortelanos urbanos tomar fotos de sus plantas afectadas por plagas. Utilizando un modelo de IA, la app identifica la plaga y proporciona información detallada sobre su ciclo de vida y métodos de control ecológicos y seguros para el consumo. Ideal para jardines pequeños y huertos urbanos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Para el desarrollo de la aplicación móvil multiplataforma.",
+              "version_sugerida": "^0.72.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una única base de código para iOS y Android, agilizando el desarrollo móvil."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework minimalista de Node.js para la API RESTful.",
+              "version_sugerida": "4.18.x",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Flexible y ampliamente utilizado, ideal para servir el modelo de IA y los datos de plagas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TensorFlow.js",
+              "categoria": "libreria",
+              "descripcion": "Librería para entrenar y ejecutar modelos de Machine Learning en JavaScript.",
+              "version_sugerida": "^4.10.0",
+              "url_docs": "https://www.tensorflow.org/js",
+              "por_que": "Permite integrar el modelo de clasificación de plagas directamente en la aplicación móvil o servirlo a través de la API."
+            },
+            {
+              "nombre": "Multer",
+              "categoria": "libreria",
+              "descripcion": "Middleware para manejo de `multipart/form-data`, utilizado para subir archivos.",
+              "version_sugerida": "^1.4.5",
+              "url_docs": "https://github.com/expressjs/multer",
+              "por_que": "Necesario para que la API reciba las imágenes de las plantas tomadas por el usuario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Adecuada para almacenar información flexible sobre plagas, plantas y sus tratamientos, con esquemas que pueden evolucionar."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [
+            {
+              "nombre": "MobileNetV2",
+              "categoria": "ia_ml",
+              "descripcion": "Modelo de red neuronal convolucional pre-entrenado para clasificación de imágenes.",
+              "version_sugerida": "null",
+              "url_docs": "https://keras.io/api/applications/mobilenet/",
+              "por_que": "Buen balance entre precisión y tamaño/velocidad, adecuado para inferencia en dispositivos móviles o en servidor."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Para pruebas unitarias y de integración de la lógica de la aplicación y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Captura de imágenes de plantas afectadas",
+          "Detección y clasificación de plagas comunes mediante IA",
+          "Información detallada sobre cada plaga identificada",
+          "Sugerencias de tratamientos ecológicos y seguros",
+          "Base de datos de plantas y plagas consultable",
+          "Historial de plagas detectadas por planta"
+        ],
+        "casos_uso": [
+          "Un usuario en su balcón fotografía un pulgón en sus tomates y la app lo identifica.",
+          "La app sugiere usar jabón potásico para tratar una cochinilla detectada en un limonero.",
+          "Un hortelano consulta la base de datos para aprender sobre el ciclo de vida de la mosca blanca.",
+          "Se realiza un seguimiento de las plagas que afectan a una planta específica a lo largo del tiempo.",
+          "La app ayuda a un principiante a distinguir entre diferentes tipos de orugas."
+        ],
+        "reglas_negocio": [
+          "Solo se admiten imágenes de alta resolución para un diagnóstico preciso.",
+          "Los tratamientos sugeridos deben ser aptos para consumo humano si la planta es comestible.",
+          "La base de datos de plagas se actualiza trimestralmente.",
+          "El usuario debe aceptar los términos de uso sobre la privacidad de sus fotos.",
+          "Las recomendaciones de tratamiento son informativas y no sustituyen el consejo de un experto."
+        ],
+        "por_que_ia": "La IA es crucial para la identificación automática y precisa de plagas a partir de imágenes, un problema que sería tedioso y propenso a errores si se hiciera manualmente.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Dataset de imágenes de plagas comunes en plantas de huerto.",
+          "Información sobre ciclos de vida y métodos de control ecológico."
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia en desarrollo móvil con React Native.",
+          "Conocimientos de Node.js y Express.js.",
+          "Comprensión básica de Machine Learning y modelos de clasificación de imágenes.",
+          "Familiaridad con el manejo de APIs RESTful y bases de datos NoSQL."
+        ],
+        "riesgos": [
+          "Precisión limitada del modelo de IA en condiciones de iluminación o enfoque variables.",
+          "Dificultad para cubrir todas las plagas y sus variaciones.",
+          "La necesidad de un dataset grande y bien etiquetado para entrenar el modelo.",
+          "Rendimiento de la inferencia de IA en dispositivos móviles de gama baja.",
+          "Dependencia de la calidad de las fotos tomadas por el usuario."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "ia_generativa",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "c7f23a3ec51410ba"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "94012e08b1b26a41"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Sistema de Gestión de Partes de Trabajo para Peritos Agrícolas",
+        "descripcion_corta": "App offline para peritos agrícolas que registra daños en cultivos, con fotos y firmas; sincroniza datos al recuperar conectividad.",
+        "descripcion_detallada": "Una aplicación móvil robusta que permite a los peritos agrícolas documentar daños en cultivos (sequía, heladas, plagas) de forma offline. Permite adjuntar fotos, notas de voz, tomar coordenadas GPS y capturar firmas digitales. Los datos se sincronizan automáticamente cuando hay conexión, agilizando el proceso de reclamación de seguros.",
+        "nivel": "semisenior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la interfaz de usuario para iOS y Android.",
+              "version_sugerida": "^0.72.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una aplicación móvil nativa con una única base de código, optimizando el tiempo de desarrollo."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework moderno y rápido para construir APIs con Python.",
+              "version_sugerida": "0.103.x",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece validación automática de datos (Pydantic), generación de documentación OpenAPI y alto rendimiento asíncrono para la API."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil embebida, optimizada para rendimiento y sincronización.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://realm.io/",
+              "por_que": "Proporciona persistencia de datos offline robusta y sincronización de datos flexible con el backend."
+            },
+            {
+              "nombre": "React Navigation",
+              "categoria": "libreria",
+              "descripcion": "Sistema de navegación para aplicaciones React Native.",
+              "version_sugerida": "^6.13.0",
+              "url_docs": "https://reactnavigation.org/",
+              "por_que": "Gestiona la navegación entre las diferentes pantallas de la aplicación (formulario, mapa, galería)."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos relacional robusta para el backend.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Ofrece fiabilidad, soporte para JSONB para metadatos y transacciones ACID para asegurar la integridad de los partes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Nginx",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso de alto rendimiento.",
+              "version_sugerida": "1.24.x",
+              "url_docs": "https://nginx.org/",
+              "por_que": "Actúa como proxy inverso para la API de FastAPI, manejando SSL y balanceo de carga si fuera necesario."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir pruebas unitarias y de integración para la API de FastAPI, con fixtures y plugins útiles."
+            },
+            {
+              "nombre": "React Native Testing Library",
+              "categoria": "testing",
+              "descripcion": "Librería para testear componentes de React Native.",
+              "version_sugerida": "^13.5.0",
+              "url_docs": "https://testing-library.com/docs/react-native-testing-library/intro/",
+              "por_que": "Facilita la escritura de tests para la interfaz de usuario móvil de forma intuitiva."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de partes de trabajo offline",
+          "Captura de fotos geolocalizadas",
+          "Grabación de notas de voz para detalles adicionales",
+          "Captura de firma digital del agricultor",
+          "Sincronización automática de datos al recuperar conexión",
+          "Consulta de partes de trabajo históricos"
+        ],
+        "casos_uso": [
+          "Un perito visita un campo sin cobertura, registra daños por granizo y guarda el parte.",
+          "Al salir del campo, el parte se sincroniza y se adjunta automáticamente al sistema de la aseguradora.",
+          "El perito graba una nota de voz explicando la extensión de un daño por helada.",
+          "El agricultor firma el parte de daños en la pantalla del móvil del perito.",
+          "El perito puede consultar partes anteriores para comparar la evolución de un problema."
+        ],
+        "reglas_negocio": [
+          "Los partes solo se pueden cerrar una vez que el agricultor ha firmado.",
+          "Las coordenadas GPS son obligatorias para cada registro de daño.",
+          "Las fotos adjuntas no deben exceder los 5MB por imagen.",
+          "La sincronización solo ocurre cuando hay conexión a internet estable.",
+          "Los datos offline se cifran para proteger la privacidad."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de mapas para geolocalización.",
+          "Servicios de almacenamiento en la nube (opcional para fotos)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Experiencia con React Native y desarrollo móvil.",
+          "Conocimientos de Python y FastAPI.",
+          "Comprensión de bases de datos relacionales.",
+          "Familiaridad con el manejo de datos offline y sincronización."
+        ],
+        "riesgos": [
+          "Fallos en la sincronización de datos masivos.",
+          "Problemas de compatibilidad entre versiones de librerías móviles.",
+          "La interfaz de usuario offline puede ser menos intuitiva.",
+          "Gestión del ciclo de vida de la aplicación y su estado offline.",
+          "Seguridad de los datos sensibles almacenados localmente."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "c2bf6c10ac936d59"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "94012e08b1b26a41"
+      }
     }
   ],
   "ultimos_hashes": [
-    "214807840a22d57a",
-    "ad3b5ba443047a4a",
     "f184c227d5eb7bc5",
     "0b6feaed6169f473",
     "2ec433e05833fede",
@@ -40133,8 +40412,10 @@
     "871bb2602ddd7601",
     "8c93455cd4a9616f",
     "32d71858740d4d22",
-    "95bf16a85f3ed662"
+    "95bf16a85f3ed662",
+    "c7f23a3ec51410ba",
+    "c2bf6c10ac936d59"
   ],
-  "total_generados": 288,
-  "fecha_ultima_generacion": "2026-12-14T03:08:38.710517"
+  "total_generados": 290,
+  "fecha_ultima_generacion": "2026-12-14T20:21:37.364770"
 }
