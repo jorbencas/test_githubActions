@@ -39907,10 +39907,133 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "6fefe87837945992"
       }
+    },
+    {
+      "proyecto": {
+        "id": "c3d4e5f6a1b2",
+        "titulo": "Asistente de Mantenimiento Preventivo para Equipos de Panadería Artesanal",
+        "descripcion_corta": "App para panaderos que previene averías en hornos y amasadoras con checklist y alertas predictivas.",
+        "descripcion_detallada": "Ayuda a panaderos artesanales a mantener sus equipos (hornos, amasadoras) en óptimas condiciones. Permite registrar mantenimientos, programar tareas preventivas y recibir alertas basadas en patrones de uso y fallos comunes.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go con un enfoque en la velocidad.",
+              "version_sugerida": "^1.8.1",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Proporciona una API RESTful robusta y eficiente para la gestión de datos de mantenimiento."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM completo para Go (SQL, MySQL, PostgreSQL, SQLite, etc.).",
+              "version_sugerida": "^2.0.0",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Simplifica la interacción con la base de datos relacional, permitiendo definir modelos de datos de forma intuitiva."
+            },
+            {
+              "nombre": "Viper",
+              "categoria": "libreria",
+              "descripcion": "Configuración completa en Go, soporta JSON, TOML, YAML, etc.",
+              "version_sugerida": "^1.13.0",
+              "url_docs": "https://github.com/spf13/viper",
+              "por_que": "Facilita la gestión de la configuración de la aplicación, como credenciales de base de datos y parámetros de alerta."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Motor de base de datos SQL embebido, autónomo, de configuración cero y transaccional.",
+              "version_sugerida": "3.39",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Adecuado para una aplicación móvil o de escritorio con alcance limitado, fácil de desplegar y usar sin un servidor de BD separado."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "GoConvey",
+              "categoria": "testing",
+              "descripcion": "Framework de testing BDD para Go.",
+              "version_sugerida": "^0.5.0",
+              "url_docs": "https://github.com/smartystreets/goconvey",
+              "por_que": "Permite escribir tests expresivos y legibles para la lógica de negocio y las operaciones de la API."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Flutter",
+              "categoria": "otros",
+              "descripcion": "Framework de UI de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "^3.7.0",
+              "url_docs": "https://flutter.dev/docs",
+              "por_que": "Permite construir la interfaz de usuario móvil de forma rápida y atractiva, ideal para panaderos que necesitan una herramienta sencilla."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Registro de equipos (hornos, amasadoras) con detalles y historial de mantenimiento.",
+          "Creación y asignación de tareas de mantenimiento preventivo periódicas.",
+          "Checklists interactivos para la ejecución de tareas de mantenimiento.",
+          "Notificaciones push para tareas de mantenimiento próximas o vencidas.",
+          "Registro de incidencias y averías con descripción y fotos."
+        ],
+        "casos_uso": [
+          "Un panadero completa un checklist en su tablet tras limpiar el horno.",
+          "El sistema notifica al panadero que la amasadora necesita lubricación la próxima semana.",
+          "Se registra una avería en el termostato del horno, se adjunta una foto y se marca como prioritaria.",
+          "El panadero consulta el historial de mantenimiento de un horno específico.",
+          "Se programa una revisión anual obligatoria para todos los hornos."
+        ],
+        "reglas_negocio": [
+          "Las tareas de mantenimiento se programan según recomendaciones del fabricante o uso.",
+          "Las notificaciones se envían con 3 días de antelación a la fecha de vencimiento de una tarea.",
+          "Las incidencias registradas pueden ser marcadas con niveles de prioridad (baja, media, alta).",
+          "El registro de mantenimiento debe incluir la fecha, el técnico y las acciones realizadas.",
+          "Se conservan los registros de mantenimiento de cada equipo durante al menos 5 años."
+        ],
+        "por_que_ia": "Si bien no es IA generativa, se podría incorporar un modelo simple para predecir fallos basándose en la frecuencia de uso y el historial de incidencias registradas, sugiriendo mantenimiento antes de que ocurra una avería. Por ejemplo, si un horno falla repetidamente por sobrecalentamiento, el sistema podría alertar sobre la necesidad de una revisión profunda.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos básicos de Go y desarrollo de APIs.",
+          "Familiaridad con bases de datos SQL.",
+          "Experiencia con desarrollo móvil multiplataforma (Flutter).",
+          "Comprensión de patrones de diseño para aplicaciones móviles."
+        ],
+        "riesgos": [
+          "La complejidad de la predicción de fallos sin datos históricos extensos y estructurados.",
+          "La dependencia de la entrada manual precisa del usuario para el registro de datos.",
+          "Integración de notificaciones push en diferentes plataformas móviles.",
+          "La variedad de equipos de panadería puede requerir configuraciones de checklist muy flexibles.",
+          "Garantizar la fiabilidad de la base de datos SQLite en un entorno móvil."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "ia_generativa",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "95bf16a85f3ed662"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ea4748697644968d"
+      }
     }
   ],
   "ultimos_hashes": [
-    "7c42617a24bc1124",
     "214807840a22d57a",
     "ad3b5ba443047a4a",
     "f184c227d5eb7bc5",
@@ -40009,8 +40132,9 @@
     "53b63be00c329cc3",
     "871bb2602ddd7601",
     "8c93455cd4a9616f",
-    "32d71858740d4d22"
+    "32d71858740d4d22",
+    "95bf16a85f3ed662"
   ],
-  "total_generados": 287,
-  "fecha_ultima_generacion": "2026-12-13T11:26:39.007200"
+  "total_generados": 288,
+  "fecha_ultima_generacion": "2026-12-14T03:08:38.710517"
 }
