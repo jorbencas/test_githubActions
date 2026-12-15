@@ -4355,5 +4355,53 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "agentes",
+    "tool": "Orca",
+    "body": "Permite ejecutar flotas de bots utilizando tus propias suscripciones de IA en escritorio, móvil y remoto.",
+    "workflow": "Configurar bot -> Asignar suscripción -> Ejecutar en CLI",
+    "combinaciones": [
+      "agentes",
+      "ia_local",
+      "code_gen"
+    ],
+    "url": "https://github.com/stablyai/orca",
+    "restricciones": "Requiere suscripciones propias a los servicios de IA compatibles",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "grafico_conocimiento",
+    "tool": "Graphify",
+    "body": "Convierte bases de código, documentación y esquemas en un grafo de conocimiento consultable mediante análisis AST local.",
+    "workflow": "Repositorio -> Graphify -> Grafo de conocimiento",
+    "combinaciones": [
+      "grafico_conocimiento",
+      "docs_ai",
+      "code_gen"
+    ],
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "restricciones": "Requiere entorno CLI y herramientas compatibles como Claude Code o Cursor",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "gpt_api",
+    "tool": "Open WebUI",
+    "body": "Interfaz web de usuario amigable para interactuar con modelos locales mediante Ollama y APIs externas como OpenAI.",
+    "workflow": "Conectar Ollama -> Iniciar chat -> Consultar modelos",
+    "combinaciones": [
+      "ollama",
+      "ia_local",
+      "prompt_playground"
+    ],
+    "url": "https://github.com/open-webui/open-webui",
+    "restricciones": "Requiere servidor propio u Ollama instalado localmente",
+    "dific": 1,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]
