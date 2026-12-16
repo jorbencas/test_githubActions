@@ -4403,5 +4403,20 @@
     "dific": 1,
     "source": "promoted",
     "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "seguridad",
+    "tool": "sherlock",
+    "body": "Busca cuentas de redes sociales por nombre de usuario en múltiples plataformas de manera automatizada.",
+    "workflow": "Búsqueda -> Análisis -> Informe de cuentas",
+    "combinaciones": [
+      "scraping_ai",
+      "redes"
+    ],
+    "url": "https://github.com/sherlock-project/sherlock",
+    "restricciones": "Open source, requiere Python",
+    "dific": 1,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]
