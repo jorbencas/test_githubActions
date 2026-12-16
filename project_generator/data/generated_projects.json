@@ -40744,10 +40744,133 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "b9d91b95e626f1ff"
       }
+    },
+    {
+      "proyecto": {
+        "id": "c9d8e7f6",
+        "titulo": "Plataforma de Gestión de Inventario y Rotación de Herramientas para Talleres Mecánicos",
+        "descripcion_corta": "Sistema web para talleres mecánicos que rastrea la ubicación, estado y uso de herramientas, reduciendo pérdidas y optimizando la disponibilidad.",
+        "descripcion_detallada": "Una aplicación web que permite a los talleres mecánicos registrar cada herramienta, asignarla a mecánicos, rastrear su ubicación dentro del taller (o si está en préstamo externo) y monitorizar su estado de mantenimiento. Reduce el tiempo perdido buscando herramientas y previene el robo o extravío.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Creación de una API RESTful para la gestión de datos de herramientas y mecánicos.",
+              "version_sugerida": "0.109.x",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento, validación automática de datos con Pydantic, y generación de documentación OpenAPI, ideal para un backend ágil."
+            },
+            {
+              "nombre": "HTMX",
+              "categoria": "framework",
+              "descripcion": "Construcción de la interfaz de usuario interactiva directamente desde el backend.",
+              "version_sugerida": "1.4.x",
+              "url_docs": "https://htmx.org/",
+              "por_que": "Permite crear una experiencia de usuario dinámica sin necesidad de un framework de frontend complejo como React o Vue, adecuado para un proyecto junior."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una abstracción robusta sobre la base de datos relacional, permitiendo un manejo eficiente y seguro de los datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional para almacenar información de herramientas, mecánicos y registros de uso.",
+              "version_sugerida": "16.x",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Fiable, soporta transacciones ACID y es adecuado para la estructura de datos relacional del inventario."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización para facilitar el desarrollo, pruebas y despliegue.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura la consistencia del entorno de desarrollo y simplifica la puesta en marcha del backend y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python, utilizado para pruebas unitarias y de integración de la API.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y flexible, con un ecosistema rico de plugins, ideal para probar la lógica de la API de FastAPI."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro detallado de herramientas (nombre, marca, modelo, ID único).",
+          "Asignación de herramientas a mecánicos específicos.",
+          "Registro de estado de la herramienta (disponible, en uso, en mantenimiento, perdida).",
+          "Historial de uso y asignación por herramienta.",
+          "Búsqueda avanzada de herramientas por nombre, ID o mecánico asignado.",
+          "Alertas por herramientas no devueltas en plazo."
+        ],
+        "casos_uso": [
+          "Un mecánico toma una llave dinamométrica y la registra en el sistema.",
+          "El jefe de taller consulta qué mecánico tiene asignada una herramienta específica.",
+          "Se marca una herramienta como 'en mantenimiento' y se notifica al personal.",
+          "Se busca rápidamente una herramienta específica para un trabajo urgente.",
+          "Se genera un reporte de herramientas extraviadas al final del mes."
+        ],
+        "reglas_negocio": [
+          "Cada herramienta debe tener un ID único.",
+          "Una herramienta no puede ser asignada a más de un mecánico a la vez.",
+          "El estado 'perdida' solo puede ser marcado por un administrador.",
+          "Las herramientas en mantenimiento no pueden ser asignadas.",
+          "El sistema debe permitir establecer una fecha límite para la devolución de herramientas prestadas."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo web.",
+          "Comprensión de APIs RESTful y bases de datos relacionales.",
+          "Familiaridad con Docker."
+        ],
+        "riesgos": [
+          "Resistencia del personal a usar un nuevo sistema.",
+          "Entrada de datos incorrecta o incompleta.",
+          "Pérdida de herramientas antes de que se registren en el sistema.",
+          "Dificultad para mantener el estado de las herramientas actualizado en tiempo real.",
+          "Escalabilidad si el número de herramientas o mecánicos es muy grande."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-29T10:00:00Z",
+        "hash_unicidad": "d174b5cfda5e0200"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "8be8d527bee3e26a"
+      }
     }
   ],
   "ultimos_hashes": [
-    "00ad3180817a4945",
     "58a80eb5e5da9b56",
     "8825db5d3609577a",
     "45c53719632484a5",
@@ -40846,8 +40969,9 @@
     "c2bf6c10ac936d59",
     "0ea153c6b4e41789",
     "70047bfee0e43e8b",
-    "aa0cffc038b566da"
+    "aa0cffc038b566da",
+    "d174b5cfda5e0200"
   ],
-  "total_generados": 293,
-  "fecha_ultima_generacion": "2026-12-16T09:06:00.764691"
+  "total_generados": 294,
+  "fecha_ultima_generacion": "2026-12-16T20:43:56.322806"
 }
