@@ -2,6 +2,25 @@
 
 ## Cambios recientes
 
+### Fuentes ciberseguridad: +2 y `tipo: noticia` en las 8 del usuario — 17/12/2026
+- **Nuevas**: Una Al día (Hispasec) `unaaldia.hispasec.com/feed/`, Escudo Digital `escudodigital.com/feed/`.
+- **Ya existían → `tipo: noticia`** (report tech): BleepingComputer, The Hacker News,
+  ESET WeLiveSecurity, Krebs on Security, SecurityWeek, Dark Reading.
+- **BleepingComputer** RSS cambiado a mirror FeedBurner (directo → 403 Cloudflare).
+- **Dark Reading** duplicado eliminado (2 entradas → 1).
+- Feeds verificados 200: THN, Hispasec, Escudo, WeLiveSecurity, Krebs, Dark Reading, Bleeping FB.
+  SecurityWeek FB 403 desde local (puede funcionar en Actions).
+- Contadores: FUENTES 755 → **757** (265 RSS); snapshot 764 → **766** (CRLF);
+  noticia 132 → **140**, default 402 → 396. Tests **306** en verde.
+
+### README actualizado a estado real — 17/12/2026
+- **17 workflows** (no 18), **306 tests** (no 266), `hunt_challenges` solo manual.
+- Nueva sección **Routing por `tipo` → 3 reports Telegram** (noticia/default→scrape_news→report tech; herramienta→scrape_tools→Report herramientas; tips no lee FUENTES).
+- Tabla de clasificación `tipo`: 402 default / 132 noticia / 219 herramienta / 2 recurso_blog.
+- Project structure ampliado: `check_disponibilidad`, `scrape_web_tools`, `scrape_ai_courses`, `scrape_filmaffinity*`, `imdb_parental`, tools de badges/fechas, `project_generator/`.
+- Sección Telegram reescrita como tabla de 4 reports (tech, herramientas, tips, img).
+- Comandos de scraping actualizados (tiers, check_disponibilidad, web tools, cursos).
+
 ### Batch clasificación reports (top5 + faltantes) — +72 fuentes — 17/12/2026
 - Clasificación de ~100 URLs del usuario en **report tech** / **herramientas** / **tips**;
   alta de todas las que faltaban con `tipo` correcto (tips no lee `FUENTES`).

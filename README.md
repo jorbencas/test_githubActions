@@ -22,7 +22,7 @@
 ![Actualizado](https://img.shields.io/badge/Actualizado-17/12/2026-f59e0b?style=for-the-badge&logo=newsblur&logoColor=white)
 <!-- DYNAMIC_BADGES_END -->
 
-Ecosistema de automatización tech que ejecuta **18 workflows de GitHub Actions** formando un pipeline de contenido completamente automatizado. Recolecta de **755 fuentes** (158 canales YouTube, 263 feeds RSS, 344 sitios de web scraping; 219 marcadas como herramientas, con 127 GitHub Topics), procesa con **IA (Gemini)** y distribuye contenido a múltiples canales.
+Ecosistema de automatización tech que ejecuta **17 workflows de GitHub Actions** formando un pipeline de contenido completamente automatizado. Recolecta de **757 fuentes** (158 canales YouTube, 265 feeds RSS, 344 sitios de web scraping; 219 marcadas como herramientas, con 127 GitHub Topics), procesa con **IA (Gemini)** y distribuye contenido a múltiples canales según el campo `tipo` de cada fuente.
 
 **[🚀 Landing Page](http://jorbencasdownloaderdocument.surge.sh)** · **[📖 Blog: Tech Pulse](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard)** · **[🔧 Instalación](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse)**
 
@@ -36,11 +36,26 @@ Ecosistema de automatización tech que ejecuta **18 workflows de GitHub Actions*
 
 | Fase | Descripción | Frecuencia | Blog |
 |------|-------------|------------|------|
-| 🌐 **Scraping** | Recolección de datos de 755 fuentes | Cada hora | [📖](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse) |
+| 🌐 **Scraping** | Recolección de datos de 757 fuentes | Cada hora | [📖](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse) |
 | 🤖 **IA** | Procesamiento con Gemini (resúmenes, traducción) | En cada scraping | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 📤 **Publicación** | Distribución multicanal (Email, Telegram, report img) | Diario / cada 30min / estrenos cada 15min | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 💡 **Tips** | Contenido generado con IA (718 tips, 73 categorías) | Cada 3 horas | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 🛠️ **Herramientas** | Auto-detección de herramientas IA (166 categorías) | Cada 3 horas | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
+
+### Routing por `tipo` → 3 reports de Telegram
+
+Cada fuente de `FUENTES` puede llevar un campo `tipo` que decide **qué scraper la procesa** y **en qué report de Telegram acaba**:
+
+| `tipo` | Scraper | Report Telegram | Cadencia |
+|---|---|---|---|
+| `noticia` (o sin `tipo`) | `scrape_news.py` | **report tech** (`send_telegram.py`) | cada 30 min |
+| `herramienta` | `scrape_tools.py` | **Report herramientas** (`ai_tools_generator.py`) | cada 3 h |
+| — (no sale de `FUENTES`) | — | **report tips** (`tips_generator.py`) | cada 3 h |
+
+- `scrape_news.py` **excluye** `tipo == "herramienta"` → `noticias_historico.json` → report tech
+- `scrape_tools.py` **solo incluye** `tipo == "herramienta"` → `herramientas.json` → Report herramientas
+- `tips_generator.py` **no lee `FUENTES`** → `concepts_database` + antipatterns + pool → report tips
+- `check_disponibilidad.py` solo comprueba fuentes **no** herramienta
 
 ---
 
@@ -51,7 +66,7 @@ La web ([jorbencasdownloaderdocument.surge.sh](http://jorbencasdownloaderdocumen
 | Función | Detalle |
 |---------|---------|
 | ℹ️ **Contexto** | Div explicativo con qué es el gestor y qué alimenta cada proyecto (newsletter/Telegram, blog, topic «report img»…) con conteos en vivo |
-| 📋 **Lista completa** | Las 764 fuentes de `public/data/fuentes.json` con chips por tipo (🌐 web, ▶️ YouTube, 📡 RSS, 🐙 GitHub, 🛠 herramientas) y por proyecto (📰 Noticias tech, 🛠 Herramientas/dev, 🎬 Películas/series, 📚 Otros); la tabla muestra la columna **Proyecto** |
+| 📋 **Lista completa** | Las 766 fuentes de `public/data/fuentes.json` con chips por tipo (🌐 web, ▶️ YouTube, 📡 RSS, 🐙 GitHub, 🛠 herramientas) y por proyecto (📰 Noticias tech, 🛠 Herramientas/dev, 🎬 Películas/series, 📚 Otros); la tabla muestra la columna **Proyecto** |
 | 🔍 **Búsqueda y filtros** | Buscador por nombre/URL/selector/**etiqueta de proyecto** + filtros por tipo y proyecto con contadores en vivo |
 | ➕ **Alta de fuentes** | Formulario (nombre, tipo, URL, selector + opciones avanzadas: categoría, RSS, quick, org) |
 | 🗑 **Baja de fuentes** | Eliminación con confirmación en dos pasos |
@@ -68,7 +83,7 @@ public/
 ├── css/fuentes.css         ← Temas dark/light + responsive
 ├── js/fuentes.js           ← Estado, localStorage, alta/baja, export
 └── data/
-    ├── fuentes.json        ← Snapshot de FUENTES (764 fuentes)
+    ├── fuentes.json        ← Snapshot de FUENTES (766 fuentes)
     └── events.json         ← Eventos de la Tech Timeline (la lee scripts/scrape_october_calendar.py)
 ```
 
@@ -79,13 +94,22 @@ public/
 | Categoría | Cantidad | Ejemplos |
 |-----------|----------|----------|
 | YouTube channels | 158 | MoureDev, Fernando Herrera, The Engineer's Digest |
-| RSS feeds | 263 | TechCrunch, The Verge, Wired, Strands Agents |
+| RSS feeds | 265 | TechCrunch, The Verge, Wired, Strands Agents |
 | Web scraping | 344 | Anthropic, Ollama, Mistral, LangChain, Mozilla Hacks |
 | GitHub Topics | 127 | AI, LLM, Docker, Kubernetes, CSS, HTML |
-| GitHub Repos | 5 | OpenWiki, Meetily, AutoPR, PR-Agent |
-| Product Hunt | 1 | Top products daily |
+| GitHub Repos | 6 | OpenWiki, Meetily, AutoPR, PR-Agent, Code-to-Docs… |
+| Product Hunt | 2 | AI + Developer Tools |
 
-> Los tipos se solapan (p. ej. MoureDev tiene URL + YouTube); el total único es de **755 fuentes**.
+> Los tipos se solapan (p. ej. MoureDev tiene URL + YouTube); el total único es de **757 fuentes**.
+
+### Clasificación por `tipo` (en `FUENTES`)
+
+| `tipo` | Cantidad | Va a |
+|--------|----------|------|
+| *(sin tipo / default)* | 396 | report tech (YouTube, RSS genéricos…) |
+| `noticia` | 140 | report tech (blogs AI eng, research, newsletters, ciberseguridad…) |
+| `herramienta` | 219 | Report herramientas (cursos, tools, awesome, GitHub Topics…) |
+| `recurso_blog` | 2 | recursos para resources.mdx del blog |
 
 ---
 
@@ -95,13 +119,18 @@ public/
 scripts/
 ├── scrapers/                 🌐 Recolección de datos
 │   ├── scraper_base.py           Extractores YouTube, Web, ScraperPro
-│   ├── scrape_news.py            RSS + web + YouTube news
-│   ├── scrape_tools.py           GitHub Trending + Product Hunt
-│   ├── scrape_ai_tools.py        Auto-detección de herramientas IA
+│   ├── scrape_news.py            RSS + web + YouTube (excluye tipo=herramienta)
+│   ├── scrape_tools.py           Solo tipo=herramienta → herramientas.json
+│   ├── scrape_ai_tools.py        Auto-detección de herramientas IA (HF + GitHub)
+│   ├── scrape_web_tools.py       Búsqueda web de tools dev → candidatos
+│   ├── scrape_ai_courses.py      Cursos gratuitos de IA
 │   ├── scrape_agent_skills.py    Scraping skills de agentes IA
 │   ├── scrape_concepts.py        Scraping conceptos de programación
 │   ├── scrape_publicapis.py      Scraping APIs públicas (con detección pricing)
+│   ├── scrape_filmaffinity.py    Películas/series Filmaffinity
+│   ├── scrape_filmaffinity_calendar.py  Cartelera → Google Calendar
 │   ├── movie_scraper_base.py     Motor genérico SOLID para películas/series
+│   ├── imdb_parental.py          Vigilancia Guía Parental IMDb
 │   ├── scrape_el_nido.py         Película "El nido" (2026)
 │   ├── scrape_nueve_reinas.py    Serie "Nueve reinas" (Netflix, 2027)
 │   └── scrape_los_ilusos.py      Película "Los ilusos 13+13" (2026)
@@ -111,18 +140,32 @@ scripts/
 │   ├── merge_freefordev.py       Merge de recursos free-for-dev
 │   ├── send_email.py             Newsletter Mailgun
 │   ├── send_retos_email.py       Retos de programación por email
-│   └── send_telegram.py          Notificaciones Telegram + TTS
+│   └── send_telegram.py          Report tech + TTS (cada 30 min)
 ├── tools/                    🔧 Utilidades de mantenimiento
+│   ├── check_disponibilidad.py   Poda enlaces caídos (tras scrape horario)
 │   ├── clean_news.py             Validación de enlaces
 │   ├── fix_images.py             Pipeline de imágenes
 │   ├── hunt_challenges.py        Generación de retos con IA
 │   ├── make_cover_collage.py     Collages de portadas
-│   └── optimize.py               Optimización de imágenes
+│   ├── optimize.py               Optimización de imágenes
+│   ├── translate_descriptions.py Traducción descripciones resources
+│   ├── bump_updated_dates.py     updatedDate según historial
+│   └── update_readme_badges.py   Badges dinámicas del README
 ├── utils/                    🧰 Módulos compartidos
 │   ├── common.py                 Helpers de JSON, URL, dedup, AI
+│   ├── constants_sources.py      FUENTES (757) + tipos
+│   ├── constants_downloadfile.py Config, re-exports, templates
+│   ├── constants_templates.py    Prompts y plantillas email/IA
+│   ├── constants_retos.py        Templates de retos
+│   ├── disponibilidad.py         Lógica de poda de enlaces
+│   ├── fechas.py                 Parseo RFC822/ISO/español
+│   ├── telegram_client.py        Cliente Telegram unificado
 │   ├── lang_es.py                Detección de idioma
 │   ├── cache.py                  Cache pluggable
 │   └── ai_categories.json        166 categorías de herramientas IA
+├── solutions/                💡 Base de datos de soluciones
+│   ├── solutions_db.py            Lookup + generación
+│   └── solutions_data.py          107 soluciones curadas
 ├── scrape_formulatv_telegram.py  📡 Report img: estrenos del día → Telegram (cada 15 min)
 ├── scrape_formulatv_espana.py    🎬 Estrenos FormulaTV España → calendario
 ├── scrape_tvmaze_espana.py       📺 Estrenos TVMaze ES, episodio 1 (SxE1) --year --month
@@ -130,18 +173,16 @@ scripts/
 ├── scrape_tmdb_espana_octubre.py 🎬 Estrenos TMDb España --year --month
 ├── scrape_october_calendar.py    📅 Lee events.json del gestor de fuentes
 ├── scrape_*_octubre*.py          🕰️ Scrapers históricos de octubre (legacy)
-├── tips_generator.py             💡 Tips diarios de IT
-├── ai_tools_generator.py         🛠️ Herramientas IA
-└── solutions/                💡 Base de datos de soluciones
-    ├── solutions_db.py            Lookup + generación
-    └── solutions_data.py          107 soluciones curadas
-tests/                        ✅ Suite de tests pytest (266 tests)
+├── tips_generator.py             💡 Tips diarios → report tips (no lee FUENTES)
+└── ai_tools_generator.py         🛠️ Herramientas IA → Report herramientas
+project_generator/           🧩 Generador de proyectos → Telegram (Gemini)
+tests/                        ✅ Suite pytest (306 tests)
 public/                       🌐 Gestor de fuentes (web estática)
 ├── index.html                ← Gestor de fuentes (contexto + lista + alta/baja)
 ├── css/fuentes.css           ← Temas dark/light + responsive
 ├── js/fuentes.js             ← Estado, localStorage, filtros, export
 └── data/
-    ├── fuentes.json          ← Snapshot de FUENTES (764 fuentes)
+    ├── fuentes.json          ← Snapshot de FUENTES (766 fuentes)
     └── events.json           ← Eventos timeline (los usa scrape_october_calendar.py)
 ```
 
@@ -153,10 +194,14 @@ public/                       🌐 Gestor de fuentes (web estática)
 
 | Comando | Descripción |
 |---------|-------------|
-| `python -m scripts.scrapers.scrape_news --tier full` | Scraping completo (RSS + web + YouTube) |
+| `python -m scripts.scrapers.scrape_news --tier full` | Scraping completo (RSS + web + YouTube; excluye `tipo=herramienta`) |
 | `python -m scripts.scrapers.scrape_news --tier light` | Scraping ligero (solo quick sources) |
-| `python -m scripts.scrapers.scrape_tools` | GitHub Trending + Product Hunt |
+| `python -m scripts.scrapers.scrape_news --tier standard` | Solo fuentes con `url` |
+| `python -m scripts.scrapers.scrape_tools` | Solo `tipo=herramienta` → `herramientas.json` |
 | `python -m scripts.scrapers.scrape_ai_tools` | Auto-detección de herramientas IA |
+| `python -m scripts.scrapers.scrape_web_tools --limit 15` | Búsqueda web tools dev → candidatos |
+| `python -m scripts.scrapers.scrape_ai_courses` | Cursos gratuitos de IA |
+| `python -m scripts.tools.check_disponibilidad` | Poda enlaces caídos del histórico |
 | `python scripts/scrapers/scrape_el_nido.py --dry-run` | Scraper película "El nido" (2026) |
 | `python scripts/scrapers/scrape_nueve_reinas.py --dry-run` | Scraper serie "Nueve reinas" (Netflix) |
 | `python scripts/scrapers/scrape_los_ilusos.py --dry-run` | Scraper película "Los ilusos 13+13" (2026) |
@@ -201,54 +246,56 @@ public/                       🌐 Gestor de fuentes (web estática)
 
 | Comando | Descripción |
 |---------|-------------|
-| `python -m pytest tests/ -v` | Ejecutar todos los tests (266 tests) |
+| `python -m pytest tests/ -v` | Ejecutar todos los tests (306 tests) |
 | `python -m pytest tests/test_solutions_db.py -v` | Ejecutar un suite específico |
 
 ---
 
-## 🤖 GitHub Actions — 18 Workflows
+## 🤖 GitHub Actions — 17 Workflows
 
 | Workflow | Horario | Descripción |
 |----------|---------|-------------|
-| `scraper_workflow` | Sáb 07:00 UTC | Recap semanal + portadas → PR al blog |
-| `scrape_all` | Cada hora | Scraping completo (light + standard + AI tools + concepts) |
-| `daily_resources` | Diario 06:00 UTC | Scraping herramientas + gestión resources.mdx |
-| `daily_content` | Cada 3 horas | Tips IT + Herramientas IA via Telegram |
+| `scraper_workflow` | Sáb 07:00 UTC | Recap semanal + portadas → push al blog |
+| `scrape_all` | Cada hora | light + standard + AI tools + concepts + **check_disponibilidad** (poda enlaces) |
+| `daily_resources` | Diario 06:00 UTC | scrape_tools + publicapis + resources.mdx |
+| `daily_content` | Cada 3 horas | Tips IT + Herramientas IA (cursos + web tools) via Telegram |
 | `generate-projects` | Cada 4 horas | Genera proyectos de empleo → Telegram |
-| `movie_scrapers` | Cada 3 horas | El nido + Nueve reinas + Los ilusos |
+| `movie_scrapers` | Cada 3 h (:15) | El nido + Nueve reinas + Los ilusos |
 | `filmaffinity_calendar` | Lun 06:00 UTC | Cartelera Filmaffinity → Google Calendar + Telegram |
 | `send_email` | Diario 09:00 UTC | Newsletter Mailgun |
-| `send_telegram` | Cada 30 min | Telegram + TTS (report de noticias) |
-| `formulatv_telegram` | Cada 15 min | Estrenos/series → topic «report img» (dedup persistente) |
+| `send_telegram` | Cada 30 min + 19:00 UTC | **report tech** + TTS (audio diario) |
+| `formulatv_telegram` | Cada 15 min (:05/:20/:35/:50) | Estrenos/series → topic «report img» |
 | `send_retos_email` | Mié/Sáb 10:00 | Retos de programación por email |
-| `clean_news` | Cada 4 meses | Validación de enlaces |
-| `hunt_challenges` | Dom 23:00 UTC | Generación de retos con IA |
-| `optimize_images` | Dispatch | Optimización de imágenes |
+| `clean_news` | 1 Ene/Abr/Jul/Oct | Validación de enlaces |
+| `hunt_challenges` | Manual (cron deshabilitado) | Generación de retos con IA |
+| `optimize_images` | Manual (dispatch desde blog) | Optimización de imágenes |
 | `dashboard_update` | Push (`public/**`) | Deploy del gestor de fuentes a Surge |
-| `tests` | Push/PR a master | pytest |
-| `translate_descriptions` | Manual | Traducción de descripciones |
+| `tests` | Push/PR a master | pytest (306 tests) |
+| `translate_descriptions` | Manual | Traducción de descripciones resources |
 
 ---
 
 ## 🧪 Test Coverage
 
-266 tests pytest cubriendo:
+306 tests pytest cubriendo:
 
 | Módulo | Tests |
 |--------|-------|
 | Cache | FileCache, CacheManager, expiración, TTL |
-| Constants | 755 fuentes, templates email, retos |
+| Constants | 757 fuentes, tipos, templates email, retos |
 | Dual sources | YouTube + web scraping |
-| Estrenos & dedup | Movistar+, RSS, backfill, rutas (39 tests) |
-| Email templates | Placeholders, headers, secciones vídeo |
+| Estrenos & dedup | Movistar+, RSS, backfill, rutas |
+| Email templates | Placeholders, headers, sección vídeo |
 | Pipeline imágenes | Portadas locales, WebP/AVIF |
-| AI features | 166 categorías, DB tools |
+| AI features | 166 categorías, DB tools, cursos IA |
 | Resources | Paginación, limpieza, dedup |
 | Solutions | Lookup, generación multi-lenguaje |
-| Utilities | JSON, URLs, dedup, AI, traducción |
+| Utilities | JSON, URLs, dedup, AI, traducción, fechas, disponibilidad |
 | Tips | Generador, base de datos, categorías |
-| Movie scrapers | El nido, Nueve reinas, Los ilusos (22 tests) |
-| Fechas & recencia | Parseo RFC822/ISO/español + regla ≤24 h (13 tests) |
+| Movie scrapers | El nido, Nueve reinas, Los ilusos |
+| Fechas & recencia | Parseo RFC822/ISO/español + regla ≤24 h |
+| Telegram mensajes | Formato report tech (HTML escape, fallback) |
+| Bump updated dates | updatedDate según historial |
 
 ---
 
@@ -362,16 +409,22 @@ events = service.events().list(calendarId='primary').execute()
 
 ---
 
-## 🤖 Telegram Notifications
+## 🤖 Telegram Notifications — 3 reports
 
-- **Solo noticias** — no envía enlaces de vídeo
-- **Report img** — estrenos y series cada 15 min (`formulatv_telegram`) con dedup persistente en `files/formulatv_sent.json` (`actions/cache`)
-- **Herramientas IA** — report cada 3 h **sin repetir nunca** (filtro por nombre/URL normalizados + red de seguridad); historial y pool commiteados en el repo (`ai_tools_history.json`, `files/ai_tools_pool.json`) en lugar de `actions/cache`
-- **Deduplicación** — GitHub Actions Cache
+| Report | Fuente de datos | Script | Cadencia |
+|--------|-----------------|--------|----------|
+| **report tech** | `tipo != herramienta` → `noticias_historico.json` | `send_telegram.py` | cada 30 min + TTS 19:00 UTC |
+| **Report herramientas** | `tipo == herramienta` + pool/cursos/candidatos | `ai_tools_generator.py` | cada 3 h |
+| **report tips** | concepts + antipatterns (no lee `FUENTES`) | `tips_generator.py` | cada 3 h |
+| **report img** | estrenos FormulaTV/TVMaze/Movistar+ | `scrape_formulatv_telegram.py` | cada 15 min |
+
+- **Solo noticias** en report tech — no envía enlaces de vídeo
+- **Deduplicación** — GitHub Actions Cache (noticias) / historial commiteado (herramientas)
 - **TTL** — 7 días noticias, 24 horas audio
 - **Filtro de tiempo** — últimas 24 horas
 - **Audio TTS** — resumen de voz diario
 - **Traducción inteligente** — omite ya traducidos
+- **Herramientas sin repetir** — filtro nombre/URL + red de seguridad; `ai_tools_history.json` + `files/ai_tools_pool.json` en el repo
 
 ---
 

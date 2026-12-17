@@ -1835,11 +1835,13 @@
   },
   "Krebs on Security": {
     "rss": "https://krebsonsecurity.com/feed/",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
   },
   "The Hacker News": {
     "rss": "https://feeds.feedburner.com/TheHackersNews",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
   },
   "SANS ISC": {
     "rss": "https://isc.sans.edu/rssfeed.xml",
@@ -1850,16 +1852,19 @@
     "quick": true
   },
   "BleepingComputer": {
-    "rss": "https://www.bleepingcomputer.com/feed/",
-    "quick": true
+    "rss": "https://feeds.feedburner.com/BleepingComputer",
+    "quick": true,
+    "tipo": "noticia"
   },
   "SecurityWeek": {
     "rss": "https://feeds.feedburner.com/securityweek",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
   },
   "Dark Reading": {
     "rss": "https://www.darkreading.com/rss.xml",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
   },
   "Schneier on Security": {
     "rss": "https://www.schneier.com/feed/atom/",
@@ -2123,7 +2128,18 @@
   },
   "ESET WeLiveSecurity": {
     "rss": "https://www.welivesecurity.com/feed/",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Una Al día (Hispasec)": {
+    "rss": "https://unaaldia.hispasec.com/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Escudo Digital": {
+    "rss": "https://www.escudodigital.com/feed/",
+    "quick": true,
+    "tipo": "noticia"
   },
   "Veracode Blog": {
     "rss": "https://www.veracode.com/blog/feed",
