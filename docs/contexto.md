@@ -2,6 +2,54 @@
 
 ## Cambios recientes
 
+### Batch clasificación reports (top5 + faltantes) — +72 fuentes — 17/12/2026
+- Clasificación de ~100 URLs del usuario en **report tech** / **herramientas** / **tips**;
+  alta de todas las que faltaban con `tipo` correcto (tips no lee `FUENTES`).
+- **Top 5**: Hugging Face Learn (herramienta), Latent Space (ya estaba),
+  Anthropic Engineering (noticia), OpenAI Cookbook (herramienta),
+  DeepLearning Short Courses (herramienta).
+- **📰 noticia (report tech)**: blogs AI eng (Eugene Yan, Chip Huyen, Hamel, Ruder,
+  Raschka, Lilian Weng, Jay Alammar, O'Reilly, KDnuggets, Analytics Vidhya,
+  Towards AI, One Useful Thing…), RAG (Weaviate, Qdrant, Chroma, Milvus,
+  Databricks Eng, Elastic Search Labs), research (Distill, fast.ai, Stanford AI Lab,
+  arXiv cs.AI, Kaggle Blog), newsletters (The Rundown, Interconnects, Ben's Bites,
+  AINewsBay, TLDR AI, Letter Radar, Top AI Blogs), LangChain.com / blog.langchain.com,
+  GitHub Blog AI, RunPod/vLLM/Lovable/Sourcegraph blogs, Anthropic Engineering,
+  OpenAI Codex/Platform Blog, Windsurf, Replit, Lakera, Tom Mitchell, Nando, Import AI (web).
+- **🧰 herramientas (report herramientas)**: cursos/plataformas (HF Learn,
+  DeepLearning Learn + Short Courses, fast.ai Course, Coursera, DataCamp,
+  Kaggle Learn, Google ML, Microsoft AI Training, Elements of AI, Pinecone Learn),
+  tools (LM Studio Web, LM Arena, Fal, Bolt, v0), docs/frameworks (AutoGen,
+  CrewAI, Semantic Kernel, Prompting Guide, Learn Prompting, OpenAI/Anthropic
+  Platform/Docs, OpenAI Cookbook), awesome (Awesome Meta, LangChain, Agentic
+  Engineering, AI Weekly Blogs, 500 AI Agents).
+- **Omitidos**: ya existían (Latent Space, Simon Willison, DeepLearning.ai,
+  ML Mastery, LlamaIndex, HF Blog, Papers With Code, Replicate, Modal, Cursor,
+  Stack Overflow, MarkTechPost, The Decoder, TAAFT, Cohere, Awesome LLM…);
+  The Batch sin RSS; blog.langchain.dev ya cubierto (`LangChain`/`LangChain Blog`).
+- Contadores: FUENTES 683 → **755** (158 YT, 263 RSS, 344 url; 219 herramientas,
+  132 noticia, 127 GitHub Topics), snapshot → **764** (9 extras solo-cine preservados).
+- Tests: **306 en verde**.
+
+### Batch noticias (front-end, tech, IA) — +20 fuentes — 17/12/2026
+- **Añadidas solo las que no estaban** de la lista del usuario (62 URLs → 42 ya
+  existían). Altas nuevas con RSS verificado o selector:
+  - Front-end/blogs: Codrops, WebKit Blog, A List Apart, Josh Comeau,
+    Una Kravets, Bram.us, Lea Verou, Overreacted, Jake Archibald (web),
+    Addy Osmani, Heydon Works, JavaScript Weekly, Frontend Focus.
+  - Tech general: IEEE Spectrum, MIT Technology Review (feed general;
+    ya existía el de AI), The Register (headlines generales; ya existía
+    Security), Google News Tech (RSS búsqueda ≤1d ES).
+  - IA: Jack Clark (Import AI), Latent Space, OpenAI Research (web).
+- **Mejoras**: NVIDIA Blog y DeepMind ganan `rss` + `quick` (+`tipo` para
+  cumplir el test de webs quick).
+- **Omitidos** (con motivo): Ars Technica/HN/OpenAI News/HF/TechCrunch/
+  Verge… ya existían; javascript.info, The Batch y daily.dev sin RSS/selector
+  de noticia fiables; Feedly/Inoreader/webdevs.ro son agregadores;
+  Microsoft Research Blog → 403.
+- Contadores: FUENTES 663 → **683** (231 RSS), snapshot → **692**.
+- Tests: `test_constants_downloadfile.py` → 22 en verde.
+
 ### GitHub tools + redes abiertas (Mastodon/Lobsters) — 17/12/2026
 - **Twitter/X no alta**: API de pago, x.com bloquea; Nitter offline
   (nitter.net dice «offline», xcancel 451); RSS de perfiles Bluesky vacío.

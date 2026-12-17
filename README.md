@@ -22,7 +22,7 @@
 ![Actualizado](https://img.shields.io/badge/Actualizado-17/12/2026-f59e0b?style=for-the-badge&logo=newsblur&logoColor=white)
 <!-- DYNAMIC_BADGES_END -->
 
-Ecosistema de automatización tech que ejecuta **18 workflows de GitHub Actions** formando un pipeline de contenido completamente automatizado. Recolecta de **663 fuentes** (158 canales YouTube, 211 feeds RSS, 294 sitios de web scraping; 190 marcadas como herramientas, con 127 GitHub Topics), procesa con **IA (Gemini)** y distribuye contenido a múltiples canales.
+Ecosistema de automatización tech que ejecuta **18 workflows de GitHub Actions** formando un pipeline de contenido completamente automatizado. Recolecta de **755 fuentes** (158 canales YouTube, 263 feeds RSS, 344 sitios de web scraping; 219 marcadas como herramientas, con 127 GitHub Topics), procesa con **IA (Gemini)** y distribuye contenido a múltiples canales.
 
 **[🚀 Landing Page](http://jorbencasdownloaderdocument.surge.sh)** · **[📖 Blog: Tech Pulse](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard)** · **[🔧 Instalación](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse)**
 
@@ -36,7 +36,7 @@ Ecosistema de automatización tech que ejecuta **18 workflows de GitHub Actions*
 
 | Fase | Descripción | Frecuencia | Blog |
 |------|-------------|------------|------|
-| 🌐 **Scraping** | Recolección de datos de 663 fuentes | Cada hora | [📖](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse) |
+| 🌐 **Scraping** | Recolección de datos de 755 fuentes | Cada hora | [📖](https://blog-jorbencas.vercel.app/posts/instalacion-tech-pulse) |
 | 🤖 **IA** | Procesamiento con Gemini (resúmenes, traducción) | En cada scraping | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 📤 **Publicación** | Distribución multicanal (Email, Telegram, report img) | Diario / cada 30min / estrenos cada 15min | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
 | 💡 **Tips** | Contenido generado con IA (718 tips, 73 categorías) | Cada 3 horas | [📖](https://blog-jorbencas.vercel.app/proyectos/tech-pulse-dashboard) |
@@ -51,7 +51,7 @@ La web ([jorbencasdownloaderdocument.surge.sh](http://jorbencasdownloaderdocumen
 | Función | Detalle |
 |---------|---------|
 | ℹ️ **Contexto** | Div explicativo con qué es el gestor y qué alimenta cada proyecto (newsletter/Telegram, blog, topic «report img»…) con conteos en vivo |
-| 📋 **Lista completa** | Las 672 fuentes de `public/data/fuentes.json` con chips por tipo (🌐 web, ▶️ YouTube, 📡 RSS, 🐙 GitHub, 🛠 herramientas) y por proyecto (📰 Noticias tech, 🛠 Herramientas/dev, 🎬 Películas/series, 📚 Otros); la tabla muestra la columna **Proyecto** |
+| 📋 **Lista completa** | Las 764 fuentes de `public/data/fuentes.json` con chips por tipo (🌐 web, ▶️ YouTube, 📡 RSS, 🐙 GitHub, 🛠 herramientas) y por proyecto (📰 Noticias tech, 🛠 Herramientas/dev, 🎬 Películas/series, 📚 Otros); la tabla muestra la columna **Proyecto** |
 | 🔍 **Búsqueda y filtros** | Buscador por nombre/URL/selector/**etiqueta de proyecto** + filtros por tipo y proyecto con contadores en vivo |
 | ➕ **Alta de fuentes** | Formulario (nombre, tipo, URL, selector + opciones avanzadas: categoría, RSS, quick, org) |
 | 🗑 **Baja de fuentes** | Eliminación con confirmación en dos pasos |
@@ -68,7 +68,7 @@ public/
 ├── css/fuentes.css         ← Temas dark/light + responsive
 ├── js/fuentes.js           ← Estado, localStorage, alta/baja, export
 └── data/
-    ├── fuentes.json        ← Snapshot de FUENTES (672 fuentes)
+    ├── fuentes.json        ← Snapshot de FUENTES (764 fuentes)
     └── events.json         ← Eventos de la Tech Timeline (la lee scripts/scrape_october_calendar.py)
 ```
 
@@ -79,13 +79,13 @@ public/
 | Categoría | Cantidad | Ejemplos |
 |-----------|----------|----------|
 | YouTube channels | 158 | MoureDev, Fernando Herrera, The Engineer's Digest |
-| RSS feeds | 201 | TechCrunch, The Verge, Wired, Strands Agents |
-| Web scraping | 276 | Anthropic, Ollama, Mistral, LangChain, Mozilla Hacks |
-| GitHub Topics | 115 | AI, LLM, Docker, Kubernetes, CSS, HTML |
+| RSS feeds | 263 | TechCrunch, The Verge, Wired, Strands Agents |
+| Web scraping | 344 | Anthropic, Ollama, Mistral, LangChain, Mozilla Hacks |
+| GitHub Topics | 127 | AI, LLM, Docker, Kubernetes, CSS, HTML |
 | GitHub Repos | 5 | OpenWiki, Meetily, AutoPR, PR-Agent |
 | Product Hunt | 1 | Top products daily |
 
-> Los tipos se solapan (p. ej. MoureDev tiene URL + YouTube); el total único es de **663 fuentes**.
+> Los tipos se solapan (p. ej. MoureDev tiene URL + YouTube); el total único es de **755 fuentes**.
 
 ---
 
@@ -141,7 +141,7 @@ public/                       🌐 Gestor de fuentes (web estática)
 ├── css/fuentes.css           ← Temas dark/light + responsive
 ├── js/fuentes.js             ← Estado, localStorage, filtros, export
 └── data/
-    ├── fuentes.json          ← Snapshot de FUENTES (672 fuentes)
+    ├── fuentes.json          ← Snapshot de FUENTES (764 fuentes)
     └── events.json           ← Eventos timeline (los usa scrape_october_calendar.py)
 ```
 
@@ -237,7 +237,7 @@ public/                       🌐 Gestor de fuentes (web estática)
 | Módulo | Tests |
 |--------|-------|
 | Cache | FileCache, CacheManager, expiración, TTL |
-| Constants | 663 fuentes, templates email, retos |
+| Constants | 755 fuentes, templates email, retos |
 | Dual sources | YouTube + web scraping |
 | Estrenos & dedup | Movistar+, RSS, backfill, rutas (39 tests) |
 | Email templates | Placeholders, headers, secciones vídeo |

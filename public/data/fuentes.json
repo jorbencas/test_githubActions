@@ -104,7 +104,10 @@
   },
   "NVIDIA Blog": {
     "url": "https://blogs.nvidia.com/blog/category/deep-learning/",
-    "selector": "article a[href]"
+    "selector": "article a[href]",
+    "rss": "https://blogs.nvidia.com/feed/",
+    "quick": true,
+    "tipo": "noticia"
   },
   "Ars Technica": {
     "rss": "https://feeds.arstechnica.com/arstechnica/index",
@@ -154,7 +157,10 @@
   },
   "DeepMind": {
     "url": "https://deepmind.google/discover/blog/",
-    "selector": "h3.card__title"
+    "selector": "h3.card__title",
+    "rss": "https://deepmind.google/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
   },
   "VentureBeat AI": {
     "rss": "https://venturebeat.com/category/ai/feed/",
@@ -1488,6 +1494,18 @@
     "url": "https://www.infoworld.com/category/artificial-intelligence/",
     "selector": "article a[href]"
   },
+  "Engadget": {
+    "url": "https://www.engadget.com/",
+    "selector": "article.article-block h1 a, article.article-block h3 a",
+    "rss": "https://www.engadget.com/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "MarcArea": {
+    "rss": "https://marcarea.com/weblog/feed/atom/posts",
+    "quick": true,
+    "tipo": "noticia"
+  },
   "LogRocket": {
     "url": "https://blog.logrocket.com/",
     "selector": "a[class*='card']"
@@ -1733,10 +1751,6 @@
     "quick": true,
     "tipo": "noticia",
     "solo_tech": true
-  },
-  "Engadget": {
-    "rss": "https://www.engadget.com/rss.xml",
-    "quick": true
   },
   "Tom's Hardware": {
     "rss": "https://www.tomshardware.com/feeds/all",
@@ -2206,8 +2220,9 @@
     "quick": true
   },
   "Towards AI": {
-    "rss": "https://pub.towardsai.net/feed",
-    "quick": true
+    "rss": "https://towardsai.net/feed",
+    "quick": true,
+    "tipo": "noticia"
   },
   "Analytics India Magazine": {
     "rss": "https://analyticsindiamag.com/feed/",
@@ -2259,7 +2274,8 @@
   },
   "arXiv cs.AI": {
     "rss": "https://rss.arxiv.org/rss/cs.AI",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
   },
   "OpenAI News RSS": {
     "rss": "https://openai.com/news/rss.xml",
@@ -2474,7 +2490,8 @@
   },
   "TLDR AI": {
     "rss": "https://tldr.tech/api/rss/ai",
-    "quick": true
+    "quick": true,
+    "tipo": "noticia"
   },
   "Mastodon - @simonw": {
     "rss": "https://mastodon.social/@simonw.rss",
@@ -2520,6 +2537,31 @@
     "rss": "https://mastodon.social/@nickytonline.rss",
     "quick": true,
     "solo_tech": true
+  },
+  "Mastodon #technology": {
+    "rss": "https://mastodon.social/tags/technology.rss",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Mastodon #cybersecurity": {
+    "rss": "https://mastodon.social/tags/cybersecurity.rss",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Mastodon #artificialintelligence": {
+    "rss": "https://mastodon.social/tags/artificialintelligence.rss",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Mastodon #programming": {
+    "rss": "https://mastodon.social/tags/programming.rss",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Mastodon #infosec": {
+    "rss": "https://mastodon.social/tags/infosec.rss",
+    "quick": true,
+    "tipo": "noticia"
   },
   "Julia Evans": {
     "rss": "https://jvns.ca/atom.xml",
@@ -2812,86 +2854,11 @@
     "quick": true,
     "tipo": "herramienta"
   },
-  "FormulaTV Calendario": {
-    "url": "https://www.formulatv.com/calendario/series/",
-    "subtipo": "estreno",
-    "proyecto": "cine"
-  },
-  "SensaCine Estrenos": {
-    "url": "https://www.sensacine.com/peliculas/estrenos/",
-    "subtipo": "estreno",
-    "proyecto": "cine"
-  },
-  "Filmaffinity Estrenos": {
-    "url": "https://www.filmaffinity.com/es/main.html",
-    "subtipo": "estreno",
-    "proyecto": "cine"
-  },
-  "TVMaze Schedule ES": {
-    "rss": "https://api.tvmaze.com/schedule?country=ES",
-    "subtipo": "estreno",
-    "proyecto": "cine"
-  },
-  "Movistar+ Estrenos": {
-    "url": "https://www.movistarplus.es/canal/m-plus-estrenos?id=mv1",
-    "subtipo": "estreno",
-    "proyecto": "cine"
-  },
-  "FormulaTV Noticias RSS": {
-    "rss": "https://www.formulatv.com/xml/formulatv.xml",
-    "subtipo": "noticia",
-    "proyecto": "cine"
-  },
-  "Fotogramas Noticias RSS": {
-    "rss": "https://www.fotogramas.es/rss/all.xml",
-    "subtipo": "noticia",
-    "proyecto": "cine"
-  },
-  "SensaCine Noticias RSS": {
-    "rss": "https://www.sensacine.com/rss/noticias.xml",
-    "subtipo": "noticia",
-    "proyecto": "cine"
-  },
-  "À Punt Noticias": {
-    "rss": "https://www.apuntmedia.es/rss",
-    "subtipo": "noticia",
-    "proyecto": "cine"
-  },
   "Brechas": {
     "url": "https://brechas.es/",
     "selector": "a[href*='/brecha/']",
     "tipo": "noticia",
     "quick": true
-  },
-  "MarcArea": {
-    "rss": "https://marcarea.com/weblog/feed/atom/posts",
-    "quick": true,
-    "tipo": "noticia"
-  },
-  "Mastodon #technology": {
-    "rss": "https://mastodon.social/tags/technology.rss",
-    "quick": true,
-    "tipo": "noticia"
-  },
-  "Mastodon #cybersecurity": {
-    "rss": "https://mastodon.social/tags/cybersecurity.rss",
-    "quick": true,
-    "tipo": "noticia"
-  },
-  "Mastodon #artificialintelligence": {
-    "rss": "https://mastodon.social/tags/artificialintelligence.rss",
-    "quick": true,
-    "tipo": "noticia"
-  },
-  "Mastodon #programming": {
-    "rss": "https://mastodon.social/tags/programming.rss",
-    "quick": true,
-    "tipo": "noticia"
-  },
-  "Mastodon #infosec": {
-    "rss": "https://mastodon.social/tags/infosec.rss",
-    "quick": true,
-    "tipo": "noticia"
   },
   "GitHub Topic Coding Agent": {
     "url": "https://github.com/topics/coding-agent?o=desc&s=stars",
@@ -3061,5 +3028,553 @@
     "rss": "https://github.com/n8n-io/n8n/releases.atom",
     "quick": true,
     "tipo": "herramienta"
+  },
+  "Codrops": {
+    "rss": "https://tympanus.net/codrops/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "WebKit Blog": {
+    "rss": "https://webkit.org/blog/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "A List Apart": {
+    "rss": "https://alistapart.com/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Josh Comeau": {
+    "rss": "https://www.joshwcomeau.com/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Una Kravets": {
+    "rss": "https://una.im/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Bram.us": {
+    "rss": "https://www.bram.us/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Lea Verou": {
+    "rss": "https://lea.verou.me/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Overreacted": {
+    "rss": "https://overreacted.io/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Jake Archibald": {
+    "url": "https://jakearchibald.com/",
+    "selector": "article a[href]",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Addy Osmani": {
+    "rss": "https://addyosmani.com/blog/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Heydon Works": {
+    "rss": "https://heydonworks.com/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "JavaScript Weekly": {
+    "rss": "https://javascriptweekly.com/rss/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Frontend Focus": {
+    "rss": "https://frontendfoc.us/rss/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "IEEE Spectrum": {
+    "rss": "https://spectrum.ieee.org/feeds/feed.rss",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "MIT Technology Review": {
+    "rss": "https://www.technologyreview.com/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "The Register": {
+    "rss": "https://www.theregister.com/headlines.atom",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Jack Clark (Import AI)": {
+    "rss": "https://jack-clark.net/feed/",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Latent Space": {
+    "rss": "https://www.latent.space/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Google News Tech": {
+    "rss": "https://news.google.com/rss/search?q=when:1d%20(tecnolog%C3%ADa%20OR%20AI%20OR%20software%20OR%20programming)&hl=es&gl=ES&ceid=ES:es",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "OpenAI Research": {
+    "url": "https://openai.com/research/",
+    "selector": "a[href^='/index/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Hugging Face Learn": {
+    "url": "https://huggingface.co/learn",
+    "selector": "a[href*='/learn/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Anthropic Engineering": {
+    "url": "https://www.anthropic.com/engineering",
+    "selector": "a[href*='/engineering/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "DeepLearning Short Courses": {
+    "url": "https://www.deeplearning.ai/short-courses/",
+    "selector": "a[href*='/short-courses/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "OpenAI Cookbook": {
+    "url": "https://cookbook.openai.com/",
+    "selector": "article a[href], a[href*='/notebooks/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Eugene Yan": {
+    "rss": "https://www.eugeneyan.com/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Chip Huyen": {
+    "rss": "https://huyenchip.com/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Hamel Hu": {
+    "rss": "https://hamel.dev/index.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Sebastian Ruder": {
+    "rss": "https://www.ruder.io/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Sebastian Raschka": {
+    "url": "https://sebastianraschka.com/",
+    "selector": "article a[href], h2 a[href]",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Lilian Weng": {
+    "rss": "https://lilianweng.github.io/index.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Jay Alammar": {
+    "rss": "https://jalammar.github.io/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "O'Reilly Radar": {
+    "rss": "https://www.oreilly.com/radar/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "KDnuggets": {
+    "rss": "https://www.kdnuggets.com/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Analytics Vidhya": {
+    "rss": "https://www.analyticsvidhya.com/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "LangChain.com Blog": {
+    "rss": "https://langchain.com/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "LangChain.com": {
+    "rss": "https://blog.langchain.com/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "One Useful Thing": {
+    "rss": "https://www.oneusefulthing.org/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Weaviate Blog": {
+    "rss": "https://weaviate.io/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Qdrant Blog": {
+    "rss": "https://qdrant.tech/articles/index.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Chroma Blog": {
+    "url": "https://www.trychroma.com/blog",
+    "selector": "article a[href], a[href*='/blog/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Milvus Blog": {
+    "url": "https://milvus.io/blog",
+    "selector": "article a[href], a[href*='/blog/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Databricks Engineering": {
+    "rss": "https://www.databricks.com/blog/category/engineering/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Distill": {
+    "rss": "https://distill.pub/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "fast.ai Blog": {
+    "rss": "https://www.fast.ai/index.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Stanford AI Lab": {
+    "rss": "https://ai.stanford.edu/blog/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Kaggle Blog": {
+    "rss": "https://www.kaggle.com/blog/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "RunPod Blog": {
+    "rss": "https://www.runpod.io/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "vLLM Blog": {
+    "rss": "https://www.vllm.ai/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Lovable Blog": {
+    "rss": "https://lovable.dev/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Sourcegraph Blog": {
+    "rss": "https://sourcegraph.com/blog/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "The Rundown AI": {
+    "rss": "https://www.therundown.ai/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Interconnects": {
+    "rss": "https://www.interconnects.ai/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Ben's Bites": {
+    "rss": "https://www.bensbites.com/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "AINewsBay": {
+    "rss": "https://ainewsbay.com/feed.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "GitHub Blog AI": {
+    "rss": "https://github.blog/category/ai/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Elastic Search Labs": {
+    "rss": "https://www.elastic.co/search-labs/blog/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Lakera Blog": {
+    "url": "https://www.lakera.ai/blog",
+    "selector": "article a[href], a[href*='/blog/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Letter Radar": {
+    "url": "https://www.letterradar.com/",
+    "selector": "article a[href], a[href*='/issues/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Top AI Blogs": {
+    "url": "https://topaiblogs.marktechpost.com/",
+    "selector": "article a[href], h2 a[href]",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Windsurf Blog": {
+    "url": "https://windsurf.com/blog",
+    "selector": "article a[href], a[href*='/blog/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "OpenAI Codex": {
+    "url": "https://openai.com/codex/",
+    "selector": "a[href*='/index/'], article a[href]",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "OpenAI Platform Blog": {
+    "rss": "https://developers.openai.com/rss.xml",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Import AI (web)": {
+    "rss": "https://www.importai.net/feed",
+    "quick": true,
+    "tipo": "noticia"
+  },
+  "Tom Mitchell": {
+    "url": "https://www.cs.cmu.edu/~tom/",
+    "selector": "a[href]",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Nando de Freitas": {
+    "url": "https://www.cs.ubc.ca/~nando/",
+    "selector": "a[href]",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "Replit News": {
+    "url": "https://replit.com/news",
+    "selector": "article a[href], a[href*='/news/']",
+    "tipo": "noticia",
+    "quick": true
+  },
+  "LM Studio Web": {
+    "rss": "https://lmstudio.ai/rss.xml",
+    "quick": true,
+    "tipo": "herramienta"
+  },
+  "LM Arena": {
+    "url": "https://lmarena.ai/",
+    "selector": "a[href], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Fal AI": {
+    "url": "https://fal.ai/",
+    "selector": "a[href*='/models'], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Bolt New": {
+    "url": "https://bolt.new/",
+    "selector": "a[href*='/project'], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Vercel v0": {
+    "url": "https://v0.dev/",
+    "selector": "a[href], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "AutoGen": {
+    "url": "https://microsoft.github.io/autogen/",
+    "selector": "a[href*='/docs/'], nav a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "CrewAI Docs": {
+    "url": "https://docs.crewai.com/",
+    "selector": "a[href*='/en/'], nav a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Semantic Kernel": {
+    "url": "https://github.com/microsoft/semantic-kernel",
+    "selector": "article a[href]",
+    "tipo": "herramienta",
+    "subtipo": "github-repo",
+    "quick": true
+  },
+  "Prompting Guide": {
+    "url": "https://www.promptingguide.ai/",
+    "selector": "a[href*='/intro'], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Learn Prompting": {
+    "url": "https://learnprompting.org/",
+    "selector": "article a[href], a[href*='/docs/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "OpenAI Platform Docs": {
+    "url": "https://platform.openai.com/docs/",
+    "selector": "a[href*='/docs/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Anthropic Docs": {
+    "url": "https://docs.anthropic.com/",
+    "selector": "a[href*='/en/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "DeepLearning Learn": {
+    "url": "https://learn.deeplearning.ai/",
+    "selector": "a[href*='/courses/'], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "fast.ai Course": {
+    "url": "https://course.fast.ai/",
+    "selector": "a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Coursera": {
+    "url": "https://www.coursera.org/",
+    "selector": "a[href*='/learn/'], a[href*='/specializations/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "DataCamp": {
+    "url": "https://www.datacamp.com/",
+    "selector": "a[href*='/courses/'], a[href*='/learn/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Kaggle Learn": {
+    "url": "https://www.kaggle.com/learn",
+    "selector": "a[href*='/learn/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Google ML Developers": {
+    "url": "https://developers.google.com/machine-learning",
+    "selector": "a[href*='/machine-learning']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Microsoft AI Training": {
+    "url": "https://learn.microsoft.com/en-us/training/ai/",
+    "selector": "a[href*='/training/ai/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Elements of AI": {
+    "url": "https://www.elementsofai.com/",
+    "selector": "a[href*='/fi/'], a[href*='/en/']",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Pinecone Learn": {
+    "url": "https://www.pinecone.io/learn/",
+    "selector": "a[href*='/learn/'], article a[href]",
+    "tipo": "herramienta",
+    "quick": true
+  },
+  "Awesome Meta": {
+    "url": "https://github.com/sindresorhus/awesome",
+    "tipo": "herramienta",
+    "subtipo": "awesome",
+    "selector": "article a[href], li a[href]"
+  },
+  "Awesome LangChain": {
+    "url": "https://github.com/kyrolabs/awesome-langchain",
+    "tipo": "herramienta",
+    "subtipo": "awesome",
+    "selector": "article a[href], li a[href]"
+  },
+  "Awesome Agentic Engineering": {
+    "url": "https://github.com/EthicalML/awesome-agentic-engineering-resources",
+    "tipo": "herramienta",
+    "subtipo": "awesome",
+    "selector": "article a[href], li a[href]"
+  },
+  "AI Weekly Awesome Blogs": {
+    "url": "https://github.com/alexisdufresne/aiweekly-awesome-ai-eng-blogs",
+    "tipo": "herramienta",
+    "subtipo": "awesome",
+    "selector": "article a[href], li a[href]"
+  },
+  "500 AI Agents Projects": {
+    "url": "https://github.com/ashishpatel26/500-AI-Agents-Projects",
+    "tipo": "herramienta",
+    "subtipo": "awesome",
+    "selector": "article a[href], li a[href]"
+  },
+  "FormulaTV Calendario": {
+    "url": "https://www.formulatv.com/calendario/series/",
+    "subtipo": "estreno",
+    "proyecto": "cine"
+  },
+  "SensaCine Estrenos": {
+    "url": "https://www.sensacine.com/peliculas/estrenos/",
+    "subtipo": "estreno",
+    "proyecto": "cine"
+  },
+  "Filmaffinity Estrenos": {
+    "url": "https://www.filmaffinity.com/es/main.html",
+    "subtipo": "estreno",
+    "proyecto": "cine"
+  },
+  "TVMaze Schedule ES": {
+    "rss": "https://api.tvmaze.com/schedule?country=ES",
+    "subtipo": "estreno",
+    "proyecto": "cine"
+  },
+  "Movistar+ Estrenos": {
+    "url": "https://www.movistarplus.es/canal/m-plus-estrenos?id=mv1",
+    "subtipo": "estreno",
+    "proyecto": "cine"
+  },
+  "FormulaTV Noticias RSS": {
+    "rss": "https://www.formulatv.com/xml/formulatv.xml",
+    "subtipo": "noticia",
+    "proyecto": "cine"
+  },
+  "Fotogramas Noticias RSS": {
+    "rss": "https://www.fotogramas.es/rss/all.xml",
+    "subtipo": "noticia",
+    "proyecto": "cine"
+  },
+  "SensaCine Noticias RSS": {
+    "rss": "https://www.sensacine.com/rss/noticias.xml",
+    "subtipo": "noticia",
+    "proyecto": "cine"
+  },
+  "À Punt Noticias": {
+    "rss": "https://www.apuntmedia.es/rss",
+    "subtipo": "noticia",
+    "proyecto": "cine"
   }
 }
