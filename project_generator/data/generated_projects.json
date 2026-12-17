@@ -40868,11 +40868,333 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "8be8d527bee3e26a"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3b1a2c4",
+        "titulo": "Gestor de Dietas Personalizadas para Deportistas de Élite con Seguimiento Nutricional",
+        "descripcion_corta": "App móvil para atletas de élite que genera planes de comidas adaptados y monitoriza ingesta, optimizando rendimiento y recuperación.",
+        "descripcion_detallada": "Plataforma móvil que asiste a deportistas de élite en la gestión de su nutrición. Utiliza IA para crear planes dietéticos personalizados basados en tipo de deporte, objetivos, estado físico y preferencias. Permite registrar ingestas, monitorizar macronutrientes y micronutrientes, y sincroniza datos con entrenadores.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma para iOS y Android.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite compilar código JavaScript/TypeScript en aplicaciones nativas para ambas plataformas móviles con una única base de código, agilizando el desarrollo."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Construcción de la API RESTful para la gestión de datos y lógica de negocio.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura robusta y escalable basada en módulos, ideal para APIs complejas con microservicios, y facilita la integración de IA."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones entre la app móvil y la API.",
+              "version_sugerida": "^1.6.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica la comunicación entre el frontend móvil y el backend, gestionando errores y transformaciones de datos."
+            },
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "^0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la gestión de la base de datos relacional mediante mapeo objeto-relacional, mejorando la productividad del desarrollador."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar perfiles de deportistas, planes de dieta, ingestas y datos nutricionales.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Ofrece robustez, escalabilidad y soporte para tipos de datos complejos, ideal para datos nutricionales detallados y relaciones entre entidades."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la API y la base de datos para despliegue y desarrollo consistentes.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción idénticos, simplificando la configuración y el despliegue."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "OpenAI API (GPT-4o)",
+              "categoria": "ia_ml",
+              "descripcion": "Generación de planes de dieta personalizados y recomendaciones nutricionales.",
+              "version_sugerida": null,
+              "url_docs": "https://platform.openai.com/docs/models/gpt-4o",
+              "por_que": "Proporciona capacidades avanzadas de procesamiento de lenguaje natural y razonamiento para crear planes dietéticos complejos y adaptables."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación móvil y la API.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios, de integración y end-to-end de manera eficiente para asegurar la calidad del código."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Generación de planes de dieta IA según perfil deportivo y objetivos.",
+          "Registro de ingestas y seguimiento de macros/micros.",
+          "Monitorización de progreso y rendimiento del atleta.",
+          "Sincronización de datos con entrenadores.",
+          "Alertas personalizadas de hidratación y suplementación."
+        ],
+        "casos_uso": [
+          "Un triatleta genera su plan semanal adaptado a su volumen de entrenamiento.",
+          "Un levantador de pesas registra sus comidas post-entreno para optimizar recuperación.",
+          "Un entrenador revisa el progreso nutricional de varios atletas simultáneamente.",
+          "El sistema sugiere ajustes al plan si el atleta reporta fatiga o bajo rendimiento.",
+          "El deportista recibe recordatorios para hidratarse durante entrenamientos largos."
+        ],
+        "reglas_negocio": [
+          "Los planes de dieta deben cumplir con ingestas calóricas y de macronutrientes dentro de rangos seguros.",
+          "El registro de alimentos debe permitir la búsqueda en una base de datos nutricional.",
+          "Los datos de salud son privados y solo accesibles por el atleta y entrenadores autorizados.",
+          "Las recomendaciones de IA deben ser validadas por un nutricionista deportivo (opcional, para versiones futuras).",
+          "La aplicación debe funcionar offline para el registro de ingestas."
+        ],
+        "por_que_ia": "La IA se utiliza para crear planes de dieta altamente personalizados y dinámicos, adaptándose a las necesidades específicas y cambiantes de cada deportista de élite, lo cual sería inviable con reglas predefinidas.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [
+          "Base de datos de alimentos y sus perfiles nutricionales (ej: USDA FoodData Central)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Experiencia con APIs RESTful y TypeScript.",
+          "Comprensión de principios de nutrición deportiva.",
+          "Familiaridad con bases de datos relacionales (PostgreSQL)."
+        ],
+        "riesgos": [
+          "Precisión y fiabilidad de las recomendaciones de IA.",
+          "Integración compleja de la base de datos nutricional.",
+          "Manejo de grandes volúmenes de datos de ingesta.",
+          "Requisitos de privacidad y seguridad de datos sensibles.",
+          "Validación y ajuste de los planes de dieta en el mundo real."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-06-11T10:00:00Z",
+        "hash_unicidad": "242d63d3c9255a1c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4e613b0669f61417"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0",
+        "titulo": "Plataforma de Simulación y Diagnóstico de Fallos en Redes Eléctricas Inteligentes",
+        "descripcion_corta": "Herramienta web para ingenieros que simula escenarios de fallo en redes eléctricas y diagnostica causas para mejorar resiliencia.",
+        "descripcion_detallada": "Web app que permite a ingenieros de redes eléctricas simular fallos (cortocircuitos, sobrecargas, caídas de línea) y analizar el comportamiento de la red. Utiliza modelos de simulación y análisis de datos para diagnosticar la causa raíz de los fallos y proponer contramedidas.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Desarrollo del backend de la aplicación web y API REST.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Framework robusto y con muchas funcionalidades incluidas (ORM, admin, autenticación) que acelera el desarrollo de aplicaciones web complejas y seguras."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Desarrollo del frontend interactivo de la aplicación web.",
+              "version_sugerida": "18.2",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite construir interfaces de usuario dinámicas y reactivas, facilitando la visualización de simulaciones y resultados."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y análisis de datos de simulación y logs de red.",
+              "version_sugerida": "2.1",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Esencial para el procesamiento eficiente de grandes datasets, la limpieza de datos y la preparación para modelos de IA."
+            },
+            {
+              "nombre": "SciPy/NumPy",
+              "categoria": "libreria",
+              "descripcion": "Cálculos numéricos y científicos para la simulación de redes.",
+              "version_sugerida": "1.11",
+              "url_docs": "https://scipy.org/",
+              "por_que": "Proporciona las herramientas fundamentales para realizar operaciones matemáticas complejas requeridas en la simulación física de redes eléctricas."
+            },
+            {
+              "nombre": "DGL/PyTorch Geometric",
+              "categoria": "libreria",
+              "descripcion": "Implementación de modelos de Graph Neural Networks (GNNs) para análisis de redes.",
+              "version_sugerida": "1.0",
+              "url_docs": "https://www.dgl.ai/",
+              "por_que": "Permite modelar la red eléctrica como un grafo, facilitando el análisis de interdependencias y la propagación de fallos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL con PostGIS",
+              "categoria": "base_datos",
+              "descripcion": "Almacenamiento de topología de red, datos geoespaciales, resultados de simulación y logs.",
+              "version_sugerida": "15",
+              "url_docs": "https://postgis.net/",
+              "por_que": "Ideal para almacenar y consultar datos geoespaciales de la red eléctrica, además de datos relacionales y resultados de simulación."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Celery",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de colas de tareas para ejecutar simulaciones complejas de forma asíncrona.",
+              "version_sugerida": "5.3",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Permite desacoplar la ejecución de simulaciones largas del flujo de la aplicación web, mejorando la experiencia del usuario."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Broker de mensajes para Celery y caché.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://redis.io/",
+              "por_que": "Actúa como broker para Celery y proporciona una caché rápida para resultados de simulaciones frecuentes."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Graph Neural Networks (GNNs)",
+              "categoria": "ia_ml",
+              "descripcion": "Modelado de la red eléctrica como un grafo para simular propagación de fallos y diagnóstico.",
+              "version_sugerida": null,
+              "url_docs": "https://towardsdatascience.com/introduction-to-graph-neural-networks-60843a58c764",
+              "por_que": "Las GNNs son adecuadas para datos estructurados en grafos, como las redes eléctricas, permitiendo aprender patrones complejos de interdependencia y fallo."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para el backend de Django y las librerías de simulación.",
+              "version_sugerida": "7.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y flexible para escribir tests unitarios y de integración, con buen soporte para fixtures y parametrización."
+            },
+            {
+              "nombre": "Cypress",
+              "categoria": "testing",
+              "descripcion": "Testing end-to-end para la aplicación web.",
+              "version_sugerida": "13.0",
+              "url_docs": "https://www.cypress.io/",
+              "por_que": "Facilita la escritura y ejecución de tests E2E para la interfaz de usuario, simulando el comportamiento del usuario."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "PowerSystemLab (o similar)",
+              "categoria": "otros",
+              "descripcion": "Librería de simulación de sistemas de potencia.",
+              "version_sugerida": "v1.0",
+              "url_docs": null,
+              "por_que": "Proporciona modelos y herramientas para simular el comportamiento de redes eléctricas bajo diversas condiciones."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Modelado de topología de red eléctrica.",
+          "Simulación de diversos tipos de fallos en la red.",
+          "Visualización interactiva de la red y propagación de fallos.",
+          "Diagnóstico de causa raíz de fallos usando GNNs.",
+          "Generación de informes de simulación y diagnóstico."
+        ],
+        "casos_uso": [
+          "Un operador de red simula el impacto de una falla trifásica en una subestación.",
+          "Un ingeniero analiza cómo un árbol caído sobre una línea afecta a los consumidores cercanos.",
+          "La IA identifica patrones recurrentes en fallos de transformadores para mantenimiento predictivo.",
+          "Se prueba la efectividad de nuevas estrategias de reconexión automática.",
+          "Se genera un informe detallado de un evento de contingencia simulado para formación."
+        ],
+        "reglas_negocio": [
+          "La simulación debe adherirse a las leyes físicas de la ingeniería eléctrica.",
+          "Los datos de la red deben ser validados antes de su uso en simulaciones.",
+          "Los resultados de la simulación deben ser reproducibles.",
+          "Los usuarios deben tener roles y permisos definidos para acceder a simulaciones sensibles.",
+          "Los modelos de IA deben ser entrenados con datos representativos de fallos reales."
+        ],
+        "por_que_ia": "Las GNNs son ideales para modelar y analizar la compleja interconexión de una red eléctrica, permitiendo predecir cómo un fallo se propaga y diagnosticar su origen de forma más eficiente que los métodos tradicionales.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Datos de topología de redes eléctricas (ej. de operadores de red, si disponibles)",
+          "Modelos de comportamiento de componentes eléctricos"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 10,
+        "prerequisitos": [
+          "Sólidos conocimientos de ingeniería eléctrica y sistemas de potencia.",
+          "Experiencia con Python, Django y React.",
+          "Familiaridad con librerías de computación científica (NumPy, SciPy, Pandas).",
+          "Conocimientos de bases de datos geoespaciales (PostGIS).",
+          "Experiencia con machine learning, especialmente GNNs."
+        ],
+        "riesgos": [
+          "Dificultad para obtener datos reales de redes eléctricas para entrenamiento.",
+          "Complejidad matemática y computacional de las simulaciones.",
+          "Precisión y generalización de los modelos GNN.",
+          "Escalabilidad de la plataforma para redes muy grandes.",
+          "Validación de los resultados de simulación y diagnóstico con expertos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-06-11T10:00:00Z",
+        "hash_unicidad": "b607ae1761ff7410"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4e613b0669f61417"
+      }
     }
   ],
   "ultimos_hashes": [
-    "58a80eb5e5da9b56",
-    "8825db5d3609577a",
     "45c53719632484a5",
     "283271ec2a067471",
     "fa64dfbba1383e24",
@@ -40970,8 +41292,10 @@
     "0ea153c6b4e41789",
     "70047bfee0e43e8b",
     "aa0cffc038b566da",
-    "d174b5cfda5e0200"
+    "d174b5cfda5e0200",
+    "242d63d3c9255a1c",
+    "b607ae1761ff7410"
   ],
-  "total_generados": 294,
-  "fecha_ultima_generacion": "2026-12-16T20:43:56.322806"
+  "total_generados": 296,
+  "fecha_ultima_generacion": "2026-12-17T14:50:29.277968"
 }
