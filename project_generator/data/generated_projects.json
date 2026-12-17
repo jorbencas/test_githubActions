@@ -41192,12 +41192,356 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "4e613b0669f61417"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a8f3b1d7",
+        "titulo": "Sistema de Gestión de Cosechas y Mermas para Pequeños Agricultores",
+        "descripcion_corta": "App mobile offline para que agricultores registren cosechas y mermas, optimizando inventario y reduciendo pérdidas.",
+        "descripcion_detallada": "Aplicación móvil que permite a pequeños agricultores registrar detalladamente sus cosechas (tipo, cantidad, fecha, ubicación) y las mermas asociadas (plagas, clima, transporte). Sincroniza datos cuando hay conexión, facilitando la gestión de inventario y la toma de decisiones para reducir pérdidas.",
+        "nivel": "junior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de aplicaciones móviles multiplataforma (iOS/Android) con una única base de código.",
+              "version_sugerida": "0.73.x",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear la app móvil de forma eficiente y compartir lógica entre plataformas, ideal para un scope junior."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js, ideal para construir APIs RESTful.",
+              "version_sugerida": "4.18.x",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una estructura sencilla para la API backend que gestiona la sincronización de datos y la lógica de negocio."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos relacional ligera, embebida en la aplicación móvil.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Esencial para el funcionamiento offline de la app, permitiendo almacenar y consultar datos localmente."
+            },
+            {
+              "nombre": "PouchDB",
+              "categoria": "libreria",
+              "descripcion": "Base de datos NoSQL de JavaScript que se sincroniza fácilmente con bases de datos remotas compatibles con CouchDB.",
+              "version_sugerida": "7.3.x",
+              "url_docs": "https://pouchdb.com/",
+              "por_que": "Facilita la sincronización bidireccional de datos entre la app móvil y el backend, gestionando conflictos."
+            }
+          ],
+          "bases_datos": [],
+          "infraestructura": [
+            {
+              "nombre": "CouchDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos NoSQL distribuida con sincronización bidireccional.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://couchdb.apache.org/",
+              "por_que": "Actúa como el repositorio central de datos para la sincronización con las instancias móviles de PouchDB."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, ideal para pruebas unitarias y de integración.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite probar la lógica de la aplicación móvil y la API de forma aislada y automatizada."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de cosechas y mermas",
+          "Sincronización automática de datos",
+          "Visualización de inventario de cosechas",
+          "Reportes de pérdidas por categoría (plaga, clima, etc.)",
+          "Gestión de múltiples fincas por usuario"
+        ],
+        "casos_uso": [
+          "Agricultor registra cosecha de tomates en su móvil mientras está en el campo.",
+          "Agricultor registra que el 20% de la cosecha de patatas se perdió por helada.",
+          "App sincroniza los datos registrados al llegar a una zona con cobertura.",
+          "Agricultor consulta el stock total de naranjas en su app.",
+          "El sistema muestra un reporte de las causas más frecuentes de merma en el último mes."
+        ],
+        "reglas_negocio": [
+          "Solo se pueden registrar mermas para cosechas previamente creadas.",
+          "La cantidad de merma no puede exceder la cantidad cosechada.",
+          "Los datos se marcan como 'pendientes de sincronizar' si no hay conexión.",
+          "El usuario debe tener una cuenta para sincronizar datos entre dispositivos.",
+          "Las cantidades se registran en unidades estándar (kg, toneladas, etc.)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de TypeScript y JavaScript.",
+          "Entendimiento de conceptos de bases de datos NoSQL y sincronización.",
+          "Familiaridad con el desarrollo de aplicaciones móviles."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de la sincronización y resolución de conflictos de PouchDB/CouchDB.",
+          "Diseño de UI/UX intuitivo para usuarios no técnicos.",
+          "Manejo de diferentes versiones de Android/iOS y sus particularidades.",
+          "Seguridad de los datos durante la sincronización."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "2b79dda4dfb0acef"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a3ded9c640629ae2"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "b9f4c2e8",
+        "titulo": "Plataforma de Gestión de Citas y Recursos para Clínicas Veterinarias",
+        "descripcion_corta": "Web app para clínicas veterinarias que centraliza citas, gestión de pacientes y asignación de recursos (salas, personal).",
+        "descripcion_detallada": "Sistema web para optimizar la operación diaria de clínicas veterinarias. Permite agendar citas eficientemente, mantener un historial completo de pacientes (incluyendo vacunas y tratamientos), y asignar recursos como salas de consulta y personal veterinario, minimizando tiempos muertos y mejorando la atención al cliente.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto nivel que fomenta el desarrollo rápido y un diseño limpio y pragmático.",
+              "version_sugerida": "4.2.x",
+              "url_docs": "https://docs.djangoproject.com/en/4.2/",
+              "por_que": "Proporciona un ORM robusto, sistema de administración y autenticación, acelerando el desarrollo del backend y la gestión de datos."
+            },
+            {
+              "nombre": "Django REST framework",
+              "categoria": "framework",
+              "descripcion": "Conjunto de herramientas para construir Web APIs en Django.",
+              "version_sugerida": "3.14.x",
+              "url_docs": "https://www.django-rest-framework.org/",
+              "por_que": "Facilita la creación de endpoints API para la comunicación entre el frontend y el backend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Celery",
+              "categoria": "libreria",
+              "descripcion": "Sistema distribuido de colas de tareas asíncronas.",
+              "version_sugerida": "5.3.x",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Para manejar tareas en segundo plano como el envío de recordatorios de citas por email/SMS."
+            },
+            {
+              "nombre": "FullCalendar",
+              "categoria": "libreria",
+              "descripcion": "Librería JavaScript para visualizar eventos en un calendario.",
+              "version_sugerida": "6.x",
+              "url_docs": "https://fullcalendar.io/",
+              "por_que": "Proporciona una interfaz de calendario interactiva y personalizable para la gestión de citas en el frontend."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Ofrece robustez, soporte para tipos de datos complejos (JSONB) y escalabilidad para la información clínica y de citas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Redis",
+              "categoria": "caché/cola",
+              "descripcion": "Servidor de estructura de datos en memoria.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Se utiliza como backend de mensajes para Celery, mejorando la eficiencia en el procesamiento de tareas asíncronas."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests claros y concisos para la lógica del backend y las APIs, con un buen sistema de fixtures."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Calendario interactivo de citas con arrastrar y soltar.",
+          "Gestión de perfiles de pacientes (historial médico, vacunas, alergias).",
+          "Asignación de veterinarios y salas a citas.",
+          "Recordatorios automáticos de citas (email/SMS).",
+          "Búsqueda avanzada de pacientes y citas.",
+          "Gestión de inventario básico de medicamentos."
+        ],
+        "casos_uso": [
+          "Recepcionista agenda una nueva cita para un perro, asignando sala y veterinario.",
+          "El sistema envía un SMS de recordatorio al dueño de la mascota 24h antes de la cita.",
+          "Veterinario consulta el historial completo de un paciente antes de la consulta.",
+          "Se genera un reporte de ocupación de salas para el día.",
+          "Se busca rápidamente a todos los pacientes con alergia a la penicilina."
+        ],
+        "reglas_negocio": [
+          "Una sala no puede ser asignada a dos citas simultáneamente.",
+          "Un veterinario solo puede atender una cita a la vez.",
+          "Las citas deben tener una duración mínima de 15 minutos.",
+          "El sistema solo permite agendar citas en horario laboral de la clínica.",
+          "El registro de paciente es obligatorio antes de agendar la primera cita."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con Python y el framework Django.",
+          "Conocimientos de desarrollo frontend (HTML, CSS, JavaScript, y preferiblemente un framework como React/Vue).",
+          "Comprensión de bases de datos relacionales y diseño de esquemas.",
+          "Familiaridad con el concepto de APIs RESTful."
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de asignación de recursos y prevención de solapamientos.",
+          "Manejo de zonas horarias si la clínica opera en diferentes regiones.",
+          "Integración con servicios de terceros para SMS/email (costos y fiabilidad).",
+          "Escalabilidad de la base de datos a medida que crece el historial de pacientes."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "90320208741f4eb7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a3ded9c640629ae2"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c1a2b3d4",
+        "titulo": "Asistente de Evaluación de Riesgos de Seguridad en Pequeños Negocios",
+        "descripcion_corta": "CLI tool que guía a pequeños negocios en la identificación y mitigación de riesgos de seguridad física y digital.",
+        "descripcion_detallada": "Herramienta de línea de comandos (CLI) que realiza un cuestionario interactivo para evaluar riesgos de seguridad en pequeños negocios (físicos y digitales). Proporciona un reporte con hallazgos y recomendaciones personalizadas para mejorar la postura de seguridad.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "cli"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [],
+          "librerias": [
+            {
+              "nombre": "Cobra",
+              "categoria": "libreria",
+              "descripcion": "Framework para crear CLIs potentes y amigables en Go.",
+              "version_sugerida": "1.27.x",
+              "url_docs": "https://github.com/spf13/cobra",
+              "por_que": "Simplifica la creación de comandos, subcomandos, flags y argumentos, haciendo la CLI más robusta y fácil de usar."
+            },
+            {
+              "nombre": "Survey",
+              "categoria": "libreria",
+              "descripcion": "Librería para crear encuestas interactivas en la terminal.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://github.com/AlecAivazis/survey",
+              "por_que": "Permite construir el flujo de preguntas de forma dinámica y guiada, recogiendo la información necesaria del usuario."
+            }
+          ],
+          "bases_datos": [],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete nativo de Go para escribir tests.",
+              "version_sugerida": "null",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite probar la lógica de la CLI, incluyendo el manejo de preguntas y la generación de reportes, de forma integrada."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Cuestionario interactivo sobre seguridad física (accesos, alarmas).",
+          "Cuestionario interactivo sobre seguridad digital (contraseñas, backups, software).",
+          "Generación de reporte de riesgos con puntuación estimada.",
+          "Recomendaciones personalizadas de mitigación.",
+          "Opción de guardar/cargar estado del cuestionario."
+        ],
+        "casos_uso": [
+          "El dueño de una pequeña tienda responde preguntas sobre la seguridad de su local.",
+          "La herramienta evalúa el riesgo de ataques de phishing basado en las respuestas sobre prácticas digitales.",
+          "Se genera un PDF con las vulnerabilidades encontradas y pasos para solucionarlas.",
+          "El usuario guarda el progreso para continuar la evaluación más tarde.",
+          "Un consultor de seguridad usa la herramienta para estandarizar su evaluación inicial."
+        ],
+        "reglas_negocio": [
+          "Las preguntas se adaptan dinámicamente según respuestas previas (ej. si no tiene empleados, no se pregunta por control de acceso).",
+          "Cada pregunta tiene un peso asociado al riesgo.",
+          "El reporte final solo se genera si el cuestionario se completa al menos al 75%.",
+          "Las recomendaciones se basan en umbrales de puntuación de riesgo predefinidos.",
+          "El guardado de estado usa archivos JSON simples."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Go.",
+          "Comprensión de la línea de comandos y sus argumentos.",
+          "Nociones generales de ciberseguridad y seguridad física."
+        ],
+        "riesgos": [
+          "La simplicidad del cuestionario podría no cubrir todos los riesgos específicos.",
+          "Dificultad para que usuarios no técnicos interpreten algunas preguntas.",
+          "La generación de reportes en PDF puede requerir librerías adicionales y complicar el despliegue.",
+          "La herramienta podría ser percibida como superficial si las recomendaciones no son accionables."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "2c5d1801ece644d9"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a3ded9c640629ae2"
+      }
     }
   ],
   "ultimos_hashes": [
-    "45c53719632484a5",
-    "283271ec2a067471",
-    "fa64dfbba1383e24",
     "708d08b89dba263e",
     "b4c6375b827063c2",
     "3ad0ec2daf55360d",
@@ -41294,8 +41638,11 @@
     "aa0cffc038b566da",
     "d174b5cfda5e0200",
     "242d63d3c9255a1c",
-    "b607ae1761ff7410"
+    "b607ae1761ff7410",
+    "2b79dda4dfb0acef",
+    "90320208741f4eb7",
+    "2c5d1801ece644d9"
   ],
-  "total_generados": 296,
-  "fecha_ultima_generacion": "2026-12-17T14:50:29.277968"
+  "total_generados": 299,
+  "fecha_ultima_generacion": "2026-12-17T20:15:28.222385"
 }
