@@ -677,6 +677,14 @@ FUENTES = {
     "Mastodon - @popey": {"rss": "https://mastodon.social/@popey.rss", "quick": True, "solo_tech": True},
     "Mastodon - @molly0xfff": {"rss": "https://mastodon.social/@molly0xfff.rss", "quick": True, "solo_tech": True},
     "Mastodon - @nickytonline": {"rss": "https://mastodon.social/@nickytonline.rss", "quick": True, "solo_tech": True},
+    # ── Redes sociales abiertas: hashtags Mastodon + Lobsters (2026-12) ──
+    # Twitter/X no es scrapeable (API de pago + bloqueo); Nitter offline; Bluesky RSS vacío.
+    "Mastodon #technology": {"rss": "https://mastodon.social/tags/technology.rss", "quick": True, "tipo": "noticia"},
+    "Mastodon #cybersecurity": {"rss": "https://mastodon.social/tags/cybersecurity.rss", "quick": True, "tipo": "noticia"},
+    "Mastodon #artificialintelligence": {"rss": "https://mastodon.social/tags/artificialintelligence.rss", "quick": True, "tipo": "noticia"},
+    "Mastodon #programming": {"rss": "https://mastodon.social/tags/programming.rss", "quick": True, "tipo": "noticia"},
+    "Mastodon #infosec": {"rss": "https://mastodon.social/tags/infosec.rss", "quick": True, "tipo": "noticia"},
+    "Lobsters": {"rss": "https://lobste.rs/rss", "quick": True, "tipo": "noticia"},
 
     # ── RSS dev: lenguajes y blogs de ingeniería (añadidas 2026-11) ──
     "Julia Evans": {"rss": "https://jvns.ca/atom.xml", "quick": True},
@@ -738,4 +746,39 @@ FUENTES = {
     "OpenAlternative": {"rss": "https://openalternative.co/rss/tools.xml", "quick": True, "tipo": "herramienta"},
     # ── Noticias: ciberseguridad / brechas (añadidas 2026-12) ──
     "Brechas": {"url": "https://brechas.es/", "selector": "a[href*='/brecha/']", "tipo": "noticia", "quick": True},
+
+    # ── GitHub Topics: agentes, devops, LLM local, hardware (añadidas 2026-12) ──
+    "GitHub Topic Coding Agent": {"url": "https://github.com/topics/coding-agent?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic DevOps": {"url": "https://github.com/topics/devops?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Terraform": {"url": "https://github.com/topics/terraform?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Ollama": {"url": "https://github.com/topics/ollama?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Local LLM": {"url": "https://github.com/topics/local-llm?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Agent Framework": {"url": "https://github.com/topics/agent-framework?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Home Assistant": {"url": "https://github.com/topics/homeassistant?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Grafana": {"url": "https://github.com/topics/grafana?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic WireGuard": {"url": "https://github.com/topics/wireguard?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic GitOps": {"url": "https://github.com/topics/gitops?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Ansible": {"url": "https://github.com/topics/ansible?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+    "GitHub Topic Blender": {"url": "https://github.com/topics/blender?o=desc&s=stars", "tipo": "herramienta", "subtipo": "github-topic", "selector": "article a[href]"},
+
+    # ── GitHub Orgs: ecosistema LLM / automatización (añadidas 2026-12) ──
+    "LangChain Org": {"url": "https://github.com/langchain-ai", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "langchain-ai"},
+    "vLLM": {"url": "https://github.com/vllm-project", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "vllm-project"},
+    "Ollama": {"url": "https://github.com/ollama", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "ollama"},
+    "Open WebUI": {"url": "https://github.com/open-webui", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "open-webui"},
+    "n8n": {"url": "https://github.com/n8n-io", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "n8n-io"},
+    "LobeHub": {"url": "https://github.com/lobehub", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "lobehub"},
+    "LM Studio": {"url": "https://github.com/lmstudio-ai", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "lmstudio-ai"},
+    "Langflow": {"url": "https://github.com/langflow-ai", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "langflow-ai"},
+    "Flowise": {"url": "https://github.com/flowiseai", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "flowiseai"},
+    "Supabase": {"url": "https://github.com/supabase", "tipo": "herramienta", "subtipo": "github-org", "selector": "article a[href]", "org": "supabase"},
+
+    # ── Awesome lists LLM/agentes (añadidas 2026-12) ──
+    "Awesome Claude Code": {"url": "https://github.com/hesreallyhim/awesome-claude-code", "tipo": "herramienta", "subtipo": "awesome", "selector": "article a[href], li a[href]"},
+    "Awesome LLM": {"url": "https://github.com/Hannibal046/Awesome-LLM", "tipo": "herramienta", "subtipo": "awesome", "selector": "article a[href], li a[href]"},
+
+    # ── GitHub Releases (Atom): versiones de tools locales/automation ──
+    "Ollama Releases": {"rss": "https://github.com/ollama/ollama/releases.atom", "quick": True, "tipo": "herramienta"},
+    "Open WebUI Releases": {"rss": "https://github.com/open-webui/open-webui/releases.atom", "quick": True, "tipo": "herramienta"},
+    "n8n Releases": {"rss": "https://github.com/n8n-io/n8n/releases.atom", "quick": True, "tipo": "herramienta"},
 }

@@ -2,6 +2,23 @@
 
 ## Cambios recientes
 
+### GitHub tools + redes abiertas (Mastodon/Lobsters) — 17/12/2026
+- **Twitter/X no alta**: API de pago, x.com bloquea; Nitter offline
+  (nitter.net dice «offline», xcancel 451); RSS de perfiles Bluesky vacío.
+- **Alternativas sociales** (RSS, tier light): Mastodon hashtags
+  `#technology` `#cybersecurity` `#artificialintelligence` `#programming`
+  `#infosec` en mastodon.social + **Lobsters** (ya existía; +`tipo: noticia`).
+- **GitHub herramientas (+32)**: 12 topics (coding-agent, devops, terraform,
+  ollama, local-llm, agent-framework, homeassistant, grafana, wireguard,
+  gitops, ansible, blender), 10 orgs (LangChain Org, vLLM, Ollama,
+  Open WebUI, n8n, LobeHub, LM Studio, Langflow, Flowise, Supabase),
+  2 awesome (Claude Code, Awesome-LLM), 3 releases Atom (Ollama,
+  Open WebUI, n8n). **Ojo**: clave `LangChain` del blog NO se pisa
+  (org va como `LangChain Org`).
+- Contadores: FUENTES 631 → **663** (158 YT, 211 RSS, 294 web;
+  190 herramientas, 127 GitHub Topics), snapshot → **672**.
+- Tests: **306 en verde**.
+
 ### Fuentes noticias: Brechas + Go Blog — 17/12/2026
 - **Brechas** (`constants_sources.py` + snapshot): web ciberseguridad/brechas
   España, sin RSS → alta como web: `url: https://brechas.es/`,
