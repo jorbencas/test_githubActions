@@ -1,5 +1,110 @@
 [
   {
+    "titulo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "enlace": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "descripcion": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+    "lenguaje": "Python",
+    "estrellas": "164798",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "ai-skills",
+      "antigravity",
+      "claude",
+      "claude-code",
+      "codex",
+      "command-line",
+      "copilot",
+      "cursor-ai"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "BurntSushi/ripgrep",
+    "enlace": "https://github.com/BurntSushi/ripgrep",
+    "descripcion": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+    "lenguaje": "Rust",
+    "estrellas": "71062",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "cli",
+      "command-line",
+      "command-line-tool",
+      "gitignore",
+      "grep",
+      "recursively-search",
+      "regex",
+      "ripgrep"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "tldr-pages/tldr",
+    "enlace": "https://github.com/tldr-pages/tldr",
+    "descripcion": "Collaborative cheatsheets for console commands 📚.",
+    "lenguaje": "Markdown",
+    "estrellas": "64437",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "android",
+      "bsd",
+      "cheatsheet",
+      "cheatsheets",
+      "cli",
+      "command-line",
+      "console",
+      "documentation"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "ParadevAI/Paradev",
+    "enlace": "https://github.com/ParadevAI/Paradev",
+    "descripcion": "Paradev is an open-source Codex App and Conductor alternative. Orchestrate an army coding agents in parallel with your own subscriptions.",
+    "lenguaje": "TypeScript",
+    "estrellas": "17506",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "ade",
+      "agent",
+      "agent-orchestration",
+      "ai-agents",
+      "ai-coding",
+      "claude-code",
+      "cli",
+      "codex"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:devtools stars:>400"
+  },
+  {
+    "titulo": "The-PR-Agent/pr-agent",
+    "enlace": "https://github.com/The-PR-Agent/pr-agent",
+    "descripcion": "🚀 PR Agent: The Original Open-Source PR Reviewer. This project is not the Qodo free tier.",
+    "lenguaje": "Python",
+    "estrellas": "17110",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "ai",
+      "anthropic",
+      "code-review",
+      "coding-assistant",
+      "devtools",
+      "ollama",
+      "openai",
+      "pull-request"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:devtools stars:>400"
+  },
+  {
     "titulo": "sherlock-project/sherlock",
     "enlace": "https://github.com/sherlock-project/sherlock",
     "descripcion": "Hunt down social media accounts by username across social networks",

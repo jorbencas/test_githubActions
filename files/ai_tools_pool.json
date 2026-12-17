@@ -4403,5 +4403,50 @@
     "dific": 1,
     "source": "promoted",
     "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "seguridad",
+    "tool": "sherlock",
+    "body": "Busca cuentas de redes sociales por nombre de usuario en múltiples plataformas de manera automatizada.",
+    "workflow": "Búsqueda -> Análisis -> Informe de cuentas",
+    "combinaciones": [
+      "scraping_ai",
+      "redes"
+    ],
+    "url": "https://github.com/sherlock-project/sherlock",
+    "restricciones": "Open source, requiere Python",
+    "dific": 1,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "agentes",
+    "tool": "Paradev",
+    "body": "Orquesta un ejército de agentes de programación en paralelo utilizando tus propias suscripciones.",
+    "workflow": "Definición de tarea -> Ejecución paralela -> Revisión de código",
+    "combinaciones": [
+      "code_gen",
+      "code_review"
+    ],
+    "url": "https://github.com/ParadevAI/Paradev",
+    "restricciones": "Open source, requiere claves de API propias",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "code_review",
+    "tool": "PR Agent",
+    "body": "Revisor automatizado de pull requests de código abierto.",
+    "workflow": "Creación de PR -> Análisis automático -> Sugerencias de mejora",
+    "combinaciones": [
+      "code_refactor",
+      "devops"
+    ],
+    "url": "https://github.com/The-PR-Agent/pr-agent",
+    "restricciones": "Open source, requiere configuración de API",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]
