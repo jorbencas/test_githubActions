@@ -736,4 +736,6 @@ FUENTES = {
     "Awesome MCP Servers": {"url": "https://github.com/punkpeye/awesome-mcp-servers", "tipo": "herramienta", "subtipo": "awesome", "selector": "article a[href], li a[href]"},
     "Awesome SysAdmin": {"url": "https://github.com/kahun/awesome-sysadmin", "tipo": "herramienta", "subtipo": "awesome", "selector": "article a[href], li a[href]"},
     "OpenAlternative": {"rss": "https://openalternative.co/rss/tools.xml", "quick": True, "tipo": "herramienta"},
+    # ── Noticias: ciberseguridad / brechas (añadidas 2026-12) ──
+    "Brechas": {"url": "https://brechas.es/", "selector": "a[href*='/brecha/']", "tipo": "noticia", "quick": True},
 }

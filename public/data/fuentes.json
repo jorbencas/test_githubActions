@@ -2855,5 +2855,11 @@
     "rss": "https://www.apuntmedia.es/rss",
     "subtipo": "noticia",
     "proyecto": "cine"
+  },
+  "Brechas": {
+    "url": "https://brechas.es/",
+    "selector": "a[href*='/brecha/']",
+    "tipo": "noticia",
+    "quick": true
   }
 }

@@ -2,6 +2,16 @@
 
 ## Cambios recientes
 
+### Fuentes noticias: Brechas + Go Blog — 17/12/2026
+- **Brechas** (`constants_sources.py` + snapshot): web ciberseguridad/brechas
+  España, sin RSS → alta como web: `url: https://brechas.es/`,
+  `selector: a[href*='/brecha/']`, `tipo: noticia`, `quick: True` (tier light).
+- **Go Blog**: ya existía (`rss: https://go.dev/blog/feed.atom`, `quick: True`);
+  no se duplicó.
+- Contadores: snapshot 638 → **639** (CRLF preservado), FUENTES 630 → **631**
+  (158 YT, 203 RSS, 278 URL; tipos se solapan). README actualizado.
+- Tests: `tests/test_constants_downloadfile.py` → 22 en verde.
+
 ### Documentación de project_generator consolidada en el blog — 10/12/2026
 - **Problema**: la doc de `project_generator/` estaba esparcida en 7 sitios
   (README, SECRETS, README raíz, AGENTS, contexto, .env.example y un post del
