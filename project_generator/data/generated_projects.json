@@ -42618,10 +42618,155 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "1addd51f7e77fd54"
       }
+    },
+    {
+      "proyecto": {
+        "id": "b3c4d5e6f7a8",
+        "titulo": "Sistema de Gestión de Inventario y Trazabilidad para Almacenes de Medicamentos",
+        "descripcion_corta": "Aplicación de gestión de inventario y trazabilidad para farmacias y pequeños distribuidores de medicamentos, asegurando el cumplimiento normativo y previniendo caducidades.",
+        "descripcion_detallada": "Permite registrar lotes de medicamentos con fechas de caducidad, número de lote y ubicación en el almacén. Genera alertas automáticas de próximos caducados y de bajo stock. Ofrece un historial de movimientos para auditorías y cumplimiento normativo.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "web",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go.",
+              "version_sugerida": "1.8.x",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Permite construir una API RESTful escalable y de alta concurrencia para la gestión de inventario y trazabilidad de medicamentos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM (Object Relational Mapper) completo para Go con soporte para varios dialécticos SQL.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Facilita la interacción con la base de datos PostgreSQL, simplificando las operaciones CRUD y las consultas complejas."
+            },
+            {
+              "nombre": "Goqr.me",
+              "categoria": "libreria",
+              "descripcion": "Librería para generar códigos QR en Go.",
+              "version_sugerida": "v1.0.0",
+              "url_docs": "https://github.com/skip2/go-qr-code",
+              "por_que": "Para generar códigos QR únicos para cada lote de medicamento, facilitando su identificación y escaneo."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto de código abierto.",
+              "version_sugerida": "14+",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto, escalable y con soporte para JSONB, ideal para almacenar información detallada de lotes, caducidades y transacciones de inventario."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "última",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Para contenerizar la API, la base de datos y facilitar el despliegue y la gestión del entorno."
+            },
+            {
+              "nombre": "Prometheus & Grafana",
+              "categoria": "infraestructura",
+              "descripcion": "Herramientas de monitorización y visualización de métricas.",
+              "version_sugerida": "última",
+              "url_docs": "https://prometheus.io/docs/visualization/grafana/",
+              "por_que": "Para monitorizar el rendimiento de la API, el uso de la base de datos y la salud del sistema en tiempo real."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Detección de Anomalías (IQR, Z-score)",
+              "categoria": "ia_ml",
+              "descripcion": "Técnicas estadísticas para identificar patrones inusuales en los datos de inventario.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Para detectar movimientos de inventario inusuales que podrían indicar errores, robos o problemas de trazabilidad, complementando las alertas de caducidad."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete de testing estándar de Go.",
+              "version_sugerida": "última",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Proporciona las herramientas básicas para escribir pruebas unitarias y de integración para la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de medicamentos con lote, caducidad y ubicación.",
+          "Generación y escaneo de códigos QR para lotes.",
+          "Alertas automáticas de proximidad de caducidad.",
+          "Alertas de bajo stock configurables.",
+          "Historial detallado de movimientos de inventario.",
+          "Detección de anomalías en el flujo de inventario."
+        ],
+        "casos_uso": [
+          "Una farmacia recibe una alerta 3 meses antes de que caduque un lote de antibióticos y lo retira del stock.",
+          "Un distribuidor escanea el código QR de una caja de vacunas para verificar su lote y fecha de caducidad antes de enviarla.",
+          "El sistema detecta un movimiento de salida de un medicamento sin registro de venta, activando una alerta de posible error o robo.",
+          "Una auditoría regulatoria se completa rápidamente consultando el historial de movimientos de cualquier medicamento.",
+          "El farmacéutico consulta el stock disponible de un medicamento específico y su ubicación exacta."
+        ],
+        "reglas_negocio": [
+          "Los medicamentos con fecha de caducidad superada no pueden ser vendidos ni dispensados.",
+          "El stock mínimo para cada medicamento es configurable por el usuario.",
+          "Cada movimiento de inventario (entrada, salida, ajuste) debe registrar usuario, fecha, hora, cantidad y motivo.",
+          "Los códigos QR deben ser únicos por lote de medicamento.",
+          "Las alertas de caducidad se activan al alcanzar un umbral configurable (ej. 90 días antes)."
+        ],
+        "por_que_ia": "La detección de anomalías en los movimientos de inventario, utilizando técnicas estadísticas como el Rango Intercuartílico (IQR) o la puntuación Z, ayuda a identificar patrones inusuales que podrían indicar errores humanos, problemas logísticos o incluso intentos de fraude, yendo más allá de las simples alertas de caducidad.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "APIs de bases de datos de medicamentos (si existen y son accesibles) para validación.",
+          "Posible integración con sistemas de farmacia existentes (HIS/PIMS)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Conocimientos sólidos de Go y desarrollo de APIs.",
+          "Experiencia con bases de datos relacionales (PostgreSQL) y ORMs.",
+          "Familiaridad con el desarrollo web frontend.",
+          "Comprensión de los requisitos regulatorios para la gestión de medicamentos (GMP, GDP)."
+        ],
+        "riesgos": [
+          "Cumplimiento estricto de normativas farmacéuticas complejas.",
+          "Integración con sistemas heredados de farmacias.",
+          "Escalabilidad de la base de datos para grandes volúmenes de lotes y transacciones.",
+          "Seguridad de los datos sensibles de inventario y trazabilidad.",
+          "Adopción por parte de farmacias y distribuidores con diferentes niveles de madurez tecnológica."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-19T10:00:00Z",
+        "hash_unicidad": "2d426b840bedb7ac"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "07e069564107f10a"
+      }
     }
   ],
   "ultimos_hashes": [
-    "0b8740eb5b6e62e3",
     "94985ac223a57fac",
     "7ea7a5a19a4e2ec5",
     "c2389567da1e73fc",
@@ -42720,8 +42865,9 @@
     "23559a298bc4e8eb",
     "5e5e97bd00574067",
     "707e74e834ce8a33",
-    "93d38b8ce97c3ab7"
+    "93d38b8ce97c3ab7",
+    "2d426b840bedb7ac"
   ],
-  "total_generados": 307,
-  "fecha_ultima_generacion": "2026-12-18T17:19:46.563796"
+  "total_generados": 308,
+  "fecha_ultima_generacion": "2026-12-18T23:18:56.270170"
 }
