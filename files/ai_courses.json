@@ -1,25 +1,25 @@
 [
   {
-    "titulo": "AI Tools Courses",
-    "enlace": "https://www.simplilearn.com/courses/ai-tools",
-    "descripcion": "Learn to use popular AI tools and platforms with online courses. Gain practical skills in deploying AI models, automating tasks, and enhancing productivity.",
+    "titulo": "Generative AI for Everyone",
+    "enlace": "https://www.classcentral.com/course/coursera-generative-ai-for-everyone-263518",
+    "descripcion": "Generative AI for Everyone",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Get Started with Databricks for Machine Learning Completion Certificate 4.5 2 hours 7.5K",
+    "enlace": "https://www.simplilearn.com/databricks-for-machine-learning-course-skillup?referrer=course-recommended",
+    "descripcion": "Get Started with Databricks for Machine Learning Completion Certificate 4.5 2 hours 7.5K",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "http://cs229.stanford.edu/syllabus-autumn2018.html",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:06"
   },
   {
     "titulo": "Niraj Lunavat",
@@ -30,7 +30,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "![Awesome",
@@ -41,7 +41,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Python",
@@ -52,7 +52,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Course site:",
@@ -63,40 +63,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Become an OCI AI Foundations Associate (OCI Exam Subscription)",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate-oci-exam-subscription/131280",
-    "descripcion": "The Oracle Cloud Infrastructure AI Foundations Associate Certification Is Designed For Individuals Who Intend To Demonstrate Fundamental Knowledge Of Artificial Intelligence, Machine Learning, And Related Services Provided By Oracle Cloud Infrastructure (OCI). This Certification Does Not Mandate Can",
+    "titulo": "Course website",
+    "enlace": "http://cs229.stanford.edu/syllabus-autumn2018.html",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2)",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-fusion-ai-agent-studio-foundations-associate-rel-26-2-1z0-1145-2/167252",
+    "descripcion": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2)",
     "fuente": "Oracle MyLearn",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:20"
-  },
-  {
-    "titulo": "Inteligencia Artificial",
-    "enlace": "https://www.edx.org/es/learn/artificial-intelligence",
-    "descripcion": "Inteligencia Artificial",
-    "fuente": "edX",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
-  },
-  {
-    "titulo": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem Start learning",
-    "enlace": "https://huggingface.co/learn/llm-course",
-    "descripcion": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem Start learning",
-    "fuente": "Hugging Face",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:59"
   },
   {
     "titulo": "Practical Deep Learning",
@@ -107,18 +96,40 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "fastai",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:56"
   },
   {
-    "titulo": "AI Fundamentals",
-    "enlace": "https://www.classcentral.com/course/datacamp-ai-fundamentals-426048",
-    "descripcion": "AI Fundamentals 86 ratings at DataCamp ## Master the Fundamentals of AI and Unlock the Power of Generative AI Embark on an exciting journey into the world of Artificial Intelligence (AI) and gain a solid foundation in this rapidly evolving field. Add",
-    "fuente": "Class Central",
+    "titulo": "Inteligencia Artificial",
+    "enlace": "https://www.edx.org/es/learn/artificial-intelligence",
+    "descripcion": "Inteligencia Artificial",
+    "fuente": "edX",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "edx",
+    "ts": "2026-12-18T11:44:55"
+  },
+  {
+    "titulo": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem Start learning",
+    "enlace": "https://huggingface.co/learn/llm-course",
+    "descripcion": "LLM Course This course will teach you about large language models using libraries from the HF ecosystem Start learning",
+    "fuente": "Hugging Face",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
+    "_source_type": "huggingface",
+    "ts": "2026-12-18T11:44:55"
+  },
+  {
+    "titulo": "Data Scientist 1 rating From your first line of Python to models you can trust: SQL, charts, statistics, then machine learning with scikit-l",
+    "enlace": "https://www.classcentral.com/course/coddy-data-scientist-582005",
+    "descripcion": "Career Certificate Data Scientist 1 rating From your first line of Python to models you can trust: SQL, charts, statistics, then machine learning with scikit-learn. Real code in your browser, a chart in every ML lesson. Add to list Coddy Self-Paced F",
+    "fuente": "Class Central",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:54"
   },
   {
     "titulo": "Claude 101",
@@ -129,18 +140,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Introduction to Generative AI",
-    "enlace": "https://www.classcentral.com/course/introduction-to-generative-ai-199878",
-    "descripcion": "An introduction to generative AI, its place in machine learning, core model concepts, prompting, code generation, and Google tools for building apps.",
-    "fuente": "classcentral.com",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course",
@@ -154,26 +154,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Python Machine Learning Courses",
-    "enlace": "https://www.simplilearn.com/courses/python-machine-learning",
-    "descripcion": "Learn Python for machine learning with hands-on projects. Create predictive models, analyze data, and apply ML techniques to business problems.",
+    "titulo": "Generative AI",
+    "enlace": "https://www.classcentral.com/course/udacity-generative-ai-475178",
+    "descripcion": "Generative AI",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Get Started with Databricks for Generative AI Completion Certificate 4.5 2 hours 11K",
+    "enlace": "https://www.simplilearn.com/databricks-for-generative-ai-course-skillup?referrer=course-recommended",
+    "descripcion": "Get Started with Databricks for Generative AI Completion Certificate 4.5 2 hours 11K",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://cs231n.github.io/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:06"
   },
   {
     "titulo": "Artificial Intelligence",
@@ -184,7 +184,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "![License: MIT",
@@ -195,7 +195,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "LangChain",
@@ -206,7 +206,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Course site:",
@@ -217,18 +217,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Inspecting Components in JD Edwards using OCI AI Vision",
-    "enlace": "https://mylearn.oracle.com/ou/course/inspecting-components-in-jd-edwards-using-oci-ai-vision/148907",
-    "descripcion": "Oracle Cloud Infrastructure (OCI) Vision Is One Of Several AI Services Available On Oracle Cloud Infrastructure. OCI Vision Gives You The Power To Apply Machine Learning And Artificial Intelligence Without Needing Data Science Expertise. It Has Pre-trained Models That Enable You To Quickly Conduct O",
+    "titulo": "Course website",
+    "enlace": "https://cs231n.github.io/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Oracle AI Agent Studio for Fusion Applications",
+    "enlace": "https://mylearn.oracle.com/ou/course/oracle-ai-agent-studio-for-fusion-applications/166303",
+    "descripcion": "This Foundational Course Provides A Comprehensive Introduction To Oracle Fusion AI Agent Studio For Business Users, Functional Consultants, And Technical Consultants Looking To Understand Its Capabilities. Participants Will Explore AI In Oracle Fusion Applications And Learn The Core Concepts And Bui",
     "fuente": "Oracle MyLearn",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:20"
+    "ts": "2026-12-18T11:44:59"
   },
   {
     "titulo": "CS50's Introduction to Artificial Intelligence with Python",
@@ -239,7 +250,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Context Course Learn context engineering for code agents Start learning",
@@ -250,18 +261,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Prompt Engineering for Everyone",
-    "enlace": "https://www.classcentral.com/course/codesignal-prompt-engineering-for-everyone-361241",
-    "descripcion": "Career Certificate Prompt Engineering for Everyone 7 ratings Learn to use precise prompts with ChatGPT, Claude, and other generative AI tools to control output size, format, and text modifications. Add to list CodeSignal 5 hours Self-Paced Free Certi",
+    "titulo": "Machine Learning for Musicians and Artists",
+    "enlace": "https://www.classcentral.com/course/kadenze-machine-learning-for-musicians-and-artists-3768",
+    "descripcion": "Machine Learning for Musicians and Artists 95 ratings Build gesture-driven instruments and interactive installations: apply classification, regression, and temporal algorithms to sensor, audio, and motion data with Wekinator, Max/MSP, and Processing.",
     "fuente": "Class Central",
-    "certificado": true,
-    "tipo_cert": "cert",
+    "certificado": false,
+    "tipo_cert": "none",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:54"
   },
   {
     "titulo": "Claude Code 101",
@@ -272,18 +283,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Dino 101: Dinosaur Paleobiology",
-    "enlace": "https://www.classcentral.com/course/coursera-dino101-1057",
-    "descripcion": "Dino 101: Dinosaur Paleobiology is a 12-lesson course teaching a comprehensive overview of non-avian dinosaurs.",
-    "fuente": "classcentral.com",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Ai Prompting For Everyone",
@@ -297,26 +297,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Free Deep Learning Course with Certification Online",
-    "enlace": "https://www.simplilearn.com/introduction-to-deep-learning-free-course-skillup",
-    "descripcion": "Join our free deep learning course online. Learn neural networks, machine learning and AI concepts, and earn a certification to boost your career opportunities.",
+    "titulo": "Introduction to Generative AI",
+    "enlace": "https://www.classcentral.com/course/coursera-introduction-to-generative-ai-191103",
+    "descripcion": "Introduction to Generative AI",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "AI Tools Courses",
+    "enlace": "https://www.simplilearn.com/courses/ai-tools",
+    "descripcion": "Learn to use popular AI tools and platforms with online courses. Gain practical skills in deploying AI models, automating tasks, and enhancing productivity.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://inst.eecs.berkeley.edu/~cs188/fa18/index.html",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Big Data",
@@ -327,7 +327,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -338,7 +338,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "LangGraph",
@@ -349,7 +349,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Course site:",
@@ -360,18 +360,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Oracle Utilities & OCI SaaS Platform Relationship",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-utilities-oci-saas-platform-relationship/108664",
-    "descripcion": "In Order To Have A Successful And Efficient Path To Set Up And Integration, It Is Important To Understand The Underlying OCI Infrastructure Sitting Beneath The UGBU SaaS Platform, And The Relationship Between OCI And The Utilities SaaS Platform . This Learning Path Will Allow You To Understand The R",
+    "titulo": "Course website",
+    "enlace": "https://inst.eecs.berkeley.edu/~cs188/fa18/index.html",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 1 (1Z0-1145-1-JPN)",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-fusion-ai-agent-studio-foundations-associate-rel-1-1z0-1145-1-jpn/158559",
+    "descripcion": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 1 (1Z0-1145-1-JPN)",
     "fuente": "Oracle MyLearn",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:20"
+    "ts": "2026-12-18T11:44:59"
   },
   {
     "titulo": "AI for Everyone: Master the Basics",
@@ -382,7 +393,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Training Agents Course Learn how language models are post-trained to work as agents Start learning",
@@ -393,18 +404,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Neural Networks: Zero to Hero Build neural networks, language models, and a GPT from scratch while learning backpropagation, tensor computat",
-    "enlace": "https://www.classcentral.com/course/karpathy-neural-networks-zero-to-hero-519055",
-    "descripcion": "Neural Networks: Zero to Hero Build neural networks, language models, and a GPT from scratch while learning backpropagation, tensor computation, training diagnostics, and tokenization. Add to list Independent 14 hours 32 minutes Self-Paced Free Onlin",
+    "titulo": "Intro to Machine Learning",
+    "enlace": "https://www.classcentral.com/course/udacity-intro-to-machine-learning-2996",
+    "descripcion": "Intro to Machine Learning 22 ratings This class will teach you the end-to-end process of investigating data through a machine learning lens. Learn online, with Udacity. Add to list Udacity 65 hours Self-Paced Free Online Course",
     "fuente": "Class Central",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:54"
   },
   {
     "titulo": "Introduction to Claude Cowork",
@@ -415,18 +426,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Introducción a la inversión bursátil",
-    "enlace": "https://www.classcentral.com/course/stocks-universitat-politecnica-de-valencia-introd-5316",
-    "descripcion": "Aprende las bases de la inversión en bolsa. Conoce los productos en que invertir, gráficos e indicadores que usan los gestores profesionales.",
-    "fuente": "classcentral.com",
-    "certificado": true,
-    "tipo_cert": "cert",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course Anthropic MCP: Build Rich-Context AI Apps with Anthropic Build AI apps that access tools, data, and prompts using the Model Context Protocol.",
@@ -440,26 +440,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Free Artificial Intelligence for Business Course",
-    "enlace": "https://www.simplilearn.com/free-artificial-intelligence-for-business-course-skillup",
-    "descripcion": "Discover how AI can transform your business. This free course covers AI applications, tools, and strategies to drive business success. Start learning today!",
+    "titulo": "Generative AI Strategic Leader",
+    "enlace": "https://www.classcentral.com/course/generative-ai-strategic-leader-461697",
+    "descripcion": "Generative AI Strategic Leader",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Python Machine Learning Courses",
+    "enlace": "https://www.simplilearn.com/courses/python-machine-learning",
+    "descripcion": "Learn Python for machine learning with hands-on projects. Create predictive models, analyze data, and apply ML techniques to business problems.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://www.davidsilver.uk/teaching/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Data science",
@@ -470,7 +470,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -481,7 +481,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Docker",
@@ -492,7 +492,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Course site:",
@@ -503,18 +503,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2)",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-fusion-ai-agent-studio-foundations-associate-rel-26-2-1z0-1145-2/167252",
-    "descripcion": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 26-2 (1Z0-1145-2)",
+    "titulo": "Course website",
+    "enlace": "https://www.davidsilver.uk/teaching/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Using OCI Generative AI to Generate Insights from Data in EnterpriseOne Widgets",
+    "enlace": "https://mylearn.oracle.com/ou/course/using-oci-generative-ai-to-generate-insights-from-data-in-enterpriseone-widgets/156619",
+    "descripcion": "Before You Begin This Course Demonstrates How To Create A Text Box Widget Type And A Chart Widget Type To Display The Cost And Spending For A Business Unit In EnterpriseOne Using The JD Edwards EnterpriseOne Orchestrator Studio And OCI Generative AI Service. Scenario For This Course, Consider A Scen",
     "fuente": "Oracle MyLearn",
-    "certificado": true,
-    "tipo_cert": "cert",
+    "certificado": false,
+    "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:20"
+    "ts": "2026-12-18T11:44:58"
   },
   {
     "titulo": "Machine Learning and AI with Python",
@@ -525,7 +536,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Robotics Course This course will teach you to build robots with using LeRobot Start learning",
@@ -536,18 +547,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Amazon Web Services ; Amazon Fundamentals of Machine Learning and Artificial Intelligence",
-    "enlace": "https://www.classcentral.com/course/fundamentals-of-machine-learning-and-artificial-intelligence-295548",
-    "descripcion": "Amazon Web Services ; Amazon Fundamentals of Machine Learning and Artificial Intelligence 18 ratings An introduction to AI, machine learning, deep learning, and generative AI, including foundation models and AWS AI services. Add to list AWS Skill Bui",
+    "titulo": "AI Fundamentals",
+    "enlace": "https://www.classcentral.com/course/datacamp-ai-fundamentals-426048",
+    "descripcion": "AI Fundamentals 86 ratings at DataCamp ## Master the Fundamentals of AI and Unlock the Power of Generative AI Embark on an exciting journey into the world of Artificial Intelligence (AI) and gain a solid foundation in this rapidly evolving field. Add",
     "fuente": "Class Central",
-    "certificado": true,
-    "tipo_cert": "cert",
+    "certificado": false,
+    "tipo_cert": "none",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:53"
   },
   {
     "titulo": "Introduction to Claude Tag",
@@ -558,18 +569,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Everyone",
-    "enlace": "https://www.classcentral.com/course/coursera-generative-ai-for-everyone-263518",
-    "descripcion": "Generative AI for Everyone",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course StatQuest Attention in Transformers: Concepts and Code in PyTorch Understand and implement the attention mechanism, a key element of transformer-ba",
@@ -583,26 +583,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Agentic AI Programs",
-    "enlace": "https://www.simplilearn.com/courses/agentic-ai",
-    "descripcion": "Learn agentic AI concepts and frameworks through online courses. Gain practical skills to design and implement intelligent AI systems with hands-on projects.",
+    "titulo": "Introduction to Generative AI Learning Path",
+    "enlace": "https://www.classcentral.com/course/introduction-to-generative-ai-290867",
+    "descripcion": "Introduction to Generative AI Learning Path",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Free Deep Learning Course with Certification Online",
+    "enlace": "https://www.simplilearn.com/introduction-to-deep-learning-free-course-skillup",
+    "descripcion": "Join our free deep learning course online. Learn neural networks, machine learning and AI concepts, and earn a certification to boost your career opportunities.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "http://web.stanford.edu/class/cs224n/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Machine Learning",
@@ -613,7 +613,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -624,7 +624,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Kubernetes",
@@ -635,7 +635,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Course site:",
@@ -646,18 +646,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Oracle AI Agent Studio for Fusion Applications",
-    "enlace": "https://mylearn.oracle.com/ou/course/oracle-ai-agent-studio-for-fusion-applications/166303",
-    "descripcion": "This Foundational Course Provides A Comprehensive Introduction To Oracle Fusion AI Agent Studio For Business Users, Functional Consultants, And Technical Consultants Looking To Understand Its Capabilities. Participants Will Explore AI In Oracle Fusion Applications And Learn The Core Concepts And Bui",
-    "fuente": "Oracle MyLearn",
+    "titulo": "Course website",
+    "enlace": "http://web.stanford.edu/class/cs224n/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Become an OCI AI Foundations Associate (OCI Exam Subscription)",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/become-an-oci-ai-foundations-associate-oci-exam-subscription/131280",
+    "descripcion": "The Oracle Cloud Infrastructure AI Foundations Associate Certification Is Designed For Individuals Who Intend To Demonstrate Fundamental Knowledge Of Artificial Intelligence, Machine Learning, And Related Services Provided By Oracle Cloud Infrastructure (OCI). This Certification Does Not Mandate Can",
+    "fuente": "Oracle MyLearn",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:20"
+    "ts": "2026-12-18T11:44:58"
   },
   {
     "titulo": "Ciencia de datos",
@@ -668,7 +679,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "a smol course This smollest course on post-training AI models Start learning",
@@ -679,18 +690,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Introduction to Artificial Intelligence",
-    "enlace": "https://www.classcentral.com/course/udacity-introduction-to-artificial-intelligence-301",
-    "descripcion": "Introduction to Artificial Intelligence 31 ratings Online Introduction to Artificial Intelligence is based on Stanford CS221, Introduction to Artificial Intelligence. Add to list Udacity 16 weeks, 6 hours a week Self-Paced Free Online Course",
+    "titulo": "Prompt Engineering for Everyone",
+    "enlace": "https://www.classcentral.com/course/codesignal-prompt-engineering-for-everyone-361241",
+    "descripcion": "Career Certificate Prompt Engineering for Everyone 7 ratings Learn to use precise prompts with ChatGPT, Claude, and other generative AI tools to control output size, format, and text modifications. Add to list CodeSignal 5 hours Self-Paced Free Certi",
     "fuente": "Class Central",
-    "certificado": false,
-    "tipo_cert": "none",
+    "certificado": true,
+    "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:53"
   },
   {
     "titulo": "Claude Platform 101",
@@ -701,18 +712,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI",
-    "enlace": "https://www.classcentral.com/course/udacity-generative-ai-475178",
-    "descripcion": "Generative AI",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course Arize AI Evaluating AI Agents Learn how to systematically evaluate, improve, and iterate on AI agents using structured assessments.",
@@ -726,26 +726,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Free Responsible AI Course: Ethical AI Practices Unveiled",
-    "enlace": "https://www.simplilearn.com/free-responsible-ai-course-skillup",
-    "descripcion": "Gain valuable insights into ethical AI with this free course, focusing on responsible and sustainable AI use.",
+    "titulo": "Generative AI for Human Resources (HR) Professionals",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-human-resources-298187",
+    "descripcion": "Generative AI for Human Resources (HR) Professionals",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Free Artificial Intelligence for Business Course",
+    "enlace": "https://www.simplilearn.com/free-artificial-intelligence-for-business-course-skillup",
+    "descripcion": "Discover how AI can transform your business. This free course covers AI applications, tools, and strategies to drive business success. Start learning today!",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://atcold.github.io/pytorch-Deep-Learning/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Deep learning",
@@ -756,7 +756,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -767,7 +767,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Agentic AI",
@@ -778,7 +778,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Course site:",
@@ -789,18 +789,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 1 (1Z0-1145-1-JPN)",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-fusion-ai-agent-studio-foundations-associate-rel-1-1z0-1145-1-jpn/158559",
-    "descripcion": "Oracle Fusion AI Agent Studio Foundations Associate - Rel 1 (1Z0-1145-1-JPN)",
+    "titulo": "Course website",
+    "enlace": "https://atcold.github.io/pytorch-Deep-Learning/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Inspecting Components in JD Edwards using OCI AI Vision",
+    "enlace": "https://mylearn.oracle.com/ou/course/inspecting-components-in-jd-edwards-using-oci-ai-vision/148907",
+    "descripcion": "Oracle Cloud Infrastructure (OCI) Vision Is One Of Several AI Services Available On Oracle Cloud Infrastructure. OCI Vision Gives You The Power To Apply Machine Learning And Artificial Intelligence Without Needing Data Science Expertise. It Has Pre-trained Models That Enable You To Quickly Conduct O",
     "fuente": "Oracle MyLearn",
-    "certificado": true,
-    "tipo_cert": "cert",
+    "certificado": false,
+    "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:20"
+    "ts": "2026-12-18T11:44:58"
   },
   {
     "titulo": "Aprendizaje Automático",
@@ -811,7 +822,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Agents Course Learn to build and deploy your own AI agents Start learning",
@@ -822,18 +833,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Understanding Artificial Intelligence",
-    "enlace": "https://www.classcentral.com/course/datacamp-understanding-artificial-intelligence-203172",
-    "descripcion": "Understanding Artificial Intelligence 19442 ratings at DataCamp Explore the basics of Artificial Intelligence AI is transforming our economy, media, industries, and society. Add to list DataCamp 2 hours Self-Paced Free Trial Available",
+    "titulo": "Neural Networks: Zero to Hero Build neural networks, language models, and a GPT from scratch while learning backpropagation, tensor computat",
+    "enlace": "https://www.classcentral.com/course/karpathy-neural-networks-zero-to-hero-519055",
+    "descripcion": "Neural Networks: Zero to Hero Build neural networks, language models, and a GPT from scratch while learning backpropagation, tensor computation, training diagnostics, and tokenization. Add to list Independent 14 hours 32 minutes Self-Paced Free Onlin",
     "fuente": "Class Central",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:53"
   },
   {
     "titulo": "Claude Code in action",
@@ -844,18 +855,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Introduction to Generative AI",
-    "enlace": "https://www.classcentral.com/course/coursera-introduction-to-generative-ai-191103",
-    "descripcion": "Introduction to Generative AI",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course Anthropic Building toward Computer Use with Anthropic Learn how an AI Assistant is built to use and accomplish tasks on computers.",
@@ -869,26 +869,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Introduction to Generative AI FREE Introduction to Generative AI 4.6 1 hrs 114.3K+ Completion Certificate Content Partner - View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/free-generative-ai-course-skillup",
-    "descripcion": "Introduction to Generative AI FREE Introduction to Generative AI 4.6 1 hrs 114.3K+ Completion Certificate Content Partner - View Course Enroll Now",
+    "titulo": "Generative AI Fundamentals",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-everyone-263717",
+    "descripcion": "Generative AI Fundamentals",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Agentic AI Programs",
+    "enlace": "https://www.simplilearn.com/courses/agentic-ai",
+    "descripcion": "Learn agentic AI concepts and frameworks through online courses. Gain practical skills to design and implement intelligent AI systems with hands-on projects.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://web.stanford.edu/class/cs224w/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Python Language",
@@ -899,7 +899,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -910,7 +910,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Status",
@@ -921,7 +921,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -932,18 +932,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Using OCI Generative AI to Generate Insights from Data in EnterpriseOne Widgets",
-    "enlace": "https://mylearn.oracle.com/ou/course/using-oci-generative-ai-to-generate-insights-from-data-in-enterpriseone-widgets/156619",
-    "descripcion": "Before You Begin This Course Demonstrates How To Create A Text Box Widget Type And A Chart Widget Type To Display The Cost And Spending For A Business Unit In EnterpriseOne Using The JD Edwards EnterpriseOne Orchestrator Studio And OCI Generative AI Service. Scenario For This Course, Consider A Scen",
-    "fuente": "Oracle MyLearn",
+    "titulo": "Course website",
+    "enlace": "https://web.stanford.edu/class/cs224w/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Oracle Utilities & OCI SaaS Platform Relationship",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-utilities-oci-saas-platform-relationship/108664",
+    "descripcion": "In Order To Have A Successful And Efficient Path To Set Up And Integration, It Is Important To Understand The Underlying OCI Infrastructure Sitting Beneath The UGBU SaaS Platform, And The Relationship Between OCI And The Utilities SaaS Platform . This Learning Path Will Allow You To Understand The R",
+    "fuente": "Oracle MyLearn",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:19"
+    "ts": "2026-12-18T11:44:58"
   },
   {
     "titulo": "Data Science: Building Machine Learning Models",
@@ -954,7 +965,7 @@
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "edx",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Deep RL Course This course will teach you about deep reinforcement learning using libraries from the HF ecosystem Start",
@@ -965,18 +976,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Data Scientist 1 rating From your first line of Python to models you can trust: SQL, charts, statistics, then machine learning with scikit-l",
-    "enlace": "https://www.classcentral.com/course/coddy-data-scientist-582005",
-    "descripcion": "Career Certificate Data Scientist 1 rating From your first line of Python to models you can trust: SQL, charts, statistics, then machine learning with scikit-learn. Real code in your browser, a chart in every ML lesson. Add to list Coddy Self-Paced F",
+    "titulo": "Amazon Web Services ; Amazon Fundamentals of Machine Learning and Artificial Intelligence",
+    "enlace": "https://www.classcentral.com/course/fundamentals-of-machine-learning-and-artificial-intelligence-295548",
+    "descripcion": "Amazon Web Services ; Amazon Fundamentals of Machine Learning and Artificial Intelligence 18 ratings An introduction to AI, machine learning, deep learning, and generative AI, including foundation models and AWS AI services. Add to list AWS Skill Bui",
     "fuente": "Class Central",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:53"
   },
   {
     "titulo": "Introduction to Model Context Protocol",
@@ -987,18 +998,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI Strategic Leader",
-    "enlace": "https://www.classcentral.com/course/generative-ai-strategic-leader-461697",
-    "descripcion": "Generative AI Strategic Leader",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course crewAI Practical Multi AI Agents and Advanced Use Cases with crewAI Build agents that collaborate to solve complex business tasks.",
@@ -1012,26 +1012,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Free AI in Education Course FREE Free AI in Education Course 4.8 3 hrs 200+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/ai-in-education-course-skillup",
-    "descripcion": "Free AI in Education Course FREE Free AI in Education Course 4.8 3 hrs 200+ Completion Certificate View Course Enroll Now",
+    "titulo": "Generative AI for Project Managers",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-project-managers-297325",
+    "descripcion": "Generative AI for Project Managers",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Free Responsible AI Course: Ethical AI Practices Unveiled",
+    "enlace": "https://www.simplilearn.com/free-responsible-ai-course-skillup",
+    "descripcion": "Gain valuable insights into ethical AI with this free course, focusing on responsible and sustainable AI use.",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://simons.berkeley.edu/workshops/dl2019-1",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "R language",
@@ -1042,7 +1042,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1053,7 +1053,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "⭐ Star this repository",
@@ -1064,7 +1064,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1075,18 +1075,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
-    "enlace": "https://mylearn.oracle.com/ou/course/siebel-crm-2025-toi-siebel-ai-framework-access-large-language-models-llms/148834",
-    "descripcion": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
-    "fuente": "Oracle MyLearn",
+    "titulo": "Course website",
+    "enlace": "https://simons.berkeley.edu/workshops/dl2019-1",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Become an Oracle Agentic AI Foundations Associate (OCI Exam Subscription)",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate-oci-exam-subscription/163679",
+    "descripcion": "This Learning Path Provides Foundational Knowledge Of Agentic AI Concepts, Architectures, And Development Frameworks,&nbsp; And Prepares Learners For The Oracle Cloud Infrastructure Agentic AI Foundations Certification.&nbsp;",
+    "fuente": "Oracle MyLearn",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:18"
+    "ts": "2026-12-18T11:44:57"
   },
   {
     "titulo": "Data Science: Building Machine Learning Models",
@@ -1108,18 +1119,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Machine Learning for Musicians and Artists",
-    "enlace": "https://www.classcentral.com/course/kadenze-machine-learning-for-musicians-and-artists-3768",
-    "descripcion": "Machine Learning for Musicians and Artists 95 ratings Build gesture-driven instruments and interactive installations: apply classification, regression, and temporal algorithms to sensor, audio, and motion data with Wekinator, Max/MSP, and Processing.",
+    "titulo": "Introduction to Artificial Intelligence",
+    "enlace": "https://www.classcentral.com/course/udacity-introduction-to-artificial-intelligence-301",
+    "descripcion": "Introduction to Artificial Intelligence 31 ratings Online Introduction to Artificial Intelligence is based on Stanford CS221, Introduction to Artificial Intelligence. Add to list Udacity 16 weeks, 6 hours a week Self-Paced Free Online Course",
     "fuente": "Class Central",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:53"
   },
   {
     "titulo": "Model Context Protocol: Advanced topics",
@@ -1130,18 +1141,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Introduction to Generative AI Learning Path",
-    "enlace": "https://www.classcentral.com/course/introduction-to-generative-ai-290867",
-    "descripcion": "Introduction to Generative AI Learning Path",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course OpenAI ChatGPT Prompt Engineering for Developers Learn the fundamentals of prompt engineering for ChatGPT. Learn effective prompting, and how to us",
@@ -1155,26 +1155,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Generative AI for Beginners FREE Generative AI for Beginners 4.5 1 hrs 118.1K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/generative-ai-for-beginners-free-course-skillup",
-    "descripcion": "Generative AI for Beginners FREE Generative AI for Beginners 4.5 1 hrs 118.1K+ Completion Certificate View Course Enroll Now",
+    "titulo": "Generative AI for Product Managers",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-product-managers-289424",
+    "descripcion": "Generative AI for Product Managers",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Introduction to Generative AI FREE Introduction to Generative AI 4.6 1 hrs 114.3K+ Completion Certificate Content Partner - View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/free-generative-ai-course-skillup",
+    "descripcion": "Introduction to Generative AI FREE Introduction to Generative AI 4.6 1 hrs 114.3K+ Completion Certificate Content Partner - View Course Enroll Now",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "http://www.ipam.ucla.edu/programs/workshops/new-deep-learning-techniques/?tab=overview",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Mathes for AI",
@@ -1185,7 +1185,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1196,7 +1196,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "🤝 Contribute",
@@ -1207,7 +1207,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1218,18 +1218,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Become an Oracle Agentic AI Foundations Associate (OCI Exam Subscription)",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/become-an-oracle-agentic-ai-foundations-associate-oci-exam-subscription/163679",
-    "descripcion": "This Learning Path Provides Foundational Knowledge Of Agentic AI Concepts, Architectures, And Development Frameworks,&nbsp; And Prepares Learners For The Oracle Cloud Infrastructure Agentic AI Foundations Certification.&nbsp;",
+    "titulo": "Course website",
+    "enlace": "http://www.ipam.ucla.edu/programs/workshops/new-deep-learning-techniques/?tab=overview",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Oracle Playbook for AI Excellence: Training and Assessment",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-playbook-for-ai-excellence-training-and-assessment/148016",
+    "descripcion": "Learn About The Oracle Playbook For AI Excellence And How Our Framework Optimizes People, Processes, And Systems For Successful AI Adoption And Implementation.&nbsp;",
     "fuente": "Oracle MyLearn",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:17"
+    "ts": "2026-12-18T11:44:57"
   },
   {
     "titulo": "CS50's Introduction to Artificial Intelligence with Python",
@@ -1251,18 +1262,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
-    "titulo": "Intro to Machine Learning",
-    "enlace": "https://www.classcentral.com/course/udacity-intro-to-machine-learning-2996",
-    "descripcion": "Intro to Machine Learning 22 ratings This class will teach you the end-to-end process of investigating data through a machine learning lens. Learn online, with Udacity. Add to list Udacity 65 hours Self-Paced Free Online Course",
+    "titulo": "Understanding Artificial Intelligence",
+    "enlace": "https://www.classcentral.com/course/datacamp-understanding-artificial-intelligence-203172",
+    "descripcion": "Understanding Artificial Intelligence 19442 ratings at DataCamp Explore the basics of Artificial Intelligence AI is transforming our economy, media, industries, and society. Add to list DataCamp 2 hours Self-Paced Free Trial Available",
     "fuente": "Class Central",
     "certificado": false,
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "class_central",
-    "ts": "2026-12-18T04:20:15"
+    "ts": "2026-12-18T11:44:53"
   },
   {
     "titulo": "Introduction to subagents",
@@ -1273,18 +1284,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Human Resources (HR) Professionals",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-human-resources-298187",
-    "descripcion": "Generative AI for Human Resources (HR) Professionals",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Generative Ai For Everyone",
@@ -1298,26 +1298,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Generative AI for Everyone FREE Generative AI for Everyone 4.6 2 hrs 6.2K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/free-generative-ai-for-everyone-course-skillup",
-    "descripcion": "Generative AI for Everyone FREE Generative AI for Everyone 4.6 2 hrs 6.2K+ Completion Certificate View Course Enroll Now",
+    "titulo": "Generative AI for Data Scientists",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-data-scientists-276587",
+    "descripcion": "Generative AI for Data Scientists",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Free AI in Education Course FREE Free AI in Education Course 4.8 3 hrs 200+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/ai-in-education-course-skillup",
+    "descripcion": "Free AI in Education Course FREE Free AI in Education Course 4.8 3 hrs 200+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course website",
-    "enlace": "https://www.microsoft.com/en-us/research/event/ai-institute-2019/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Matlab",
@@ -1328,7 +1328,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1339,7 +1339,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "💖 Sponsor",
@@ -1350,7 +1350,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1361,18 +1361,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Oracle Playbook for AI Excellence: Training and Assessment",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-playbook-for-ai-excellence-training-and-assessment/148016",
-    "descripcion": "Learn About The Oracle Playbook For AI Excellence And How Our Framework Optimizes People, Processes, And Systems For Successful AI Adoption And Implementation.&nbsp;",
+    "titulo": "Course website",
+    "enlace": "https://www.microsoft.com/en-us/research/event/ai-institute-2019/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Oracle AI Agent Studio for Fusion Applications Foundations Associate: Training and Certification",
+    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552",
+    "descripcion": "Build Your Foundation In Oracle Fusion AI Agent Studio - And Prepare For Certification! Explore How AI Agents Support Automation And Business Processes Within Oracle Fusion Applications. This Learning Path Introduces Oracle Fusion AI Agent Studio And Its Core Concepts, Including AI Agents, Workflow",
     "fuente": "Oracle MyLearn",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:17"
+    "ts": "2026-12-18T11:44:57"
   },
   {
     "titulo": "AI for Everyone: Master the Basics",
@@ -1394,7 +1405,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Fundamentals of Machine Learning and Artificial Intelligence",
@@ -1416,18 +1427,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI Fundamentals",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-everyone-263717",
-    "descripcion": "Generative AI Fundamentals",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course",
@@ -1441,26 +1441,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Responsible AI: Applying AI Principles with Google Cloud Responsible AI: Applying AI Principles with Google Cloud 4.6 2 hrs 6.2K+ Completion Certificate Content",
-    "enlace": "https://www.simplilearn.com/free-google-cloud-responsible-ai-course-skillup",
-    "descripcion": "Responsible AI: Applying AI Principles with Google Cloud Responsible AI: Applying AI Principles with Google Cloud 4.6 2 hrs 6.2K+ Completion Certificate Content",
+    "titulo": "Generative AI for Data Analysts",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-data-analysts-282773",
+    "descripcion": "Generative AI for Data Analysts",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Generative AI for Beginners FREE Generative AI for Beginners 4.5 1 hrs 118.1K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/generative-ai-for-beginners-free-course-skillup",
+    "descripcion": "Generative AI for Beginners FREE Generative AI for Beginners 4.5 1 hrs 118.1K+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course Website",
-    "enlace": "http://cs330.stanford.edu/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Neural Network",
@@ -1471,7 +1471,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1482,7 +1482,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "https://ocw.mit.edu/",
@@ -1493,7 +1493,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1504,18 +1504,29 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
-    "titulo": "Oracle AI Agent Studio for Fusion Applications Foundations Associate: Training and Certification",
-    "enlace": "https://mylearn.oracle.com/ou/learning-path/oracle-ai-agent-studio-for-fusion-applications-foundations-associate-training-and-certification/151552",
-    "descripcion": "Build Your Foundation In Oracle Fusion AI Agent Studio - And Prepare For Certification! Explore How AI Agents Support Automation And Business Processes Within Oracle Fusion Applications. This Learning Path Introduces Oracle Fusion AI Agent Studio And Its Core Concepts, Including AI Agents, Workflow",
+    "titulo": "Course Website",
+    "enlace": "http://cs330.stanford.edu/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
+    "enlace": "https://mylearn.oracle.com/ou/course/siebel-crm-2025-toi-siebel-ai-framework-access-large-language-models-llms/148834",
+    "descripcion": "Siebel CRM 2025 TOI - Siebel AI Framework - Access Large Language Models (LLMs)",
     "fuente": "Oracle MyLearn",
-    "certificado": true,
-    "tipo_cert": "cert",
+    "certificado": false,
+    "tipo_cert": "none",
     "gratis": true,
     "_source_type": "oracle_mylearn",
-    "ts": "2026-12-18T04:20:17"
+    "ts": "2026-12-18T11:44:57"
   },
   {
     "titulo": "Machine Learning and AI with Python",
@@ -1537,7 +1548,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "The AI-native SDLC playbook",
@@ -1548,18 +1559,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Project Managers",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-project-managers-297325",
-    "descripcion": "Generative AI for Project Managers",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Retrieval Augmented Generation",
@@ -1573,26 +1573,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/free-ai-workflow-optimization-course-skillup",
-    "descripcion": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
+    "titulo": "IBM Generative AI for Cybersecurity Professionals",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-cybersecurity-professionals-282772",
+    "descripcion": "IBM Generative AI for Cybersecurity Professionals",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Generative AI for Everyone FREE Generative AI for Everyone 4.6 2 hrs 6.2K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/free-generative-ai-for-everyone-course-skillup",
+    "descripcion": "Generative AI for Everyone FREE Generative AI for Everyone 4.6 2 hrs 6.2K+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course Website",
-    "enlace": "http://mathofml.cs.washington.edu/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Deep Learning",
@@ -1603,7 +1603,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "https://stanford.edu",
@@ -1614,7 +1614,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1625,7 +1625,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Course Website",
+    "enlace": "http://mathofml.cs.washington.edu/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "Diffusion Course Learn about diffusion models & how to use them with diffusers Start learning",
@@ -1636,7 +1647,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "Deploying Claude Enterprise with confidence: The five decisions that shape your rollout",
@@ -1647,18 +1658,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Product Managers",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-product-managers-289424",
-    "descripcion": "Generative AI for Product Managers",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Fast Prototyping Of Genai Apps With Streamlit",
@@ -1672,26 +1672,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/sora-ai-course-skillup",
-    "descripcion": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
+    "titulo": "Generative AI for Java and Spring Developers",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-java-and-spring-developers-455020",
+    "descripcion": "Generative AI for Java and Spring Developers",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "Responsible AI: Applying AI Principles with Google Cloud Responsible AI: Applying AI Principles with Google Cloud 4.6 2 hrs 6.2K+ Completion Certificate Content",
+    "enlace": "https://www.simplilearn.com/free-google-cloud-responsible-ai-course-skillup",
+    "descripcion": "Responsible AI: Applying AI Principles with Google Cloud Responsible AI: Applying AI Principles with Google Cloud 4.6 2 hrs 6.2K+ Completion Certificate Content",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Course Website",
-    "enlace": "https://sailinglab.github.io/pgm-spring-2019/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Neural Networks and Deep Learning",
@@ -1702,7 +1702,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "https://www.cmu.edu",
@@ -1713,7 +1713,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1724,7 +1724,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Course Website",
+    "enlace": "https://sailinglab.github.io/pgm-spring-2019/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "ML for 3D Course Learn about 3D ML with libraries from the HF ecosystem Start learning",
@@ -1735,7 +1746,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "huggingface",
-    "ts": "2026-12-18T04:20:16"
+    "ts": "2026-12-18T11:44:55"
   },
   {
     "titulo": "AI Fluency: Framework and foundations",
@@ -1746,18 +1757,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Data Scientists",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-data-scientists-276587",
-    "descripcion": "Generative AI for Data Scientists",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Course Chroma Context Engineering Learn to give AI agents the right information, in the right format, at the right time. In this course built with Chroma and ta",
@@ -1771,26 +1771,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4.1K+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/ai-applications-in-healthcare-free-certification-course-skillup",
-    "descripcion": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4.1K+ Completion Certificate View Course Enroll Now",
+    "titulo": "Generative AI for Mobile App Developers",
+    "enlace": "https://www.classcentral.com/course/generative-ai-for-mobile-app-developers-425199",
+    "descripcion": "Generative AI for Mobile App Developers",
+    "fuente": "classcentral.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:06"
+  },
+  {
+    "titulo": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/free-ai-workflow-optimization-course-skillup",
+    "descripcion": "AI Driven Workflow Optimization AI Driven Workflow Optimization 4.5 4 hrs 1.1K+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Introduction to Data-Centric AI (MIT)",
-    "enlace": "https://dcai.csail.mit.edu/",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Deep Learning",
@@ -1801,7 +1801,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "https://www.berkeley.edu/",
@@ -1812,7 +1812,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1823,7 +1823,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Introduction to Data-Centric AI (MIT)",
+    "enlace": "https://dcai.csail.mit.edu/",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "AI capabilities and limitations",
@@ -1834,18 +1845,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Data Analysts",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-data-analysts-282773",
-    "descripcion": "Generative AI for Data Analysts",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course Qdrant Multi-vector Image Retrieval Build advanced retrieval systems that represent images with multiple vectors, enabling fine-grained matching be",
@@ -1859,26 +1859,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
-    "enlace": "https://www.simplilearn.com/ai-for-entrepreneurs-course-with-certificate-skillup",
-    "descripcion": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
+    "titulo": "Introduction to Computational Thinking and Data Science",
+    "enlace": "https://www.classcentral.com/course/computer-science-massachusetts-institute-of-techn-1779",
+    "descripcion": "6.00.2x is an introduction to using computation to understand real-world phenomena.",
+    "fuente": "classcentral.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:05"
+  },
+  {
+    "titulo": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/sora-ai-course-skillup",
+    "descripcion": "Sora AI for Beginners Sora AI for Beginners 4.5 1 hrs 2.1K+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
-  },
-  {
-    "titulo": "Lab assignments",
-    "enlace": "https://github.com/dcai-course/dcai-lab",
-    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
-    "fuente": "GitHub:luspr/awesome-ml-courses",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
   },
   {
     "titulo": "Deep Learning Tutorial",
@@ -1889,7 +1889,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "https://pll.harvard.edu",
@@ -1900,7 +1900,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:22"
+    "ts": "2026-12-18T11:45:01"
   },
   {
     "titulo": "Website",
@@ -1911,7 +1911,18 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
+  },
+  {
+    "titulo": "Lab assignments",
+    "enlace": "https://github.com/dcai-course/dcai-lab",
+    "descripcion": "Awesome free machine learning and AI courses with video lectures.",
+    "fuente": "GitHub:luspr/awesome-ml-courses",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "awesome_list",
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "Building effective human-agent teams (beta)",
@@ -1922,18 +1933,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "IBM Generative AI for Cybersecurity Professionals",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-cybersecurity-professionals-282772",
-    "descripcion": "IBM Generative AI for Cybersecurity Professionals",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course Box Build AI Apps with MCP Server: Working with Box Files Build an LLM app that uses tools from the Box MCP server to discover Box files and extrac",
@@ -1947,12 +1947,23 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "free Machine Learning courses",
-    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/machine-learning",
-    "descripcion": "free Machine Learning courses",
+    "titulo": "Basic Spanish 1: Getting Started",
+    "enlace": "https://www.classcentral.com/course/language-universitat-politecnica-de-valencia-basi-3698",
+    "descripcion": "Learn Spanish and explore Spanish culture in this introductory language course, designed for English speakers.",
+    "fuente": "classcentral.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:05"
+  },
+  {
+    "titulo": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4.1K+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/ai-applications-in-healthcare-free-certification-course-skillup",
+    "descripcion": "AI Applications in Healthcare AI Applications in Healthcare 4.6 1 hrs 4.1K+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
-    "certificado": false,
-    "tipo_cert": "none",
+    "certificado": true,
+    "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
@@ -1966,7 +1977,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "AI Fluency for Scientists (beta)",
@@ -1977,18 +1988,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Java and Spring Developers",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-java-and-spring-developers-455020",
-    "descripcion": "Generative AI for Java and Spring Developers",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course SAP Knowledge Graphs for AI Agent API Discovery Construct a knowledge graph and use it to enable your AI agent to find and call the right APIs in t",
@@ -2002,12 +2002,23 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "free Deep Learning courses",
-    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/deep-learning",
-    "descripcion": "free Deep Learning courses",
+    "titulo": "Introduction to Generative AI",
+    "enlace": "https://www.classcentral.com/course/introduction-to-generative-ai-199878",
+    "descripcion": "An introduction to generative AI, its place in machine learning, core model concepts, prompting, code generation, and Google tools for building apps.",
+    "fuente": "classcentral.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:05"
+  },
+  {
+    "titulo": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
+    "enlace": "https://www.simplilearn.com/ai-for-entrepreneurs-course-with-certificate-skillup",
+    "descripcion": "AI for Entrepreneurs Course with Certificate AI for Entrepreneurs Course with Certificate 4.5 3 hrs 500+ Completion Certificate View Course Enroll Now",
     "fuente": "simplilearn.com",
-    "certificado": false,
-    "tipo_cert": "none",
+    "certificado": true,
+    "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
     "ts": "2026-12-18T04:20:27"
@@ -2021,7 +2032,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "For builders 9 lessons",
@@ -2032,18 +2043,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Generative AI for Mobile App Developers",
-    "enlace": "https://www.classcentral.com/course/generative-ai-for-mobile-app-developers-425199",
-    "descripcion": "Generative AI for Mobile App Developers",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Short Course Neo4j Agentic Knowledge Graph Construction Build a multi-agent system that plans, designs, and constructs a knowledge graph.",
@@ -2057,9 +2057,20 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "free Agentic AI courses",
-    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/agentic-ai",
-    "descripcion": "free Agentic AI courses",
+    "titulo": "Advanced Precalculus: Geometry, Trigonometry and Exponentials",
+    "enlace": "https://www.classcentral.com/course/advanced-precalculus-9602",
+    "descripcion": "Explore advanced precalculus topics and gain the mathematical knowledge and skills required to take a first course in precalculus.",
+    "fuente": "classcentral.com",
+    "certificado": true,
+    "tipo_cert": "cert",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T11:45:05"
+  },
+  {
+    "titulo": "free Machine Learning courses",
+    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/machine-learning",
+    "descripcion": "free Machine Learning courses",
     "fuente": "simplilearn.com",
     "certificado": false,
     "tipo_cert": "none",
@@ -2076,7 +2087,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "For creative work 8 lessons",
@@ -2087,18 +2098,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Convolutional Neural Networks 8 reviews",
-    "enlace": "https://www.classcentral.com/course/coursera-convolutional-neural-networks-9057",
-    "descripcion": "Convolutional Neural Networks 8 reviews",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Course AMD Transformers in Practice Go beyond just using LLMs to actually understanding them. In this course taught by Sharon Zhou, you'll build the intuition t",
@@ -2112,15 +2112,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "AI and Machine Learning Courses",
-    "enlace": "https://www.simplilearn.com/courses/ai-ml",
-    "descripcion": "Build expertise in AI and ML with online courses. Work on real datasets, develop ML models, and apply AI tools across practical business scenarios.",
-    "fuente": "simplilearn.com",
+    "titulo": "Dino 101: Dinosaur Paleobiology",
+    "enlace": "https://www.classcentral.com/course/coursera-dino101-1057",
+    "descripcion": "Dino 101: Dinosaur Paleobiology is a 12-lesson course teaching a comprehensive overview of non-avian dinosaurs.",
+    "fuente": "classcentral.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-18T04:20:26"
+    "ts": "2026-12-17T12:03:08"
+  },
+  {
+    "titulo": "free Deep Learning courses",
+    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/deep-learning",
+    "descripcion": "free Deep Learning courses",
+    "fuente": "simplilearn.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T04:20:27"
   },
   {
     "titulo": "Website",
@@ -2131,7 +2142,7 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
+    "ts": "2026-12-18T11:45:00"
   },
   {
     "titulo": "For educators 4 lessons",
@@ -2142,18 +2153,7 @@
     "tipo_cert": "badge",
     "gratis": true,
     "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
-  },
-  {
-    "titulo": "Deep Learning",
-    "enlace": "https://www.classcentral.com/course/deep-learning-18733",
-    "descripcion": "Deep Learning",
-    "fuente": "classcentral.com",
-    "certificado": false,
-    "tipo_cert": "none",
-    "gratis": true,
-    "_source_type": "hub",
-    "ts": "2026-12-17T12:03:08"
+    "ts": "2026-12-18T11:44:52"
   },
   {
     "titulo": "Course AWS Generative AI with Large Language Models Understand the generative AI lifecycle. Describe transformer architecture powering LLMs. Apply training/tuni",
@@ -2167,15 +2167,26 @@
     "ts": "2026-12-16T16:27:57"
   },
   {
-    "titulo": "Artificial Intelligence Course for Beginners Online",
-    "enlace": "https://www.simplilearn.com/learn-ai-basics-skillup",
-    "descripcion": "Explore the world of AI with our AI course for beginners. Learn artificial intelligence basics and essential tools to advance your knowledge and career.",
-    "fuente": "simplilearn.com",
+    "titulo": "Introducción a la inversión bursátil",
+    "enlace": "https://www.classcentral.com/course/stocks-universitat-politecnica-de-valencia-introd-5316",
+    "descripcion": "Aprende las bases de la inversión en bolsa. Conoce los productos en que invertir, gráficos e indicadores que usan los gestores profesionales.",
+    "fuente": "classcentral.com",
     "certificado": true,
     "tipo_cert": "cert",
     "gratis": true,
     "_source_type": "hub",
-    "ts": "2026-12-18T04:20:26"
+    "ts": "2026-12-17T12:03:08"
+  },
+  {
+    "titulo": "free Agentic AI courses",
+    "enlace": "https://www.simplilearn.com/skillup-free-online-courses/agentic-ai",
+    "descripcion": "free Agentic AI courses",
+    "fuente": "simplilearn.com",
+    "certificado": false,
+    "tipo_cert": "none",
+    "gratis": true,
+    "_source_type": "hub",
+    "ts": "2026-12-18T04:20:27"
   },
   {
     "titulo": "Website",
@@ -2186,17 +2197,6 @@
     "tipo_cert": "none",
     "gratis": true,
     "_source_type": "awesome_list",
-    "ts": "2026-12-18T04:20:21"
-  },
-  {
-    "titulo": "For pKâ12 educators 10 lessons",
-    "enlace": "https://academy.claude.com/courses/ai-fluency-for-k-12-educators",
-    "descripcion": "For pKâ12 educators 10 lessons · 1 quiz",
-    "fuente": "Claude Academy",
-    "certificado": true,
-    "tipo_cert": "badge",
-    "gratis": true,
-    "_source_type": "claude_academy",
-    "ts": "2026-12-18T04:20:14"
+    "ts": "2026-12-18T11:45:00"
   }
 ]
