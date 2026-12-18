@@ -42228,12 +42228,399 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "fff5cfaf3d4bcd8b"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Turnos de Guardia para Personal Médico Hospitalario",
+        "descripcion_corta": "App móvil offline para personal médico que registra guardias, ausencias y cambios; sincroniza datos de forma inteligente al recuperar conexión.",
+        "descripcion_detallada": "El personal médico a menudo trabaja en áreas con conectividad limitada. Este sistema permite registrar guardias, solicitar cambios, reportar ausencias y adjuntar justificantes (ej. médicos) directamente desde el móvil. La sincronización inteligente prioriza los datos críticos y maneja conflictos de forma automática al recuperar la conexión, asegurando la integridad de los horarios y la nómina.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite el desarrollo multiplataforma (iOS/Android) con una única base de código, ideal para equipos con experiencia en React.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Facilita el desarrollo móvil eficiente y el despliegue rápido en ambas plataformas (iOS y Android) desde una única base de código."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework robusto para construir APIs escalables y eficientes con Node.js, basado en TypeScript.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable para la API backend, facilitando la gestión de usuarios, roles y la lógica de sincronización."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil nativa, ligera, offline-first y con sincronización automática.",
+              "version_sugerida": "11.x",
+              "url_docs": "https://realm.io/docs/javascript/latest/",
+              "por_que": "Esencial para el funcionamiento offline de la aplicación móvil, permitiendo el registro de datos sin conexión y la sincronización posterior."
+            },
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos, compatible con NestJS.",
+              "version_sugerida": "^0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL en el backend, proporcionando una abstracción de alto nivel para las operaciones de datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional de código abierto, potente y fiable.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacena de forma segura y eficiente la información de turnos, usuarios, roles y los metadatos de sincronización en el backend."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de contenedores para facilitar la creación, despliegue y ejecución de aplicaciones.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Permite empaquetar la API y la base de datos en contenedores reproducibles, simplificando el despliegue y la gestión del entorno."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, ideal para el frontend y backend con TypeScript.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para asegurar la corrección de la lógica de negocio y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de guardias, ausencias y cambios de turno",
+          "Sincronización inteligente y manejo de conflictos de datos",
+          "Gestión de roles (médico, enfermero, administrador)",
+          "Visualización del calendario de turnos propio y del equipo",
+          "Adjuntar justificantes de ausencia (ej. certificados médicos)",
+          "Notificaciones push para cambios aprobados o recordatorios"
+        ],
+        "casos_uso": [
+          "Un médico registra su guardia en el sótano del hospital donde no hay cobertura.",
+          "Un enfermero solicita un cambio de turno y el supervisor lo aprueba desde su móvil.",
+          "El administrador visualiza el calendario completo del personal para planificar recursos.",
+          "Un médico adjunta una foto de su justificante médico tras una ausencia inesperada.",
+          "El sistema notifica a los implicados cuando un cambio de turno es aprobado."
+        ],
+        "reglas_negocio": [
+          "Los cambios de turno requieren aprobación del supervisor.",
+          "Las ausencias prolongadas deben ir acompañadas de un justificante válido.",
+          "Cada usuario tiene roles que determinan sus permisos de visualización y edición.",
+          "Los datos se sincronizan automáticamente cuando se detecta una conexión a internet estable.",
+          "Se prioriza la sincronización de aprobaciones de cambios sobre registros de nuevas guardias."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de notificaciones push (FCM/APNS)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Comprensión de arquitecturas backend con Node.js/TypeScript.",
+          "Experiencia con bases de datos relacionales (PostgreSQL)."
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de sincronización y resolución de conflictos.",
+          "Gestión de la seguridad de los datos sensibles del personal médico.",
+          "Compatibilidad y rendimiento en diferentes dispositivos móviles.",
+          "Curva de aprendizaje de Realm para el desarrollo offline-first."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "manual",
+        "fecha_generacion": "2024-04-16T10:00:00Z",
+        "hash_unicidad": "5e5e97bd00574067"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "1addd51f7e77fd54"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "b2c3d4e5f6a7",
+        "titulo": "Plataforma de Gestión de Rutas de Senderismo y Senderos Colaborativa",
+        "descripcion_corta": "Web app para senderistas que permite crear, compartir y valorar rutas; con mapas offline y reportes de estado de senderos.",
+        "descripcion_detallada": "Senderistas y clubes excursionistas necesitan un lugar centralizado para encontrar rutas, compartir sus experiencias y reportar el estado de los caminos (ej. obstáculos, señalización dañada). Esta plataforma permite a los usuarios dibujar rutas en un mapa interactivo, añadir puntos de interés, y marcar el estado de los senderos. Los mapas son descargables para uso offline, y los reportes se validan por la comunidad.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web Python de alto nivel que fomenta el desarrollo rápido y el diseño limpio y pragmático.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona una estructura robusta para la API backend, gestión de usuarios, y el ORM para interactuar con la base de datos."
+            },
+            {
+              "nombre": "Leaflet",
+              "categoria": "libreria",
+              "descripcion": "Librería JavaScript para mapas interactivos y móviles.",
+              "version_sugerida": "1.9.4",
+              "url_docs": "https://leafletjs.com/reference.html",
+              "por_que": "Es la base para la visualización y edición de mapas interactivos en el frontend, permitiendo dibujar rutas y mostrar puntos de interés."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GeoDjango",
+              "categoria": "libreria",
+              "descripcion": "Extensión de Django que añade soporte para datos geoespaciales.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/en/stable/ref/contrib/gis/",
+              "por_que": "Esencial para manejar datos geográficos (rutas, puntos) en la base de datos y realizar consultas espaciales eficientes."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones con anotaciones de tipo de Python.",
+              "version_sugerida": "2.5",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Se usa para validar los datos de las rutas y reportes entrantes a la API, asegurando la calidad de los datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostGIS",
+              "categoria": "base_datos",
+              "descripcion": "Extensión espacial para PostgreSQL, que añade soporte para objetos geográficos.",
+              "version_sugerida": "3.3",
+              "url_docs": "https://postgis.net/documentation/",
+              "por_que": "Permite almacenar y consultar eficientemente datos geoespaciales como puntos, líneas (rutas) y polígonos, crucial para la funcionalidad del mapa."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Nginx",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso de alto rendimiento.",
+              "version_sugerida": "1.24",
+              "url_docs": "https://nginx.org/en/docs/",
+              "por_que": "Servirá los archivos estáticos de la aplicación web y actuará como proxy inverso para la API de Django."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que facilita la escritura de tests.",
+              "version_sugerida": "7.4",
+              "url_docs": "https://docs.pytest.org/en/stable/",
+              "por_que": "Permite crear tests unitarios y de integración robustos para la lógica de negocio y la API, incluyendo tests geoespaciales."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y edición de rutas de senderismo (GPS)",
+          "Descarga de mapas para uso offline",
+          "Reporte colaborativo del estado de senderos (obstáculos, señalización)",
+          "Valoración y comentarios de rutas por la comunidad",
+          "Búsqueda y filtrado de rutas por dificultad, longitud, ubicación",
+          "Visualización de perfiles de elevación de rutas"
+        ],
+        "casos_uso": [
+          "Un club excursionista planifica una nueva ruta y la publica en la plataforma.",
+          "Un senderista descarga el mapa de una ruta para usarla sin cobertura móvil.",
+          "Un usuario reporta que un sendero está bloqueado por un árbol caído.",
+          "Otro senderista consulta las valoraciones antes de elegir una ruta.",
+          "Se visualiza el perfil de elevación para evaluar la dureza de una ruta."
+        ],
+        "reglas_negocio": [
+          "Los reportes de estado de senderos son públicos tras una validación comunitaria o moderación.",
+          "Las rutas creadas por usuarios pueden ser marcadas como 'oficiales' por administradores de parques.",
+          "Los usuarios deben tener una cuenta para crear o reportar en rutas.",
+          "Los mapas offline solo incluyen la información geográfica esencial para la navegación.",
+          "Las valoraciones de rutas deben ser constructivas y seguir las normas de la comunidad."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de OpenStreetMap (o similar) para datos geográficos"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con desarrollo web backend con Python/Django.",
+          "Conocimientos de manejo de datos geoespaciales (PostGIS, GeoDjango).",
+          "Familiaridad con librerías de mapas frontend (Leaflet)."
+        ],
+        "riesgos": [
+          "Gestión eficiente de grandes volúmenes de datos geoespaciales.",
+          "Moderación y validación de contenidos generados por usuarios.",
+          "Rendimiento de la API y la base de datos ante consultas espaciales complejas.",
+          "Manejo de diferentes formatos de GPS y proyecciones cartográficas."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-16T10:00:00Z",
+        "hash_unicidad": "707e74e834ce8a33"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "1addd51f7e77fd54"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c6d7e8f9a0b1",
+        "titulo": "Sistema de Gestión de Asistencia y Seguimiento Académico para Escuelas Pequeñas",
+        "descripcion_corta": "Web app para colegios pequeños que automatiza el registro de asistencia, genera informes y facilita la comunicación con padres.",
+        "descripcion_detallada": "Escuelas pequeñas a menudo carecen de sistemas robustos para la gestión académica. Esta aplicación permite a los profesores registrar la asistencia diaria (presencial, virtual, ausente justificado/injustificado) de forma rápida, genera informes consolidados para la dirección y permite la comunicación bidireccional con los padres a través de notificaciones.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js, ideal para construir APIs.",
+              "version_sugerida": "4.18",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona la base para la API RESTful, manejando las solicitudes de registro de asistencia e informes."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario interactivas.",
+              "version_sugerida": "3.3",
+              "url_docs": "https://vuejs.org/guide/introduction.html",
+              "por_que": "Permite crear una interfaz de usuario intuitiva y reactiva para profesores y administradores, facilitando el registro de asistencia y la visualización de informes."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Mongoose",
+              "categoria": "libreria",
+              "descripcion": "Librería de modelado de objetos de MongoDB para Node.js.",
+              "version_sugerida": "7.6",
+              "url_docs": "https://mongoosejs.com/",
+              "por_que": "Simplifica la interacción con la base de datos MongoDB, definiendo esquemas y validando datos para la gestión de estudiantes, profesores y registros de asistencia."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.5",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Se utiliza en el frontend (Vue.js) para realizar llamadas a la API backend (Express.js) de forma sencilla."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos, flexible y escalable.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://docs.mongodb.com/manual/",
+              "por_que": "Su flexibilidad es ideal para esquemas que pueden evolucionar, como los registros de asistencia y los perfiles de estudiantes/profesores."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, flexible y rico en funcionalidades.",
+              "version_sugerida": "10.2",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Permite escribir tests unitarios para la lógica de la API y tests de integración para asegurar el correcto funcionamiento de los flujos de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro rápido de asistencia diaria por clase/estudiante",
+          "Tipos de asistencia: Presente, Ausente (justificado/injustificado), Retardo",
+          "Generación de informes de asistencia resumidos (por estudiante, clase, periodo)",
+          "Panel de control para administradores y profesores",
+          "Módulo básico de comunicación (notificaciones push a padres)",
+          "Gestión de usuarios (profesores, administradores, estudiantes/padres)"
+        ],
+        "casos_uso": [
+          "Un profesor marca la asistencia de su clase en menos de 5 minutos.",
+          "El director revisa el informe de ausencias injustificadas de la semana.",
+          "Un padre recibe una notificación sobre la ausencia de su hijo.",
+          "Un administrador añade un nuevo profesor al sistema.",
+          "Se genera un informe de asistencia trimestral para el archivo de la escuela."
+        ],
+        "reglas_negocio": [
+          "La asistencia debe ser registrada diariamente por el profesor responsable.",
+          "Las ausencias injustificadas generan una alerta para el padre/tutor.",
+          "Los informes de asistencia se pueden filtrar por fecha, clase y estudiante.",
+          "Solo los administradores pueden añadir o eliminar profesores.",
+          "Los padres solo pueden ver la información de asistencia de sus hijos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Servicio de notificaciones push (ej. Firebase Cloud Messaging)"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos básicos de desarrollo web frontend con Vue.js.",
+          "Comprensión de desarrollo backend con Node.js/Express.js.",
+          "Familiaridad con bases de datos NoSQL (MongoDB)."
+        ],
+        "riesgos": [
+          "Escalabilidad de la base de datos si la escuela crece mucho.",
+          "Gestión de la privacidad de los datos de los estudiantes.",
+          "Adopción por parte del personal docente menos familiarizado con la tecnología.",
+          "Implementación de un sistema de notificaciones fiable."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-16T10:00:00Z",
+        "hash_unicidad": "93d38b8ce97c3ab7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "1addd51f7e77fd54"
+      }
     }
   ],
   "ultimos_hashes": [
-    "5ebdd53744673be2",
-    "b11c6a77c98b8b57",
-    "be005cf8236f27b3",
     "0b8740eb5b6e62e3",
     "94985ac223a57fac",
     "7ea7a5a19a4e2ec5",
@@ -42330,8 +42717,11 @@
     "d956898e03b829a8",
     "e24edc54924891bd",
     "976e60ce95fbb4a8",
-    "23559a298bc4e8eb"
+    "23559a298bc4e8eb",
+    "5e5e97bd00574067",
+    "707e74e834ce8a33",
+    "93d38b8ce97c3ab7"
   ],
-  "total_generados": 304,
-  "fecha_ultima_generacion": "2026-12-18T10:17:05.461932"
+  "total_generados": 307,
+  "fecha_ultima_generacion": "2026-12-18T17:19:46.563796"
 }
