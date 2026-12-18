@@ -41539,11 +41539,264 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a3ded9c640629ae2"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Sistema de Soporte a la Decisión para Gestores de Rescate Animal",
+        "descripcion_corta": "Web app para refugios que ayuda a priorizar rescates y adopciones basándose en urgencia y recursos disponibles, optimizando la toma de decisiones.",
+        "descripcion_detallada": "Plataforma web que asiste a gestores de refugios de animales en la priorización de ingresos y adopciones. Evalúa casos basándose en criterios como urgencia médica, espacio disponible y tiempo de estancia, sugiriendo el orden óptimo de intervención y asignación de recursos. Diferencia por su enfoque en la optimización de recursos limitados y la toma de decisiones rápida en situaciones de alta demanda.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web asíncrono para construir APIs RESTful de alto rendimiento.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Permite una rápida definición de la API con validación automática de datos y generación de documentación OpenAPI, ideal para el backend de la aplicación."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario interactivas.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Ofrece un enfoque declarativo y basado en componentes para construir el frontend interactivo de la aplicación web."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y Object-Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://docs.sqlalchemy.org/en/20/",
+              "por_que": "Proporciona una abstracción potente y flexible para interactuar con la base de datos relacional, facilitando la gestión de datos de animales y refugios."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para manipulación y análisis de datos.",
+              "version_sugerida": "2.0.3",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Se utiliza para el análisis y la lógica de priorización de casos, procesando datos de urgencia, recursos y tiempos de estancia."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto y escalable, soporta la complejidad de los datos relacionales de animales, refugios y asignaciones, con buenas capacidades de consulta."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura la consistencia del entorno de desarrollo y producción, facilitando la implementación y el despliegue de la aplicación."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests robustos y claros para la lógica de negocio y la API, incluyendo fixtures para la gestión de dependencias."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de animales con detalles (especie, edad, estado médico, historial)",
+          "Gestión de recursos del refugio (espacio, personal, presupuesto)",
+          "Algoritmo de priorización de rescates basado en urgencia y recursos",
+          "Recomendaciones de adopción optimizadas",
+          "Dashboard interactivo para visualización de estado y prioridades",
+          "Notificaciones sobre animales críticos o adopciones potenciales"
+        ],
+        "casos_uso": [
+          "Un gestor de refugio prioriza qué animal recoger de un aviso de maltrato basándose en la urgencia médica y el espacio disponible.",
+          "El sistema sugiere qué animales son más 'adoptables' basándose en su perfil y la demanda actual del mercado.",
+          "Un voluntario consulta el estado de los animales y las tareas asignadas.",
+          "El gestor evalúa la carga de trabajo del personal y los recursos disponibles antes de aceptar nuevos ingresos.",
+          "Se genera un informe semanal de ingresos, adopciones y ocupación del refugio."
+        ],
+        "reglas_negocio": [
+          "Los animales con estado médico 'crítico' tienen máxima prioridad.",
+          "No se pueden admitir más animales si el espacio disponible es cero.",
+          "La adopción se prioriza si el animal lleva más de X tiempo en el refugio y no tiene problemas médicos graves.",
+          "El personal de cuidado de animales (dog walkers) solo puede atender a X animales simultáneamente.",
+          "Los animales de especies con mayor demanda de adopción reciben un ligero impulso en la recomendación."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python y JavaScript.",
+          "Comprensión de APIs RESTful.",
+          "Familiaridad con bases de datos relacionales."
+        ],
+        "riesgos": [
+          "La complejidad del algoritmo de priorización puede ser difícil de ajustar.",
+          "La interfaz de usuario debe ser intuitiva para personal no técnico.",
+          "La escalabilidad de la base de datos si el refugio maneja miles de animales.",
+          "Definir 'urgencia' y 'recursos' de forma objetiva y medible."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "d360cdce2521b464"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "f7256b605b24b1d3"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c3d4e5f6",
+        "titulo": "Optimizador de Flujo de Pacientes para Clínicas de Fisioterapia",
+        "descripcion_corta": "Web app para clínicas de fisioterapia que optimiza la asignación de pacientes a terapeutas y salas, minimizando tiempos de espera y maximizando ocupación.",
+        "descripcion_detallada": "Sistema web que ayuda a las clínicas de fisioterapia a gestionar eficientemente su agenda. Permite registrar pacientes, tratamientos, terapeutas y salas disponibles. El sistema sugiere la mejor asignación de citas basándose en la disponibilidad de terapeutas, salas, tipo de tratamiento y duración estimada, con el objetivo de reducir los tiempos muertos y la espera del paciente. Incorpora una vista de calendario interactiva y alertas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento escrito en Go.",
+              "version_sugerida": "1.19.0",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Ofrece un rendimiento excepcional y una API limpia para construir la API RESTful backend, ideal para gestionar la lógica de asignación de citas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM completo para Go con soporte para múltiples dialécticos de bases de datos.",
+              "version_sugerida": "1.24.0",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Simplifica la interacción con la base de datos, permitiendo definir modelos de datos en Go y mapearlos a tablas de la base de datos."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.3.0",
+              "url_docs": "https://vuejs.org/guide/introduction.html",
+              "por_que": "Proporciona una forma eficiente de crear un frontend interactivo y reactivo, mostrando el calendario de citas y permitiendo la gestión de recursos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Adecuado para la gestión de datos relacionales complejos de pacientes, terapeutas, tratamientos y citas, con buen soporte para consultas y transacciones."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la configuración del entorno de desarrollo y despliegue, asegurando la reproducibilidad de la aplicación."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Conjunto de herramientas de testing para Go.",
+              "version_sugerida": "1.10.0",
+              "url_docs": "https://pkg.go.dev/github.com/stretchr/testify",
+              "por_que": "Proporciona aserciones útiles y mocks para escribir tests unitarios y de integración para la API de Go."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de pacientes con historial médico y tratamientos requeridos",
+          "Gestión de terapeutas (especialidades, disponibilidad)",
+          "Gestión de salas de tratamiento (equipamiento, disponibilidad)",
+          "Algoritmo de asignación inteligente de citas",
+          "Vista de calendario interactiva para terapeutas y administradores",
+          "Notificaciones automáticas de citas y cambios"
+        ],
+        "casos_uso": [
+          "Un recepcionista introduce un nuevo paciente y el sistema sugiere las mejores franjas horarias y terapeutas disponibles.",
+          "Un terapeuta consulta su agenda del día y ve los detalles de cada paciente.",
+          "El administrador reasigna una cita si un terapeuta se ausenta, buscando la mejor alternativa.",
+          "El sistema alerta al paciente si su cita debe ser reprogramada.",
+          "Se genera un informe de ocupación de salas y terapeutas por período."
+        ],
+        "reglas_negocio": [
+          "Un terapeuta solo puede atender un paciente a la vez.",
+          "Una sala de tratamiento solo puede ser ocupada por un paciente a la vez.",
+          "La duración de la cita se basa en el tipo de tratamiento, con un mínimo y máximo.",
+          "Los terapeutas deben tener la especialidad requerida para el tratamiento.",
+          "Las citas deben programarse con al menos 24 horas de antelación, salvo excepciones."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Go.",
+          "Comprensión de APIs RESTful.",
+          "Experiencia con bases de datos relacionales y ORMs.",
+          "Familiaridad con frameworks frontend como Vue.js."
+        ],
+        "riesgos": [
+          "La complejidad del algoritmo de asignación puede ser alta y requerir optimización.",
+          "La interfaz de calendario debe ser muy intuitiva y fácil de usar.",
+          "Integración con sistemas de gestión de clínicas existentes podría ser un desafío.",
+          "Gestión de la concurrencia en la asignación de citas en tiempo real."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:02Z",
+        "hash_unicidad": "d956898e03b829a8"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "f7256b605b24b1d3"
+      }
     }
   ],
   "ultimos_hashes": [
-    "708d08b89dba263e",
-    "b4c6375b827063c2",
     "3ad0ec2daf55360d",
     "034fd3d9e85d3b48",
     "e114bbd0e27371a0",
@@ -41641,8 +41894,10 @@
     "b607ae1761ff7410",
     "2b79dda4dfb0acef",
     "90320208741f4eb7",
-    "2c5d1801ece644d9"
+    "2c5d1801ece644d9",
+    "d360cdce2521b464",
+    "d956898e03b829a8"
   ],
-  "total_generados": 299,
-  "fecha_ultima_generacion": "2026-12-17T20:15:28.222385"
+  "total_generados": 301,
+  "fecha_ultima_generacion": "2026-12-18T03:45:57.504148"
 }
