@@ -4494,5 +4494,37 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Search"
+  },
+  {
+    "cat": "sistemas",
+    "tool": "Immich",
+    "body": "Solución de respaldo y gestión de fotos y vídeos autohospedada de alto rendimiento.",
+    "workflow": "Subir fotos -> Indexar -> Búsqueda inteligente",
+    "combinaciones": [
+      "ia_local",
+      "multimedia",
+      "base_datos"
+    ],
+    "url": "https://github.com/immich-app/immich",
+    "restricciones": "Requiere servidor propio (Docker)",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "ia_local",
+    "tool": "Qwen4-35B-A3B-Uncensored-GGUF",
+    "body": "Modelo de lenguaje grande multimodal no censurado en formato GGUF optimizado para ejecución local.",
+    "workflow": "Descargar GGUF -> Cargar en Ollama/LM Studio -> Inferencia local",
+    "combinaciones": [
+      "ollama",
+      "llm_workflow",
+      "multimodal_agents"
+    ],
+    "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+    "restricciones": "Requiere GPU dedicada con alta VRAM",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "HuggingFace Models"
   }
 ]
