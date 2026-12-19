@@ -43443,12 +43443,394 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "917a1c25d5c3a6e7"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a8d7f1e0",
+        "titulo": "Sistema de Gestión de Flotas de Vehículos Eléctricos para Reparto Urbano",
+        "descripcion_corta": "WebApp y Mobile para optimizar rutas y carga de EVs en flotas de reparto urbano, reduciendo costes y tiempos de entrega.",
+        "descripcion_detallada": "Solución integral para empresas de reparto urbano que utilizan vehículos eléctricos. Permite la asignación inteligente de rutas considerando estado de batería, puntos de carga disponibles y horarios de entrega, optimizando la logística y minimizando el tiempo de inactividad de los vehículos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework de Node.js para construir aplicaciones escalables y eficientes del lado del servidor, ideal para APIs.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura modular y uso de patrones como Dependency Injection que facilitan la mantenibilidad y escalabilidad de la API de gestión de flotas."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir aplicaciones móviles nativas para iOS y Android desde una única base de código.",
+              "version_sugerida": "0.73.x",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite desarrollar la aplicación móvil para conductores y gestores de flota de forma eficiente, compartiendo lógica y UI entre plataformas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Leaflet",
+              "categoria": "libreria",
+              "descripcion": "Librería JavaScript de código abierto para mapas interactivos.",
+              "version_sugerida": "1.9.x",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Visualización de rutas, ubicación de vehículos y puntos de carga en un mapa interactivo para la interfaz web y móvil."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Para la comunicación entre la aplicación móvil y la API del backend de gestión de flotas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporte para datos geoespaciales (PostGIS) esencial para la optimización de rutas y almacenamiento robusto de información de flotas y entregas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita el despliegue consistente del backend (NestJS) y la base de datos PostgreSQL en diferentes entornos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript para todos los proyectos de JavaScript.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Testing unitario y de integración para la lógica del backend (NestJS) y componentes de la interfaz de usuario (React Native)."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real del estado de la batería y ubicación de vehículos",
+          "Algoritmo de optimización de rutas basado en carga, distancia y ventanas de entrega",
+          "Planificación y asignación automática de tareas a conductores",
+          "Registro y visualización del historial de entregas y rendimiento de vehículos",
+          "Notificaciones push sobre cambios en rutas o prioridades"
+        ],
+        "casos_uso": [
+          "Un gestor de flota asigna automáticamente las entregas del día a los conductores basándose en la optimización de rutas.",
+          "Un conductor recibe su ruta optimizada en la app móvil y navega hasta los puntos de entrega.",
+          "El sistema alerta si un vehículo está por debajo de un umbral de batería crítico durante una ruta.",
+          "El gestor de flota revisa el rendimiento diario de los vehículos y conductores."
+        ],
+        "reglas_negocio": [
+          "Los vehículos solo pueden ser asignados a rutas si su batería supera el 30%.",
+          "Las entregas deben completarse dentro de sus ventanas de tiempo especificadas.",
+          "Los puntos de carga públicos o privados deben ser considerados en la planificación de rutas.",
+          "El sistema prioriza las entregas urgentes sobre las no urgentes."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de Mapas (ej. Google Maps, Mapbox) para navegación y geocodificación",
+          "Datos de estaciones de carga de vehículos eléctricos"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de TypeScript, NestJS y React Native",
+          "Comprensión de algoritmos de optimización de rutas",
+          "Familiaridad con bases de datos relacionales y geoespaciales"
+        ],
+        "riesgos": [
+          "La complejidad del algoritmo de optimización de rutas puede ser mayor de lo esperado.",
+          "Integración con APIs de mapas de terceros puede presentar limitaciones o costos.",
+          "La gestión del estado en tiempo real de múltiples vehículos puede ser intensiva en recursos.",
+          "La adopción por parte de los conductores y gestores puede requerir capacitación."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-09T10:00:00Z",
+        "hash_unicidad": "8d230c8c14cebe55"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5ff26350af06ba65"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "b3c9a1d8",
+        "titulo": "Sistema de Gestión y Trazabilidad de Lotes de Producción Artesanal de Cerveza",
+        "descripcion_corta": "WebApp para cerveceros artesanales que rastrea ingredientes, procesos y lotes, asegurando calidad y cumplimiento normativo.",
+        "descripcion_detallada": "Permite a pequeños productores de cerveza artesanal registrar cada etapa de la producción: desde la adquisición de ingredientes hasta el embotellado y lotificación del producto final. Facilita la auditoría y el control de calidad, crucial para cumplir regulaciones y mantener la reputación.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web ligero para Python.",
+              "version_sugerida": "3.0.x",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para un proyecto de alcance limitado, permite una rápida configuración de la API RESTful para la gestión de datos de lotes."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "SQL toolkit y Object Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Abstrae las interacciones con la base de datos, facilitando la definición de modelos de datos para ingredientes, procesos y lotes."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.2.x",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Útil para generar informes sencillos o análisis de tendencias sobre los datos de producción y calidad."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Motor de base de datos relacional en C.",
+              "version_sugerida": "3.45.x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Base de datos ligera y sin servidor, perfecta para un miniproyecto y fácil de desplegar junto con la aplicación Flask."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para la API y la lógica de negocio de la aplicación."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro detallado de ingredientes por lote (nombre, proveedor, fecha de adquisición)",
+          "Seguimiento de pasos clave del proceso de elaboración (maceración, fermentación, embotellado)",
+          "Asignación de códigos de lote únicos y fechas de producción/caducidad",
+          "Generación de informes básicos de trazabilidad por lote",
+          "Almacenamiento de parámetros críticos del proceso (temperatura, pH)"
+        ],
+        "casos_uso": [
+          "Un cervecero registra los ingredientes utilizados para una nueva tanda de IPA.",
+          "Al detectar un problema de calidad en un lote, se puede rastrear rápidamente los ingredientes y procesos asociados.",
+          "Se genera un certificado de trazabilidad para un lote específico a petición de un distribuidor.",
+          "El sistema recuerda los parámetros del proceso exitoso de un lote anterior para replicarlo."
+        ],
+        "reglas_negocio": [
+          "Cada lote debe tener asignado un identificador único.",
+          "Todos los ingredientes utilizados deben ser registrados con su proveedor.",
+          "Las fechas de producción y caducidad deben ser válidas.",
+          "Los parámetros críticos del proceso deben estar dentro de rangos definidos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Guías de buenas prácticas de elaboración de cerveza artesanal para definir parámetros críticos"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y Flask",
+          "Comprensión de bases de datos relacionales",
+          "Familiaridad con conceptos de producción de cerveza"
+        ],
+        "riesgos": [
+          "La interfaz de usuario puede ser demasiado básica si no se complementa con un frontend más elaborado.",
+          "La falta de validación automática de parámetros de proceso puede llevar a errores de registro.",
+          "SQLite puede tener limitaciones de rendimiento y concurrencia para volúmenes muy grandes de datos (poco probable en miniproyecto)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-09T10:00:00Z",
+        "hash_unicidad": "74d04fbc83b31ac2"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5ff26350af06ba65"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c7e5f2a0",
+        "titulo": "Plataforma de Gestión de Brigadas de Respuesta a Emergencias Locales",
+        "descripcion_corta": "Webapp para coordinar brigadas de respuesta a emergencias (incendios, inundaciones), asignando tareas y recursos en tiempo real.",
+        "descripcion_detallada": "Facilita la coordinación de brigadas voluntarias o municipales ante emergencias. Permite el registro de incidentes, asignación de personal y equipamiento, comunicación centralizada y seguimiento del estado de la respuesta, crucial para la agilidad y eficacia en situaciones críticas.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "bot"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP rápido para Go.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Alto rendimiento y baja latencia para la API, esencial para la comunicación en tiempo real durante emergencias."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM completo para Go con soporte para múltiples bases de datos.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica las interacciones con la base de datos relacional, permitiendo definir modelos complejos para incidentes, personal y recursos."
+            },
+            {
+              "nombre": "Telegram Bot API",
+              "categoria": "libreria",
+              "descripcion": "Librería para interactuar con la API de bots de Telegram.",
+              "version_sugerida": "null",
+              "url_docs": "https://core.telegram.org/bots/api",
+              "por_que": "Permite la notificación rápida y la asignación de tareas básicas a través de un canal de chat familiar para los brigadistas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robustez, escalabilidad y soporte para extensiones como PostGIS si se requiere geolocalización avanzada de incidentes y recursos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de orquestación de contenedores.",
+              "version_sugerida": "1.28+",
+              "url_docs": "https://kubernetes.io/docs/home/",
+              "por_que": "Permite desplegar la API de alta disponibilidad, escalar dinámicamente los servicios y gestionar la resiliencia ante fallos."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor de estructura de datos en memoria.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Utilizado para caché, pub/sub (para notificaciones en tiempo real vía WebSockets) y gestión de sesiones."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Conjunto de utilidades de testing para Go.",
+              "version_sugerida": "v1.x",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Proporciona aserciones y mocks que facilitan la escritura de tests unitarios y de integración para la API en Go."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "WebSockets",
+              "categoria": "otros",
+              "descripcion": "Protocolo de comunicación bidireccional sobre una única conexión TCP.",
+              "version_sugerida": "null",
+              "url_docs": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
+              "por_que": "Fundamental para la comunicación en tiempo real de actualizaciones de estado de incidentes y asignaciones a la interfaz web."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Registro y visualización de incidentes en un mapa interactivo",
+          "Gestión de perfiles de brigadistas con habilidades y disponibilidad",
+          "Asignación de tareas y recursos (vehículos, equipamiento) a brigadistas",
+          "Canal de comunicación centralizado (chat/notificaciones) para equipos de respuesta",
+          "Seguimiento del estado de los incidentes (activo, resuelto, pospuesto)"
+        ],
+        "casos_uso": [
+          "El centro de operaciones registra un nuevo incendio forestal, especificando ubicación y nivel de alerta.",
+          "Los brigadistas disponibles reciben una notificación en la app web/bot de Telegram con los detalles del incidente y se les asignan tareas.",
+          "Los líderes de equipo actualizan el estado del incidente y la disponibilidad de recursos en tiempo real.",
+          "Se genera un informe post-incidente con el resumen de acciones, recursos utilizados y personal involucrado."
+        ],
+        "reglas_negocio": [
+          "Solo el personal autorizado puede registrar nuevos incidentes o modificar su estado.",
+          "La asignación de tareas considera las habilidades y la proximidad del brigadista al incidente.",
+          "La comunicación debe ser registrada para auditoría posterior.",
+          "Ciertos recursos (ej. bombas de agua) tienen disponibilidad limitada y deben ser gestionados cuidadosamente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de Mapas (ej. Leaflet, Mapbox) para visualización de incidentes y rutas",
+          "Datos meteorológicos en tiempo real para predecir evolución de incidentes"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 8,
+        "prerequisitos": [
+          "Experiencia sólida en Go, APIs RESTful y bases de datos relacionales",
+          "Conocimientos de arquitecturas distribuidas y alta disponibilidad",
+          "Comprensión de protocolos de comunicación en tiempo real (WebSockets)"
+        ],
+        "riesgos": [
+          "La gestión de la concurrencia y la comunicación en tiempo real puede ser compleja de implementar y escalar.",
+          "La fiabilidad de las notificaciones (Telegram, WebSockets) es crítica y debe ser robusta.",
+          "La seguridad de la plataforma es primordial, dado el tipo de información manejada.",
+          "Integración con sistemas externos de emergencia puede ser un desafío."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-09T10:00:00Z",
+        "hash_unicidad": "55bf6ac1c578cb72"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5ff26350af06ba65"
+      }
     }
   ],
   "ultimos_hashes": [
-    "75cb76e2c1f7d180",
-    "f67b4ebbbc674a63",
-    "6a9e80c6a89286bc",
     "cd2961cf4e25adaf",
     "e96cd5e7fe35b4a4",
     "dcc626fb42e1ad04",
@@ -43545,8 +43927,11 @@
     "07f0dd2c227b22d1",
     "60db3f60fa1275fa",
     "447728c38523cdd1",
-    "deb6d898a6a1c65a"
+    "deb6d898a6a1c65a",
+    "8d230c8c14cebe55",
+    "74d04fbc83b31ac2",
+    "55bf6ac1c578cb72"
   ],
-  "total_generados": 313,
-  "fecha_ultima_generacion": "2026-12-19T09:50:30.375043"
+  "total_generados": 316,
+  "fecha_ultima_generacion": "2026-12-19T16:27:50.576892"
 }
