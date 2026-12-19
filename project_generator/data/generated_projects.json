@@ -43828,12 +43828,360 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "5ff26350af06ba65"
       }
+    },
+    {
+      "proyecto": {
+        "id": "d2e5c3a9",
+        "titulo": "Sistema de Diagnóstico Remoto de Fallos en Maquinaria Agrícola (Vía IoT)",
+        "descripcion_corta": "Aplicación para agricultores que permite diagnosticar fallos en tractores y cosechadoras usando sensores IoT, reduciendo el tiempo de inactividad.",
+        "descripcion_detallada": "Sistema que recopila telemetría de maquinaria agrícola (motor, hidráulica, GPS) vía sensores IoT. Un backend procesa los datos para detectar anomalías y predecir fallos. El agricultor recibe alertas y diagnósticos básicos en una app móvil, permitiendo solicitar asistencia técnica de forma proactiva.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "API REST de alto rendimiento para el backend de diagnóstico y gestión de datos.",
+              "version_sugerida": "0.110.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece validación automática de datos con Pydantic, alto rendimiento asíncrono y generación de documentación OpenAPI, ideal para el backend de IoT."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y análisis de datos de series temporales de los sensores.",
+              "version_sugerida": "2.2.2",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Esencial para el preprocesamiento y análisis de datos de sensores IoT, permitiendo calcular métricas y detectar patrones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos optimizada para series temporales para almacenar datos de sensores.",
+              "version_sugerida": "2.14.0",
+              "url_docs": "https://docs.timescale.com/",
+              "por_que": "Diseñada específicamente para datos de series temporales, ofrece consultas eficientes y escalabilidad para la telemetría de maquinaria."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "MQTT Broker (e.g., Mosquitto)",
+              "categoria": "infraestructura",
+              "descripcion": "Protocolo de mensajería ligera para comunicación entre dispositivos IoT y el backend.",
+              "version_sugerida": "2.0.18",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Estándar de facto para IoT, permite la comunicación en tiempo real y eficiente de baja latencia de los datos de los sensores."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de machine learning para detección de anomalías y predicción de fallos.",
+              "version_sugerida": "1.4.2",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Proporciona algoritmos robustos y fáciles de implementar para la detección de anomalías y la clasificación de patrones de fallos en los datos de telemetría."
+            }
+          ],
+          "testing": [],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de parámetros de maquinaria agrícola vía IoT.",
+          "Detección de anomalías y patrones de fallos en datos de sensores.",
+          "Predicción de mantenimiento basada en modelos de ML.",
+          "Notificaciones push de alertas y diagnósticos al agricultor.",
+          "Registro de historial de fallos y mantenimientos.",
+          "Integración con sistemas de solicitud de servicio técnico."
+        ],
+        "casos_uso": [
+          "Un agricultor recibe una alerta de baja presión hidráulica en su cosechadora antes de iniciar la jornada.",
+          "El sistema detecta un patrón de vibración anómalo en un tractor y sugiere revisar los rodamientos.",
+          "El técnico de servicio accede al historial de fallos de una máquina para preparar la visita.",
+          "El agricultor consulta el estado de salud de su flota desde su móvil."
+        ],
+        "reglas_negocio": [
+          "Los umbrales de alerta para cada parámetro se configuran por tipo de maquinaria.",
+          "Los modelos de ML se reentrenan periódicamente con nuevos datos de fallos.",
+          "Solo los usuarios autorizados pueden ver los datos de una máquina específica.",
+          "Las alertas críticas requieren confirmación del usuario o escalado automático."
+        ],
+        "por_que_ia": "La IA se utiliza para detectar patrones complejos y sutiles en los datos de telemetría que podrían indicar un fallo inminente, y para predecir la probabilidad de ocurrencia de dichos fallos basándose en el historial.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Datos históricos de fallos de maquinaria agrícola",
+          "Especificaciones técnicas de sensores IoT"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de IoT y protocolos de comunicación.",
+          "Comprensión de análisis de series temporales.",
+          "Familiaridad con frameworks web y desarrollo móvil."
+        ],
+        "riesgos": [
+          "Calidad y consistencia de los datos de los sensores IoT.",
+          "Dificultad para obtener datos de fallos representativos para entrenar modelos de IA.",
+          "Seguridad de la comunicación IoT y del backend.",
+          "Variabilidad en los tipos de maquinaria y sus sensores."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-24T10:00:00Z",
+        "hash_unicidad": "26cd99e20fa95dba"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e2c19cdfe6d0fbc0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f9e8d7c6",
+        "titulo": "Plataforma de Gestión de Activos Culturales para Pequeños Museos y Archivos",
+        "descripcion_corta": "Sistema web para catalogar, gestionar y digitalizar colecciones de pequeños museos y archivos, mejorando su accesibilidad y conservación.",
+        "descripcion_detallada": "Una plataforma web que permite a pequeños museos y archivos catalogar sus colecciones (objetos, documentos, imágenes) con metadatos detallados, gestionar su estado de conservación y digitalizar piezas. Facilita la búsqueda interna y la posible publicación online de partes del catálogo.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework backend robusto y modular para la API RESTful.",
+              "version_sugerida": "10.3.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura escalable y organizada con soporte para TypeScript, inyección de dependencias y módulos, ideal para una aplicación de gestión."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos relacional.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la gestión de modelos de datos y la interacción con PostgreSQL de forma segura y tipada en TypeScript."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar metadatos y información de los activos.",
+              "version_sugerida": "16.2",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte robusto para tipos de datos complejos y JSONB, escalabilidad y fiabilidad para almacenar información estructurada de activos culturales."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript y TypeScript.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración de forma sencilla y eficiente para la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de activos culturales con metadatos (nombre, descripción, autor, fecha, origen).",
+          "Subida y gestión de imágenes y documentos asociados a cada activo.",
+          "Sistema de catalogación jerárquica (colecciones, subcolecciones).",
+          "Búsqueda avanzada por metadatos y palabras clave.",
+          "Gestión de estado de conservación (bueno, regular, dañado).",
+          "Posibilidad de marcar activos para digitalización futura."
+        ],
+        "casos_uso": [
+          "Un pequeño museo lista y describe sus artefactos arqueológicos.",
+          "Un archivo histórico digitaliza cartas antiguas y las asocia a sus originales.",
+          "Un investigador busca objetos por período histórico y autor.",
+          "El conservador marca una pieza como necesitada de restauración."
+        ],
+        "reglas_negocio": [
+          "Todos los campos de metadatos obligatorios deben completarse antes de guardar un activo.",
+          "El tamaño máximo de archivo para subidas se limita a 50MB.",
+          "Los roles de usuario definen permisos de edición o solo lectura.",
+          "Las fechas deben ser válidas y seguir un formato consistente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Estándares de metadatos culturales (ej. Dublin Core)",
+          "Guías de conservación de patrimonio"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web fullstack (TypeScript).",
+          "Comprensión de bases de datos relacionales.",
+          "Familiaridad con APIs RESTful."
+        ],
+        "riesgos": [
+          "La interfaz de usuario puede ser compleja para usuarios no técnicos.",
+          "Escalabilidad limitada si se suben muchos archivos de gran tamaño.",
+          "Falta de estandarización en los metadatos de entrada."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-24T10:00:00Z",
+        "hash_unicidad": "6bd1e021bb9d8bfd"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e2c19cdfe6d0fbc0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "1a2b3c4d",
+        "titulo": "Sistema de Optimización de Consumo de Agua en Granjas de Algas",
+        "descripcion_corta": "App para piscifactorías que monitoriza y ajusta el consumo de agua en tanques de cultivo de algas para maximizar la eficiencia y minimizar desperdicios.",
+        "descripcion_detallada": "Una aplicación que monitoriza parámetros clave (nivel de agua, salinidad, temperatura, pH) en tanques de cultivo de algas y controla automáticamente sistemas de adición/extracción de agua. Utiliza IA para predecir necesidades hídricas y optimizar ciclos, reduciendo el uso de agua y la energía asociada.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "ia_ml",
+          "devops",
+          "testing"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para la API de control y monitorización.",
+              "version_sugerida": "1.22.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Muy rápido y ligero, ideal para un sistema de control en tiempo real con baja latencia. Facilita la creación de endpoints para actuadores y sensores."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Go-RRD",
+              "categoria": "libreria",
+              "descripcion": "Base de datos RRDtool para almacenamiento eficiente de series temporales.",
+              "version_sugerida": "v0.1.0",
+              "url_docs": "https://github.com/laher/go-rrd",
+              "por_que": "Permite almacenar y consultar datos de series temporales de forma eficiente y con agregaciones predefinidas, útil para la monitorización histórica."
+            }
+          ],
+          "bases_datos": [],
+          "infraestructura": [
+            {
+              "nombre": "Raspberry Pi con sensores",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de hardware embebido para la recogida de datos y control de actuadores.",
+              "version_sugerida": "4 Model B",
+              "url_docs": "https://www.raspberrypi.com/",
+              "por_que": "Costo efectivo y versátil para implementar nodos de monitorización y control en cada tanque de cultivo, con GPIO para interactuar con sensores y relés."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "TensorFlow/Keras (con Go bindings si es posible)",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de redes neuronales para optimización predictiva del consumo de agua.",
+              "version_sugerida": "2.16.1",
+              "url_docs": "https://www.tensorflow.org/",
+              "por_que": "Permite construir modelos complejos para predecir la demanda de agua basándose en variables ambientales y de crecimiento, optimizando la adición de agua y nutrientes."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Suite de testing para Go con aserciones y mocks.",
+              "version_sugerida": "1.30.0",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Facilita la escritura de tests robustos para la lógica de control y la API, incluyendo mocks para simular sensores y actuadores."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Prometheus",
+              "categoria": "otros",
+              "descripcion": "Sistema de monitorización y alertas.",
+              "version_sugerida": "2.50.0",
+              "url_docs": "https://prometheus.io/",
+              "por_que": "Para recolectar métricas del sistema, monitorizar el rendimiento de la API y generar alertas sobre desviaciones o fallos críticos."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de nivel, salinidad, temperatura y pH de tanques de algas.",
+          "Control automático de bombas y válvulas para mantener parámetros óptimos.",
+          "Predicción de necesidades hídricas basada en modelos de IA.",
+          "Optimización del ciclo de adición de agua y nutrientes.",
+          "Generación de informes de consumo de agua y eficiencia.",
+          "Sistema de alertas para desviaciones críticas o fallos de hardware."
+        ],
+        "casos_uso": [
+          "El sistema añade automáticamente agua a un tanque cuando detecta que la salinidad está aumentando por evaporación.",
+          "La IA predice un aumento de la demanda de agua para el día siguiente y ajusta los ciclos de adición.",
+          "El supervisor recibe una alerta si la temperatura del agua excede los límites seguros.",
+          "Se generan informes semanales del volumen de agua consumido por tanque y su eficiencia."
+        ],
+        "reglas_negocio": [
+          "Los rangos de salinidad, temperatura y pH se configuran por especie de alga cultivada.",
+          "Los ciclos de adición de agua se priorizan según la predicción de la IA y las reglas fijas.",
+          "El sistema de control tiene prioridad sobre la recomendación de la IA en caso de emergencia.",
+          "Se registra cada acción de control (manual o automática) con timestamp y parámetros."
+        ],
+        "por_que_ia": "La IA es crucial para predecir la demanda futura de agua basándose en la interacción compleja de variables ambientales y de crecimiento, permitiendo una optimización proactiva en lugar de reactiva, lo que minimiza el desperdicio de agua y energía.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Datos históricos de cultivo de algas (consumo de agua, parámetros ambientales)",
+          "Modelos de crecimiento de algas"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 7,
+        "prerequisitos": [
+          "Experiencia en sistemas embebidos (Raspberry Pi, sensores).",
+          "Conocimientos sólidos de Go y concurrencia.",
+          "Comprensión de IA/ML y series temporales.",
+          "Experiencia con sistemas de monitorización (Prometheus)."
+        ],
+        "riesgos": [
+          "Fiabilidad del hardware embebido y sensores en entornos húmedos.",
+          "Complejidad de la integración entre hardware, API y modelos de IA.",
+          "Precisión de los modelos de IA ante variaciones imprevistas en el cultivo.",
+          "Seguridad de los sistemas de control contra accesos no autorizados."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-24T10:00:00Z",
+        "hash_unicidad": "e644a9f135ede6f0"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e2c19cdfe6d0fbc0"
+      }
     }
   ],
   "ultimos_hashes": [
-    "cd2961cf4e25adaf",
-    "e96cd5e7fe35b4a4",
-    "dcc626fb42e1ad04",
     "68a42bcfcb72be06",
     "ab86f61586677d4a",
     "d56e9b9a21f8dc9d",
@@ -43930,8 +44278,11 @@
     "deb6d898a6a1c65a",
     "8d230c8c14cebe55",
     "74d04fbc83b31ac2",
-    "55bf6ac1c578cb72"
+    "55bf6ac1c578cb72",
+    "26cd99e20fa95dba",
+    "6bd1e021bb9d8bfd",
+    "e644a9f135ede6f0"
   ],
-  "total_generados": 316,
-  "fecha_ultima_generacion": "2026-12-19T16:27:50.576892"
+  "total_generados": 319,
+  "fecha_ultima_generacion": "2026-12-19T22:44:11.951105"
 }
