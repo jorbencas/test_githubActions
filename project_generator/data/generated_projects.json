@@ -42764,12 +42764,402 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "07e069564107f10a"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f8b3c1a0",
+        "titulo": "Plataforma de Gestión de Huella de Carbono para Eventos Deportivos Locales",
+        "descripcion_corta": "Web app para organizadores de eventos deportivos locales que calcula y reduce la huella de carbono de sus competiciones, fomentando la sostenibilidad.",
+        "descripcion_detallada": "Permite a los organizadores de eventos deportivos locales registrar datos de transporte, energía, residuos y catering para calcular la huella de carbono. Ofrece recomendaciones personalizadas y planes de acción para reducir el impacto ambiental, con gamificación para fomentar la participación de los asistentes.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web robusto y escalable para construir el backend de la aplicación.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/en/4.2/",
+              "por_que": "Proporciona una estructura sólida, ORM, sistema de autenticación y admin integrado, acelerando el desarrollo de funcionalidades complejas."
+            },
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Librería de gráficos JavaScript para visualizar datos de huella de carbono.",
+              "version_sugerida": "4.4",
+              "url_docs": "https://www.chartjs.org/docs/latest/",
+              "por_que": "Permite crear visualizaciones interactivas y fáciles de entender de los datos calculados, mejorando la experiencia de usuario."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.2",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Esencial para procesar los datos de entrada (transporte, energía, etc.) y realizar los cálculos de la huella de carbono de manera eficiente."
+            },
+            {
+              "nombre": "Requests",
+              "categoria": "libreria",
+              "descripcion": "Librería para realizar peticiones HTTP.",
+              "version_sugerida": "2.31",
+              "url_docs": "https://requests.readthedocs.io/en/latest/",
+              "por_que": "Utilizada para integrar con APIs externas de factores de emisión si fuera necesario o para la comunicación interna entre servicios si evoluciona a microservicios."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto para almacenar datos de eventos, participantes, cálculos de huella y planes de acción, permitiendo consultas complejas y escalabilidad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para el desarrollo, envío y ejecución de aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Facilita la configuración del entorno de desarrollo y despliegue, asegurando la consistencia entre entornos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4",
+              "url_docs": "https://docs.pytest.org/en/latest/",
+              "por_que": "Permite escribir tests de unidad y de integración de forma clara y eficiente para asegurar la calidad del código de cálculo y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Cálculo de huella de carbono por categoría (transporte, energía, residuos)",
+          "Dashboard interactivo con visualización de resultados",
+          "Generación de planes de acción y recomendaciones personalizadas",
+          "Módulo de gamificación para incentivar la participación de asistentes",
+          "Registro de datos de eventos mediante formulario web",
+          "Exportación de informes de huella de carbono"
+        ],
+        "casos_uso": [
+          "Un organizador de carrera popular calcula la huella de su evento para cumplir objetivos de sostenibilidad.",
+          "Un club deportivo local utiliza la plataforma para planificar un evento más ecológico.",
+          "Los asistentes a un evento pueden ver el impacto de sus desplazamientos y participar en retos de reducción.",
+          "Se comparan las huellas de carbono de eventos similares para identificar mejores prácticas.",
+          "El organizador recibe sugerencias concretas para reducir el consumo de plásticos en el evento."
+        ],
+        "reglas_negocio": [
+          "La huella de carbono se calcula basándose en factores de emisión estandarizados.",
+          "Las recomendaciones se adaptan al tipo y tamaño del evento deportivo.",
+          "Los datos de asistentes solo se usan de forma agregada y anónima para el cálculo de impacto.",
+          "Los planes de acción deben ser factibles para organizadores con recursos limitados.",
+          "El sistema debe ser capaz de manejar múltiples eventos concurrentes."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Factores de emisión de transporte (ej. ADEME, DEFRA)",
+          "Factores de emisión de consumo eléctrico por país",
+          "Guías de cálculo de huella de carbono para eventos"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web con Python/Django.",
+          "Comprensión de los principios básicos de cálculo de huella de carbono.",
+          "Familiaridad con librerías de visualización de datos."
+        ],
+        "riesgos": [
+          "Dificultad para obtener factores de emisión precisos y actualizados para todas las categorías.",
+          "Adopción lenta por parte de organizadores de eventos locales.",
+          "Complejidad en la interfaz de usuario para la entrada de datos.",
+          "Escalabilidad de la base de datos a medida que aumenta el número de eventos.",
+          "Mantenimiento de la librería de gráficos ante actualizaciones."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-06T10:00:00Z",
+        "hash_unicidad": "5743bd170439edc8"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "1a994b71d60e8b4d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0",
+        "titulo": "Sistema de Gestión de Alérgenos y Trazabilidad para Pequeñas Panaderías",
+        "descripcion_corta": "Aplicación móvil y web para panaderías que ayuda a gestionar ingredientes, alérgenos y la trazabilidad de productos horneados, cumpliendo normativas.",
+        "descripcion_detallada": "Permite a las panaderías registrar ingredientes, sus alérgenos asociados y lotes. Genera automáticamente etiquetas y fichas técnicas para los productos finales, facilitando la comunicación con el cliente y el cumplimiento normativo de etiquetado de alérgenos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para desarrollo de aplicaciones móviles multiplataforma.",
+              "version_sugerida": "0.73",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite desarrollar la aplicación móvil tanto para Android como iOS con una única base de código, ideal para un miniproyecto."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework minimalista de Node.js para construir APIs.",
+              "version_sugerida": "4.18",
+              "url_docs": "https://expressjs.com/en/api.html",
+              "por_que": "Simple y eficiente para crear la API RESTful que servirá los datos a la aplicación móvil y web."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Zod",
+              "categoria": "libreria",
+              "descripcion": "Librería de validación de esquemas.",
+              "version_sugerida": "3.22",
+              "url_docs": "https://zod.dev/",
+              "por_que": "Asegura la integridad de los datos de ingredientes, productos y alérgenos en la API y la aplicación móvil."
+            },
+            {
+              "nombre": "React Hook Form",
+              "categoria": "libreria",
+              "descripcion": "Librería para gestionar formularios en React.",
+              "version_sugerida": "7.49",
+              "url_docs": "https://reacthookform.com/",
+              "por_que": "Simplifica la creación y validación de formularios en la interfaz web y móvil."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos ligero.",
+              "version_sugerida": "3.41",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Ideal para un miniproyecto y para la app móvil, ya que permite almacenar datos localmente y sincronizar con la API central."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript y TypeScript.",
+              "version_sugerida": "29.7",
+              "url_docs": "https://jestjs.io/docs/getting-started",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para el backend y el frontend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de ingredientes y sus alérgenos asociados.",
+          "Creación de productos finales con listas de ingredientes.",
+          "Generación de etiquetas con información de alérgenos.",
+          "Ficha técnica de producto descargable.",
+          "Gestión de lotes de producción para trazabilidad.",
+          "Notificaciones sobre cambios en la composición de ingredientes."
+        ],
+        "casos_uso": [
+          "Un panadero introduce un nuevo ingrediente y sus alérgenos; el sistema actualiza automáticamente los productos que lo usan.",
+          "Un cliente pregunta por los alérgenos de una barra de pan; el panadero consulta la ficha técnica generada.",
+          "Se genera una etiqueta para un pastel que indica claramente la presencia de gluten y lácteos.",
+          "En caso de contaminación cruzada, se puede rastrear el lote de producción afectado.",
+          "El dueño de la panadería puede ver un resumen de todos los alérgenos presentes en sus productos."
+        ],
+        "reglas_negocio": [
+          "Todo ingrediente debe tener al menos un alérgeno asociado (incluyendo 'sin alérgenos específicos').",
+          "La lista de alérgenos debe ser configurable y basarse en normativas oficiales (ej. EU 1169/2011).",
+          "Los productos solo se pueden marcar como 'listos' si todos sus ingredientes tienen alérgenos definidos.",
+          "Las etiquetas deben mostrar los alérgenos en negrita y con un tamaño de fuente específico.",
+          "La trazabilidad debe permitir identificar el lote de cada ingrediente usado en un producto."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Listado oficial de alérgenos alimentarios (ej. Annex II of Regulation (EU) No 1169/2011).",
+          "Normativas locales sobre etiquetado de alérgenos."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos básicos de TypeScript, React Native y Node.js/Express.",
+          "Comprensión de bases de datos relacionales.",
+          "Familiaridad con el concepto de alérgenos alimentarios."
+        ],
+        "riesgos": [
+          "Resistencia al cambio por parte de los panaderos, acostumbrados a métodos manuales.",
+          "Complejidad en la gestión de ingredientes compuestos (ej. mezclas prehechas).",
+          "Dificultad para mantener la base de datos de ingredientes actualizada.",
+          "Cumplimiento normativo estricto que puede requerir validación legal.",
+          "Problemas de sincronización de datos entre la app móvil y la API."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-06T10:00:00Z",
+        "hash_unicidad": "07f0dd2c227b22d1"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "1a994b71d60e8b4d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1l2m3n4",
+        "titulo": "Sistema de Gestión de Eficiencia Energética en Comunidades de Vecinos",
+        "descripcion_corta": "Web app para administradores de fincas que monitoriza y optimiza el consumo energético de zonas comunes (iluminación, ascensores) en comunidades de vecinos.",
+        "descripcion_detallada": "Permite registrar consumos de electricidad de contadores de zonas comunes y datos de equipos (potencia, horas de uso). Visualiza patrones de consumo, detecta anomalías y sugiere medidas de ahorro energético, como la optimización de horarios de ascensores o la sustitución de iluminación.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go.",
+              "version_sugerida": "1.9",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Excelente rendimiento para la API que servirá datos de consumo y gestionará la lógica de optimización."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Go-IoT Platform",
+              "categoria": "libreria",
+              "descripcion": "Librerías para trabajar con dispositivos IoT y protocolos comunes.",
+              "version_sugerida": "v1.0.0",
+              "url_docs": "https://github.com/mainflux/mainflux",
+              "por_que": "Potencialmente útil si se integran datos de medidores inteligentes directamente vía MQTT u otros protocolos IoT."
+            },
+            {
+              "nombre": "Gonum",
+              "categoria": "libreria",
+              "descripcion": "Librerías para computación numérica y científica en Go.",
+              "version_sugerida": "v0.19",
+              "url_docs": "https://pkg.go.dev/gonum.org/v1/gonum",
+              "por_que": "Necesaria para realizar cálculos estadísticos, análisis de series temporales y optimización de horarios."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos de series temporales sobre PostgreSQL.",
+              "version_sugerida": "2.13",
+              "url_docs": "https://docs.timescale.com/",
+              "por_que": "Optimizada para almacenar y consultar grandes volúmenes de datos de series temporales (consumos energéticos), permitiendo análisis eficientes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Prometheus",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de monitorización y alertas.",
+              "version_sugerida": "2.48",
+              "url_docs": "https://prometheus.io/docs/introduction/overview/",
+              "por_que": "Excelente para recolectar métricas de consumo de forma continua y disparar alertas ante consumos anómalos o picos inesperados."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete estándar de Go para testing.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de negocio y la API de forma nativa en Go."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y visualización de consumos eléctricos por zona común.",
+          "Configuración de horarios de funcionamiento para ascensores y sistemas de climatización.",
+          "Detección de picos de consumo inusuales y alertas.",
+          "Cálculo de potencial de ahorro energético.",
+          "Recomendaciones para optimización de iluminación (LEDs, sensores de presencia).",
+          "Generación de informes de consumo y ahorro para juntas de vecinos."
+        ],
+        "casos_uso": [
+          "Un administrador de fincas detecta un gasto excesivo en la iluminación de la escalera y programa la instalación de LEDs.",
+          "Se analiza el patrón de uso del ascensor para reducir sus horas de funcionamiento sin afectar a los residentes.",
+          "La comunidad recibe un informe trimestral con el ahorro energético conseguido gracias a las medidas aplicadas.",
+          "Se identifican consumos fantasma en equipos que permanecen encendidos innecesariamente.",
+          "En verano, se optimizan los horarios de los sistemas de refrigeración de zonas comunes."
+        ],
+        "reglas_negocio": [
+          "El sistema solo considera consumos de contadores de zonas comunes (no individuales).",
+          "La optimización de horarios debe respetar franjas horarias de alta y baja demanda de uso.",
+          "Las alertas de consumo anómalo se disparan si el consumo supera X% del promedio histórico.",
+          "Los informes deben ser claros y comprensibles para personas no técnicas.",
+          "Se debe permitir la configuración manual de parámetros de equipos (potencia, factor de uso)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Datos de tarifas eléctricas por tramos horarios.",
+          "Guías de buenas prácticas en eficiencia energética para edificios.",
+          "Especificaciones técnicas de ascensores y sistemas de climatización comunes."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 10,
+        "prerequisitos": [
+          "Conocimientos sólidos de Go y desarrollo de APIs.",
+          "Comprensión de bases de datos de series temporales.",
+          "Familiaridad con conceptos de eficiencia energética y monitorización."
+        ],
+        "riesgos": [
+          "Dificultad para integrar datos de contadores existentes (necesidad de medidores inteligentes).",
+          "Resistencia de las comunidades de vecinos a implementar cambios propuestos.",
+          "Complejidad en la configuración inicial de equipos y horarios.",
+          "Escalabilidad de la base de datos de series temporales.",
+          "Mantenimiento y configuración de Prometheus y TimescaleDB."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-06T10:00:00Z",
+        "hash_unicidad": "60db3f60fa1275fa"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "1a994b71d60e8b4d"
+      }
     }
   ],
   "ultimos_hashes": [
-    "94985ac223a57fac",
-    "7ea7a5a19a4e2ec5",
-    "c2389567da1e73fc",
     "185050aab58f1bc3",
     "6f7476640c52bf89",
     "75cb76e2c1f7d180",
@@ -42866,8 +43256,11 @@
     "5e5e97bd00574067",
     "707e74e834ce8a33",
     "93d38b8ce97c3ab7",
-    "2d426b840bedb7ac"
+    "2d426b840bedb7ac",
+    "5743bd170439edc8",
+    "07f0dd2c227b22d1",
+    "60db3f60fa1275fa"
   ],
-  "total_generados": 308,
-  "fecha_ultima_generacion": "2026-12-18T23:18:56.270170"
+  "total_generados": 311,
+  "fecha_ultima_generacion": "2026-12-19T03:42:18.166831"
 }
