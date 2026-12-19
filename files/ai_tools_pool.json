@@ -4478,5 +4478,21 @@
     "dific": 2,
     "source": "promoted",
     "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "agentes",
+    "tool": "AionUi",
+    "body": "Aplicación de agentes de código abierto 24/7 para gestionar asistentes de línea de comandos y colaborar en equipo.",
+    "workflow": "Conexión de CLI -> Configuración de agentes -> Ejecución colaborativa",
+    "combinaciones": [
+      "agentes",
+      "code_gen",
+      "devops"
+    ],
+    "url": "https://github.com/iOfficeAI/AionUi",
+    "restricciones": "Requiere Node.js y configuración previa de las CLI compatibles",
+    "dific": 2,
+    "source": "promoted",
+    "fuente_raw": "GitHub Search"
   }
 ]
