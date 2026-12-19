@@ -43157,11 +43157,295 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "1a994b71d60e8b4d"
       }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0k1l2",
+        "titulo": "Sistema de Gestión de Alquileres Vacacionales para Propietarios con Mantenimiento Predictivo",
+        "descripcion_corta": "App móvil y web para propietarios que gestiona reservas, pagos y tareas de mantenimiento predictivo para sus propiedades vacacionales.",
+        "descripcion_detallada": "Esta aplicación centraliza la gestión de propiedades vacacionales, desde la reserva y el cobro hasta la programación de tareas de mantenimiento. Utiliza datos históricos y sensores (opcional) para predecir cuándo un componente (ej. caldera, aire acondicionado) podría fallar, programando el mantenimiento antes de que ocurra. Facilita la comunicación con inquilinos y técnicos de mantenimiento. El gancho es el mantenimiento predictivo aplicado a propiedades vacacionales.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "10.3.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura modular y uso de TypeScript lo hacen ideal para una API robusta y mantenible, soportando microservicios si fuera necesario."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir aplicaciones móviles nativas para iOS y Android usando React.",
+              "version_sugerida": "0.73.6",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar la aplicación móvil multiplataforma con una base de código única, compartiendo lógica con la web."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos y patrones de diseño.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos PostgreSQL, gestionando modelos y migraciones de forma organizada."
+            },
+            {
+              "nombre": "Moment.js",
+              "categoria": "libreria",
+              "descripcion": "Librería para parsear, validar, manipular y formatear fechas en JavaScript.",
+              "version_sugerida": "2.29.4",
+              "url_docs": "https://momentjs.com/",
+              "por_que": "Indispensable para la gestión de reservas, estancias y la programación de tareas de mantenimiento basadas en fechas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional robusto y escalable.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Adecuado para almacenar información de propiedades, reservas, pagos, usuarios y datos de sensores para mantenimiento predictivo."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "AWS IoT Core",
+              "categoria": "infraestructura",
+              "descripcion": "Servicio gestionado que permite conectar dispositivos IoT a la nube de AWS.",
+              "version_sugerida": null,
+              "url_docs": "https://aws.amazon.com/iot-core/",
+              "por_que": "Si se implementan sensores en las propiedades, este servicio permite la ingesta segura y escalable de datos para el módulo de mantenimiento predictivo."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Almacén de datos en memoria, utilizado como base de datos, caché y broker de mensajes.",
+              "version_sugerida": "7.2",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Útil para caching de datos frecuentemente accedidos y como message broker para notificaciones en tiempo real."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ia_ml",
+              "descripcion": "Librería de Python para machine learning, con herramientas para clasificación, regresión y clustering.",
+              "version_sugerida": "1.4.2",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Se puede usar para construir modelos simples de mantenimiento predictivo basados en datos históricos de fallos y uso de equipos."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, diseñado para simplicidad.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir pruebas unitarias y de integración para la lógica de la API y los componentes de React Native de forma eficiente."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Gestión centralizada de propiedades vacacionales (descripción, fotos, servicios).",
+          "Sistema de reservas online con calendario de disponibilidad.",
+          "Procesamiento seguro de pagos y gestión de depósitos.",
+          "Módulo de mantenimiento predictivo basado en historial y/o sensores IoT.",
+          "Asignación y seguimiento de tareas de mantenimiento a técnicos.",
+          "Comunicación integrada con inquilinos y técnicos (chat/notificaciones)."
+        ],
+        "casos_uso": [
+          "Un propietario añade una nueva propiedad vacacional a la plataforma.",
+          "Un inquilino reserva una propiedad y realiza el pago.",
+          "El sistema alerta al propietario sobre un posible fallo inminente en la caldera.",
+          "El propietario asigna la tarea de revisión de la caldera a un técnico.",
+          "El inquilino envía un mensaje al propietario a través de la app."
+        ],
+        "reglas_negocio": [
+          "Las reservas deben confirmarse antes de la fecha de check-in.",
+          "Los pagos se procesan vía Stripe u otro proveedor.",
+          "El mantenimiento predictivo se activa si la probabilidad de fallo supera el umbral X%.",
+          "Los técnicos deben confirmar la finalización de las tareas asignadas.",
+          "Las propiedades deben cumplir con normativas de seguridad locales."
+        ],
+        "por_que_ia": "El módulo de mantenimiento predictivo utiliza modelos de machine learning para analizar datos históricos de uso y fallos de equipos (ej. calderas, aires acondicionados). Esto permite anticipar problemas antes de que ocurran, programando el mantenimiento de forma proactiva y reduciendo costes por reparaciones de emergencia o daños mayores.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Stripe (procesamiento de pagos)",
+          "Servicio de envío de SMS/Push notifications (Twilio, Firebase Cloud Messaging)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia con TypeScript y Node.js.",
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Comprensión de patrones de arquitectura de software (ej. microservicios, Clean Architecture).",
+          "Familiaridad con conceptos de IoT y machine learning."
+        ],
+        "riesgos": [
+          "Complejidad en la integración de sensores IoT si se implementan.",
+          "Precisión de los modelos de mantenimiento predictivo.",
+          "Gestión de la concurrencia en reservas y pagos.",
+          "Seguridad de los datos de pagos y propiedades.",
+          "Adaptación a diferentes regulaciones locales para alquileres vacacionales."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:01:00Z",
+        "hash_unicidad": "447728c38523cdd1"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "917a1c25d5c3a6e7"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "q1r2s3t4u5v6",
+        "titulo": "Sistema de Gestión Colaborativa de Planes de Estudio para Universidades Online",
+        "descripcion_corta": "Plataforma web para que profesores y administradores universitarios diseñen, revisen y aprueben planes de estudio de forma colaborativa.",
+        "descripcion_detallada": "Herramienta web que permite a los departamentos académicos colaborar en la creación y actualización de planes de estudio. Los profesores pueden proponer cambios, los jefes de departamento revisarlos y la facultad aprobarlos, todo dentro de un flujo de trabajo definido. Incluye versionado de planes y auditoría de cambios. El gancho es el flujo de trabajo colaborativo y versionado específico para planes de estudio.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento escrito en Go, con un enfoque en la velocidad y la simplicidad.",
+              "version_sugerida": "1.22.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Adecuado para construir una API RESTful eficiente para la gestión de planes de estudio, manejo de flujos de trabajo y versionado."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.4.21",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite crear una interfaz de usuario reactiva e intuitiva para la edición colaborativa y visualización de planes de estudio."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para Go, que soporta múltiples bases de datos y ofrece funcionalidades para migraciones y transacciones.",
+              "version_sugerida": "2.0.28",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL, facilitando la gestión de los datos de los planes de estudio y usuarios."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.6.7",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Se utiliza en la interfaz Vue.js para realizar llamadas a la API Go, gestionando las solicitudes y respuestas de forma asíncrona."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional de código abierto, conocida por su fiabilidad y características avanzadas.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusta para almacenar la estructura jerárquica de los planes de estudio, las versiones y el historial de cambios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Herramienta para la creación y gestión de contenedores de aplicaciones.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura la consistencia del entorno de desarrollo y despliegue para la API y la aplicación web."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Conjunto de herramientas de testing para Go, incluyendo aserciones y mocks.",
+              "version_sugerida": "1.10.0",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Facilita la escritura de pruebas unitarias y de integración para la API Go, cubriendo la lógica de negocio y el acceso a datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y edición colaborativa de planes de estudio.",
+          "Sistema de flujos de trabajo para la aprobación de cambios (propuesta, revisión, aprobación).",
+          "Versionado automático de planes de estudio con historial de cambios.",
+          "Gestión de roles y permisos (profesor, jefe de departamento, decano).",
+          "Auditoría de todas las modificaciones realizadas.",
+          "Visualización comparativa entre diferentes versiones de un plan de estudio."
+        ],
+        "casos_uso": [
+          "Un profesor propone la adición de una nueva asignatura a un plan de estudios.",
+          "El jefe de departamento revisa la propuesta y añade comentarios.",
+          "El decano aprueba o rechaza la versión final del plan de estudio.",
+          "Se consulta el historial de cambios de un plan de estudios para entender su evolución.",
+          "Se comparan dos versiones de un plan de estudio para identificar diferencias."
+        ],
+        "reglas_negocio": [
+          "Solo los usuarios con rol de 'Profesor' pueden proponer cambios.",
+          "Solo los usuarios con rol de 'Jefe de Departamento' pueden revisar propuestas.",
+          "Solo los usuarios con rol de 'Decano' pueden aprobar/rechazar planes.",
+          "Cada cambio significativo genera una nueva versión del plan.",
+          "El sistema registra quién realizó cada cambio y cuándo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Go y desarrollo web con Vue.js.",
+          "Comprensión de bases de datos relacionales y ORMs.",
+          "Experiencia con sistemas de control de versiones (conceptual)."
+        ],
+        "riesgos": [
+          "Diseño complejo del modelo de datos para el versionado y flujos de trabajo.",
+          "Gestión de concurrencia al editar planes de estudio simultáneamente.",
+          "Requisitos de auditoría muy estrictos.",
+          "Integración con sistemas de gestión académica existentes.",
+          "Curva de aprendizaje para usuarios no técnicos con la interfaz de edición."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:02:00Z",
+        "hash_unicidad": "deb6d898a6a1c65a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "917a1c25d5c3a6e7"
+      }
     }
   ],
   "ultimos_hashes": [
-    "185050aab58f1bc3",
-    "6f7476640c52bf89",
     "75cb76e2c1f7d180",
     "f67b4ebbbc674a63",
     "6a9e80c6a89286bc",
@@ -43259,8 +43543,10 @@
     "2d426b840bedb7ac",
     "5743bd170439edc8",
     "07f0dd2c227b22d1",
-    "60db3f60fa1275fa"
+    "60db3f60fa1275fa",
+    "447728c38523cdd1",
+    "deb6d898a6a1c65a"
   ],
-  "total_generados": 311,
-  "fecha_ultima_generacion": "2026-12-19T03:42:18.166831"
+  "total_generados": 313,
+  "fecha_ultima_generacion": "2026-12-19T09:50:30.375043"
 }
