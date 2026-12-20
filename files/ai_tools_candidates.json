@@ -1,5 +1,308 @@
 [
   {
+    "titulo": "codecrafters-io/build-your-own-x",
+    "enlace": "https://github.com/codecrafters-io/build-your-own-x",
+    "descripcion": "Master programming by recreating your favorite technologies from scratch.",
+    "lenguaje": "Markdown",
+    "estrellas": "570162",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "awesome-list",
+      "free",
+      "programming",
+      "tutorial-code",
+      "tutorial-exercises",
+      "tutorials"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:awesome-list stars:>100"
+  },
+  {
+    "titulo": "sindresorhus/awesome",
+    "enlace": "https://github.com/sindresorhus/awesome",
+    "descripcion": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]",
+    "lenguaje": "",
+    "estrellas": "555746",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "awesome",
+      "awesome-list",
+      "lists",
+      "resources",
+      "unicorns"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:awesome-list stars:>100"
+  },
+  {
+    "titulo": "vinta/awesome-python",
+    "enlace": "https://github.com/vinta/awesome-python",
+    "descripcion": "The definitive list that answers \"I want to do X in Python, which tool should I use?\"",
+    "lenguaje": "Python",
+    "estrellas": "341294",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "awesome",
+      "awesome-list",
+      "python",
+      "python-frameworks",
+      "python-libraries",
+      "python-tools"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:awesome-list stars:>100"
+  },
+  {
+    "titulo": "trimstray/the-book-of-secret-knowledge",
+    "enlace": "https://github.com/trimstray/the-book-of-secret-knowledge",
+    "descripcion": "A collection of inspiring lists, manuals, cheatsheets, blogs, hacks, one-liners, cli/web tools and more.",
+    "lenguaje": "",
+    "estrellas": "267476",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "awesome",
+      "awesome-list",
+      "bsd",
+      "cheatsheets",
+      "devops",
+      "guidelines",
+      "hacking",
+      "hacks"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:awesome-list stars:>100"
+  },
+  {
+    "titulo": "ossu/computer-science",
+    "enlace": "https://github.com/ossu/computer-science",
+    "descripcion": "🎓 Path to a free self-taught education in Computer Science!",
+    "lenguaje": "HTML",
+    "estrellas": "213787",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "awesome-list",
+      "computer-science",
+      "courses",
+      "curriculum"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:awesome-list stars:>100"
+  },
+  {
+    "titulo": "flutter/flutter",
+    "enlace": "https://github.com/flutter/flutter",
+    "descripcion": "Flutter makes it easy and fast to build beautiful apps for mobile and beyond",
+    "lenguaje": "Dart",
+    "estrellas": "181738",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "android",
+      "app-framework",
+      "cross-platform",
+      "dart",
+      "dart-platform",
+      "desktop",
+      "flutter",
+      "flutter-package"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:web-framework stars:>2000"
+  },
+  {
+    "titulo": "hoppscotch/hoppscotch",
+    "enlace": "https://github.com/hoppscotch/hoppscotch",
+    "descripcion": "Open-Source API Development Ecosystem • https://hoppscotch.io • Offline, On-Prem & Cloud • Web, Desktop & CLI • Open-Source Alternative to Postman, Insomnia",
+    "lenguaje": "TypeScript",
+    "estrellas": "81183",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api",
+      "api-client",
+      "api-rest",
+      "api-testing",
+      "developer-tools",
+      "graphql",
+      "http",
+      "http-client"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:api tools stars:>300"
+  },
+  {
+    "titulo": "tw93/Mole",
+    "enlace": "https://github.com/tw93/Mole",
+    "descripcion": "🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.",
+    "lenguaje": "Shell",
+    "estrellas": "78572",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "analyzer",
+      "appcleaner",
+      "clean",
+      "cleaner",
+      "cleanmymac",
+      "command-line",
+      "daisydisk",
+      "deepseek-harness"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "ocornut/imgui",
+    "enlace": "https://github.com/ocornut/imgui",
+    "descripcion": "Dear ImGui: Bloat-free Graphical User interface for C++ with minimal dependencies",
+    "lenguaje": "C++",
+    "estrellas": "77558",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api",
+      "cplusplus",
+      "framework",
+      "game-development",
+      "game-engine",
+      "gamedev",
+      "gui",
+      "imgui"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:api tools stars:>300"
+  },
+  {
+    "titulo": "pallets/flask",
+    "enlace": "https://github.com/pallets/flask",
+    "descripcion": "The Python micro framework for building web applications.",
+    "lenguaje": "Python",
+    "estrellas": "73693",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "flask",
+      "jinja",
+      "pallets",
+      "python",
+      "web-framework",
+      "werkzeug",
+      "wsgi"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:web-framework stars:>2000"
+  },
+  {
+    "titulo": "BurntSushi/ripgrep",
+    "enlace": "https://github.com/BurntSushi/ripgrep",
+    "descripcion": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+    "lenguaje": "Rust",
+    "estrellas": "71186",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "cli",
+      "command-line",
+      "command-line-tool",
+      "gitignore",
+      "grep",
+      "recursively-search",
+      "regex",
+      "ripgrep"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "tldr-pages/tldr",
+    "enlace": "https://github.com/tldr-pages/tldr",
+    "descripcion": "Collaborative cheatsheets for console commands 📚.",
+    "lenguaje": "Markdown",
+    "estrellas": "64456",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "android",
+      "bsd",
+      "cheatsheet",
+      "cheatsheets",
+      "cli",
+      "command-line",
+      "console",
+      "documentation"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:command-line stars:>400"
+  },
+  {
+    "titulo": "expo/expo",
+    "enlace": "https://github.com/expo/expo",
+    "descripcion": "An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.",
+    "lenguaje": "TypeScript",
+    "estrellas": "54184",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "android",
+      "app-framework",
+      "expo",
+      "framework",
+      "frontend",
+      "ios",
+      "javascript",
+      "mobile"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:web-framework stars:>2000"
+  },
+  {
+    "titulo": "zeromicro/go-zero",
+    "enlace": "https://github.com/zeromicro/go-zero",
+    "descripcion": "A cloud-native Go microservices framework with cli tool for productivity.",
+    "lenguaje": "Go",
+    "estrellas": "33477",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "ai-native",
+      "ai-native-development",
+      "cloud-native",
+      "code-generation",
+      "framework",
+      "gateway",
+      "go",
+      "golang"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:web-framework stars:>2000"
+  },
+  {
+    "titulo": "surrealdb/surrealdb",
+    "enlace": "https://github.com/surrealdb/surrealdb",
+    "descripcion": "A scalable, distributed, collaborative, document-graph database, for the realtime web",
+    "lenguaje": "Rust",
+    "estrellas": "33452",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "backend-as-a-service",
+      "cloud-database",
+      "database",
+      "database-as-a-service",
+      "developer-tools",
+      "devtools",
+      "distributed",
+      "distributed-database"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:devtools stars:>400"
+  },
+  {
     "titulo": "immich-app/immich",
     "enlace": "https://github.com/immich-app/immich",
     "descripcion": "High performance self-hosted photo and video management solution.",
