@@ -44690,12 +44690,438 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "c2bd4678ddac9620"
       }
+    },
+    {
+      "proyecto": {
+        "id": "b12e3a0f",
+        "titulo": "Sistema de Gestión de Incidencias de Vandalismo Urbano para Ayuntamientos",
+        "descripcion_corta": "App móvil offline para ciudadanos que reportan vandalismo en su barrio con fotos geolocalizadas; la IA clasifica y prioriza para intervención municipal.",
+        "descripcion_detallada": "Permite a los ciudadanos reportar actos de vandalismo (grafitis, mobiliario dañado) de forma sencilla y offline, adjuntando fotos y ubicación. Una IA en backend clasifica la incidencia y su urgencia, enrutándola al departamento municipal correcto para una respuesta ágil.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma para iOS y Android.",
+              "version_sugerida": "0.73.x",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una única base de código para iOS y Android, reduciendo tiempo de desarrollo y costes."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Backend API para recibir reportes, gestionar usuarios y conectar con la IA.",
+              "version_sugerida": "0.103.x",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento asíncrono y validación automática de datos con Pydantic, ideal para procesar reportes y fotos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Expo",
+              "categoria": "libreria",
+              "descripcion": "Simplifica el desarrollo y despliegue de aplicaciones React Native.",
+              "version_sugerida": "49.x",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Facilita la configuración inicial, el acceso a APIs nativas y la distribución de la app."
+            },
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una abstracción robusta y segura para las operaciones de base de datos, facilitando la migración."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional para almacenar reportes, usuarios y metadatos.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte robusto para datos geoespaciales (PostGIS) y transacciones ACID, esencial para la integridad de los reportes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la API y la base de datos para entornos de desarrollo y producción.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura la reproducibilidad del entorno y simplifica el despliegue y la gestión de servicios."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "OpenCV",
+              "categoria": "libreria",
+              "descripcion": "Procesamiento de imágenes para pre-procesamiento y extracción de características.",
+              "version_sugerida": "4.8.x",
+              "url_docs": "https://opencv.org/",
+              "por_que": "Necesario para manipular y analizar las imágenes de los reportes antes de la clasificación."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Modelos de clasificación para categorizar el tipo de vandalismo.",
+              "version_sugerida": "1.3.x",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Ofrece algoritmos eficientes y fáciles de usar para la clasificación de texto e imágenes."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación móvil React Native.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Popular y bien integrado con React Native, soporta testing unitario y de integración."
+            },
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para el backend Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y flexible, con excelente soporte para fixtures y testing asíncrono."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Reporte offline de incidencias con fotos y geolocalización",
+          "Clasificación automática de incidencias por tipo y urgencia mediante IA",
+          "Asignación automática de incidencias al departamento municipal correspondiente",
+          "Visualización de incidencias en un mapa interactivo para el personal municipal",
+          "Notificaciones push al ciudadano sobre el estado de su reporte"
+        ],
+        "casos_uso": [
+          "Un ciudadano toma una foto de un grafiti en una pared y lo reporta desde la app.",
+          "El sistema IA clasifica el reporte como 'Vandalismo - Graffiti Urgente'.",
+          "La incidencia se asigna automáticamente al departamento de limpieza urbana.",
+          "Un funcionario revisa el mapa y ve todas las incidencias pendientes de su área.",
+          "El ciudadano recibe una notificación cuando el grafiti ha sido eliminado."
+        ],
+        "reglas_negocio": [
+          "Los reportes sin foto válida serán rechazados.",
+          "Las incidencias marcadas como 'Urgente' tendrán prioridad en la asignación.",
+          "Solo los usuarios registrados pueden reportar incidencias.",
+          "Los datos de ubicación se anonimizan parcialmente para proteger la privacidad del ciudadano.",
+          "El sistema solo clasifica incidencias de vandalismo, no desperdicios o averías."
+        ],
+        "por_que_ia": "La IA es crucial para clasificar automáticamente la gran cantidad de reportes de vandalismo recibidos, diferenciando tipos (graffiti, rotura de mobiliario, basura) y urgencia, lo que permite una asignación eficiente al departamento correcto y reduce la carga manual del personal municipal.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "API de geolocalización para validación de coordenadas"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Comprensión de desarrollo backend con Python/FastAPI.",
+          "Nociones de machine learning para clasificación de imágenes y texto.",
+          "Familiaridad con bases de datos relacionales y ORMs."
+        ],
+        "riesgos": [
+          "La precisión de la IA puede verse afectada por la calidad de las fotos.",
+          "La gestión de la conectividad offline y la sincronización de datos puede ser compleja.",
+          "La escalabilidad de la API y la base de datos ante un gran volumen de reportes.",
+          "La privacidad de los datos de ubicación de los reportes.",
+          "Integración con sistemas municipales existentes (si aplica)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "133db3b23906d028"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6f2da0a6c81c8404"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c8d9e0f1",
+        "titulo": "Asistente de Planificación de Rutas de Bicicleta Eléctrica Compartida",
+        "descripcion_corta": "App web para usuarios de bicicletas eléctricas compartidas que optimiza rutas considerando nivel de batería y puntos de recarga/intercambio.",
+        "descripcion_detallada": "Los usuarios introducen origen y destino, y la app calcula la ruta óptima para bicicletas eléctricas compartidas, teniendo en cuenta la autonomía actual de la bici, la pendiente del terreno, y la ubicación de estaciones de carga o intercambio de baterías.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web para la API RESTful que calcula rutas.",
+              "version_sugerida": "2.3.x",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ligero y fácil de aprender, ideal para un proyecto de alcance limitado y una API sencilla."
+            },
+            {
+              "nombre": "Leaflet",
+              "categoria": "framework",
+              "descripcion": "Librería JavaScript para mapas interactivos en la interfaz web.",
+              "version_sugerida": "1.9.x",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Permite mostrar mapas, rutas y puntos de interés de forma interactiva y personalizable."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "OSMnx",
+              "categoria": "libreria",
+              "descripcion": "Herramienta para descargar y analizar datos de redes de calles de OpenStreetMap.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://osmnx.readthedocs.io/",
+              "por_que": "Facilita la obtención de datos geográficos y el cálculo de rutas en entornos urbanos, incluyendo información de elevación."
+            },
+            {
+              "nombre": "Turf.js",
+              "categoria": "libreria",
+              "descripcion": "Utilidades geoespaciales para JavaScript.",
+              "version_sugerida": "6.x",
+              "url_docs": "https://turfjs.org/",
+              "por_que": "Proporciona funciones para cálculos de distancia, áreas y manipulación de geometrías en el frontend."
+            }
+          ],
+          "bases_datos": [],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "unittest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing estándar de Python.",
+              "version_sugerida": "3.11.x",
+              "url_docs": "https://docs.python.org/3/library/unittest.html",
+              "por_que": "Integrado en la librería estándar de Python, suficiente para pruebas unitarias del cálculo de rutas."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Cálculo de rutas optimizadas para bicicletas eléctricas.",
+          "Consideración de la autonomía restante de la batería.",
+          "Identificación de puntos de recarga/intercambio de baterías en la ruta.",
+          "Visualización de la ruta en un mapa interactivo.",
+          "Estimación del tiempo de viaje y desnivel acumulado."
+        ],
+        "casos_uso": [
+          "Un usuario inicia un viaje con 50% de batería y necesita ir a un destino a 5 km.",
+          "La app calcula la ruta considerando la pendiente y la autonomía.",
+          "La app sugiere una parada intermedia en un punto de recarga si es necesario.",
+          "El usuario ve la ruta finalizada en el mapa de la web.",
+          "Se muestra el tiempo estimado de llegada y el desnivel total."
+        ],
+        "reglas_negocio": [
+          "La autonomía de la batería se reduce linealmente con la distancia y el desnivel.",
+          "Solo se consideran puntos de recarga/intercambio operativos.",
+          "La ruta debe ser ciclable y evitar tramos peligrosos.",
+          "Se priorizan rutas que terminen con al menos un 10% de batería restante.",
+          "El sistema no gestiona la reserva de bicicletas ni la disponibilidad de baterías."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de OpenStreetMap para datos de calles y elevación"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y Flask.",
+          "Entendimiento de JavaScript y librerías de mapas web.",
+          "Familiaridad con conceptos de geografía y rutas."
+        ],
+        "riesgos": [
+          "La precisión de los datos de elevación y autonomía puede variar.",
+          "Dependencia de la disponibilidad y calidad de los datos de OpenStreetMap.",
+          "La interfaz de usuario puede ser básica dado el alcance del proyecto.",
+          "La gestión de diferentes modelos de bicicletas eléctricas y sus autonomías."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "395e828576a2f0d4"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6f2da0a6c81c8404"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "e0f1a2b3",
+        "titulo": "Monitor de Calidad del Aire y Consumo Energético para Hogares Inteligentes",
+        "descripcion_corta": "Sistema que integra datos de calidad del aire (CO2, PM2.5) y consumo energético de dispositivos IoT para optimizar confort y eficiencia.",
+        "descripcion_detallada": "Recopila datos de sensores de calidad del aire y medidores de consumo energético de dispositivos inteligentes del hogar. La plataforma analiza patrones para sugerir acciones que mejoren la calidad del aire y reduzcan el consumo eléctrico, alertando al usuario de anomalías.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "microservicio",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para la API principal y microservicios.",
+              "version_sugerida": "1.9.x",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Excelente rendimiento y robustez para manejar flujos de datos en tiempo real y concurrencia alta."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Facilita la gestión de modelos de datos complejos y las operaciones de base de datos en Go."
+            },
+            {
+              "nombre": "Paho MQTT Go Client",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT para la comunicación con dispositivos IoT.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://github.com/eclipse/paho.mqtt.golang",
+              "por_que": "Protocolo ligero y eficiente para la ingesta de datos de sensores IoT en tiempo real."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos de series temporales optimizada para datos de sensores.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://www.timescale.com/",
+              "por_que": "Altamente eficiente para almacenar y consultar grandes volúmenes de datos de series temporales (calidad del aire, consumo)."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Orquestación de contenedores para desplegar y escalar microservicios.",
+              "version_sugerida": "1.27.x",
+              "url_docs": "https://kubernetes.io/",
+              "por_que": "Permite la gestión, escalado y alta disponibilidad de los distintos microservicios de la plataforma."
+            },
+            {
+              "nombre": "Prometheus",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de monitorización y alertas para la infraestructura y aplicaciones.",
+              "version_sugerida": "2.47.x",
+              "url_docs": "https://prometheus.io/",
+              "por_que": "Esencial para observar el estado de los microservicios, la base de datos y detectar problemas proactivamente."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Prophet (con Python/R)",
+              "categoria": "libreria",
+              "descripcion": "Librería de predicción de series temporales para pronosticar consumo y calidad del aire.",
+              "version_sugerida": "1.1.x",
+              "url_docs": "https://facebook.github.io/prophet/",
+              "por_que": "Útil para identificar patrones estacionales y tendencias en los datos de consumo y calidad del aire, permitiendo predicciones."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "GoConvey",
+              "categoria": "testing",
+              "descripcion": "Framework de testing expresivo para Go.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://github.com/smartystreets/goconvey",
+              "por_que": "Facilita la escritura de tests descriptivos y legibles para los microservicios."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "MQTT Broker (e.g., Mosquitto)",
+              "categoria": "otros",
+              "descripcion": "Servidor MQTT para centralizar la comunicación de dispositivos IoT.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Actúa como hub central para la ingesta de datos de múltiples sensores y dispositivos del hogar."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Ingesta de datos de calidad del aire (CO2, PM2.5, VOCs) y consumo energético (kWh) vía MQTT.",
+          "Análisis de patrones de consumo y calidad del aire en diferentes momentos del día/semana.",
+          "Predicción de picos de consumo y empeoramiento de calidad del aire.",
+          "Alertas personalizadas por email o push para anomalías (ej. CO2 alto, consumo inesperado).",
+          "Recomendaciones de optimización (ej. \"Ventilar la estancia\", \"Apagar dispositivo X\")."
+        ],
+        "casos_uso": [
+          "El sensor de CO2 detecta niveles altos; el sistema sugiere abrir ventanas.",
+          "El medidor de energía detecta un pico anómalo en la madrugada; se envía alerta.",
+          "El sistema predice un alto consumo de calefacción para mañana y sugiere ajustes.",
+          "El usuario recibe una notificación push por mala calidad del aire mientras está fuera.",
+          "La plataforma muestra un dashboard histórico del consumo y la calidad del aire."
+        ],
+        "reglas_negocio": [
+          "Umbrales de calidad del aire y consumo configurables por el usuario.",
+          "Los datos se retienen en TimescaleDB por un periodo configurable (ej. 1 año).",
+          "Se requiere autenticación para acceder a los datos y configuraciones del hogar.",
+          "La predicción de Prophet se recalcula diariamente.",
+          "Los dispositivos IoT deben soportar el protocolo MQTT."
+        ],
+        "por_que_ia": "La librería Prophet se utiliza para modelar y predecir series temporales (calidad del aire y consumo energético), permitiendo anticipar tendencias, identificar anomalías y ofrecer recomendaciones proactivas de optimización antes de que los problemas se manifiesten.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "APIs de fabricantes de dispositivos IoT compatibles (si existen)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 7,
+        "prerequisitos": [
+          "Experiencia avanzada en Go y desarrollo de microservicios.",
+          "Conocimientos de bases de datos de series temporales (TimescaleDB).",
+          "Comprensión de protocolos IoT como MQTT.",
+          "Experiencia con orquestación de contenedores (Kubernetes) y monitorización (Prometheus).",
+          "Familiaridad con librerías de análisis de series temporales."
+        ],
+        "riesgos": [
+          "La complejidad de la arquitectura de microservicios y su orquestación.",
+          "La interoperabilidad con una amplia gama de dispositivos IoT puede ser un desafío.",
+          "La precisión de las predicciones de IA depende de la calidad y cantidad de datos históricos.",
+          "La gestión y escalabilidad de TimescaleDB con grandes volúmenes de datos.",
+          "Asegurar la latencia mínima en la ingesta y procesamiento de datos en tiempo real."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "c981e5241c9b198b"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6f2da0a6c81c8404"
+      }
     }
   ],
   "ultimos_hashes": [
-    "1212edb9a901eef3",
-    "099925dfe54aa923",
-    "ef8ede3c0cf3cca0",
     "8e0f93862112b87c",
     "ffc69b04ddda8e67",
     "eb1361c4b1d6c409",
@@ -44792,8 +45218,11 @@
     "c4fc1aa0fdde0847",
     "36e9ca66380bf873",
     "bcf20d05d935ad3a",
-    "05406194688d7ef8"
+    "05406194688d7ef8",
+    "133db3b23906d028",
+    "395e828576a2f0d4",
+    "c981e5241c9b198b"
   ],
-  "total_generados": 323,
-  "fecha_ultima_generacion": "2026-12-20T09:53:42.769409"
+  "total_generados": 326,
+  "fecha_ultima_generacion": "2026-12-20T16:44:53.377970"
 }
