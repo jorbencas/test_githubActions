@@ -45119,12 +45119,406 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "6f2da0a6c81c8404"
       }
+    },
+    {
+      "proyecto": {
+        "id": "b4f9a3c1",
+        "titulo": "Sistema de Gestión de Mantenimiento Preventivo para Equipos de Bomberos (Vehículos y Equipamiento)",
+        "descripcion_corta": "App móvil offline para bomberos que permite registrar inspecciones de vehículos y equipos, detectando anomalías y generando alertas de mantenimiento preventivo.",
+        "descripcion_detallada": "Permite a los bomberos realizar inspecciones detalladas de vehículos y equipos de forma offline, capturando fotos y notas. La app detecta patrones de desgaste o anomalías para generar órdenes de mantenimiento preventivo, asegurando la fiabilidad del equipo en emergencias críticas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite desarrollar la app móvil multiplataforma (iOS/Android) compartiendo código base.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Desarrollo rápido de UI móvil nativa y acceso a funcionalidades del dispositivo (cámara, GPS) para inspecciones offline."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework NodeJS para construir APIs RESTful robustas y escalables.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura modular y organizada para el backend, con soporte para TypeScript, facilitando la gestión de datos y la lógica de negocio."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Base de datos relacional ligera para almacenamiento local en dispositivos móviles.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Imprescindible para el funcionamiento offline de la app, permitiendo guardar inspecciones y datos hasta que haya conexión."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para realizar peticiones al servidor.",
+              "version_sugerida": "^1.6.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Facilita la comunicación entre la app móvil y la API RESTful para sincronizar datos y enviar alertas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional de código abierto, potente y robusto.",
+              "version_sugerida": "^15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacenamiento centralizado y seguro de todos los registros de inspección, historial de mantenimiento y datos de equipos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción consistentes para la API y la base de datos, facilitando el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript y TypeScript.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Para realizar pruebas unitarias y de integración del backend (API) y de componentes de la UI móvil."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de inspecciones offline con fotos y notas.",
+          "Detección automática de anomalías basadas en umbrales predefinidos.",
+          "Generación automática de órdenes de mantenimiento preventivo.",
+          "Sincronización de datos con el servidor cuando hay conexión.",
+          "Historial de mantenimiento por equipo y vehículo.",
+          "Notificaciones push para alertas de mantenimiento crítico."
+        ],
+        "casos_uso": [
+          "Bombero realiza inspección de camión de bomberos antes de salir a una emergencia.",
+          "Técnico de mantenimiento recibe alerta sobre un equipo de respiración autónoma defectuoso.",
+          "Jefe de parque revisa el historial de mantenimiento de todos los vehículos.",
+          "Unidad de logística planifica el mantenimiento basado en las alertas recibidas.",
+          "Bombero documenta un desperfecto menor en una manguera mientras está en servicio."
+        ],
+        "reglas_negocio": [
+          "Las inspecciones deben completarse antes de la salida del vehículo/uso del equipo.",
+          "Se requiere confirmación del técnico para cerrar una orden de mantenimiento.",
+          "Los datos de inspección crítica se sincronizan inmediatamente al recuperar conexión.",
+          "Los niveles de alerta de anomalía son configurables por el administrador.",
+          "Solo personal autorizado puede generar/aprobar órdenes de mantenimiento."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Base de datos de modelos de vehículos y equipos de bomberos.",
+          "Listas de verificación de seguridad estándar para equipos de bomberos."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Experiencia con APIs RESTful y bases de datos relacionales.",
+          "Comprensión de flujos de trabajo de mantenimiento."
+        ],
+        "riesgos": [
+          "Problemas de sincronización de datos en zonas con conectividad intermitente.",
+          "Gestión compleja de diferentes tipos de equipos y sus inspecciones.",
+          "Seguridad de los datos sensibles de la flota.",
+          "Adopción por parte del personal técnico acostumbrado a métodos manuales.",
+          "Mantenimiento de la base de datos de equipos y sus especificaciones."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "manual",
+        "fecha_generacion": "2024-03-15T10:00:00Z",
+        "hash_unicidad": "8b15812140922398"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "52199b91ffdacb95"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c5d6e7f8",
+        "titulo": "Sistema de Monitorización de Calidad del Agua y Alertas para Acuicultores Pequeños",
+        "descripcion_corta": "Plataforma web que permite a pequeños acuicultores monitorizar en tiempo real la calidad del agua de sus estanques y recibir alertas tempranas de condiciones adversas.",
+        "descripcion_detallada": "Utiliza sensores IoT para recopilar datos de pH, temperatura, oxígeno disuelto y salinidad de estanques de acuicultura. Los datos se visualizan en un dashboard y se configuran umbrales de alerta personalizables para notificar al acuicultor por SMS o email ante cualquier desviación crítica.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python.",
+              "version_sugerida": "^0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento y validación automática de datos (Pydantic) para la API que recibe datos de los sensores."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Framework para crear aplicaciones web interactivas para ciencia de datos.",
+              "version_sugerida": "^1.20.0",
+              "url_docs": "https://streamlit.io/",
+              "por_que": "Permite crear rápidamente un dashboard visual e interactivo para que los acuicultores vean el estado de sus estanques sin necesidad de desarrollo frontend complejo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Paho-MQTT",
+              "categoria": "libreria",
+              "descripcion": "Cliente Python para el protocolo MQTT.",
+              "version_sugerida": "^2.0.0",
+              "url_docs": "https://www.eclipse.org/paho/clients/python/",
+              "por_que": "Protocolo ligero ideal para la comunicación entre los sensores IoT y el backend de la aplicación."
+            },
+            {
+              "nombre": "Twilio",
+              "categoria": "libreria",
+              "descripcion": "Servicio para enviar SMS y realizar llamadas.",
+              "version_sugerida": "^8.0.0",
+              "url_docs": "https://www.twilio.com/docs/libraries/python",
+              "por_que": "Permite enviar alertas SMS a los acuicultores cuando se detectan condiciones críticas en la calidad del agua."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos de series temporales optimizada para datos de monitorización.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://docs.influxdata.com/",
+              "por_que": "Ideal para almacenar grandes volúmenes de datos de series temporales provenientes de los sensores, permitiendo consultas eficientes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "infraestructura",
+              "descripcion": "Broker MQTT ligero de código abierto.",
+              "version_sugerida": "2.0",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Actúa como el punto central de comunicación para los mensajes MQTT de los sensores IoT."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "^7.0.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Para pruebas unitarias y de integración de la API y la lógica de alertas."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Recepción y almacenamiento de datos de sensores IoT (pH, O2, Temp, Salinidad).",
+          "Visualización en tiempo real de métricas en un dashboard interactivo.",
+          "Configuración de umbrales de alerta personalizables por estanque.",
+          "Notificaciones automáticas (SMS, email) ante condiciones de riesgo.",
+          "Historial de datos de calidad del agua por estanque.",
+          "Gestión de múltiples estanques por usuario."
+        ],
+        "casos_uso": [
+          "Un acuicultor recibe una alerta SMS de bajo oxígeno en su estanque principal.",
+          "El acuicultor consulta el dashboard para ver la tendencia de pH en las últimas 24h.",
+          "Se configura un nuevo umbral de temperatura para un estanque recién poblado.",
+          "Revisión del historial para identificar patrones de calidad del agua y su impacto en el crecimiento.",
+          "El sistema envía un resumen semanal de la calidad del agua a cada acuicultor."
+        ],
+        "reglas_negocio": [
+          "Los sensores deben reportar datos al menos cada 15 minutos.",
+          "Las alertas se activan cuando un parámetro excede los umbrales configurados durante más de 5 minutos.",
+          "Cada estanque tiene un conjunto único de parámetros de calidad del agua y umbrales.",
+          "Los usuarios deben tener al menos un estanque activo para recibir alertas.",
+          "Los datos históricos se conservan durante 1 año."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Especificaciones técnicas de sensores IoT comunes (ej. ESP32 con sensores de calidad de agua).",
+          "Protocolo MQTT para comunicación IoT."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python y desarrollo de APIs (FastAPI).",
+          "Comprensión de protocolos IoT como MQTT.",
+          "Familiaridad con bases de datos de series temporales (InfluxDB).",
+          "Experiencia básica con frameworks de visualización web (Streamlit)."
+        ],
+        "riesgos": [
+          "Fiabilidad y calibración de los sensores IoT en entornos de acuicultura.",
+          "Costos de suscripción a servicios de SMS (Twilio).",
+          "Escalabilidad para un gran número de estanques y sensores.",
+          "Gestión de la conectividad de los dispositivos IoT en ubicaciones remotas.",
+          "Manejo de picos de datos durante eventos de red."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-15T10:00:00Z",
+        "hash_unicidad": "c62187f056949b7b"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "52199b91ffdacb95"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f1a2b3c4",
+        "titulo": "Plataforma de Gestión de Voluntariado y Eventos Comunitarios",
+        "descripcion_corta": "Web app para ONGs y asociaciones locales que facilita la coordinación de voluntarios, la gestión de eventos y la comunicación con participantes.",
+        "descripcion_detallada": "Permite a las organizaciones publicar eventos y necesidades de voluntariado, gestionar inscripciones, asignar tareas y comunicarse con los voluntarios. Los voluntarios pueden ver oportunidades, registrar sus horas y recibir notificaciones.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js.",
+              "version_sugerida": "^4.18.0",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Servidor backend ligero y fácil de configurar para la API que gestiona eventos y voluntarios."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "^18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Creación de una interfaz de usuario reactiva y componentizada para la plataforma web."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Mongoose",
+              "categoria": "libreria",
+              "descripcion": "ODM (Object Data Modeling) para MongoDB y Node.js.",
+              "version_sugerida": "^7.0.0",
+              "url_docs": "https://mongoosejs.com/",
+              "por_que": "Facilita la interacción con la base de datos MongoDB, definiendo esquemas y validaciones para los datos."
+            },
+            {
+              "nombre": "Socket.IO",
+              "categoria": "libreria",
+              "descripcion": "Librería para comunicación en tiempo real bidireccional.",
+              "version_sugerida": "^4.7.0",
+              "url_docs": "https://socket.io/",
+              "por_que": "Para notificaciones en tiempo real a voluntarios y organizadores sobre cambios en eventos o asignaciones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Flexibilidad para almacenar datos de eventos y perfiles de voluntarios, ideal para un proyecto con alcance inicial limitado."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Node.js.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Para realizar pruebas unitarias y de integración de la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y publicación de eventos comunitarios.",
+          "Registro de voluntarios y gestión de perfiles.",
+          "Asignación de tareas y roles a voluntarios.",
+          "Sistema de notificaciones en tiempo real para actualizaciones de eventos.",
+          "Registro de horas de voluntariado.",
+          "Comunicación básica entre organizadores y voluntarios."
+        ],
+        "casos_uso": [
+          "Una ONG publica una jornada de limpieza comunitaria y necesita 20 voluntarios.",
+          "Un voluntario se inscribe a un evento y se le asigna la tarea de coordinación de materiales.",
+          "El organizador envía una notificación a todos los voluntarios inscritos sobre un cambio de horario.",
+          "Un voluntario registra sus horas de participación en un evento.",
+          "La ONG puede ver un listado de voluntarios disponibles para futuras convocatorias."
+        ],
+        "reglas_negocio": [
+          "Cada evento tiene un número máximo de voluntarios permitidos.",
+          "Los voluntarios deben confirmar su asistencia 48h antes del evento.",
+          "Las tareas asignadas deben estar asociadas a un evento específico.",
+          "Los organizadores pueden revocar o reasignar tareas.",
+          "Solo los organizadores pueden crear y modificar eventos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de geolocalización para mostrar eventos en un mapa (opcional)."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript, HTML y CSS.",
+          "Familiaridad con Node.js y Express.js.",
+          "Comprensión de React para el frontend.",
+          "Nociones de bases de datos NoSQL (MongoDB)."
+        ],
+        "riesgos": [
+          "Gestión de la concurrencia de voluntarios registrándose a la vez.",
+          "Complejidad en la lógica de asignación de tareas si se vuelve muy granular.",
+          "Mantenimiento de la base de datos de MongoDB.",
+          "Escalabilidad si la plataforma crece mucho en número de usuarios y eventos.",
+          "Dependencia de servicios externos para notificaciones (si se usa email/SMS)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-15T10:00:00Z",
+        "hash_unicidad": "7f3cb174451d7fa4"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "52199b91ffdacb95"
+      }
     }
   ],
   "ultimos_hashes": [
-    "8e0f93862112b87c",
-    "ffc69b04ddda8e67",
-    "eb1361c4b1d6c409",
     "ca5eb15a11d012c4",
     "582ed8c481344f59",
     "c23ef1554b423ded",
@@ -45221,8 +45615,11 @@
     "05406194688d7ef8",
     "133db3b23906d028",
     "395e828576a2f0d4",
-    "c981e5241c9b198b"
+    "c981e5241c9b198b",
+    "8b15812140922398",
+    "c62187f056949b7b",
+    "7f3cb174451d7fa4"
   ],
-  "total_generados": 326,
-  "fecha_ultima_generacion": "2026-12-20T16:44:53.377970"
+  "total_generados": 329,
+  "fecha_ultima_generacion": "2026-12-20T23:01:47.811746"
 }
