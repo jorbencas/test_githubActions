@@ -44439,11 +44439,260 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a6499a41d270ed58"
       }
+    },
+    {
+      "proyecto": {
+        "id": "b4c2d0e9f8a7b6c5",
+        "titulo": "Plataforma de Gestión de Cosechas y Trazabilidad para Pequeños Productores de Café Especialty",
+        "descripcion_corta": "App mobile para caficultores que registra cada lote desde la recolección hasta el beneficiado, asegurando trazabilidad y calidad para exportación.",
+        "descripcion_detallada": "Esta aplicación permite a pequeños productores de café de especialidad documentar el origen y proceso de cada lote de café. Registra datos como fecha de recolección, variedad, altitud, métodos de beneficiado y notas de cata. Facilita la creación de informes de trazabilidad para compradores y mejora la gestión de calidad.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para crear aplicaciones móviles nativas usando React.",
+              "version_sugerida": "0.71.x",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar para iOS y Android con una sola base de código, ideal para pequeños productores con recursos limitados."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura robusta y modular para la API, facilitando la gestión de datos de lotes y usuarios."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para Node.js que soporta TypeScript y múltiples bases de datos.",
+              "version_sugerida": "0.2.x",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL, permitiendo definir modelos de datos de forma clara y segura."
+            },
+            {
+              "nombre": "Expo",
+              "categoria": "libreria",
+              "descripcion": "Plataforma y herramientas para crear aplicaciones React Native.",
+              "version_sugerida": "49.x",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Abstrae muchas complejidades de la configuración de React Native, permitiendo un desarrollo más rápido y sencillo."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Ofrece la robustez y escalabilidad necesarias para almacenar información detallada de lotes y trazabilidad."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Estándar en el ecosistema de JavaScript/React Native, ideal para testear componentes de la app y la API con NestJS."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de lotes de café con detalles de recolección y beneficiado.",
+          "Captura de fotos de los lotes y las fincas.",
+          "Generación de códigos QR para trazabilidad.",
+          "Visualización de la cadena de valor para cada lote.",
+          "Exportación de datos en formato CSV o PDF."
+        ],
+        "casos_uso": [
+          "Un productor registra un nuevo lote de café recién recolectado, añadiendo detalles del proceso.",
+          "Un comprador escanea el código QR de un lote para ver toda su historia y origen.",
+          "El productor consulta el rendimiento de diferentes variedades o métodos de beneficiado a lo largo del tiempo.",
+          "Se genera un certificado de origen y calidad para exportar un lote específico."
+        ],
+        "reglas_negocio": [
+          "Cada lote debe tener un identificador único.",
+          "El registro de beneficiado es obligatorio.",
+          "Las notas de cata deben seguir un formato estandarizado.",
+          "La aplicación debe funcionar offline y sincronizar datos cuando haya conexión."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Posible integración con API de información meteorológica para correlacionar con rendimiento.",
+          "Conocimiento básico de procesos de cultivo y beneficiado de café."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos de TypeScript, React Native y NestJS.",
+          "Comprensión de bases de datos relacionales.",
+          "Familiaridad con el desarrollo mobile."
+        ],
+        "riesgos": [
+          "Adopción por parte de productores con baja alfabetización digital.",
+          "Mantenimiento de la funcionalidad offline y sincronización.",
+          "Escalabilidad de la base de datos si el volumen de lotes crece mucho.",
+          "Cambios frecuentes en los requisitos de trazabilidad del mercado."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:01:00Z",
+        "hash_unicidad": "bcf20d05d935ad3a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c2bd4678ddac9620"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "d5e1f0a9b8c7d6e5",
+        "titulo": "Asistente Inteligente para la Creación de Contenidos Educativos Interactivos",
+        "descripcion_corta": "Herramienta web para educadores que genera esquemas, preguntas y actividades interactivas para lecciones, basándose en un tema y nivel educativo especificados.",
+        "descripcion_detallada": "Este sistema asiste a los profesores en la creación de materiales didácticos más atractivos y efectivos. El educador introduce el tema principal y el nivel (ej. 'Fotosíntesis, 2º ESO'), y la IA genera un esquema de la lección, preguntas de opción múltiple, ejercicios de rellenar huecos y sugerencias para actividades prácticas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web para Python.",
+              "version_sugerida": "2.3.x",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Suficientemente ligero para servir la API que interactúa con el modelo de IA y la interfaz web de administración."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.x",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario dinámica y reactiva para que los educadores ingresen temas y vean el contenido generado."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "LangChain",
+              "categoria": "libreria",
+              "descripcion": "Framework para desarrollar aplicaciones impulsadas por modelos de lenguaje.",
+              "version_sugerida": "0.0.300",
+              "url_docs": "https://python.langchain.com/",
+              "por_que": "Facilita la orquestación de llamadas al modelo de IA, la gestión de prompts y la estructuración de la respuesta generada."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para manipulación y análisis de datos.",
+              "version_sugerida": "2.1.x",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Útil para procesar y estructurar los datos que se enviarán al modelo de IA y para formatear la salida."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Motor de base de datos relacional incorporado.",
+              "version_sugerida": "3.43.x",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Ideal para un proyecto de alcance limitado, ya que no requiere un servidor separado y almacena la base de datos en un archivo."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [
+            {
+              "nombre": "OpenAI API (GPT-4/GPT-3.5-turbo)",
+              "categoria": "ia_ml",
+              "descripcion": "Acceso a modelos de lenguaje avanzados de OpenAI.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://platform.openai.com/docs/models",
+              "por_que": "Capacidad probada para generar texto coherente y estructurado, ideal para la creación de contenido educativo y preguntas."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite crear tests robustos para la lógica de la API y la integración con el modelo de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Generación de esquemas de lección por tema y nivel.",
+          "Creación de preguntas de opción múltiple con respuestas correctas.",
+          "Generación de ejercicios de 'rellenar huecos'.",
+          "Sugerencias de actividades prácticas y proyectos.",
+          "Formato de salida configurable (texto plano, JSON)."
+        ],
+        "casos_uso": [
+          "Un profesor de biología necesita crear una lección sobre el ciclo del agua para 5º grado y usa la herramienta para generar un esquema y preguntas.",
+          "Un profesor de historia busca ideas para actividades interactivas sobre la Revolución Francesa.",
+          "Se genera un conjunto de preguntas de repaso para una unidad de matemáticas.",
+          "Se exporta el contenido generado en un formato que pueda ser fácilmente importado a un LMS."
+        ],
+        "reglas_negocio": [
+          "La IA debe generar al menos 5 preguntas de opción múltiple por tema.",
+          "Las respuestas de las preguntas deben ser claramente indicadas.",
+          "El contenido generado debe ser apropiado para el nivel educativo especificado.",
+          "El usuario debe poder refinar el tema y el nivel para obtener resultados más precisos."
+        ],
+        "por_que_ia": "La IA es fundamental para la generación automática de contenido educativo estructurado (esquemas, preguntas, ejercicios) basándose en un tema y nivel, lo cual ahorra tiempo significativo a los educadores.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python, Flask y React.",
+          "Comprensión de la API de OpenAI y LangChain.",
+          "Experiencia en diseño instruccional o pedagogía (deseable)."
+        ],
+        "riesgos": [
+          "Calidad y precisión del contenido generado por la IA.",
+          "Dependencia de la API de OpenAI (costos, disponibilidad).",
+          "El contenido generado puede requerir edición manual significativa.",
+          "Dificultad para adaptar la IA a currículos muy específicos o nichos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "05406194688d7ef8"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c2bd4678ddac9620"
+      }
     }
   ],
   "ultimos_hashes": [
-    "d56e9b9a21f8dc9d",
-    "6619df267eb9b057",
     "1212edb9a901eef3",
     "099925dfe54aa923",
     "ef8ede3c0cf3cca0",
@@ -44541,8 +44790,10 @@
     "6bd1e021bb9d8bfd",
     "e644a9f135ede6f0",
     "c4fc1aa0fdde0847",
-    "36e9ca66380bf873"
+    "36e9ca66380bf873",
+    "bcf20d05d935ad3a",
+    "05406194688d7ef8"
   ],
-  "total_generados": 321,
-  "fecha_ultima_generacion": "2026-12-20T03:27:55.664115"
+  "total_generados": 323,
+  "fecha_ultima_generacion": "2026-12-20T09:53:42.769409"
 }
