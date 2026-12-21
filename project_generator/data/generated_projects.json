@@ -46196,11 +46196,300 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "d4c0b38c4fe8cb53"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Riesgos de Inundación para Pequeñas Comunidades Costeras",
+        "descripcion_corta": "Web app para que comunidades costeras prioricen y gestionen riesgos de inundación, integrando datos históricos y predicciones meteorológicas.",
+        "descripcion_detallada": "Plataforma web que permite a las autoridades locales y residentes de pequeñas comunidades costeras identificar, evaluar y mitigar riesgos de inundación. Integramos datos históricos de mareas y precipitaciones con predicciones meteorológicas en tiempo real para generar mapas de riesgo interactivos y planes de acción comunitarios. El objetivo es mejorar la resiliencia ante eventos climáticos extremos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Backend para la API RESTful, gestión de datos y lógica de predicción.",
+              "version_sugerida": "0.109.2",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento asíncrono, validación automática de datos con Pydantic y generación de documentación OpenAPI."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Frontend interactivo para visualización de mapas y gestión de riesgos.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Componentes reutilizables, gestión de estado eficiente y ecosistema maduro para UIs complejas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y análisis de datos históricos y meteorológicos.",
+              "version_sugerida": "2.1.4",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Facilita la carga, limpieza y transformación de grandes volúmenes de datos estructurados."
+            },
+            {
+              "nombre": "GeoPandas",
+              "categoria": "libreria",
+              "descripcion": "Gestión y análisis de datos geoespaciales.",
+              "version_sugerida": "0.14.1",
+              "url_docs": "https://geopandas.org/",
+              "por_que": "Extiende Pandas para trabajar con geometrías espaciales, esencial para mapas de riesgo."
+            },
+            {
+              "nombre": "Leaflet",
+              "categoria": "libreria",
+              "descripcion": "Visualización de mapas interactivos en el frontend.",
+              "version_sugerida": "1.9.4",
+              "url_docs": "https://leafletjs.com/",
+              "por_que": "Ligera y potente para mostrar capas geográficas, marcadores y polígonos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL con PostGIS",
+              "categoria": "bases_datos",
+              "descripcion": "Almacenamiento de datos geoespaciales, históricos y de eventos.",
+              "version_sugerida": "16",
+              "url_docs": "https://postgis.net/",
+              "por_que": "Soporte nativo para consultas espaciales complejas y robustez para datos críticos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación y sus dependencias para despliegue.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos consistentes entre desarrollo y producción, simplifica el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para el backend y la lógica de datos.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Fixtures flexibles, parametrización y amplia comunidad para pruebas robustas."
+            },
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para el frontend React.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Integración sencilla con React, snapshots y mocks para testing de componentes."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Visualización interactiva de mapas de riesgo de inundación.",
+          "Ingesta y procesamiento de datos históricos y en tiempo real.",
+          "Generación de alertas tempranas basadas en umbrales configurables.",
+          "Gestión de planes de acción y recursos comunitarios.",
+          "Registro de incidentes y lecciones aprendidas.",
+          "Panel de control para autoridades locales."
+        ],
+        "casos_uso": [
+          "Un residente consulta el nivel de riesgo de inundación en su zona.",
+          "El alcalde configura umbrales para alertas de mareas altas.",
+          "Un geólogo analiza patrones históricos de inundación.",
+          "El equipo de emergencias coordina recursos durante una alerta.",
+          "La comunidad documenta daños tras un evento para futuras mejoras."
+        ],
+        "reglas_negocio": [
+          "Las alertas se disparan si la predicción de marea supera el nivel 3 en una zona específica.",
+          "Los datos históricos deben tener al menos 5 años de antigüedad para ser considerados válidos.",
+          "Solo usuarios con rol 'admin_comunidad' pueden modificar planes de acción.",
+          "Los incidentes registrados deben incluir al menos una foto y una descripción.",
+          "El sistema prioriza zonas con mayor densidad poblacional en el mapa de riesgo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de servicios meteorológicos (ej. OpenWeatherMap, AccuWeather).",
+          "Datos históricos de mareas y niveles de agua (ej. NOAA, agencias locales).",
+          "Datos geográficos de elevación y topografía (ej. SRTM, LIDAR).",
+          "APIs de geocodificación para direcciones."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y JavaScript (React).",
+          "Comprensión de bases de datos relacionales y espaciales (PostGIS).",
+          "Familiaridad con APIs RESTful.",
+          "Conceptos básicos de geografía y sistemas de información geográfica (SIG)."
+        ],
+        "riesgos": [
+          "Calidad y disponibilidad de los datos externos (meteorología, geográficos).",
+          "Precisión de los modelos de predicción de inundaciones.",
+          "Escalabilidad para manejar picos de tráfico durante emergencias.",
+          "Complejidad en la integración de diversas fuentes de datos geoespaciales.",
+          "Adopción por parte de comunidades con baja alfabetización digital."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "3ec891060bb0232c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "3a5002df49b8b59d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c3b2a1f6e5d4",
+        "titulo": "Sistema de Gestión y Trazabilidad de Alimentos para Refugios de Animales",
+        "descripcion_corta": "App móvil y web para refugios de animales, que rastrea la procedencia, caducidad y dietas específicas de los alimentos donados.",
+        "descripcion_detallada": "Aplicación móvil y web que ayuda a los refugios de animales a gestionar eficientemente las donaciones de alimentos. Permite registrar cada donación con detalles de procedencia, fecha de caducidad y tipo de alimento, y asociarla a dietas específicas de animales. El sistema genera alertas de caducidad y optimiza la distribución para minimizar desperdicios.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma (iOS/Android).",
+              "version_sugerida": "0.72.5",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una única base de código para apps móviles nativas, agilizando el desarrollo."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Backend ligero para la API RESTful y gestión de datos.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Framework minimalista y flexible para Node.js, ideal para APIs sencillas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Expo",
+              "categoria": "libreria",
+              "descripcion": "Kit de herramientas para simplificar el desarrollo con React Native.",
+              "version_sugerida": "49.0.13",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Abstrae complejidades nativas, facilita la compilación y el testing en dispositivos reales."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones a la API desde el frontend y la app móvil.",
+              "version_sugerida": "1.5.3",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Promesas basadas, interceptores y manejo de errores simplificado para la comunicación cliente-servidor."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos local en la app móvil para funcionamiento offline.",
+              "version_sugerida": "3.43.2",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Ligero, sin servidor y persistente, ideal para almacenar datos localmente en dispositivos móviles."
+            },
+            {
+              "nombre": "Firebase Firestore",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos en la nube para sincronización y acceso centralizado.",
+              "version_sugerida": "10.5.0",
+              "url_docs": "https://firebase.google.com/docs/firestore",
+              "por_que": "Sincronización en tiempo real, escalable y fácil de integrar con React Native/Expo."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing moderno para JavaScript/TypeScript.",
+              "version_sugerida": "1.0.10",
+              "url_docs": "https://vitest.dev/",
+              "por_que": "Rápido, compatible con Jest y optimizado para Vite/React Native."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de donaciones de alimentos con escaneo de códigos QR/barras (opcional).",
+          "Gestión de inventario de alimentos con fechas de caducidad.",
+          "Asociación de alimentos a perfiles de animales y sus dietas específicas.",
+          "Alertas automáticas para alimentos próximos a caducar.",
+          "Generación de reportes de inventario y consumo.",
+          "Soporte offline para registro de datos en la app móvil."
+        ],
+        "casos_uso": [
+          "Un voluntario escanea el código de barras de una donación de pienso.",
+          "El sistema alerta sobre un lote de latas de comida para gatos que caduca la próxima semana.",
+          "Un cuidador consulta qué alimentos están disponibles para un perro con alergias.",
+          "El director del refugio revisa un reporte de los alimentos más consumidos.",
+          "Se registra una donación en la app móvil sin conexión a internet."
+        ],
+        "reglas_negocio": [
+          "Los alimentos deben registrarse con una fecha de caducidad válida.",
+          "Las alertas de caducidad se envían 7 días antes de la fecha límite.",
+          "Solo se pueden asignar alimentos a animales si la fecha de caducidad es posterior a la fecha actual.",
+          "El inventario se actualiza automáticamente al asignar alimentos a animales.",
+          "Los reportes de consumo se agrupan por tipo de animal y tipo de alimento."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Base de datos de códigos de barras de productos alimenticios (ej. Open Food Facts API).",
+          "Posible integración con APIs de proveedores de alimentos para animales."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript y React.",
+          "Familiaridad con el desarrollo móvil (React Native/Expo).",
+          "Comprensión de APIs RESTful y bases de datos NoSQL.",
+          "Conceptos de gestión de inventario."
+        ],
+        "riesgos": [
+          "Baja adopción si la interfaz no es intuitiva para el personal del refugio.",
+          "Dependencia de la calidad de los datos ingresados manualmente.",
+          "Limitaciones del escaneo de códigos QR/barras para productos a granel o sin etiquetar.",
+          "Sincronización de datos entre la app móvil offline y la base de datos en la nube puede tener conflictos.",
+          "Mantenimiento de la compatibilidad con futuras versiones de sistemas operativos móviles."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:02Z",
+        "hash_unicidad": "a07da03e88dd6a11"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "3a5002df49b8b59d"
+      }
     }
   ],
   "ultimos_hashes": [
-    "a6384a8a2255ca7f",
-    "d73d97d43abfcc61",
     "ee70d0a961c1057d",
     "b65a1b1e62ea5345",
     "c01ee5e446f5a423",
@@ -46298,8 +46587,10 @@
     "891d941f28eb6bf1",
     "5c5802eb1df9589b",
     "50060e1bf6b060ca",
-    "a6c70f78f829aa6b"
+    "a6c70f78f829aa6b",
+    "3ec891060bb0232c",
+    "a07da03e88dd6a11"
   ],
-  "total_generados": 334,
-  "fecha_ultima_generacion": "2026-12-21T11:29:00.310732"
+  "total_generados": 336,
+  "fecha_ultima_generacion": "2026-12-21T20:44:25.156152"
 }
