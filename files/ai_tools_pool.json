@@ -4526,5 +4526,20 @@
     "dific": 3,
     "source": "promoted",
     "fuente_raw": "HuggingFace Models"
+  },
+  {
+    "cat": "seguridad",
+    "tool": "ARTEX",
+    "body": "Sistema autónomo de pruebas de penetración impulsado por inteligencia artificial y autoc hospedado.",
+    "workflow": "Configuración -> Escaneo autónomo -> Generación de reporte",
+    "combinaciones": [
+      "devops",
+      "sistemas"
+    ],
+    "url": "https://github.com/BaaRai/ARTEX",
+    "restricciones": "Requiere infraestructura propia y modelos compatibles",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]
