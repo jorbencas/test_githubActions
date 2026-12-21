@@ -45516,11 +45516,286 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "52199b91ffdacb95"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Sistema de Seguimiento de Comportamiento de Fauna Urbana para Parques Naturales",
+        "descripcion_corta": "App mobile y web para que guardaparques registren avistamientos y comportamientos de fauna urbana en parques naturales; datos para estudios de impacto y conservación.",
+        "descripcion_detallada": "Permite a los guardaparques registrar observaciones de fauna urbana (especie, cantidad, comportamiento, ubicación GPS) a través de una app móvil offline. Los datos se sincronizan al recuperar conectividad y se visualizan en un dashboard web para análisis de patrones de comportamiento y su relación con la actividad humana.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma (iOS/Android) para el registro offline de avistamientos.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una app móvil nativa para iOS y Android con una única base de código, ideal para el registro offline y sincronización posterior."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework backend robusto y escalable para la API RESTful y la gestión de datos.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Ofrece una arquitectura modular, inyección de dependencias y soporte para TypeScript, facilitando el desarrollo de una API mantenible y escalable."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Base de datos local para la aplicación móvil, permitiendo el registro de datos sin conexión a internet.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Es una base de datos ligera, de cero configuración y embebida, perfecta para el almacenamiento de datos en dispositivos móviles y la sincronización posterior."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones a la API backend desde la aplicación móvil.",
+              "version_sugerida": "^1.6.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Facilita el envío de datos registrados en la app móvil a la API backend de forma asíncrona y con manejo de errores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos principal para almacenar toda la información de avistamientos y fauna.",
+              "version_sugerida": "^15.0.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusto, escalable y con buen soporte para consultas espaciales (PostGIS) si se requieren análisis geográficos avanzados en el futuro."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización de la aplicación backend para facilitar el despliegue y la gestión.",
+              "version_sugerida": "24.0.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura un entorno de ejecución consistente para la API y la base de datos, simplificando el desarrollo, las pruebas y el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación móvil y el backend.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Ofrece una experiencia de desarrollo integrada para pruebas unitarias y de integración, con un buen soporte para JavaScript/TypeScript."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de avistamientos offline en móvil con GPS",
+          "Sincronización automática de datos al recuperar conexión",
+          "Dashboard web para visualización y filtrado de avistamientos",
+          "Gestión de especies de fauna y sus características",
+          "Roles de usuario: guardaparque (registro) y administrador (análisis)"
+        ],
+        "casos_uso": [
+          "Guardaparque registra un avistamiento de jabalíes en una zona remota sin cobertura.",
+          "Administrador analiza la distribución geográfica de avistamientos de zorros en el parque.",
+          "Investigador consulta datos históricos de comportamiento de aves para un estudio.",
+          "Guardaparque actualiza el registro de una especie con nuevas observaciones.",
+          "Se genera un informe sobre la presencia de fauna invasora en áreas específicas."
+        ],
+        "reglas_negocio": [
+          "Los avistamientos solo pueden registrarse por usuarios con rol de guardaparque.",
+          "Los datos de avistamiento deben incluir especie, cantidad y ubicación GPS.",
+          "La sincronización de datos debe manejar conflictos básicos (ej. último registro gana).",
+          "Los administradores pueden ver todos los avistamientos, pero no modificarlos.",
+          "Las especies registrables son predefinidas y gestionadas por administradores."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de geolocalización del dispositivo móvil"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native",
+          "Experiencia con APIs RESTful y bases de datos relacionales",
+          "Familiaridad con TypeScript"
+        ],
+        "riesgos": [
+          "Manejo de la sincronización de datos offline a online puede ser complejo.",
+          "La precisión del GPS en entornos con poca señal.",
+          "Escalabilidad de la base de datos ante un gran volumen de registros.",
+          "Adopción por parte de los guardaparques y su capacitación."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "adfb6c2895318657"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "41b27ba45eb0537b"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "e9f8g7h6",
+        "titulo": "Sistema de Gestión de Consumo Energético y Mantenimiento Predictivo para Pequeñas Industrias",
+        "descripcion_corta": "Plataforma web para monitorear el consumo energético de maquinaria industrial y predecir fallos; reduce costes y paradas no planificadas en PYMEs.",
+        "descripcion_detallada": "Conecta con sensores IoT en maquinaria industrial para recopilar datos de consumo energético (voltaje, amperaje, frecuencia). Usa modelos de IA para detectar anomalías y predecir fallos de mantenimiento, enviando alertas y recomendaciones a los gestores de producción.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "API RESTful de alto rendimiento para la ingesta de datos IoT y la exposición de predicciones.",
+              "version_sugerida": "0.103.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece alta velocidad, validación automática de datos con Pydantic, generación de documentación OpenAPI y es ideal para microservicios."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Creación de dashboards interactivos para visualizar datos de consumo y predicciones.",
+              "version_sugerida": "1.28.0",
+              "url_docs": "https://docs.streamlit.io/",
+              "por_que": "Permite crear rápidamente interfaces web interactivas para la visualización de datos, sin necesidad de experiencia en frontend avanzado."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y análisis de series temporales de datos de consumo energético.",
+              "version_sugerida": "2.1.3",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Es la librería estándar para el análisis de datos en Python, esencial para procesar y limpiar los datos de los sensores."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Implementación de modelos de machine learning para detección de anomalías y predicción de fallos.",
+              "version_sugerida": "1.3.2",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Proporciona algoritmos eficientes y fáciles de usar para tareas de clasificación, regresión y detección de anomalías."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos de series temporales optimizada para almacenar datos de sensores IoT.",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://www.influxdata.com/products/influxdb-overview/",
+              "por_que": "Diseñada específicamente para el almacenamiento y consulta de grandes volúmenes de datos de series temporales, ideal para datos de sensores."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "MQTT Broker (e.g., Mosquitto)",
+              "categoria": "infraestructura",
+              "descripcion": "Protocolo ligero para la comunicación entre los sensores IoT y la API de ingesta.",
+              "version_sugerida": "null",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Es el estándar de facto para IoT, permitiendo una comunicación eficiente y de bajo consumo de ancho de banda entre dispositivos y el backend."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Detección de Anomalías (Isolation Forest)",
+              "categoria": "ia_ml",
+              "descripcion": "Identificar patrones de consumo energético inusuales que puedan indicar un fallo inminente.",
+              "version_sugerida": "null",
+              "url_docs": "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.IsolationForest.html",
+              "por_que": "Un algoritmo eficiente para detectar valores atípicos en datos multidimensionales, adecuado para identificar comportamientos anómalos en el consumo de maquinaria."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de pruebas para la API backend y los modelos de IA.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y flexible, con un ecosistema rico de plugins, ideal para probar la lógica de negocio y la precisión de los modelos de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingesta de datos de consumo energético vía MQTT",
+          "Visualización de patrones de consumo en tiempo real",
+          "Detección de anomalías en el consumo energético",
+          "Predicción de fallos de mantenimiento basados en anomalías",
+          "Alertas configurables para gestores de producción"
+        ],
+        "casos_uso": [
+          "Un gestor de producción recibe una alerta sobre un consumo anómalo en una máquina fresadora.",
+          "Se analiza la tendencia de consumo de una línea de producción para optimizar su eficiencia.",
+          "El sistema predice un posible fallo en un motor eléctrico basado en patrones de vibración y consumo.",
+          "Se genera un informe mensual de consumo energético por máquina para contabilidad.",
+          "Un técnico recibe una notificación para revisar una máquina antes de que falle críticamente."
+        ],
+        "reglas_negocio": [
+          "La ingesta de datos debe soportar al menos 1000 dispositivos por instancia.",
+          "Las alertas se activan si el consumo supera X% la media histórica o presenta un patrón anómalo detectado por IA.",
+          "Los datos de consumo se conservan durante 2 años.",
+          "Los usuarios administradores pueden configurar umbrales y parámetros de los modelos de IA.",
+          "Solo personal autorizado puede ver los datos de máquinas específicas."
+        ],
+        "por_que_ia": "La IA se usa para detectar patrones sutiles en los datos de consumo energético que son indicativos de un mal funcionamiento inminente de la maquinaria. Esto permite pasar de un mantenimiento reactivo (cuando falla) a uno predictivo, reduciendo costes y tiempos de inactividad.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Sensores IoT industriales (voltaje, amperaje, frecuencia)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python, FastAPI y bases de datos de series temporales.",
+          "Entendimiento de conceptos de Machine Learning (detección de anomalías).",
+          "Familiaridad con protocolos IoT como MQTT.",
+          "Experiencia con el despliegue de aplicaciones y bases de datos en contenedores."
+        ],
+        "riesgos": [
+          "Calidad y fiabilidad de los datos de los sensores IoT.",
+          "Complejidad en la calibración y el entrenamiento de los modelos de IA para diferentes tipos de maquinaria.",
+          "Integración con sistemas de mantenimiento existentes (CMMS).",
+          "Seguridad de la comunicación IoT y de la API."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "891d941f28eb6bf1"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "41b27ba45eb0537b"
+      }
     }
   ],
   "ultimos_hashes": [
-    "ca5eb15a11d012c4",
-    "582ed8c481344f59",
     "c23ef1554b423ded",
     "6f72f584d50ab1cc",
     "184c4caefc1635aa",
@@ -45618,8 +45893,10 @@
     "c981e5241c9b198b",
     "8b15812140922398",
     "c62187f056949b7b",
-    "7f3cb174451d7fa4"
+    "7f3cb174451d7fa4",
+    "adfb6c2895318657",
+    "891d941f28eb6bf1"
   ],
-  "total_generados": 329,
-  "fecha_ultima_generacion": "2026-12-20T23:01:47.811746"
+  "total_generados": 331,
+  "fecha_ultima_generacion": "2026-12-21T03:46:50.464721"
 }
