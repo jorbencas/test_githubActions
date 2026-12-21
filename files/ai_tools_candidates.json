@@ -1,5 +1,26 @@
 [
   {
+    "titulo": "BaaRai/ARTEX",
+    "enlace": "https://github.com/BaaRai/ARTEX",
+    "descripcion": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+    "lenguaje": "Go",
+    "estrellas": "48151",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "ai",
+      "ai-agents",
+      "artex",
+      "autonomous-agents",
+      "bug-bounty",
+      "docker",
+      "golang",
+      "linux"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:sqlite stars:>800"
+  },
+  {
     "titulo": "codecrafters-io/build-your-own-x",
     "enlace": "https://github.com/codecrafters-io/build-your-own-x",
     "descripcion": "Master programming by recreating your favorite technologies from scratch.",
