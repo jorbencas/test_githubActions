@@ -45793,12 +45793,412 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "41b27ba45eb0537b"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a3f8b1d4",
+        "titulo": "Gestor de Mantenimiento Preventivo para Maquinaria de Construcción Ligera (Offline-First)",
+        "descripcion_corta": "App móvil offline para operarios de construcción que registra tareas de mantenimiento preventivo en maquinaria ligera, sincronizando datos al recuperar conexión.",
+        "descripcion_detallada": "Este sistema permite a operarios de maquinaria de construcción (mini-excavadoras, compresores) registrar y completar tareas de mantenimiento preventivo directamente en obra, incluso sin conexión. Al volver a tener cobertura, los datos se sincronizan con una plataforma central para auditoría y planificación. Evita la pérdida de datos en zonas remotas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de aplicaciones móviles multiplataforma para iOS y Android.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite un desarrollo rápido y compartido entre iOS y Android con una única base de código, ideal para este tipo de aplicaciones de campo."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona una API robusta para la sincronización de datos, con validación automática y generación de documentación interactiva (Swagger UI)."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil embebida, offline-first y sincronizable.",
+              "version_sugerida": "10.10.1",
+              "url_docs": "https://realm.io/docs/react-native/latest/",
+              "por_que": "Facilita la persistencia de datos localmente en el móvil, permitiendo el acceso y la modificación sin conexión y la sincronización posterior."
+            },
+            {
+              "nombre": "axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para navegador y Node.js.",
+              "version_sugerida": "1.6.7",
+              "url_docs": "https://axios-http.com/docs/intro",
+              "por_que": "Simplifica las peticiones HTTP para enviar los datos locales sincronizados a la API backend."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "Realm Database",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos NoSQL móvil, optimizada para sincronización.",
+              "version_sugerida": "10.10.1",
+              "url_docs": "https://realm.io/docs/javascript/latest/",
+              "por_que": "Ofrece capacidades offline-first y sincronización automática con el backend de Realm, crucial para el requisito de operación sin conexión."
+            },
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto.",
+              "version_sugerida": "16.1",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacena de forma fiable los datos sincronizados de la maquinaria, permitiendo consultas complejas y auditoría."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Permite empaquetar la API y su base de datos para un despliegue consistente en cualquier entorno."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/docs/getting-started",
+              "por_que": "Proporciona un entorno completo para testing unitario y de integración de la lógica de la aplicación móvil y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de tareas de mantenimiento preventivo y correctivo.",
+          "Visualización del historial de mantenimiento por equipo.",
+          "Sincronización automática de datos al recuperar conexión a internet.",
+          "Gestión de usuarios y permisos para operarios y supervisores.",
+          "Notificaciones push para recordatorios de mantenimiento programado."
+        ],
+        "casos_uso": [
+          "Un operario registra el cambio de aceite de una retroexcavadora en una obra sin cobertura.",
+          "Un supervisor revisa el estado de mantenimiento de toda la flota desde su oficina.",
+          "El sistema genera una alerta si una máquina supera el intervalo de mantenimiento preventivo.",
+          "Los datos de mantenimiento se integran automáticamente en el sistema de gestión de la constructora.",
+          "Un operario marca una tarea como completada tras realizarla en campo."
+        ],
+        "reglas_negocio": [
+          "Las tareas de mantenimiento solo pueden ser marcadas como completadas por el operario asignado.",
+          "La sincronización de datos requiere al menos una conexión de red activa.",
+          "El historial de mantenimiento es inmutable una vez sincronizado y validado.",
+          "Se deben registrar al menos los campos obligatorios para dar por válida una tarea de mantenimiento.",
+          "Los recordatorios de mantenimiento se basan en el kilometraje/horas de uso registradas o en la fecha programada."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Comprensión de APIs RESTful y bases de datos relacionales.",
+          "Familiaridad con el ciclo de vida de mantenimiento de maquinaria."
+        ],
+        "riesgos": [
+          "Problemas de sincronización de datos en redes inestables.",
+          "Gestión de conflictos de datos si varios operarios editan el mismo registro.",
+          "Asegurar la correcta persistencia de datos offline ante cierres inesperados de la app.",
+          "Complejidad en la gestión de diferentes modelos de maquinaria y sus planes de mantenimiento.",
+          "Adopción por parte de operarios poco familiarizados con la tecnología móvil."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "5c5802eb1df9589b"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d4c0b38c4fe8cb53"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "b4c9d2e1",
+        "titulo": "Sistema de Gestión de Rotación de Cultivos para Pequeños Agricultores Ecológicos",
+        "descripcion_corta": "App web para agricultores que planifica la rotación de cultivos optimizando la salud del suelo y la biodiversidad, con recomendaciones basadas en datos históricos.",
+        "descripcion_detallada": "Permite a pequeños agricultores ecológicos planificar la rotación de sus cultivos para maximizar la salud del suelo, reducir plagas y enfermedades, y mejorar la biodiversidad. El sistema sugiere secuencias de cultivo basándose en las características del suelo, el historial de cultivos y las necesidades nutricionales, actuando como un asesor agrícola digital.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto nivel que fomenta el desarrollo rápido y limpio.",
+              "version_sugerida": "4.2.10",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona una estructura robusta para la gestión de usuarios, datos de parcelas y cultivos, con un ORM potente y seguridad integrada."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "framework",
+              "descripcion": "Librería de aprendizaje automático para Python.",
+              "version_sugerida": "1.3.2",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Utilizada para implementar el modelo de recomendación de rotación de cultivos basado en patrones históricos y características del suelo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.1.4",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Esencial para la carga, limpieza y preprocesamiento de datos de suelos y cultivos para el modelo de IA."
+            },
+            {
+              "nombre": "GeoPandas",
+              "categoria": "libreria",
+              "descripcion": "Extensión de Pandas para datos geoespaciales.",
+              "version_sugerida": "0.14.1",
+              "url_docs": "https://geopandas.org/en/stable/",
+              "por_que": "Permite manejar y analizar datos espaciales de las parcelas de cultivo, como su ubicación y forma."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL con PostGIS",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional con extensiones para datos geoespaciales.",
+              "version_sugerida": "16.1",
+              "url_docs": "https://postgis.net/documentation/",
+              "por_que": "Almacena de forma eficiente tanto los datos tabulares de cultivos y suelos como la información geográfica de las parcelas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Facilita el despliegue y la gestión del entorno de desarrollo y producción de la aplicación web y la API."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación y Regresión",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de ML para predecir la idoneidad de cultivos y optimizar la rotación.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Se utilizan para predecir el rendimiento potencial de un cultivo en una parcela dada y para generar recomendaciones de secuencias de rotación que beneficien la salud del suelo a largo plazo."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.4",
+              "url_docs": "https://docs.pytest.org/en/stable/",
+              "por_que": "Permite escribir tests robustos y parametrizados para la lógica de negocio, la API y los modelos de machine learning."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de parcelas y sus características de suelo.",
+          "Catálogo de cultivos con requerimientos y beneficios.",
+          "Planificación visual de secuencias de rotación de cultivos.",
+          "Recomendaciones de rotación basadas en IA.",
+          "Seguimiento del historial de cultivos por parcela."
+        ],
+        "casos_uso": [
+          "Un agricultor planifica la rotación para sus 3 parcelas para los próximos 5 años.",
+          "El sistema sugiere intercalar leguminosas para fijar nitrógeno en una parcela con historial de maíz.",
+          "Un agricultor consulta el impacto de un cultivo específico en la salud del suelo.",
+          "El sistema alerta sobre la posible aparición de resistencias de plagas si se repite un cultivo.",
+          "El agricultor puede simular diferentes secuencias de rotación y ver sus beneficios esperados."
+        ],
+        "reglas_negocio": [
+          "No se deben plantar dos cultivos de la misma familia botánica en parcelas contiguas o en años consecutivos en la misma parcela.",
+          "La rotación debe incluir cultivos que mejoren la estructura del suelo (ej. raíces profundas, leguminosas).",
+          "Se deben considerar los ciclos de vida de plagas y enfermedades comunes al planificar la rotación.",
+          "El sistema debe priorizar cultivos que se adapten a las condiciones climáticas y de suelo locales.",
+          "Los datos del agricultor son privados y solo accesibles por él."
+        ],
+        "por_que_ia": "La IA se utiliza para analizar patrones complejos en grandes conjuntos de datos de cultivos y suelos, permitiendo generar recomendaciones de rotación personalizadas y más efectivas que las reglas heurísticas simples. Ayuda a predecir el impacto a largo plazo de diferentes secuencias de cultivo en la salud del suelo y el rendimiento.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web con Python y Django.",
+          "Comprensión de conceptos de machine learning y ciencia de datos.",
+          "Familiaridad con sistemas de información geográfica (GIS) es un plus.",
+          "Conocimientos básicos de agricultura ecológica y rotación de cultivos."
+        ],
+        "riesgos": [
+          "La calidad de las recomendaciones de IA depende fuertemente de la calidad y cantidad de los datos históricos.",
+          "La variabilidad climática y otros factores externos pueden afectar el rendimiento real de los cultivos.",
+          "Curva de aprendizaje para agricultores no familiarizados con herramientas digitales.",
+          "Integrar datos geoespaciales puede ser complejo.",
+          "Mantener actualizado el catálogo de cultivos y sus interacciones."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "50060e1bf6b060ca"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d4c0b38c4fe8cb53"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c5d0e7f2",
+        "titulo": "Plataforma de Gestión de Visitas y Aforos en Espacios Culturales Pequeños",
+        "descripcion_corta": "Sistema web para galerías de arte y museos pequeños que controla el aforo en tiempo real y gestiona reservas para evitar aglomeraciones.",
+        "descripcion_detallada": "Esta plataforma ayuda a pequeños espacios culturales (galerías, museos de barrio) a gestionar el flujo de visitantes y cumplir con normativas de aforo. Permite al personal registrar la entrada y salida de personas (manualmente o vía QR) y muestra el aforo actual, además de habilitar un sistema simple de reservas para horarios pico.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework de aplicación web minimalista y flexible para Node.js.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/en/starter/hello-world.html",
+              "por_que": "Proporciona una base sólida y sencilla para construir la API RESTful que gestionará el aforo y las reservas."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.4.19",
+              "url_docs": "https://vuejs.org/guide/introduction.html",
+              "por_que": "Permite crear una interfaz de usuario reactiva y fácil de usar para el personal del centro cultural y para los visitantes que hagan reservas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Socket.IO",
+              "categoria": "libreria",
+              "descripcion": "Librería para la comunicación en tiempo real bidireccional basada en eventos.",
+              "version_sugerida": "4.7.4",
+              "url_docs": "https://socket.io/docs/v4/getting-started/chat",
+              "por_que": "Esencial para actualizar el contador de aforo en la interfaz del personal en tiempo real a medida que los visitantes entran o salen."
+            },
+            {
+              "nombre": "Day.js",
+              "categoria": "libreria",
+              "descripcion": "Librería minimalista para parsear, validar y manipular fechas.",
+              "version_sugerida": "1.11.10",
+              "url_docs": "https://day.js.org/docs/en/installation/installation",
+              "por_que": "Simplifica la gestión de fechas y horas para el sistema de reservas, permitiendo definir franjas horarias."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "bases_datos",
+              "descripcion": "Motor de base de datos SQL embebido ligero.",
+              "version_sugerida": "3.45.1",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Suficiente para un miniproyecto, no requiere un servidor de BD separado y es fácil de configurar y desplegar con la aplicación."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing rápido para aplicaciones JavaScript/TypeScript.",
+              "version_sugerida": "1.3.1",
+              "url_docs": "https://vitest.dev/guide/",
+              "por_que": "Compatible con Vue.js y moderno, permite testing unitario y de integración de la interfaz y la lógica del backend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro manual de entrada/salida de visitantes.",
+          "Visualización en tiempo real del aforo actual.",
+          "Definición de aforo máximo permitido.",
+          "Sistema básico de reservas para franjas horarias específicas.",
+          "Generación y escaneo de códigos QR para entrada rápida."
+        ],
+        "casos_uso": [
+          "El personal escanea el QR de un visitante al entrar para actualizar el aforo.",
+          "Un visitante reserva una entrada para el sábado por la tarde a través de la web.",
+          "El encargado ve en una pantalla el número de personas dentro del museo en tiempo real.",
+          "El sistema impide el registro de nuevas entradas si se alcanza el aforo máximo.",
+          "Se pueden definir franjas horarias con aforo reducido para visitas guiadas."
+        ],
+        "reglas_negocio": [
+          "El aforo máximo definido no puede ser superado en ningún momento.",
+          "Cada reserva de entrada tiene una validez de 1 hora desde el inicio de la franja horaria reservada.",
+          "El registro de entrada/salida debe ser confirmado por el personal para ser válido.",
+          "Los datos de visitantes se almacenan solo por el tiempo necesario para la gestión del aforo y reservas.",
+          "El sistema debe estar disponible 24/7 durante el horario de apertura del centro."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web frontend con Vue.js.",
+          "Comprensión básica de APIs RESTful y Node.js.",
+          "Familiaridad con el manejo de bases de datos SQLite."
+        ],
+        "riesgos": [
+          "Posible lentitud en la actualización del aforo si hay muchos registros simultáneos sin WebSockets eficientes.",
+          "Errores humanos al registrar manualmente las entradas/salidas.",
+          "Gestión de la concurrencia si el sistema de reservas no se implementa correctamente.",
+          "La simplicidad de SQLite puede limitar la escalabilidad a grandes volúmenes de datos o tráfico.",
+          "Necesidad de un dispositivo (tablet/móvil) con conexión estable en el punto de acceso."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "a6c70f78f829aa6b"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d4c0b38c4fe8cb53"
+      }
     }
   ],
   "ultimos_hashes": [
-    "c23ef1554b423ded",
-    "6f72f584d50ab1cc",
-    "184c4caefc1635aa",
     "a6384a8a2255ca7f",
     "d73d97d43abfcc61",
     "ee70d0a961c1057d",
@@ -45895,8 +46295,11 @@
     "c62187f056949b7b",
     "7f3cb174451d7fa4",
     "adfb6c2895318657",
-    "891d941f28eb6bf1"
+    "891d941f28eb6bf1",
+    "5c5802eb1df9589b",
+    "50060e1bf6b060ca",
+    "a6c70f78f829aa6b"
   ],
-  "total_generados": 331,
-  "fecha_ultima_generacion": "2026-12-21T03:46:50.464721"
+  "total_generados": 334,
+  "fecha_ultima_generacion": "2026-12-21T11:29:00.310732"
 }
