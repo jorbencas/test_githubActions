@@ -46918,11 +46918,275 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "d829df5f5ba6a4e0"
       }
+    },
+    {
+      "proyecto": {
+        "id": "g5h6i7j8",
+        "titulo": "Sistema de Gestión de Actividades Extraescolares y Tutorías Presenciales",
+        "descripcion_corta": "Plataforma web para academias y centros educativos que gestiona la inscripción a actividades, horarios y comunicación entre profesores, alumnos y padres.",
+        "descripcion_detallada": "Facilita la administración de cursos, talleres y tutorías, permitiendo a los padres/alumnos inscribirse, consultar horarios y recibir notificaciones. Los profesores gestionan sus clases, asistencia y comunicados.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "10.3.1",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y organizada (inspirada en Angular), facilitando la gestión de rutas, controladores y servicios para la API."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Biblioteca de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario reactiva y componentizada para la gestión de actividades y la visualización de horarios."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.3.20",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos relacional, mapeando objetos de TypeScript a tablas de la base de datos."
+            },
+            {
+              "nombre": "Zod",
+              "categoria": "libreria",
+              "descripcion": "Validación de esquemas para TypeScript.",
+              "version_sugerida": "3.23.8",
+              "url_docs": "https://zod.dev/",
+              "por_que": "Asegura la validación de datos entrantes en la API y en el frontend, manteniendo la consistencia y previniendo errores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional.",
+              "version_sugerida": "16.3",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Adecuado para la estructura relacional de actividades, inscripciones, usuarios (profesores, alumnos, padres) y horarios."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Estándar en el ecosistema de Node.js y React para pruebas unitarias y de integración del backend y frontend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y gestión de actividades extraescolares (nombre, descripción, profesor, cupo).",
+          "Inscripción de alumnos a actividades.",
+          "Gestión de horarios de clases y tutorías.",
+          "Sistema de comunicación (mensajería interna o notificaciones).",
+          "Seguimiento de asistencia a clases.",
+          "Gestión de perfiles de usuario (admin, profesor, alumno, padre)."
+        ],
+        "casos_uso": [
+          "Un padre inscribe a su hijo en un club de robótica.",
+          "Un profesor consulta la lista de alumnos inscritos en su clase de matemáticas.",
+          "El administrador crea una nueva actividad de 'arte dramático'.",
+          "Un alumno recibe una notificación sobre el cambio de horario de su clase de guitarra.",
+          "Un profesor marca la asistencia de los alumnos a la sesión de hoy."
+        ],
+        "reglas_negocio": [
+          "Una actividad tiene un cupo máximo de inscritos.",
+          "Solo los profesores asignados pueden gestionar una actividad específica.",
+          "Los alumnos solo pueden inscribirse a actividades que no coincidan con su horario escolar.",
+          "Los padres pueden ver y gestionar las inscripciones de sus hijos.",
+          "Las notificaciones se envían a los usuarios afectados por cambios."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos de TypeScript, Node.js y React.",
+          "Comprensión de patrones de diseño web (MVC/MVVM).",
+          "Familiaridad con bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de horarios solapados.",
+          "Escalabilidad si el número de usuarios y actividades crece mucho.",
+          "Diseño de UI/UX intuitivo para diferentes roles de usuario.",
+          "Gestión de permisos y roles de usuario."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "d9781f55de560bf8"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "499ed389e06a3621"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k9l0m1n2",
+        "titulo": "Sistema de Seguimiento de Mantenimiento de Equipos de Cocina Profesional",
+        "descripcion_corta": "App móvil offline-first para técnicos de mantenimiento que registran inspecciones y reparaciones de equipos de cocina industrial, sincronizando datos al tener conexión.",
+        "descripcion_detallada": "Permite a los técnicos de mantenimiento documentar el estado de hornos, refrigeradores, lavavajillas industriales, etc., en restaurantes u hoteles, incluso sin conexión. Incluye checklists, toma de fotos y firmas digitales.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "testing"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "csharp",
+          "frameworks": [
+            {
+              "nombre": "MAUI (.NET MAUI)",
+              "categoria": "framework",
+              "descripcion": "Framework para desarrollar aplicaciones nativas multiplataforma (Windows, macOS, Android, iOS) con C# y .NET.",
+              "version_sugerida": "8.0",
+              "url_docs": "https://learn.microsoft.com/en-us/dotnet/maui/",
+              "por_que": "Permite crear una única base de código para una aplicación móvil que funcione en Android y potencialmente iOS, con acceso a APIs nativas si es necesario."
+            },
+            {
+              "nombre": "ASP.NET Core Web API",
+              "categoria": "framework",
+              "descripcion": "Framework para construir APIs web con C# y .NET.",
+              "version_sugerida": "8.0",
+              "url_docs": "https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api",
+              "por_que": "Sirve como backend para gestionar los datos de mantenimiento, usuarios y sincronización de la aplicación móvil."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite-net-pcl",
+              "categoria": "libreria",
+              "descripcion": "Cliente SQLite para .NET Portable Class Libraries.",
+              "version_sugerida": "1.8.116",
+              "url_docs": "https://github.com/praeclarum/sqlite-net",
+              "por_que": "Proporciona una base de datos local en el dispositivo móvil para el almacenamiento offline de registros de mantenimiento."
+            },
+            {
+              "nombre": "IdentityServer4 / Duende IdentityServer",
+              "categoria": "libreria",
+              "descripcion": "Servidor de autenticación e identidad para ASP.NET Core.",
+              "version_sugerida": "6.3.2 (Duende)",
+              "url_docs": "https://duendesoftware.com/products_is.html",
+              "por_que": "Gestiona la autenticación segura de técnicos y la autorización de acceso a los datos de mantenimiento."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional.",
+              "version_sugerida": "16.3",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacena de forma centralizada los datos de mantenimiento, equipos, técnicos y logs de sincronización."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Azure App Service / AWS Elastic Beanstalk",
+              "categoria": "infraestructura",
+              "descripcion": "Servicios de plataforma como servicio (PaaS) para desplegar y escalar aplicaciones web.",
+              "version_sugerida": null,
+              "url_docs": "https://azure.microsoft.com/en-us/products/app-service/%20|%20https://aws.amazon.com/elasticbeanstalk/",
+              "por_que": "Proporciona una forma sencilla y escalable de alojar la API backend sin gestionar la infraestructura subyacente."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "xUnit.net",
+              "categoria": "testing",
+              "descripcion": "Framework de testing unitario para .NET.",
+              "version_sugerida": "2.7.1",
+              "url_docs": "https://xunit.net/",
+              "por_que": "Estándar en el ecosistema .NET para escribir pruebas unitarias robustas para la lógica de negocio y la API."
+            },
+            {
+              "nombre": "Appium",
+              "categoria": "testing",
+              "descripcion": "Framework de automatización de pruebas para aplicaciones móviles nativas, híbridas y web móvil.",
+              "version_sugerida": "2.8.1",
+              "url_docs": "https://appium.io/",
+              "por_que": "Permite automatizar las pruebas de la aplicación móvil MAUI en diferentes dispositivos y sistemas operativos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación de perfiles de técnico y asignación de equipos.",
+          "Checklists de inspección personalizables por tipo de equipo.",
+          "Registro offline de inspecciones, reparaciones y fotos.",
+          "Sincronización automática de datos al recuperar conexión.",
+          "Historial de mantenimiento por equipo.",
+          "Generación de reportes de servicio digitales (con firma)."
+        ],
+        "casos_uso": [
+          "Un técnico realiza una inspección rutinaria de un horno industrial sin cobertura.",
+          "El técnico fotografía una pieza dañada y la anota en la app.",
+          "El técnico firma digitalmente el informe de servicio en la tablet.",
+          "Al llegar a la oficina con Wi-Fi, los datos se sincronizan automáticamente.",
+          "Un supervisor revisa el historial de reparaciones de un lavavajillas."
+        ],
+        "reglas_negocio": [
+          "Cada equipo debe tener un identificador único y un tipo.",
+          "Los técnicos solo pueden ver y editar equipos asignados a ellos.",
+          "Las inspecciones deben completarse antes de poder registrar una reparación.",
+          "La sincronización solo ocurre cuando hay conectividad a internet.",
+          "Los reportes de servicio deben incluir fecha, hora, técnico, equipo y firma."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Listas de equipos de cocina estándar y sus componentes.",
+          "Manuales de mantenimiento de equipos (para crear checklists)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con C# y el ecosistema .NET.",
+          "Conocimientos de desarrollo móvil multiplataforma (MAUI).",
+          "Comprensión de bases de datos relacionales y ORM.",
+          "Experiencia con el patrón de diseño offline-first."
+        ],
+        "riesgos": [
+          "Gestión de la lógica de sincronización y resolución de conflictos de datos.",
+          "Compatibilidad de la aplicación MAUI en diferentes versiones de Android/iOS.",
+          "Diseño de UI/UX adaptado a pantallas móviles y uso en campo.",
+          "Seguridad de los datos almacenados localmente y durante la sincronización."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "d3b1a2a773a9f3b6"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "499ed389e06a3621"
+      }
     }
   ],
   "ultimos_hashes": [
-    "a9f553137f314978",
-    "8068787d688c1af9",
     "0f8ec107cf5311ea",
     "1a3d52f68047fee6",
     "c1374d076110ecea",
@@ -47020,8 +47284,10 @@
     "a07da03e88dd6a11",
     "ae1bc1b2a0cb5728",
     "19429dcb7e62f289",
-    "8271254333400d6a"
+    "8271254333400d6a",
+    "d9781f55de560bf8",
+    "d3b1a2a773a9f3b6"
   ],
-  "total_generados": 339,
-  "fecha_ultima_generacion": "2026-12-22T15:31:26.568021"
+  "total_generados": 341,
+  "fecha_ultima_generacion": "2026-12-22T21:14:05.271869"
 }
