@@ -46487,12 +46487,440 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "3a5002df49b8b59d"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f1a2b3c4",
+        "titulo": "Optimizador de Rutas de Recogida de Residuos Orgánicos para Pequeñas Empresas de Compostaje",
+        "descripcion_corta": "App web para que empresas de compostaje optimicen rutas de recogida de orgánicos, reduciendo costes y emisiones.",
+        "descripcion_detallada": "Plataforma web que planifica rutas eficientes para la recogida de residuos orgánicos en comercios y hogares. Usa IA para el cálculo de rutas dinámicas, considerando volumen de residuo y horarios de entrega. El objetivo es reducir el consumo de combustible y el tiempo de recolección para pequeñas empresas de compostaje.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "API web rápida y moderna para construir APIs con Python, basada en estándares de tipo.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona validación automática de datos con Pydantic, generación de documentación interactiva (Swagger UI/ReDoc) y alto rendimiento para la gestión de solicitudes de rutas y datos de clientes."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Biblioteca de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario interactiva y reactiva para la visualización de rutas, la gestión de clientes y la entrada de datos del residuo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "OSRM (Open Source Routing Machine)",
+              "categoria": "libreria",
+              "descripcion": "Motor de enrutamiento rápido y ligero para aplicaciones de mapas.",
+              "version_sugerida": "5.26.0",
+              "url_docs": "https://project-osrm.org/",
+              "por_que": "Proporciona algoritmos eficientes para calcular rutas óptimas entre múltiples puntos, minimizando la distancia y el tiempo de viaje."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca para manipulación y análisis de datos.",
+              "version_sugerida": "2.1.0",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Esencial para preprocesar y analizar datos de rutas, clientes y volúmenes de residuos antes de alimentar los modelos de optimización."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional objeto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta datos geoespaciales con PostGIS para almacenar y consultar ubicaciones de clientes y rutas de manera eficiente, además de datos transaccionales."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la contenerización de la aplicación y sus dependencias (API, base de datos, OSRM), asegurando entornos de desarrollo y producción consistentes."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "OR-Tools (Google)",
+              "categoria": "ia_ml",
+              "descripcion": "Suite de software de código abierto para optimización.",
+              "version_sugerida": "9.7.0",
+              "url_docs": "https://developers.google.com/optimization",
+              "por_que": "Implementa algoritmos de vanguardia para resolver problemas complejos de optimización de rutas (Vehicle Routing Problem), considerando múltiples restricciones."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests claros y concisos para la API, la lógica de negocio y la integración con el motor de rutas y el modelo de optimización."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Definición de puntos de recogida y entrega.",
+          "Cálculo de rutas óptimas para múltiples vehículos.",
+          "Estimación de tiempos y distancias de rutas.",
+          "Visualización de rutas en mapa interactivo.",
+          "Gestión de clientes y volúmenes de residuo.",
+          "Generación de informes de eficiencia."
+        ],
+        "casos_uso": [
+          "Una pequeña empresa de compostaje planifica las rutas diarias de sus camiones.",
+          "El gestor de operaciones revisa las rutas propuestas y las ajusta si es necesario.",
+          "Se registran nuevos clientes con sus datos de recogida.",
+          "Se analiza el rendimiento de las rutas para identificar áreas de mejora.",
+          "La aplicación se integra con datos de tráfico en tiempo real para ajustes dinámicos."
+        ],
+        "reglas_negocio": [
+          "Cada vehículo tiene una capacidad máxima de carga.",
+          "Los horarios de recogida de ciertos clientes son restrictivos.",
+          "Se priorizan las rutas que minimizan el consumo de combustible.",
+          "Los clientes deben ser notificados de la ventana de recogida estimada.",
+          "El sistema debe ser capaz de manejar rutas con más de 50 paradas."
+        ],
+        "por_que_ia": "La optimización de rutas es un problema clásico de investigación de operaciones (Vehicle Routing Problem) que se beneficia enormemente de algoritmos de IA para encontrar soluciones eficientes y escalables, mucho más allá de lo que se podría lograr con heurísticas simples.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "API de Mapbox/Google Maps (para visualización)",
+          "Datos de tráfico en tiempo real (opcional)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python y JavaScript.",
+          "Familiaridad con APIs RESTful.",
+          "Comprensión de algoritmos de optimización de rutas."
+        ],
+        "riesgos": [
+          "La precisión del cálculo de rutas depende de la calidad de los datos geográficos y de tráfico.",
+          "La complejidad del problema de optimización puede llevar a tiempos de cálculo elevados.",
+          "La integración con sistemas externos (ej. ERPs) puede ser compleja.",
+          "La interfaz de usuario para la gestión de rutas debe ser intuitiva."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "ae1bc1b2a0cb5728"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d829df5f5ba6a4e0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g5h6i7j8",
+        "titulo": "Monitor de Salud y Bienestar de Ganado Bovino con Análisis de Comportamiento",
+        "descripcion_corta": "Sistema IoT y web para ganaderos que monitoriza la salud del ganado analizando patrones de movimiento y sonido.",
+        "descripcion_detallada": "Plataforma que utiliza sensores IoT (acelerómetros, micrófonos) en collares de ganado para recolectar datos de actividad y vocalización. Un backend procesa estos datos para detectar anomalías de comportamiento que puedan indicar enfermedad, estrés o celo. Los ganaderos acceden a alertas y reportes vía web.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go.",
+              "version_sugerida": "1.18.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Proporciona un enrutamiento robusto y un middleware eficiente para el procesamiento de flujos de datos en tiempo real provenientes de los dispositivos IoT."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.3.4",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite crear una interfaz web interactiva y fácil de usar para que los ganaderos visualicen el estado de su ganado, reciban alertas y consulten datos históricos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "MQTT (Paho Go Client)",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT para Go que permite la comunicación ligera entre dispositivos.",
+              "version_sugerida": "1.2.11",
+              "url_docs": "https://github.com/eclipse/paho.mqtt.golang",
+              "por_que": "Estándar de facto para la comunicación IoT, permitiendo a los collares enviar datos de manera eficiente a un broker central."
+            },
+            {
+              "nombre": "SciPy/NumPy",
+              "categoria": "libreria",
+              "descripcion": "Bibliotecas para computación científica y análisis de datos en Python.",
+              "version_sugerida": "1.11.2/2.1.0",
+              "url_docs": "https://scipy.org/,%20https://numpy.org/",
+              "por_que": "Necesarias para el preprocesamiento de señales (acústicas, de movimiento) y la aplicación de modelos de machine learning para detección de anomalías."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos de series temporales construida sobre PostgreSQL.",
+              "version_sugerida": "2.11.0",
+              "url_docs": "https://www.timescale.com/",
+              "por_que": "Optimizada para almacenar y consultar grandes volúmenes de datos de series temporales (lecturas de sensores) de manera eficiente."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto (MQTT Broker)",
+              "categoria": "infraestructura",
+              "descripcion": "Implementación de código abierto del broker de mensajes MQTT.",
+              "version_sugerida": "2.0.15",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Actúa como el hub central para la recepción de datos de todos los dispositivos IoT de forma escalable y resiliente."
+            },
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de orquestación de contenedores.",
+              "version_sugerida": "1.27",
+              "url_docs": "https://kubernetes.io/",
+              "por_que": "Permite desplegar, escalar y gestionar los microservicios de la plataforma (API, procesamiento de datos, web) de manera robusta y automatizada."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ia_ml",
+              "descripcion": "Biblioteca de machine learning para Python.",
+              "version_sugerida": "1.3.0",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Proporciona algoritmos para clasificación (ej. detección de patrones de movimiento anómalos) y clustering (agrupación de comportamientos similares)."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing integrado en Go.",
+              "version_sugerida": null,
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Para realizar pruebas unitarias y de integración de la lógica de la API y el procesamiento de datos IoT."
+            },
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing rápido para aplicaciones Vue.js.",
+              "version_sugerida": "1.0.0-beta.21",
+              "url_docs": "https://vitest.dev/",
+              "por_que": "Permite escribir y ejecutar tests para la interfaz de usuario de forma eficiente y con recarga en caliente."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de la actividad y vocalización del ganado.",
+          "Detección de patrones de comportamiento anómalos (cojera, inactividad prolongada, vocalización excesiva).",
+          "Generación de alertas personalizables para los ganaderos.",
+          "Visualización del estado de salud individual y grupal del ganado.",
+          "Análisis histórico de datos para identificar tendencias.",
+          "Integración con sistemas de gestión de granjas existentes."
+        ],
+        "casos_uso": [
+          "Un ganadero recibe una alerta de que una vaca muestra signos de cojera persistente.",
+          "El sistema detecta un grupo de vacas en celo basándose en su comportamiento aumentado.",
+          "Se identifican patrones de estrés en el ganado durante una ola de calor.",
+          "El ganadero consulta el historial de actividad de un animal para diagnosticar un problema.",
+          "Los datos de comportamiento se usan para optimizar la alimentación y el manejo del rebaño."
+        ],
+        "reglas_negocio": [
+          "Las alertas solo se activan si el comportamiento anómalo supera un umbral definido.",
+          "Los datos de sensores se agregan cada 5 minutos para reducir el volumen.",
+          "La privacidad de los datos del ganado y la granja es primordial.",
+          "Los umbrales de detección de anomalías son configurables por el usuario.",
+          "El sistema debe operar de forma fiable incluso con conectividad intermitente."
+        ],
+        "por_que_ia": "El análisis de patrones complejos en datos de series temporales (movimiento, sonido) para detectar anomalías sutiles que indiquen problemas de salud o bienestar es una tarea ideal para el machine learning, superando la capacidad de reglas fijas y manuales.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "APIs de servicios meteorológicos (para correlación con estrés)",
+          "Plataformas de datos de comportamiento animal (para entrenamiento, si disponibles)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia con Go y/o sistemas distribuidos.",
+          "Conocimientos de IoT y protocolos de comunicación (MQTT).",
+          "Fundamentos de Machine Learning y análisis de series temporales.",
+          "Experiencia con bases de datos de series temporales."
+        ],
+        "riesgos": [
+          "La precisión de los sensores y la calidad de los datos son críticas.",
+          "El entrenamiento de modelos de IA robustos requiere grandes datasets y validación.",
+          "La gestión de un gran número de dispositivos IoT puede ser un desafío de escalabilidad.",
+          "La seguridad de los datos transmitidos y almacenados es fundamental.",
+          "La adopción por parte de ganaderos puede requerir formación y soporte."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:01:00Z",
+        "hash_unicidad": "19429dcb7e62f289"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d829df5f5ba6a4e0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k9l0m1n2",
+        "titulo": "Gestor de Ayudas y Subvenciones para Pequeños Negocios Artesanales",
+        "descripcion_corta": "Plataforma web que ayuda a artesanos a encontrar, solicitar y gestionar ayudas y subvenciones públicas disponibles.",
+        "descripcion_detallada": "Sitio web que recopila y clasifica continuamente ayudas públicas (nacionales, regionales, locales) para artesanos. Permite a los usuarios buscar por sector, región y tipo de ayuda, con un asistente para la preparación de solicitudes y seguimiento de estado. El objetivo es democratizar el acceso a financiación.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una base sólida para construir la API RESTful que servirá los datos de subvenciones y gestionará las solicitudes de los usuarios."
+            },
+            {
+              "nombre": "EJS (Embedded JavaScript templating)",
+              "categoria": "framework",
+              "descripcion": "Plantillas JavaScript simples para web.",
+              "version_sugerida": "3.1.9",
+              "url_docs": "https://ejs.co/",
+              "por_que": "Permite renderizar dinámicamente las vistas HTML del lado del servidor, facilitando la creación de la interfaz de usuario para la búsqueda y visualización de subvenciones."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para navegador y Node.js.",
+              "version_sugerida": "1.5.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Facilita la realización de peticiones HTTP para obtener datos de subvenciones de fuentes externas (si se implementa scraping o APIs públicas) y para la comunicación entre frontend y backend."
+            },
+            {
+              "nombre": "Cheerio",
+              "categoria": "libreria",
+              "descripcion": "Servidor rápido, flexible y de núcleo delgado para la manipulación del DOM.",
+              "version_sugerida": "1.0.0-rc.12",
+              "url_docs": "https://cheerio.js.org/",
+              "por_que": "Se utiliza para realizar web scraping de portales de subvenciones públicos, extrayendo la información relevante de manera programática."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Almacena de forma flexible la información sobre subvenciones, permitiendo añadir o modificar campos fácilmente a medida que se descubren nuevas ayudas."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Proporciona un entorno completo para pruebas unitarias y de integración de la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Búsqueda y filtrado de subvenciones por criterios (sector, región, tipo).",
+          "Recopilación automatizada de información de subvenciones públicas (web scraping).",
+          "Visualización detallada de cada subvención (requisitos, plazos, cuantía).",
+          "Asistente para la preparación de documentación básica para solicitudes.",
+          "Seguimiento del estado de las solicitudes enviadas.",
+          "Notificaciones sobre nuevas subvenciones o cambios en las existentes."
+        ],
+        "casos_uso": [
+          "Un artesano de cerámica busca subvenciones disponibles en su comunidad autónoma.",
+          "La plataforma detecta una nueva convocatoria de ayudas para la digitalización de negocios artesanales.",
+          "El usuario utiliza el asistente para recopilar los documentos necesarios para una solicitud.",
+          "Se registran los plazos de presentación de las subvenciones activas.",
+          "El artesano marca subvenciones de interés para hacerles seguimiento."
+        ],
+        "reglas_negocio": [
+          "Solo se listan subvenciones públicas destinadas a artesanos.",
+          "Los plazos de solicitud deben ser claramente indicados y respetados.",
+          "La información extraída debe ser validada manualmente al menos una vez.",
+          "Se prioriza la información de fuentes oficiales.",
+          "El sistema debe ser actualizado periódicamente para incluir nuevas convocatorias."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Portales de subvenciones de organismos públicos (nacionales, regionales, locales)"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript, HTML y CSS.",
+          "Comprensión de APIs RESTful.",
+          "Familiaridad con conceptos de web scraping."
+        ],
+        "riesgos": [
+          "La estructura de las páginas web de subvenciones puede cambiar, rompiendo el scraper.",
+          "La validación manual de la información extraída consume tiempo.",
+          "La cobertura de todas las subvenciones a nivel nacional/regional puede ser extensa.",
+          "Dependencia de la disponibilidad y formato de las fuentes públicas."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "8271254333400d6a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d829df5f5ba6a4e0"
+      }
     }
   ],
   "ultimos_hashes": [
-    "ee70d0a961c1057d",
-    "b65a1b1e62ea5345",
-    "c01ee5e446f5a423",
     "a9f553137f314978",
     "8068787d688c1af9",
     "0f8ec107cf5311ea",
@@ -46589,8 +47017,11 @@
     "50060e1bf6b060ca",
     "a6c70f78f829aa6b",
     "3ec891060bb0232c",
-    "a07da03e88dd6a11"
+    "a07da03e88dd6a11",
+    "ae1bc1b2a0cb5728",
+    "19429dcb7e62f289",
+    "8271254333400d6a"
   ],
-  "total_generados": 336,
-  "fecha_ultima_generacion": "2026-12-21T20:44:25.156152"
+  "total_generados": 339,
+  "fecha_ultima_generacion": "2026-12-22T05:21:18.917115"
 }
