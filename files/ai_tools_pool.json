@@ -4541,5 +4541,21 @@
     "dific": 3,
     "source": "promoted",
     "fuente_raw": "GitHub Web"
+  },
+  {
+    "cat": "funciones_ai",
+    "tool": "Gorilla",
+    "body": "Entrena y evalúa modelos de lenguaje grandes para llamadas a funciones y herramientas de manera precisa.",
+    "workflow": "Definición de API -> Prompt -> Ejecución de función",
+    "combinaciones": [
+      "gpt_api",
+      "llm_workflow",
+      "api_ai"
+    ],
+    "url": "https://github.com/ShishirPatil/gorilla",
+    "restricciones": "Requiere conocimientos de programación y modelos compatibles",
+    "dific": 3,
+    "source": "promoted",
+    "fuente_raw": "GitHub Web"
   }
 ]

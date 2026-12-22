@@ -1,5 +1,143 @@
 [
   {
+    "titulo": "Homebrew/legacy-homebrew",
+    "enlace": "https://github.com/Homebrew/legacy-homebrew",
+    "descripcion": "💀 The former home of Homebrew/homebrew (deprecated)",
+    "lenguaje": "",
+    "estrellas": "26776",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [],
+    "_source_type": "github_web",
+    "_query": "homebrew in:name stars:>1000"
+  },
+  {
+    "titulo": "Homebrew/homebrew-cask",
+    "enlace": "https://github.com/Homebrew/homebrew-cask",
+    "descripcion": "🍻 Default casks (upstream binary packages) for the package manager for everywhere",
+    "lenguaje": "Ruby",
+    "estrellas": "22355",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "cask",
+      "hacktoberfest",
+      "homebrew"
+    ],
+    "_source_type": "github_web",
+    "_query": "homebrew in:name stars:>1000"
+  },
+  {
+    "titulo": "Homebrew/homebrew-core",
+    "enlace": "https://github.com/Homebrew/homebrew-core",
+    "descripcion": "🍻 Default and OSS formulae (built-from-source packages) for the package manager for everywhere",
+    "lenguaje": "Ruby",
+    "estrellas": "15736",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "core",
+      "formulae",
+      "homebrew",
+      "ruby",
+      "tap"
+    ],
+    "_source_type": "github_web",
+    "_query": "homebrew in:name stars:>1000"
+  },
+  {
+    "titulo": "ShishirPatil/gorilla",
+    "enlace": "https://github.com/ShishirPatil/gorilla",
+    "descripcion": "Gorilla: Training and Evaluating LLMs for Function Calls (Tool Calls)",
+    "lenguaje": "Python",
+    "estrellas": "13110",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api",
+      "api-documentation",
+      "chatgpt",
+      "claude-api",
+      "gpt-4-api",
+      "llm",
+      "openai-api",
+      "openai-functions"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:api tools stars:>300"
+  },
+  {
+    "titulo": "star7th/showdoc",
+    "enlace": "https://github.com/star7th/showdoc",
+    "descripcion": "ShowDoc is a tool greatly applicable for an IT team to share documents online一个非常适合IT团队的在线API文档、技术文档工具",
+    "lenguaje": "PHP",
+    "estrellas": "12884",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api",
+      "document",
+      "documentation-tool",
+      "showdoc"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:api tools stars:>300"
+  },
+  {
+    "titulo": "HariSekhon/DevOps-Bash-tools",
+    "enlace": "https://github.com/HariSekhon/DevOps-Bash-tools",
+    "descripcion": "1200+ DevOps Bash Scripts - AWS, GCP, Kubernetes, Docker, CI/CD, APIs, SQL, PostgreSQL, MySQL, Hive, Impala, Kafka, Hadoop, Jenkins, GitHub, GitLab, BitBucket, Azure DevOps, TeamCity, Spotify, MP3, LDAP, Code/Build Linting, pkg mgmt for Linux, Mac, Python, Perl, Ruby, NodeJS, Golang, Advanced dotfil",
+    "lenguaje": "Shell",
+    "estrellas": "8457",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api",
+      "aws",
+      "bash",
+      "ci",
+      "cloudera",
+      "devops",
+      "docker",
+      "gcp"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:api tools stars:>300"
+  },
+  {
+    "titulo": "nxtrace/NTrace-core",
+    "enlace": "https://github.com/nxtrace/NTrace-core",
+    "descripcion": "NextTrace, an open source visual route tracking CLI tool",
+    "lenguaje": "Go",
+    "estrellas": "8440",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "api",
+      "as-path",
+      "asn-lookup",
+      "geoip",
+      "geolocation",
+      "ip-lookup",
+      "network-analysis",
+      "next-trace"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:api tools stars:>300"
+  },
+  {
+    "titulo": "Homebrew/homebrew-bundle",
+    "enlace": "https://github.com/Homebrew/homebrew-bundle",
+    "descripcion": "💀 Homebrew/bundle (merged into Homebrew/brew)",
+    "lenguaje": "",
+    "estrellas": "5440",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [],
+    "_source_type": "github_web",
+    "_query": "homebrew in:name stars:>1000"
+  },
+  {
     "titulo": "BaaRai/ARTEX",
     "enlace": "https://github.com/BaaRai/ARTEX",
     "descripcion": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
