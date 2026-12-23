@@ -47184,12 +47184,381 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "499ed389e06a3621"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a7b3c1d9",
+        "titulo": "Sistema de Gestión de Alertas Meteorológicas Hiperlocales para Eventos Outdoor",
+        "descripcion_corta": "App para organizadores de eventos que reciben alertas meteorológicas críticas y personalizadas para su ubicación y fecha exacta, previniendo cancelaciones tardías.",
+        "descripcion_detallada": "Plataforma web que permite a los organizadores de eventos al aire libre definir la ubicación y las fechas de sus eventos. Utiliza datos meteorológicos de alta resolución y predicciones a corto plazo para emitir alertas tempranas y contextualizadas, ayudando a la toma de decisiones sobre la viabilidad del evento.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y de alto rendimiento para construir APIs, con validación automática de datos y generación de documentación interactiva.",
+              "version_sugerida": "0.110.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ideal para construir la API RESTful que servirá los datos meteorológicos y las alertas, aprovechando su velocidad y las validaciones Pydantic."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Librería para validación de datos y gestión de configuraciones mediante anotaciones de tipo de Python.",
+              "version_sugerida": "2.7.1",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Usada por FastAPI para validar los datos de entrada y salida de la API, asegurando la integridad de la información meteorológica y de eventos."
+            },
+            {
+              "nombre": "GeoPy",
+              "categoria": "libreria",
+              "descripcion": "Módulo de Python para geocodificación y cálculo de distancias.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://geopy.readthedocs.io/",
+              "por_que": "Necesaria para procesar y validar las coordenadas geográficas de los eventos y compararlas con las zonas de predicción meteorológica."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de objetos, potente y escalable.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacenará la información de los eventos (ubicación, fechas, detalles) y los datos meteorológicos históricos para análisis, permitiendo consultas geoespaciales eficientes con PostGIS."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Permite empaquetar la aplicación y sus dependencias para un despliegue consistente en cualquier entorno, facilitando el desarrollo y la producción."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que facilita la escritura de pruebas sencillas y escalables.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Esencial para asegurar la fiabilidad de la API, probando la lógica de validación de eventos, la integración con servicios meteorológicos y la gestión de alertas."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y gestión de eventos con ubicación y fechas.",
+          "Integración con API de datos meteorológicos en tiempo real y predicciones.",
+          "Generación de alertas personalizadas basadas en umbrales de riesgo (viento, lluvia, tormenta).",
+          "Visualización del pronóstico meteorológico para la ubicación y fechas del evento.",
+          "Notificaciones push para alertas críticas."
+        ],
+        "casos_uso": [
+          "Un organizador de bodas al aire libre recibe una alerta de fuertes vientos 48h antes del evento y decide moverlo a un lugar cubierto.",
+          "Un festival de música en un parque es notificado de una tormenta eléctrica inminente y activa el plan de evacuación anticipada.",
+          "Un organizador de carreras populares recibe una alerta de ola de calor y decide adelantar la hora de inicio para proteger a los corredores.",
+          "Un gerente de camping monitoriza el tiempo y recibe una alerta de granizo para cancelar actividades al aire libre.",
+          "Un promotor de conciertos en un anfiteatro recibe un aviso de lluvia intensa y pospone el evento con antelación."
+        ],
+        "reglas_negocio": [
+          "Las alertas se activan si la probabilidad de lluvia supera el 70% o la velocidad del viento los 50 km/h.",
+          "Los umbrales de alerta se pueden personalizar por tipo de evento (ej. boda vs. carrera).",
+          "El sistema solo considera eventos con fecha de inicio y fin definidas.",
+          "Las alertas se envían con una antelación mínima de 24 horas para eventos de más de 1 día.",
+          "Las coordenadas del evento deben ser validadas geográficamente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de datos meteorológicos (ej. OpenWeatherMap, Meteomatics, AccuWeather)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y desarrollo web.",
+          "Comprensión de APIs RESTful y formatos de datos (JSON).",
+          "Familiaridad con bases de datos relacionales y consultas SQL.",
+          "Conceptos básicos de geolocalización y sistemas de coordenadas."
+        ],
+        "riesgos": [
+          "La precisión de las predicciones meteorológicas de terceros puede variar.",
+          "Cambios en las APIs de servicios meteorológicos externos.",
+          "Definición de umbrales de alerta adecuados para diferentes tipos de eventos.",
+          "Escalabilidad para manejar un gran número de eventos y consultas concurrentes.",
+          "Gestión de la latencia en la obtención y procesamiento de datos meteorológicos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "7222e81e8c9c31cb"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5550a3bb985f3a53"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "e9f8a7b6",
+        "titulo": "Plataforma de Gestión de Cuadernos de Campo Digitales para Arqueólogos",
+        "descripcion_corta": "App móvil offline para arqueólogos que digitaliza cuadernos de campo, permitiendo registrar hallazgos con fotos, notas y coordenadas GPS, sincronizando al recuperar conexión.",
+        "descripcion_detallada": "Solución móvil que reemplaza los cuadernos de papel en excavaciones arqueológicas. Permite a los arqueólogos registrar detalles de hallazgos (objetos, estructuras, estratigrafía) offline, con geolocalización precisa y adjuntar multimedia. La sincronización automática al volver a tener conexión centraliza la información para análisis posterior.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework de JavaScript para construir aplicaciones móviles nativas para iOS y Android desde una única base de código.",
+              "version_sugerida": "0.73.4",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar rápidamente una aplicación móvil multiplataforma, cubriendo las necesidades de registro de datos en campo con buen rendimiento."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes, fiables y escalables.",
+              "version_sugerida": "10.2.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una estructura robusta y modular para la API backend que gestionará la sincronización y el almacenamiento de los datos de los cuadernos de campo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil nativa, rápida y fácil de usar, optimizada para aplicaciones offline-first.",
+              "version_sugerida": "11.10.0",
+              "url_docs": "https://www.mongodb.com/docs/realm/",
+              "por_que": "Esencial para la funcionalidad offline-first, permitiendo el almacenamiento local de los registros y la sincronización fluida con el backend cuando hay conectividad."
+            },
+            {
+              "nombre": "Expo",
+              "categoria": "libreria",
+              "descripcion": "Un conjunto de herramientas y servicios para crear y desplegar aplicaciones React Native.",
+              "version_sugerida": "50.0.14",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Simplifica el desarrollo y la compilación de la aplicación móvil, especialmente la gestión de la cámara, la localización y otras APIs nativas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos, flexible y escalable.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Adecuada para almacenar datos semiestructurados de los hallazgos arqueológicos (descripciones, atributos variables) y la información multimedia, permitiendo flexibilidad en el esquema."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, popular para probar aplicaciones React y React Native.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Se utilizará para probar los componentes de la interfaz de usuario móvil, la lógica de la aplicación y las pruebas unitarias y de integración de la API backend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación de entradas de cuaderno de campo offline.",
+          "Registro de texto, fotos, coordenadas GPS y metadatos de hallazgos.",
+          "Sincronización automática de datos al detectar conexión a internet.",
+          "Visualización de hallazgos en un mapa interactivo.",
+          "Exportación de datos en formatos comunes (CSV, GeoJSON)."
+        ],
+        "casos_uso": [
+          "Un arqueólogo registra un fragmento de cerámica encontrado en una cuadrícula específica, adjuntando varias fotos y la ubicación GPS exacta, sin cobertura móvil.",
+          "Un equipo de excavación usa la app para documentar la estratigrafía de una trinchera, dibujando perfiles y añadiendo notas detalladas.",
+          "Al finalizar la jornada, todos los datos registrados offline se sincronizan automáticamente al conectarse a la red del campamento base.",
+          "Un director de proyecto revisa los hallazgos del día en la plataforma web, visualizándolos en un mapa y accediendo a las fotos adjuntas.",
+          "Los datos exportados se utilizan para generar informes de progreso y análisis preliminares del sitio."
+        ],
+        "reglas_negocio": [
+          "Cada entrada debe tener al menos un identificador único y una descripción.",
+          "La ubicación GPS es obligatoria para hallazgos de objetos y estructuras.",
+          "Los archivos multimedia adjuntos se almacenan localmente y se comprimen antes de la sincronización.",
+          "La sincronización solo ocurre cuando hay conexión a una red Wi-Fi o datos móviles con permiso del usuario.",
+          "Los datos de los cuadernos de campo son inmutables una vez sincronizados (se crean nuevas entradas para correcciones)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con desarrollo móvil multiplataforma (React Native).",
+          "Conocimientos de Node.js y desarrollo de APIs RESTful.",
+          "Comprensión de bases de datos NoSQL y sincronización de datos.",
+          "Familiaridad con el uso de GPS y almacenamiento local en dispositivos móviles."
+        ],
+        "riesgos": [
+          "Gestión de la complejidad de la sincronización de datos offline.",
+          "Consumo de batería y almacenamiento en dispositivos móviles.",
+          "Compatibilidad y rendimiento en diferentes dispositivos y versiones de SO.",
+          "Seguridad de los datos sensibles registrados en campo.",
+          "Integración con sistemas de gestión de información arqueológica existentes."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "a99ed29e66e4a5aa"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5550a3bb985f3a53"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f2a1b3c4",
+        "titulo": "Sistema de Gestión de Micro-Grindas de Café con Trazabilidad y Perfiles de Tueste",
+        "descripcion_corta": "Plataforma para pequeños tostadores de café que registra lotes, perfiles de tueste y datos sensoriales, asegurando trazabilidad completa desde el grano hasta la taza.",
+        "descripcion_detallada": "Web app que permite a micro-tostadores de café gestionar su inventario de granos verdes, registrar detalladamente cada lote de tueste (origen, fecha, parámetros de máquina, notas de cata) y vincularlo a lotes de producto final. Facilita la trazabilidad y el análisis de perfiles de tueste exitosos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista y flexible para Node.js, ampliamente utilizado para construir APIs.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una base sólida y sencilla para desarrollar la API RESTful que servirá los datos de gestión de lotes y tuestes."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Mongoose",
+              "categoria": "libreria",
+              "descripcion": "Framework de modelado de objetos de MongoDB para Node.js.",
+              "version_sugerida": "7.6.3",
+              "url_docs": "https://mongoosejs.com/",
+              "por_que": "Simplifica la interacción con la base de datos MongoDB, definiendo esquemas para los lotes de café, perfiles de tueste y datos de trazabilidad."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "3.4.21",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Facilita la creación de una interfaz de usuario interactiva y reactiva para la gestión de lotes y perfiles de tueste."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos, ideal para datos con esquemas flexibles.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Permite almacenar de manera flexible los detalles de los granos de café, los parámetros de tueste y las notas sensoriales de cada lote."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Node.js",
+              "categoria": "runtime",
+              "descripcion": "Entorno de ejecución de JavaScript del lado del servidor.",
+              "version_sugerida": "20.11.0",
+              "url_docs": "https://nodejs.org/en/docs/",
+              "por_que": "Es el entorno base para ejecutar la API con Express.js y Mongoose."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, flexible y fácil de usar.",
+              "version_sugerida": "10.2.0",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Se usará para realizar pruebas unitarias y de integración de la API de gestión de lotes y perfiles de tueste."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de lotes de granos verdes (origen, variedad, proceso, fecha).",
+          "Creación y gestión de perfiles de tueste (tiempos, temperaturas, fases).",
+          "Vinculación de perfiles de tueste a lotes de producto final.",
+          "Registro de notas de cata y puntuaciones para cada lote tostado.",
+          "Generación de reportes de trazabilidad por lote."
+        ],
+        "casos_uso": [
+          "Un micro-tostador registra un nuevo lote de Geisha de Panamá, anotando su origen, proceso honey y fecha de recepción.",
+          "El tostador experimenta con un nuevo perfil de tueste para un lote de Etiopía Yirgacheffe, documentando cada etapa y temperatura.",
+          "Tras el tueste, se asigna el perfil y las notas de cata (dulzor, acidez, cuerpo) al lote final de café en grano.",
+          "Un cliente pregunta sobre el origen y proceso de un café específico, y el tostador puede rastrear la información completa desde la plataforma.",
+          "El tostador analiza qué perfiles de tueste han resultado en las mejores puntuaciones de cata para lotes similares."
+        ],
+        "reglas_negocio": [
+          "Cada lote de grano verde debe tener un identificador único y una fecha de recepción.",
+          "Los perfiles de tueste deben incluir al menos la temperatura final y el tiempo total.",
+          "Los lotes de producto final deben poder vincularse a un único lote de grano verde y un perfil de tueste.",
+          "Las notas de cata siguen una escala de 1 a 5 para dulzor, acidez y cuerpo.",
+          "La plataforma solo permite registrar lotes de café que tengan una fecha de tueste posterior a la fecha de recepción del grano verde."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript y desarrollo web.",
+          "Familiaridad con Node.js y Express.js.",
+          "Comprensión de bases de datos NoSQL (MongoDB) y Mongoose.",
+          "Nociones de diseño de interfaces de usuario."
+        ],
+        "riesgos": [
+          "La interfaz de usuario puede volverse compleja a medida que se añaden más detalles de tueste y cata.",
+          "La gestión del inventario de granos verdes puede requerir lógica adicional.",
+          "La escalabilidad para un gran número de lotes y perfiles de tueste podría ser un problema futuro.",
+          "La dependencia de un solo desarrollador para un miniproyecto."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "9de537e04cc1dc3c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "5550a3bb985f3a53"
+      }
     }
   ],
   "ultimos_hashes": [
-    "0f8ec107cf5311ea",
-    "1a3d52f68047fee6",
-    "c1374d076110ecea",
     "2492f3de585c8171",
     "bfe0ed6dbafb388c",
     "e09b0f6216dfff38",
@@ -47286,8 +47655,11 @@
     "19429dcb7e62f289",
     "8271254333400d6a",
     "d9781f55de560bf8",
-    "d3b1a2a773a9f3b6"
+    "d3b1a2a773a9f3b6",
+    "7222e81e8c9c31cb",
+    "a99ed29e66e4a5aa",
+    "9de537e04cc1dc3c"
   ],
-  "total_generados": 341,
-  "fecha_ultima_generacion": "2026-12-22T21:14:05.271869"
+  "total_generados": 344,
+  "fecha_ultima_generacion": "2026-12-23T04:37:46.768179"
 }
