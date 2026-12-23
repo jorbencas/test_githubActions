@@ -48000,11 +48000,316 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "4a195be63c8f45bb"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f6e5d4c3b2a1",
+        "titulo": "Sistema de Gestión de Micro-redes Eléctricas Rurales con Predicción de Demanda y Fallos",
+        "descripcion_corta": "Plataforma IoT para monitorizar y gestionar pequeñas redes eléctricas rurales, prediciendo demanda y detectando anomalías para optimizar suministro y prevenir cortes.",
+        "descripcion_detallada": "Sistema que integra sensores IoT en puntos clave de micro-redes eléctricas rurales para monitorizar en tiempo real el consumo, la generación (ej. solar) y el estado de la infraestructura. Utiliza modelos de IA para predecir la demanda energética y detectar patrones anómalos que puedan indicar fallos inminentes, permitiendo una gestión proactiva del suministro y reduciendo interrupciones.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "ia_ml",
+          "datos",
+          "devops"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework web",
+              "descripcion": "Framework web HTTP de alto rendimiento escrito en Go.",
+              "version_sugerida": "1.9.1",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Ofrece un enrutamiento rápido y middleware robusto, ideal para la API que recibe datos de los sensores IoT y expone información de estado y predicciones."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "InfluxDB Client (Go)",
+              "categoria": "cliente BD",
+              "descripcion": "Cliente oficial para interactuar con InfluxDB.",
+              "version_sugerida": "2.11.0",
+              "url_docs": "https://github.com/influxdata/influxdb-client-go/v2",
+              "por_que": "Facilita la escritura y lectura de series temporales de datos de los sensores en InfluxDB, optimizado para este tipo de datos."
+            },
+            {
+              "nombre": "Gorgonia",
+              "categoria": "librería ML",
+              "descripcion": "Librería de Deep Learning y computación simbólica para Go.",
+              "version_sugerida": "0.0.1",
+              "url_docs": "https://github.com/gorgonia/gorgonia",
+              "por_que": "Permite implementar y entrenar modelos de IA directamente en Go para predicción de demanda y detección de anomalías, evitando la necesidad de servicios externos para el core ML."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "base de datos de series temporales",
+              "descripcion": "Base de datos de código abierto optimizada para almacenar y consultar datos de series temporales.",
+              "version_sugerida": "2.7.5",
+              "url_docs": "https://docs.influxdata.com/influxdb/v2/",
+              "por_que": "Perfecta para almacenar las métricas de voltaje, corriente, consumo y generación de los sensores IoT con marcas de tiempo precisas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "MQTT Broker (Mosquitto)",
+              "categoria": "mensajería",
+              "descripcion": "Implementación de código abierto del protocolo MQTT.",
+              "version_sugerida": "2.0.18",
+              "url_docs": "https://mosquitto.org/documentation/",
+              "por_que": "Protocolo ligero ideal para la comunicación M2M y IoT, permitiendo a los sensores publicar datos de forma eficiente a la API principal."
+            },
+            {
+              "nombre": "Kubernetes",
+              "categoria": "orquestación de contenedores",
+              "descripcion": "Sistema de código abierto para automatizar el despliegue, escalado y gestión de aplicaciones contenerizadas.",
+              "version_sugerida": "1.28",
+              "url_docs": "https://kubernetes.io/docs/home/",
+              "por_que": "Para orquestar los microservicios (API, procesador de datos, modelos ML) y asegurar alta disponibilidad y escalabilidad."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Modelos ARIMA/Prophet",
+              "categoria": "predicción de series temporales",
+              "descripcion": "Algoritmos estadísticos y de machine learning para pronosticar valores futuros basados en datos históricos.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Para predecir la demanda energética basándose en patrones históricos, estacionalidad y eventos conocidos (ej. festivos)."
+            },
+            {
+              "nombre": "Detección de Anomalías (Isolation Forest, Autoencoders)",
+              "categoria": "detección de anomalías",
+              "descripcion": "Técnicas de Machine Learning para identificar puntos de datos inusuales o sospechosos.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Para detectar fallos en la red eléctrica (sobrecargas, caídas de tensión, cortes) analizando desviaciones del comportamiento normal."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Testify (Go)",
+              "categoria": "testing framework",
+              "descripcion": "Conjunto de herramientas de testing para Go.",
+              "version_sugerida": "1.8.4",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Proporciona aserciones útiles y mocks para facilitar la escritura de tests de unidad y de integración para la API y la lógica de procesamiento."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Grafana",
+              "categoria": "visualización de datos",
+              "descripcion": "Plataforma de análisis y visualización de código abierto.",
+              "version_sugerida": "10.3.3",
+              "url_docs": "https://grafana.com/docs/",
+              "por_que": "Para visualizar datos de series temporales de InfluxDB, dashboards de estado de la red y resultados de predicciones/alertas."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Recepción y almacenamiento de datos de sensores IoT vía MQTT.",
+          "Predicción de demanda energética por hora/día utilizando modelos de series temporales.",
+          "Detección de anomalías en los datos de la red para alerta temprana de fallos.",
+          "Dashboard en tiempo real para visualizar el estado de la red y las predicciones.",
+          "Sistema de alertas configurables para notificar sobre eventos críticos.",
+          "API para consulta de datos históricos, predicciones y estado de la red."
+        ],
+        "casos_uso": [
+          "Un operador de la red recibe una alerta de posible sobrecarga en un transformador.",
+          "El sistema predice un pico de demanda el próximo martes debido a un evento local.",
+          "Se visualiza en Grafana el consumo actual comparado con la predicción y los umbrales de alerta.",
+          "Un técnico recibe una notificación push en su móvil indicando un corte en una sub-sección de la red.",
+          "Los datos históricos de consumo se utilizan para optimizar la asignación de recursos energéticos disponibles (ej. baterías)."
+        ],
+        "reglas_negocio": [
+          "Los datos de los sensores deben ser validados antes de ser almacenados.",
+          "Las predicciones de demanda se actualizan cada hora.",
+          "Una anomalía se considera crítica si excede 2 desviaciones estándar del comportamiento normal.",
+          "Las alertas críticas deben ser enviadas por SMS y email.",
+          "El sistema debe mantener un registro de auditoría de todas las acciones de gestión realizadas."
+        ],
+        "por_que_ia": "La IA es crucial para predecir la demanda energética, un factor clave para la estabilidad y eficiencia de micro-redes rurales con recursos limitados. Además, la detección de anomalías basada en IA permite anticipar fallos en la infraestructura, previniendo cortes de suministro costosos y mejorando la fiabilidad del servicio.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 24,
+        "prerequisitos": [
+          "Experiencia sólida en Go, sistemas distribuidos y arquitecturas de microservicios.",
+          "Conocimiento de protocolos IoT (MQTT) y bases de datos de series temporales.",
+          "Experiencia con herramientas de orquestación como Kubernetes.",
+          "Comprensión de modelos de series temporales y detección de anomalías."
+        ],
+        "riesgos": [
+          "Fiabilidad y latencia de la red de sensores en zonas rurales remotas.",
+          "Precisión de los modelos de IA ante patrones de consumo inusuales o eventos imprevistos.",
+          "Complejidad de la integración y mantenimiento de un sistema distribuido con múltiples componentes.",
+          "Escalabilidad para soportar un gran número de sensores y redes.",
+          "Seguridad de la comunicación IoT y protección contra ciberataques."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "58b56efec9fcefb9"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ebcac725f5c37d6b"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c3b2a1f6e5d4",
+        "titulo": "Sistema de Apoyo a la Decisión Clínica para Médicos de Atención Primaria",
+        "descripcion_corta": "Herramienta web para médicos de atención primaria que ofrece recomendaciones basadas en evidencia y guías clínicas actualizadas para diagnósticos y tratamientos comunes.",
+        "descripcion_detallada": "Aplicación web que actúa como asistente inteligente para médicos de atención primaria. Permite introducir síntomas y datos del paciente, y el sistema consulta una base de conocimiento curada (guías clínicas, estudios médicos) para sugerir diagnósticos diferenciales, pruebas complementarias y opciones de tratamiento basadas en la evidencia científica más reciente.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework backend",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes, fiables y escalables.",
+              "version_sugerida": "10.3.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable basada en patrones como DI y módulos, ideal para gestionar la complejidad de la lógica clínica y la integración con modelos de IA."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework frontend",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/learn",
+              "por_que": "Permite crear una interfaz de usuario interactiva y reactiva para que los médicos ingresen datos y visualicen las recomendaciones de forma clara."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "ORM",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos relacional, permitiendo definir entidades y relaciones para el almacenamiento de guías clínicas y datos de pacientes (anonimizados)."
+            },
+            {
+              "nombre": "LangChain.js",
+              "categoria": "librería IA",
+              "descripcion": "Framework para desarrollar aplicaciones impulsadas por modelos de lenguaje.",
+              "version_sugerida": "0.1.14",
+              "url_docs": "https://js.langchain.com/docs/",
+              "por_que": "Simplifica la integración con modelos de lenguaje grandes (LLMs) para procesar texto de guías clínicas, extraer información relevante y generar recomendaciones contextualizadas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base de datos NoSQL",
+              "descripcion": "Base de datos de documentos NoSQL orientada a documentos.",
+              "version_sugerida": "7.0.8",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Adecuada para almacenar documentos complejos y semiestructurados como guías clínicas y artículos de investigación, permitiendo consultas flexibles."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "contenedores",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "25.0.3",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Permite empaquetar la aplicación (frontend, backend, base de datos) para un despliegue consistente y simplificado."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Modelos de Lenguaje Grandes (LLMs)",
+              "categoria": "procesamiento de lenguaje natural",
+              "descripcion": "Modelos de IA entrenados para comprender y generar texto humano.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Para analizar la vasta cantidad de literatura médica y guías clínicas, extrayendo información clave y formulando recomendaciones basadas en el input del médico."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing framework",
+              "descripcion": "Framework de testing de JavaScript con enfoque en simplicidad.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/docs/getting-started",
+              "por_que": "Permite escribir tests unitarios y de integración para el código TypeScript del frontend y backend, asegurando la calidad y el correcto funcionamiento."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingreso de síntomas, historial y datos demográficos del paciente.",
+          "Generación de lista de diagnósticos diferenciales con probabilidades sugeridas.",
+          "Recomendaciones de pruebas de laboratorio y de imagen.",
+          "Sugerencias de tratamiento basadas en guías clínicas y evidencia.",
+          "Acceso a resúmenes de estudios médicos relevantes.",
+          "Historial de consultas para referencia (datos anonimizados/pseudonimizados)."
+        ],
+        "casos_uso": [
+          "Un médico introduce síntomas de tos persistente y fiebre en un adulto y recibe una lista de posibles causas, desde una gripe común hasta neumonía.",
+          "El sistema sugiere pruebas específicas (ej. radiografía de tórax, cultivo de esputo) basadas en los síntomas y factores de riesgo del paciente.",
+          "Para un paciente con comorbilidades (diabetes, hipertensión), el sistema prioriza tratamientos con menor riesgo de interacción o efectos secundarios.",
+          "El médico consulta rápidamente las últimas recomendaciones para el manejo de la diabetes tipo 2.",
+          "El sistema proporciona enlaces a estudios clave que respaldan una opción de tratamiento específica."
+        ],
+        "reglas_negocio": [
+          "El sistema es una herramienta de apoyo, la decisión final recae siempre en el médico.",
+          "Todos los datos de pacientes deben ser manejados bajo estrictos protocolos de privacidad (HIPAA/GDPR).",
+          "La base de conocimiento debe ser actualizada trimestralmente con nuevas guías y evidencia.",
+          "Las recomendaciones deben incluir el nivel de evidencia (ej. A, B, C) y la fuente.",
+          "Se deben registrar las consultas realizadas para auditoría y mejora continua (sin datos identificativos)."
+        ],
+        "por_que_ia": "La complejidad y el volumen de la información médica actual hacen imposible que un solo médico esté al día de toda la evidencia y guías clínicas. La IA, especialmente los LLMs, puede procesar esta información, extraer patrones y sintetizar recomendaciones, actuando como un 'segundo par de ojos' inteligente para el médico y mejorando la calidad y consistencia de la atención primaria.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [
+          "APIs de bases de datos médicas (ej. PubMed, MedlinePlus).",
+          "Repositorios de guías clínicas de organizaciones sanitarias reconocidas."
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia en desarrollo web fullstack con TypeScript (Node.js, React).",
+          "Conocimientos de bases de datos NoSQL (MongoDB) y ORM.",
+          "Comprensión de los principios de IA y cómo interactuar con APIs de LLMs.",
+          "Familiaridad con los desafíos de la privacidad de datos en el sector salud."
+        ],
+        "riesgos": [
+          "Garantizar la precisión y fiabilidad de las recomendaciones generadas por la IA.",
+          "Cumplimiento normativo estricto en materia de privacidad de datos de pacientes.",
+          "Resistencia a la adopción por parte de médicos que prefieren métodos tradicionales.",
+          "Costos asociados al uso de APIs de LLMs comerciales y al mantenimiento de la infraestructura.",
+          "Integración con sistemas de historias clínicas electrónicas (HCE) existentes (fuera del scope inicial)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "870bd4b4ad316693"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ebcac725f5c37d6b"
+      }
     }
   ],
   "ultimos_hashes": [
-    "aed9f58c53be28c7",
-    "ebc07913107cc0b5",
     "715f0d2071edc92d",
     "221e6a541605eabc",
     "239a40300e528563",
@@ -48102,8 +48407,10 @@
     "9de537e04cc1dc3c",
     "295f35cd13f8dbf7",
     "3c25caac52c35ea0",
-    "aa8b97f9b8d6b7a3"
+    "aa8b97f9b8d6b7a3",
+    "58b56efec9fcefb9",
+    "870bd4b4ad316693"
   ],
-  "total_generados": 347,
-  "fecha_ultima_generacion": "2026-12-23T15:28:08.497667"
+  "total_generados": 349,
+  "fecha_ultima_generacion": "2026-12-23T21:01:26.402230"
 }
