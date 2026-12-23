@@ -47556,12 +47556,453 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "5550a3bb985f3a53"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Alérgenos y Dietas para Catering de Eventos",
+        "descripcion_corta": "Plataforma web para organizadores de eventos que permite gestionar y comunicar alérgenos y dietas especiales de los asistentes a los proveedores de catering, evitando errores críticos.",
+        "descripcion_detallada": "Este sistema permite a los organizadores de eventos registrar los requisitos dietéticos (alergias, intolerancias, veganismo, etc.) de los asistentes y compartir esta información de forma segura y estructurada con los caterings. El objetivo es minimizar el riesgo de errores en la preparación y servicio de alimentos, garantizando la seguridad de los comensales y la reputación del organizador y catering.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "Next.js",
+              "categoria": "framework",
+              "descripcion": "Framework fullstack para construir la interfaz web y la API backend de forma eficiente, con SSR y optimizaciones.",
+              "version_sugerida": "^14.0.0",
+              "url_docs": "https://nextjs.org/docs",
+              "por_que": "Proporciona una estructura robusta para la aplicación web y la API, facilitando la gestión de rutas, el renderizado y la optimización del rendimiento."
+            },
+            {
+              "nombre": "Tailwind CSS",
+              "categoria": "framework",
+              "descripcion": "Framework CSS de utilidad para construir interfaces de usuario rápidamente con clases atómicas.",
+              "version_sugerida": "^3.3.0",
+              "url_docs": "https://tailwindcss.com/docs",
+              "por_que": "Permite un desarrollo de UI rápido y consistente, adaptándose fácilmente a los requerimientos de diseño de una plataforma de gestión de eventos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "React Hook Form",
+              "categoria": "libreria",
+              "descripcion": "Librería para la gestión de formularios en React, optimizada para rendimiento y experiencia de usuario.",
+              "version_sugerida": "^7.48.0",
+              "url_docs": "https://react-hook-form.com/",
+              "por_que": "Simplifica la creación y validación de formularios complejos para la entrada de datos de asistentes y menús, asegurando la integridad de la información."
+            },
+            {
+              "nombre": "Prisma",
+              "categoria": "libreria",
+              "descripcion": "ORM moderno para Node.js y TypeScript, facilita la interacción con bases de datos relacionales.",
+              "version_sugerida": "^5.5.0",
+              "url_docs": "https://www.prisma.io/docs",
+              "por_que": "Proporciona una abstracción segura y tipada para acceder a la base de datos, reduciendo errores y mejorando la productividad del desarrollo."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto, potente y escalable.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Ofrece robustez, soporte para tipos de datos complejos (JSONB si fuera necesario) y transacciones ACID, ideal para almacenar información detallada de eventos y asistentes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de contenedores para facilitar la creación, despliegue y ejecución de aplicaciones.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción consistentes, simplificando la configuración y el despliegue de la aplicación web y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, ideal para probar componentes y lógica de la aplicación.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/docs/getting-started",
+              "por_que": "Permite escribir tests unitarios y de integración para verificar la corrección de la lógica de negocio y la interfaz de usuario."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de asistentes con especificación de alérgenos/dietas",
+          "Creación de menús por evento con desglose de ingredientes y alérgenos",
+          "Asignación de menús a asistentes y comunicación automática a caterings",
+          "Dashboard para organizadores con resumen de requisitos dietéticos",
+          "Notificaciones automáticas a caterings sobre cambios o nuevos requisitos",
+          "Historial de eventos y requisitos dietéticos"
+        ],
+        "casos_uso": [
+          "Organizador de boda registra alergias de invitados y las envía al catering.",
+          "Empresa de catering consulta requisitos dietéticos para un evento corporativo.",
+          "Asistente a un congreso informa su intolerancia al gluten a través del portal del evento.",
+          "Coordinador de evento revisa los menús propuestos por el catering para asegurar cumplimiento de dietas.",
+          "Catering recibe alerta sobre un nuevo invitado con alergia severa al marisco."
+        ],
+        "reglas_negocio": [
+          "Un asistente solo puede tener un tipo de dieta principal (ej: vegana) y múltiples alérgenos.",
+          "Cada ingrediente de un menú debe estar asociado a posibles alérgenos.",
+          "Los caterings solo pueden ver los requisitos dietéticos de los eventos asignados.",
+          "Los organizadores pueden editar requisitos hasta 24h antes del evento.",
+          "El sistema debe listar explícitamente los 14 alérgenos comunes si aplican."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Lista oficial de alérgenos de la UE"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web fullstack con TypeScript.",
+          "Comprensión de bases de datos relacionales y ORMs.",
+          "Experiencia con frameworks de frontend como React."
+        ],
+        "riesgos": [
+          "Errores en la entrada de datos por parte del organizador o asistente.",
+          "Interpretación incorrecta de alérgenos por parte del catering.",
+          "Falta de adopción por parte de los caterings si no se integra fácilmente.",
+          "Cumplimiento normativo sobre información de alérgenos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-11-20T10:00:00Z",
+        "hash_unicidad": "295f35cd13f8dbf7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4a195be63c8f45bb"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0k1l2",
+        "titulo": "Sistema de Gestión de Carga y Descarga de Vehículos de Reparto Urbanos",
+        "descripcion_corta": "App móvil offline para conductores de reparto que optimiza la planificación de cargas y descargas en rutas urbanas y registra incidencias.",
+        "descripcion_detallada": "Esta aplicación permite a los conductores planificar y registrar sus operaciones de carga y descarga en diferentes puntos de una ruta urbana. Funciona offline, registrando datos y permitiendo la sincronización posterior. Incluye la captura de incidencias (retrasos, daños, etc.) y firmas digitales, mejorando la eficiencia y la trazabilidad logística.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "csharp",
+          "frameworks": [
+            {
+              "nombre": ".NET MAUI",
+              "categoria": "framework",
+              "descripcion": "Framework de Microsoft para desarrollo de aplicaciones multiplataforma (iOS, Android, Windows, macOS) con C# y XAML.",
+              "version_sugerida": "^8.0.0",
+              "url_docs": "https://learn.microsoft.com/en-us/dotnet/maui/",
+              "por_que": "Permite crear una única base de código para aplicaciones móviles Android e iOS, optimizando el desarrollo y mantenimiento."
+            },
+            {
+              "nombre": "ASP.NET Core Web API",
+              "categoria": "framework",
+              "descripcion": "Framework para construir APIs web RESTful de alto rendimiento.",
+              "version_sugerida": "^8.0.0",
+              "url_docs": "https://docs.microsoft.com/en-us/aspnet/core/web-api/",
+              "por_que": "Sirve como backend para sincronizar datos desde la app móvil y gestionar la información de rutas y entregas centralmente."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite-net-pcl",
+              "categoria": "libreria",
+              "descripcion": "Driver SQLite ligero y multiplataforma para .NET.",
+              "version_sugerida": "^1.8.0",
+              "url_docs": "https://github.com/praeclarum/sqlite-net",
+              "por_que": "Permite el almacenamiento local de datos en el dispositivo móvil para el funcionamiento offline, esencial para conductores sin cobertura constante."
+            },
+            {
+              "nombre": "Syncfusion Essential PDF",
+              "categoria": "libreria",
+              "descripcion": "Componentes para crear y manipular documentos PDF en .NET.",
+              "version_sugerida": "^23.1.36",
+              "url_docs": "https://www.syncfusion.com/pdf-framework/net-pdf",
+              "por_que": "Permite generar reportes de entrega o incidencias en formato PDF para su archivo o envío."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos embebido, ligero y sin servidor.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Ideal para el almacenamiento local en dispositivos móviles, fácil de integrar y manejar en modo offline."
+            },
+            {
+              "nombre": "SQL Server",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de Microsoft.",
+              "version_sugerida": "2019",
+              "url_docs": "https://docs.microsoft.com/en-us/sql/sql-server/",
+              "por_que": "Backend robusto para centralizar la información de rutas, conductores y entregas, con capacidades de escalabilidad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Azure DevOps",
+              "categoria": "infraestructura",
+              "descripcion": "Suite de herramientas de desarrollo para planificación, CI/CD y versionado.",
+              "version_sugerida": null,
+              "url_docs": "https://azure.microsoft.com/en-us/products/devops/",
+              "por_que": "Facilita la automatización del build, test y despliegue de la aplicación móvil y la API backend."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "MSTest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para .NET.",
+              "version_sugerida": "^3.0.0",
+              "url_docs": "https://docs.microsoft.com/en-us/dotnet/core/testing/",
+              "por_que": "Permite crear tests unitarios y de integración para la lógica de la aplicación y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Visualización de ruta con paradas de carga/descarga",
+          "Registro offline de operaciones y tiempos",
+          "Captura de firmas digitales en puntos de entrega/recogida",
+          "Reporte y adjunto de fotos para incidencias",
+          "Sincronización automática de datos al recuperar conexión",
+          "Generación de reportes PDF de la jornada"
+        ],
+        "casos_uso": [
+          "Conductor de paquetería registra la entrega de un paquete y obtiene firma en su tablet.",
+          "Repartidor documenta un daño en la mercancía con fotos y lo anota offline.",
+          "Transportista consulta su ruta del día sin necesidad de conexión a internet.",
+          "Gestor de logística revisa el estado de las entregas y las incidencias reportadas.",
+          "Conductor marca una parada como retrasada y añade el motivo."
+        ],
+        "reglas_negocio": [
+          "Cada operación de carga/descarga debe estar asociada a una ruta y un vehículo.",
+          "Las incidencias requieren una descripción y opcionalmente una foto.",
+          "La firma digital es obligatoria para confirmar la entrega exitosa.",
+          "Los datos offline se validan contra el esquema de la API antes de sincronizar.",
+          "El conductor debe confirmar el inicio y fin de su jornada laboral."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia con C# y el ecosistema .NET.",
+          "Conocimientos de desarrollo móvil multiplataforma (MAUI preferible).",
+          "Comprensión de bases de datos relacionales y diseño de APIs RESTful.",
+          "Familiaridad con patrones de diseño offline-first."
+        ],
+        "riesgos": [
+          "Problemas de sincronización de datos entre móvil y servidor.",
+          "Gestión de conflictos de datos si varios conductores modifican la misma información.",
+          "Usabilidad de la interfaz en condiciones de poca luz o estrés.",
+          "Compatibilidad de la app con diversos dispositivos Android/iOS."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-11-20T10:05:00Z",
+        "hash_unicidad": "3c25caac52c35ea0"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4a195be63c8f45bb"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "p1q2r3s4t5u6",
+        "titulo": "Sistema de Predicción de Necesidades de Repuestos para Infraestructura Pública",
+        "descripcion_corta": "Herramienta web que usa IA para predecir fallos en infraestructura urbana (señales, farolas) y planificar mantenimiento preventivo de repuestos.",
+        "descripcion_detallada": "Ayuntamiento o entidad gestora usa esta plataforma para predecir cuándo un elemento de infraestructura pública (ej. semáforo, farola) probablemente fallará basándose en su historial de mantenimiento, datos ambientales y patrones de uso. El sistema sugiere la compra proactiva de repuestos, optimizando el presupuesto y reduciendo el tiempo de inactividad.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto nivel que fomenta el desarrollo rápido y un diseño limpio y pragmático.",
+              "version_sugerida": "^4.2.0",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona una estructura sólida para la aplicación web, incluyendo ORM, admin panel y seguridad, ideal para gestionar datos complejos y flujos de trabajo."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python 3.7+, basado en type hints estándar de Python.",
+              "version_sugerida": "^0.104.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ideal para el microservicio de inferencia de modelos de IA y para servir datos a otros sistemas de gestión municipal."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "^2.1.0",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Fundamental para el preprocesamiento de datos históricos de mantenimiento y ambientales antes de alimentar los modelos de IA."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería para aprendizaje automático en Python.",
+              "version_sugerida": "^1.3.0",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Proporciona algoritmos de machine learning listos para usar para la predicción de fallos y clasificación de repuestos."
+            },
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y ORM para Python.",
+              "version_sugerida": "^2.0.0",
+              "url_docs": "https://docs.sqlalchemy.org/en/stable/",
+              "por_que": "Permite una interacción flexible y potente con la base de datos PostgreSQL, especialmente para consultas complejas necesarias en el análisis de datos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional robusto y escalable.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta volúmenes grandes de datos históricos, datos geoespaciales (si es necesario) y consultas complejas para el análisis."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "base_datos",
+              "descripcion": "Almacén de estructuras de datos en memoria, usado como base de datos, caché y message broker.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Útil para cachear resultados de predicciones frecuentes y para gestionar colas de tareas de entrenamiento o predicción."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Celery",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema distribuido de colas de tareas asíncronas.",
+              "version_sugerida": "^5.3.0",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Gestiona la ejecución de tareas computacionalmente intensivas como el entrenamiento de modelos y la predicción en segundo plano."
+            },
+            {
+              "nombre": "DVC (Data Version Control)",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de control de versiones para datos y modelos de machine learning.",
+              "version_sugerida": "^3.0.0",
+              "url_docs": "https://dvc.org/doc",
+              "por_que": "Permite versionar datasets y modelos, crucial para la reproducibilidad y auditoría en proyectos de IA."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Modelos de Regresión/Clasificación",
+              "categoria": "ia_ml",
+              "descripcion": "Algoritmos como Random Forest, Gradient Boosting, SVM para predecir fallos o clasificar el tipo de repuesto.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permiten predecir la probabilidad de fallo de un componente basándose en datos históricos y variables contextuales, habilitando el mantenimiento predictivo."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de Python.",
+              "version_sugerida": "^7.4.0",
+              "url_docs": "https://docs.pytest.org/en/stable/",
+              "por_que": "Facilita la escritura de tests unitarios, de integración y de datos para validar la lógica de la aplicación y los modelos de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingesta y almacenamiento de datos de mantenimiento histórico y ambiental.",
+          "Entrenamiento y validación de modelos predictivos de fallo.",
+          "Generación de alertas y recomendaciones de compra de repuestos.",
+          "Dashboard visual con estado de la infraestructura y predicciones.",
+          "Gestión de catálogo de repuestos y proveedores.",
+          "Reportes de ahorro presupuestario y reducción de tiempos de inactividad."
+        ],
+        "casos_uso": [
+          "Un técnico de mantenimiento revisa la predicción de fallo de una farola y programa su reemplazo.",
+          "El jefe de almacén recibe una alerta para pedir bombillas LED antes de que fallen las actuales.",
+          "Un gestor municipal analiza el coste-beneficio de la inversión en mantenimiento predictivo.",
+          "El sistema identifica patrones de fallo en semáforos de una zona específica.",
+          "Se genera un reporte trimestral de los repuestos más solicitados y los fallos evitados."
+        ],
+        "reglas_negocio": [
+          "La predicción de fallo debe tener una confianza mínima del 75% para generar una alerta de compra.",
+          "Cada elemento de infraestructura tiene un ciclo de vida y un tipo de mantenimiento asociado.",
+          "El sistema debe considerar datos ambientales (temperatura, humedad) en las predicciones.",
+          "Las recomendaciones de repuestos deben priorizar aquellos con mayor probabilidad de fallo inminente.",
+          "Se debe mantener un registro auditable de todas las predicciones y acciones tomadas."
+        ],
+        "por_que_ia": "La IA se utiliza para analizar grandes volúmenes de datos históricos de mantenimiento y variables ambientales, identificando patrones complejos que preceden a fallos en la infraestructura. Esto permite predecir con antelación la probabilidad de fallo de componentes y la necesidad de repuestos, pasando de un modelo reactivo a uno proactivo y optimizando la gestión del presupuesto y la disponibilidad del servicio público.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Datos históricos de mantenimiento de infraestructura pública",
+          "Datos meteorológicos históricos y en tiempo real"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Sólidos conocimientos en Python, Django y FastAPI.",
+          "Experiencia avanzada en machine learning, incluyendo preprocesamiento de datos, entrenamiento y evaluación de modelos.",
+          "Dominio de bases de datos relacionales y NoSQL.",
+          "Experiencia con sistemas de colas de tareas y control de versiones de datos/modelos."
+        ],
+        "riesgos": [
+          "Calidad y disponibilidad de los datos históricos de mantenimiento.",
+          "Dificultad para validar la efectividad de las predicciones en tiempo real.",
+          "Resistencia al cambio por parte del personal de mantenimiento acostumbrado a modelos reactivos.",
+          "Complejidad en la integración con sistemas de gestión municipal existentes.",
+          "Necesidad de reentrenamiento continuo de modelos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-11-20T10:10:00Z",
+        "hash_unicidad": "aa8b97f9b8d6b7a3"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4a195be63c8f45bb"
+      }
     }
   ],
   "ultimos_hashes": [
-    "2492f3de585c8171",
-    "bfe0ed6dbafb388c",
-    "e09b0f6216dfff38",
     "aed9f58c53be28c7",
     "ebc07913107cc0b5",
     "715f0d2071edc92d",
@@ -47658,8 +48099,11 @@
     "d3b1a2a773a9f3b6",
     "7222e81e8c9c31cb",
     "a99ed29e66e4a5aa",
-    "9de537e04cc1dc3c"
+    "9de537e04cc1dc3c",
+    "295f35cd13f8dbf7",
+    "3c25caac52c35ea0",
+    "aa8b97f9b8d6b7a3"
   ],
-  "total_generados": 344,
-  "fecha_ultima_generacion": "2026-12-23T04:37:46.768179"
+  "total_generados": 347,
+  "fecha_ultima_generacion": "2026-12-23T15:28:08.497667"
 }
