@@ -48718,12 +48718,408 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "6568869b6be1d8cf"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f2a4c1b8",
+        "titulo": "Sistema de Gestión de Alquiler de Equipamiento Deportivo Comunitario",
+        "descripcion_corta": "App web para centros cívicos que permite a vecinos reservar material deportivo (raquetas, balones); reduce conflictos y optimiza uso.",
+        "descripcion_detallada": "Gestiona el inventario y las reservas de equipamiento deportivo en centros comunitarios. Los usuarios pueden ver disponibilidad, reservar material y recogerlo con un QR. El personal gestiona el inventario, aprueba reservas y registra incidencias. La IA sugiere reposición basada en uso y temporadas.",
+        "nivel": "junior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Interfaz de usuario interactiva y basada en componentes para la gestión de inventario y reservas.",
+              "version_sugerida": "^18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una UI dinámica y modular para la gestión de inventario y reservas, enfocándose en la experiencia del usuario."
+            },
+            {
+              "nombre": "Express",
+              "categoria": "framework",
+              "descripcion": "Servidor API RESTful para manejar la lógica de negocio y la interacción con la base de datos.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Framework minimalista y flexible para construir APIs eficientes que sirvan datos a la aplicación React."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "QR Code Generator",
+              "categoria": "libreria",
+              "descripcion": "Genera códigos QR para la identificación y recogida del material deportivo.",
+              "version_sugerida": "^1.7.4",
+              "url_docs": "https://www.npmjs.com/package/qrcode",
+              "por_que": "Facilita la identificación rápida del material reservado mediante escaneo QR en el punto de recogida."
+            },
+            {
+              "nombre": "Day.js",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y formateo de fechas para la gestión de reservas y disponibilidad.",
+              "version_sugerida": "^1.11.7",
+              "url_docs": "https://day.js.org/",
+              "por_que": "Ofrece una API ligera y moderna para manejar fechas y horas en las reservas, compatible con Moment.js."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Almacenamiento persistente de información sobre usuarios, material deportivo, reservas e incidencias.",
+              "version_sugerida": "15.3",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte robusto para transacciones y consultas complejas, ideal para gestionar inventario y reservas con integridad."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación y la base de datos para un despliegue y desarrollo consistentes.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Asegura entornos de desarrollo y producción idénticos, simplificando la configuración y el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación frontend y la API backend.",
+              "version_sugerida": "^29.5.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración de forma sencilla y rápida para asegurar la calidad del código."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y autenticación de usuarios (vecinos, personal).",
+          "Catálogo de equipamiento deportivo con estado (disponible, reservado, en mantenimiento).",
+          "Sistema de reservas por franjas horarias y fechas.",
+          "Generación y escaneo de códigos QR para recogida/devolución.",
+          "Gestión de incidencias de material deportivo por parte del personal.",
+          "Dashboard de uso y sugerencias de reposición (IA)."
+        ],
+        "casos_uso": [
+          "Un vecino reserva una raqueta de tenis para el fin de semana.",
+          "El personal de mantenimiento marca una raqueta como 'en reparación'.",
+          "Un usuario recoge el material escaneando un QR en el mostrador.",
+          "El administrador revisa el historial de uso para planificar compras.",
+          "El sistema alerta sobre material con uso intensivo que podría necesitar reemplazo."
+        ],
+        "reglas_negocio": [
+          "Los usuarios deben estar registrados para reservar material.",
+          "La duración máxima de una reserva es de 4 horas.",
+          "El material marcado como 'en reparación' no puede ser reservado.",
+          "Las reservas se liberan automáticamente si no se recogen en 30 minutos.",
+          "El personal puede establecer límites de reserva por usuario."
+        ],
+        "por_que_ia": "La IA analiza patrones de uso, horarios pico y estacionalidad para predecir la demanda futura y sugerir cuándo reponer o adquirir nuevo material, optimizando así el presupuesto y la disponibilidad.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript (ES6+).",
+          "Comprensión de APIs RESTful.",
+          "Familiaridad con bases de datos relacionales.",
+          "Entorno de desarrollo Node.js configurado."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión concurrente de reservas.",
+          "Escalabilidad de la base de datos con muchos usuarios y ítems.",
+          "Asegurar la robustez del sistema de QR en diferentes dispositivos.",
+          "Integración y mantenimiento de la lógica de IA."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "050c7aa5b27ea32a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "067e03c3a479b4af"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0",
+        "titulo": "Sistema de Gestión de Micro-Huertos Urbanos y Compartidos",
+        "descripcion_corta": "Webapp para ciudadanos que permite gestionar parcelas de huertos urbanos, compartir cosechas y coordinar riego.",
+        "descripcion_detallada": "Plataforma para la gestión de huertos urbanos, tanto individuales como comunitarios. Los usuarios pueden registrar sus parcelas, planificar siembras, registrar riegos y cosechas. Permite la coordinación de tareas (riego, fumigación) en huertos compartidos y la oferta/demanda de excedentes de cosecha entre vecinos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "mobile"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Backend robusto para gestionar usuarios, parcelas, siembras, cosechas y calendarios.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona un ORM potente, sistema de autenticación y admin integrado, ideal para una gestión de datos compleja."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Aplicación móvil multiplataforma para la gestión diaria de parcelas y coordinación.",
+              "version_sugerida": "0.71.8",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar una app móvil para iOS y Android con una única base de código, facilitando el acceso desde cualquier dispositivo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Celery",
+              "categoria": "libreria",
+              "descripcion": "Gestión de tareas asíncronas para recordatorios de riego y notificaciones de cosechas.",
+              "version_sugerida": "5.3.1",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Maneja tareas programadas y en segundo plano, como envíos de correos o notificaciones, sin bloquear la aplicación principal."
+            },
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Visualización de datos de crecimiento, consumo de agua y producción.",
+              "version_sugerida": "4.3.0",
+              "url_docs": "https://www.chartjs.org/",
+              "por_que": "Crea gráficos interactivos y fáciles de entender para mostrar el progreso de las siembras y cosechas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Almacenamiento de datos de usuarios, parcelas, siembras, cosechas y calendarios de tareas.",
+              "version_sugerida": "15.3",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta tipos de datos geográficos (PostGIS) si se quisiera añadir geolocalización avanzada de huertos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Broker de mensajes para Celery y caché para mejorar el rendimiento.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Actúa como backend eficiente para Celery y puede usarse para cachear datos frecuentemente accedidos, mejorando tiempos de respuesta."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para el backend de Django.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y flexible para escribir tests unitarios y de integración, con un gran ecosistema de plugins."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y gestión de parcelas de huertos (individuales/compartidos).",
+          "Planificación de siembras con base de datos de cultivos.",
+          "Registro de riego, abonado y tratamientos.",
+          "Seguimiento de cosechas y cálculo de producción.",
+          "Coordinación de tareas y calendarios para huertos compartidos.",
+          "Mercado interno para intercambio de excedentes de cosecha."
+        ],
+        "casos_uso": [
+          "Un usuario registra su parcela y planifica la siembra de tomates.",
+          "El sistema envía un recordatorio de riego a los responsables de un huerto compartido.",
+          "Un usuario ofrece su excedente de calabacines en el mercado interno.",
+          "Se visualiza el rendimiento histórico de una parcela.",
+          "Se coordina la fumigación preventiva en un huerto comunitario."
+        ],
+        "reglas_negocio": [
+          "Solo los miembros de un huerto compartido pueden coordinar tareas para esa parcela.",
+          "Las ofertas de cosecha solo son visibles para usuarios registrados.",
+          "El registro de riego es obligatorio para cada parcela activa.",
+          "Los datos de producción se anonimizan para estadísticas generales.",
+          "Los administradores de huertos pueden asignar roles (gestor, miembro)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 8,
+        "prerequisitos": [
+          "Experiencia con Python y el framework Django.",
+          "Conocimientos de desarrollo frontend con React.",
+          "Familiaridad con bases de datos SQL.",
+          "Comprensión de colas de mensajes (Redis/RabbitMQ)."
+        ],
+        "riesgos": [
+          "Gestión de la complejidad de los huertos compartidos y permisos.",
+          "Diseño de una interfaz de usuario intuitiva para la planificación y registro.",
+          "Escalabilidad de la base de datos con datos de siembra/cosecha detallados.",
+          "Adopción por parte de la comunidad de usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:01:00Z",
+        "hash_unicidad": "260eaeaaf7615231"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "067e03c3a479b4af"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1l2m3n4",
+        "titulo": "Sistema de Gestión de Inventario y Mantenimiento para Pequeñas Clínicas Veterinarias",
+        "descripcion_corta": "App desktop/web para clínicas veterinarias que optimiza stock de medicamentos y programacion de mantenimiento de equipos.",
+        "descripcion_detallada": "Solución para clínicas veterinarias que gestiona el inventario de fármacos y suministros, con alertas de caducidad y stock bajo. También programa y rastrea el mantenimiento de equipos médicos (rayos X, analizadores) y registra historiales de servicio para cumplimiento normativo.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "desktop",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "csharp",
+          "frameworks": [
+            {
+              "nombre": ".NET MAUI",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de aplicaciones desktop multiplataforma (Windows, macOS) y móviles.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.microsoft.com/en-us/dotnet/maui/",
+              "por_que": "Permite crear una única aplicación que funciona en Windows, macOS y potencialmente móviles, cubriendo las necesidades de la clínica."
+            },
+            {
+              "nombre": "ASP.NET Core Web API",
+              "categoria": "framework",
+              "descripcion": "API backend para la gestión centralizada de datos y acceso desde la aplicación desktop/móvil.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.microsoft.com/en-us/aspnet/core/web-api/",
+              "por_que": "Proporciona un framework moderno y de alto rendimiento para construir APIs RESTful que sirvan datos a las aplicaciones cliente."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Entity Framework Core",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos SQL Server de forma eficiente.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.microsoft.com/en-us/ef/core/",
+              "por_que": "Simplifica el acceso a datos, permitiendo trabajar con objetos .NET en lugar de escribir SQL crudo."
+            },
+            {
+              "nombre": "FluentValidation",
+              "categoria": "libreria",
+              "descripcion": "Validación de reglas de negocio para inventario y mantenimiento.",
+              "version_sugerida": "11.7.1",
+              "url_docs": "https://docs.fluentvalidation.net/",
+              "por_que": "Permite definir reglas de validación complejas y reutilizables de forma declarativa, mejorando la calidad del código."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQL Server",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar información de inventario, equipos, pacientes y mantenimiento.",
+              "version_sugerida": "2019",
+              "url_docs": "https://www.microsoft.com/sql-server/",
+              "por_que": "Base de datos robusta y escalable, bien integrada con el ecosistema .NET."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización para el entorno de desarrollo y despliegue de la API.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Asegura la consistencia del entorno de desarrollo y facilita el despliegue de la API y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "xUnit.net",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para las aplicaciones .NET.",
+              "version_sugerida": "2.5.0",
+              "url_docs": "https://xunit.net/",
+              "por_que": "Framework moderno y extensible para escribir tests unitarios y de integración en C#."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Gestión de inventario de fármacos y suministros (lotes, caducidad, stock mínimo).",
+          "Alertas automáticas de bajo stock y productos próximos a caducar.",
+          "Registro y programación de mantenimiento preventivo para equipos médicos.",
+          "Historial de mantenimiento y certificaciones de equipos.",
+          "Gestión de proveedores y órdenes de compra.",
+          "Módulo de informes (consumo, costes de mantenimiento)."
+        ],
+        "casos_uso": [
+          "La clínica recibe una alerta de que el sedante X está bajo en stock.",
+          "Se programa el mantenimiento anual de la máquina de rayos X.",
+          "Se registra el lote y fecha de caducidad de un nuevo suministro de vacunas.",
+          "Un técnico registra la intervención realizada en un analizador sanguíneo.",
+          "Se genera un informe de costes de medicamentos del último trimestre."
+        ],
+        "reglas_negocio": [
+          "Los lotes de medicamentos con caducidad próxima se priorizan en las alertas.",
+          "El mantenimiento de equipos críticos debe realizarse anualmente.",
+          "Las órdenes de compra requieren aprobación si superan un umbral monetario.",
+          "Solo personal autorizado puede registrar mantenimientos o modificar inventario crítico.",
+          "Los registros de mantenimiento deben incluir fecha, técnico y descripción de la tarea."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 7,
+        "prerequisitos": [
+          "Conocimientos sólidos de C# y el ecosistema .NET.",
+          "Experiencia con bases de datos relacionales (SQL Server).",
+          "Familiaridad con ORMs (Entity Framework Core).",
+          "Comprensión de patrones de diseño para aplicaciones desktop/web."
+        ],
+        "riesgos": [
+          "Complejidad en la interfaz de usuario multiplataforma (.NET MAUI).",
+          "Gestión eficiente de grandes volúmenes de inventario y lotes.",
+          "Asegurar la fiabilidad de las alertas de caducidad y stock.",
+          "Cumplimiento de normativas sanitarias para el registro de mantenimiento.",
+          "Integración con posibles sistemas de facturación externos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:02:00Z",
+        "hash_unicidad": "294212107e35114e"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "067e03c3a479b4af"
+      }
     }
   ],
   "ultimos_hashes": [
-    "0faeb3363e68d004",
-    "464491cc0b94ce31",
-    "b5644dc704e90cf9",
     "2ed3f2026512d29b",
     "b0a3dd4d18e15afe",
     "7473f61902479c97",
@@ -48820,8 +49216,11 @@
     "870bd4b4ad316693",
     "367af6f4a9589006",
     "efefb01f6184472d",
-    "b4864760f41bbf23"
+    "b4864760f41bbf23",
+    "050c7aa5b27ea32a",
+    "260eaeaaf7615231",
+    "294212107e35114e"
   ],
-  "total_generados": 352,
-  "fecha_ultima_generacion": "2026-12-24T04:42:59.913974"
+  "total_generados": 355,
+  "fecha_ultima_generacion": "2026-12-24T15:22:17.662826"
 }
