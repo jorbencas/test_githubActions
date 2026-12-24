@@ -49117,11 +49117,280 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "067e03c3a479b4af"
       }
+    },
+    {
+      "proyecto": {
+        "id": "e4f5g6h7",
+        "titulo": "Sistema de Gestión de Cosechas y Trazabilidad para Pequeños Productores de Vino Artesanal",
+        "descripcion_corta": "App para viticultores: registra datos de viñedo y bodega, controla lotes de vino, predice rendimiento y calidad; asegura trazabilidad total.",
+        "descripcion_detallada": "Herramienta que ayuda a pequeños productores de vino a documentar cada etapa: desde el cuidado del viñedo (plagas, tratamientos, clima) hasta la vinificación y el embotellado. Genera informes de trazabilidad para el consumidor y predice el potencial de calidad/rendimiento.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "mobile"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para aplicaciones del lado del servidor.",
+              "version_sugerida": "10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable, ideal para una API backend que maneja datos de viñedo y bodega, con soporte para microservicios si fuera necesario."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir apps móviles nativas con React.",
+              "version_sugerida": "0.72.0",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite desarrollar una aplicación móvil cross-platform para que los viticultores registren datos en el campo, sincronizando con la API central."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la gestión de la base de datos relacional, permitiendo definir entidades y relaciones de forma clara en TypeScript."
+            },
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Librería de gráficos para JavaScript.",
+              "version_sugerida": "4.3.0",
+              "url_docs": "https://www.chartjs.org/docs/latest/",
+              "por_que": "Visualiza datos históricos de rendimiento, clima y calidad del vino de forma atractiva en la interfaz web."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacionales.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta estructuras de datos complejas necesarias para lotes de vino, datos de viñedos y registros detallados, asegurando integridad."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing JavaScript.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/docs/getting-started",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica del backend (NestJS) y la lógica de la UI móvil (React Native)."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro detallado de parcelas de viñedo (tamaño, tipo de suelo, edad).",
+          "Seguimiento de actividades en el viñedo (poda, tratamiento, riego, cosecha).",
+          "Gestión de lotes de vinificación y parámetros clave (temperatura, levaduras).",
+          "Registro de adiciones y procesos en bodega (clarificación, filtrado).",
+          "Generación de etiquetas de trazabilidad con QR codes.",
+          "Predicción básica de rendimiento y calidad basada en datos históricos y climáticos."
+        ],
+        "casos_uso": [
+          "Un viticultor registra la fecha y cantidad de pesticida aplicado a una parcela específica.",
+          "El sistema genera un informe de trazabilidad para un lote de vino concreto, mostrando su origen y proceso.",
+          "Un pequeño productor puede comparar el rendimiento de diferentes parcelas en años anteriores.",
+          "La app móvil permite al viticultor registrar datos directamente desde el campo.",
+          "El consumidor escanea un QR en la botella para ver la historia del vino."
+        ],
+        "reglas_negocio": [
+          "Cada lote de vino debe estar asociado a una o más parcelas de viñedo.",
+          "Las actividades en el viñedo deben registrarse con fecha y tipo de actividad.",
+          "Los parámetros de vinificación (ej: temperatura de fermentación) deben estar dentro de rangos seguros.",
+          "Los informes de trazabilidad deben incluir al menos la parcela de origen y el año de cosecha.",
+          "El sistema debe permitir definir diferentes tipos de uva y variedades de vino."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 8,
+        "prerequisitos": [
+          "Experiencia con Node.js y TypeScript.",
+          "Conocimiento de patrones de diseño para aplicaciones móviles y backend.",
+          "Entendimiento de bases de datos relacionales y ORMs.",
+          "Familiaridad con el desarrollo de APIs RESTful."
+        ],
+        "riesgos": [
+          "La precisión de las predicciones de rendimiento/calidad dependerá de la calidad y cantidad de datos históricos.",
+          "La interfaz móvil debe ser intuitiva para usuarios sin alta formación tecnológica.",
+          "La gestión de la complejidad de los procesos de vinificación puede requerir ajustes.",
+          "Integración con sensores ambientales (opcional) podría añadir complejidad.",
+          "Cumplimiento de normativas locales de producción de vino."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "7b1d4f33fc599eca"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a7bb5c334d84ecde"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k8l9m0n1",
+        "titulo": "Sistema de Gestión de Residuos Orgánicos para Comunidades de Vecinos y Pequeños Negocios",
+        "descripcion_corta": "App para comunidades y negocios: optimiza rutas de recogida de residuos orgánicos, gestiona horarios y avisa de incidencias; reduce costes y mejora la sostenibilidad.",
+        "descripcion_detallada": "Plataforma que ayuda a comunidades de vecinos y pequeños negocios a organizar y optimizar la recogida de sus residuos orgánicos. Permite planificar rutas eficientes para vehículos de recogida, gestionar horarios, registrar incidencias (ej: contenedores llenos/rotos) y notificar a los usuarios.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "microservicio",
+          "bot"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework HTTP de alto rendimiento para Go.",
+              "version_sugerida": "1.21.0",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Ideal para construir la API principal y microservicios de gestión de rutas y notificaciones por su velocidad y robustez."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM completo para Go.",
+              "version_sugerida": "1.25.5",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL, permitiendo una gestión eficiente de datos de usuarios, ubicaciones y rutas."
+            },
+            {
+              "nombre": "Go-Telegram-Bot-API",
+              "categoria": "libreria",
+              "descripcion": "Librería para interactuar con la API de bots de Telegram.",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://github.com/go-telegram-bot-api/telegram-bot-api",
+              "por_que": "Permite crear un bot de Telegram para notificar a los usuarios sobre horarios de recogida, incidencias y recibir reportes."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacionales.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto para almacenar datos geoespaciales (rutas, ubicaciones), información de usuarios, horarios y logs de recogida."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "bases_datos",
+              "descripcion": "Servidor de estructura de datos en memoria.",
+              "version_sugerida": "7.2",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Utilizado para caching de rutas, gestión de colas de mensajes para notificaciones y rate limiting."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Permite empaquetar cada microservicio y la aplicación web para un despliegue consistente y escalable."
+            },
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de orquestación de contenedores.",
+              "version_sugerida": "1.27",
+              "url_docs": "https://kubernetes.io/docs/home/",
+              "por_que": "Orquestación de microservicios para alta disponibilidad, escalabilidad automática y despliegues sin interrupción."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete estándar de Go para escritura de tests.",
+              "version_sugerida": "1.21",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite realizar tests unitarios y de integración para la lógica de negocio y los microservicios en Go."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de usuarios (comunidades de vecinos, negocios).",
+          "Definición de ubicaciones de recogida y tipos de residuo orgánico.",
+          "Planificación y optimización de rutas de recogida diarias/semanales.",
+          "Sistema de alertas (Telegram) para usuarios sobre horarios y recogidas.",
+          "Registro de incidencias (contenedores llenos, rotos, accesibilidad).",
+          "Panel de administración para gestión de rutas, usuarios y reportes."
+        ],
+        "casos_uso": [
+          "Una comunidad de vecinos recibe una notificación en Telegram 1 hora antes de la recogida de su orgánico.",
+          "El gestor de rutas optimiza el recorrido diario para minimizar el tiempo y combustible.",
+          "Un negocio reporta un contenedor de orgánico lleno a través del bot de Telegram, y se programa una recogida extra.",
+          "El sistema genera un informe mensual de toneladas de orgánico recogido por zona.",
+          "Se detecta un patrón de contenedores rotos en una zona específica para alerta al ayuntamiento."
+        ],
+        "reglas_negocio": [
+          "La frecuencia de recogida debe ser configurable por usuario (ej: diario, 3 veces/semana).",
+          "Las rutas deben optimizarse considerando el tráfico y la capacidad del vehículo.",
+          "Las notificaciones de Telegram deben ser personalizables por el usuario.",
+          "Solo usuarios autorizados pueden registrar incidencias o solicitar recogidas especiales.",
+          "El sistema debe registrar la fecha, hora y tipo de cada recogida y incidencia."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de geocodificación para convertir direcciones en coordenadas.",
+          "API de tráfico en tiempo real para optimización de rutas (ej: Google Maps API, Mapbox API)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida con Go y concurrencia.",
+          "Conocimientos avanzados de microservicios, Docker y Kubernetes.",
+          "Experiencia con bases de datos relacionales y sistemas de caching (Redis).",
+          "Comprensión de algoritmos de optimización de rutas (ej: TSP simplificado)."
+        ],
+        "riesgos": [
+          "La complejidad de la optimización de rutas puede ser alta, especialmente con muchas ubicaciones y restricciones.",
+          "La integración con APIs externas (tráfico, geocodificación) añade dependencias y costes.",
+          "La gestión de la escalabilidad de microservicios en Kubernetes requiere experiencia.",
+          "La fiabilidad de las notificaciones de Telegram y la interacción con el bot.",
+          "Adopción por parte de comunidades de vecinos y pequeños negocios, que pueden ser reacios a nuevas tecnologías."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "2db7a52a1a256246"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a7bb5c334d84ecde"
+      }
     }
   ],
   "ultimos_hashes": [
-    "2ed3f2026512d29b",
-    "b0a3dd4d18e15afe",
     "7473f61902479c97",
     "7851692959c292a7",
     "532a2dd178661202",
@@ -49219,8 +49488,10 @@
     "b4864760f41bbf23",
     "050c7aa5b27ea32a",
     "260eaeaaf7615231",
-    "294212107e35114e"
+    "294212107e35114e",
+    "7b1d4f33fc599eca",
+    "2db7a52a1a256246"
   ],
-  "total_generados": 355,
-  "fecha_ultima_generacion": "2026-12-24T15:22:17.662826"
+  "total_generados": 357,
+  "fecha_ultima_generacion": "2026-12-24T21:00:01.176786"
 }
