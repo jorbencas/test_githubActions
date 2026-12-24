@@ -48307,12 +48307,420 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "ebcac725f5c37d6b"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Reclamaciones de Vecinos para Comunidades de Propietarios",
+        "descripcion_corta": "App web para que los vecinos reporten incidencias (fugas, luces rotas) con fotos; la administradora las clasifica y asigna a técnicos.",
+        "descripcion_detallada": "Permite a los vecinos de una comunidad reportar incidencias fácilmente a través de una web app, adjuntando fotos y detalles. La administradora recibe las notificaciones, las clasifica por tipo (fontanería, electricidad, etc.), las prioriza y las asigna a técnicos específicos. Los técnicos actualizan el estado y la comunidad recibe notificaciones de avance.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework backend NodeJS para construir APIs eficientes y escalables, con buena estructura modular.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Facilita la organización del código y la implementación de patrones como MVC/MVVM, ideal para APIs RESTful con gestión de usuarios y roles."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería JavaScript para construir interfaces de usuario interactivas y declarativas.",
+              "version_sugerida": "^18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario dinámica y responsive para que los vecinos y administradores interactúen de forma intuitiva."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Prisma",
+              "categoria": "ORM",
+              "descripcion": "ORM de próxima generación para Node.js y TypeScript, con migraciones y autocompletado.",
+              "version_sugerida": "^5.10.0",
+              "url_docs": "https://www.prisma.io/docs/",
+              "por_que": "Simplifica la interacción con la base de datos relacional, proporcionando seguridad de tipos y facilitando las migraciones."
+            },
+            {
+              "nombre": "Multer",
+              "categoria": "middleware",
+              "descripcion": "Middleware para Node.js que maneja `multipart/form-data`, útil para subir archivos.",
+              "version_sugerida": "^1.4.4",
+              "url_docs": "https://github.com/expressjs/multer",
+              "por_que": "Esencial para permitir a los usuarios adjuntar fotos de las incidencias en la interfaz web."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "relacional",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional de código abierto.",
+              "version_sugerida": "^15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto y escalable, soporta tipos de datos complejos y transacciones ACID, ideal para almacenar incidencias estructuradas y metadatos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "contenedor",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura la consistencia del entorno de desarrollo y producción, facilitando el despliegue y la gestión de servicios."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "framework",
+              "descripcion": "Framework de testing para JavaScript, fácil de configurar y con características potentes.",
+              "version_sugerida": "^29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración para la API y componentes de React, asegurando la calidad del código."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de incidencias con fotos y geolocalización (opcional)",
+          "Clasificación y priorización de incidencias por administrador",
+          "Asignación de incidencias a técnicos con seguimiento de estado",
+          "Notificaciones push/email a vecinos y técnicos sobre cambios de estado",
+          "Panel de control para administrador con vista general de incidencias",
+          "Historial de incidencias resueltas por propiedad/vecino"
+        ],
+        "casos_uso": [
+          "Un vecino detecta una fuga de agua y reporta la incidencia con una foto desde su móvil.",
+          "El administrador recibe la alerta, clasifica la incidencia como 'Fontanería Urgente' y la asigna al técnico Juan.",
+          "Juan recibe la notificación, acude a la propiedad, arregla la fuga y actualiza el estado a 'Resuelto' desde su tablet.",
+          "El vecino recibe una notificación de que su incidencia ha sido resuelta."
+        ],
+        "reglas_negocio": [
+          "Solo los usuarios registrados como 'Vecino' o 'Administrador' pueden crear incidencias.",
+          "Las incidencias de tipo 'Urgente' deben ser atendidas en un plazo máximo de 4 horas.",
+          "El administrador debe asignar un técnico a cada incidencia abierta en menos de 24 horas.",
+          "Los técnicos solo pueden marcar una incidencia como 'Resuelta' tras añadir una breve descripción del arreglo.",
+          "Las incidencias cerradas no pueden ser modificadas."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Servicio de envío de correos (SendGrid, Mailgun)",
+          "Servicio de push notifications (Firebase Cloud Messaging)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo web fullstack (frontend y backend).",
+          "Comprensión de APIs RESTful y bases de datos relacionales.",
+          "Familiaridad con TypeScript y ecosistema NodeJS."
+        ],
+        "riesgos": [
+          "Dificultad en la adopción por parte de usuarios no técnicos (vecinos).",
+          "Gestión de permisos y roles de usuario compleja.",
+          "Escalabilidad del manejo de notificaciones en comunidades grandes.",
+          "Seguridad en el manejo de datos de los propietarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-15T10:00:00Z",
+        "hash_unicidad": "367af6f4a9589006"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6568869b6be1d8cf"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f7e8d9c0b1a2",
+        "titulo": "Sistema de Optimización de Espacios y Rotación de Stock en Pequeños Almacenes",
+        "descripcion_corta": "App web/CLI para optimizar la ubicación de productos en almacenes pequeños, minimizando distancias de recogida y rotando stock FIFO/LIFO.",
+        "descripcion_detallada": "Ayuda a gestores de pequeños almacenes (e-commerce, talleres) a decidir dónde ubicar nuevos productos basándose en frecuencia de venta y tamaño, y a planificar recogidas eficientes. Considera la rotación de stock (FIFO/LIFO) para evitar obsolescencia. Funciona como CLI para integración y web app para visualización.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "cli"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python 3.7+, basado en tipado de Python.",
+              "version_sugerida": "^0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona alto rendimiento, validación automática de datos con Pydantic y generación de documentación OpenAPI, ideal para la API y la CLI."
+            },
+            {
+              "nombre": "Streamlit",
+              "categoria": "framework",
+              "descripcion": "Framework para crear aplicaciones web de ciencia de datos y machine learning en Python.",
+              "version_sugerida": "^1.20.0",
+              "url_docs": "https://docs.streamlit.io/",
+              "por_que": "Permite crear rápidamente una interfaz web interactiva para visualizar el layout del almacén y las recomendaciones de ubicación sin mucho código frontend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "ORM",
+              "descripcion": "Toolkit SQL y ORM para Python, con flexibilidad y potencia.",
+              "version_sugerida": "^2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Facilita la gestión de la base de datos relacional, permitiendo consultas complejas para optimizar ubicaciones y seguir el stock."
+            },
+            {
+              "nombre": "PuLP",
+              "categoria": "solver",
+              "descripcion": "Librería de Python para modelar y resolver problemas de optimización lineal y entera.",
+              "version_sugerida": "^2.7.0",
+              "url_docs": "https://coin-or.github.io/pulp/",
+              "por_que": "Esencial para implementar los algoritmos de optimización de ubicación y rotación de stock basados en reglas de negocio."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "relacional",
+              "descripcion": "Base de datos relacional ligera, autónoma y sin servidor.",
+              "version_sugerida": "3.40.0",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Ideal para pequeños almacenes o despliegues de CLI donde no se requiere un servidor de BD dedicado; fácil de configurar y usar."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "framework",
+              "descripcion": "Framework de testing para Python, con una sintaxis clara y un rico ecosistema de plugins.",
+              "version_sugerida": "^7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests unitarios y de integración robustos para la lógica de optimización y la API, garantizando la fiabilidad de las recomendaciones."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de productos con dimensiones, peso y frecuencia de venta estimada.",
+          "Visualización gráfica del layout del almacén (2D).",
+          "Algoritmo de recomendación de ubicación para nuevos productos.",
+          "Planificación de rutas de recogida optimizadas (simplificado, no TSP completo).",
+          "Gestión de lotes y fechas de caducidad para rotación FIFO/LIFO.",
+          "Interfaz CLI para integración con sistemas de inventario existentes."
+        ],
+        "casos_uso": [
+          "Un e-commerce recibe 100 nuevos productos y usa la app para decidir dónde colocarlos para minimizar el tiempo de picking.",
+          "El gestor del almacén define que los productos A, B, C se venden a diario y deben estar cerca de la zona de empaquetado.",
+          "El sistema sugiere colocar los productos D, E, F (baja rotación) en estanterías altas y lejanas.",
+          "La app genera una lista de recogida priorizando productos con fecha de caducidad próxima (FIFO)."
+        ],
+        "reglas_negocio": [
+          "La capacidad del almacén (volumen/peso) no puede excederse.",
+          "Los productos con requisitos especiales (refrigeración, fragilidad) deben ubicarse en zonas designadas.",
+          "La rotación FIFO es obligatoria para productos perecederos, LIFO para otros si se especifica.",
+          "La distancia recorrida en las recogidas debe minimizarse.",
+          "El sistema debe poder manejar múltiples almacenes lógicos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de Python y principios de optimización.",
+          "Comprensión de estructuras de datos y algoritmos.",
+          "Familiaridad con el desarrollo de APIs y CLIs."
+        ],
+        "riesgos": [
+          "La optimización puede ser computacionalmente costosa para almacenes muy grandes.",
+          "La precisión de las recomendaciones depende de la calidad de los datos de entrada (frecuencia de venta, dimensiones).",
+          "La interfaz web puede volverse compleja con muchas opciones de configuración.",
+          "Integración con sistemas de inventario legados puede ser desafiante."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-15T10:00:00Z",
+        "hash_unicidad": "efefb01f6184472d"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6568869b6be1d8cf"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g3h4i5j6k7l8",
+        "titulo": "Sistema de Monitorización y Diagnóstico Remoto de Calderas Industriales",
+        "descripcion_corta": "API y dashboard para monitorizar el estado de calderas industriales, detectar anomalías y predecir fallos basados en sensores IoT.",
+        "descripcion_detallada": "Recopila datos de sensores (temperatura, presión, vibración) de calderas industriales vía MQTT. Un backend analiza estos datos para detectar patrones anómalos y predecir posibles fallos usando modelos de ML. Un dashboard visualiza el estado actual, alertas históricas y recomendaciones de mantenimiento.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "ia_ml",
+          "datos",
+          "devops"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go, con un enfoque en la velocidad y la simplicidad.",
+              "version_sugerida": "^1.9.1",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Ideal para construir una API RESTful de alto rendimiento que reciba datos de sensores en tiempo real y sirva información al dashboard."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "ORM",
+              "descripcion": "ORM popular para Go, que soporta múltiples bases de datos y características avanzadas.",
+              "version_sugerida": "^2.0.0",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos relacional para almacenar datos de sensores, alertas y metadatos de las calderas."
+            },
+            {
+              "nombre": "Paho MQTT Go Client",
+              "categoria": "cliente",
+              "descripcion": "Implementación cliente del protocolo MQTT en Go.",
+              "version_sugerida": "^1.1.0",
+              "url_docs": "https://github.com/eclipse/paho.mqtt.golang",
+              "por_que": "Permite la conexión y suscripción a un broker MQTT para recibir datos de los sensores IoT de las calderas de forma eficiente."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "timeseries",
+              "descripcion": "Base de datos de series temporales construida sobre PostgreSQL.",
+              "version_sugerida": "^2.11",
+              "url_docs": "https://docs.timescale.com/",
+              "por_que": "Optimizada para almacenar y consultar grandes volúmenes de datos de series temporales (sensores), permitiendo análisis eficientes y agregaciones."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Kubernetes",
+              "categoria": "orquestador",
+              "descripcion": "Sistema de código abierto para automatizar la implementación, escalado y gestión de aplicaciones contenerizadas.",
+              "version_sugerida": "1.27",
+              "url_docs": "https://kubernetes.io/docs/home/",
+              "por_que": "Permite desplegar y escalar los microservicios (ingesta de datos, análisis, API) de forma robusta y resiliente."
+            },
+            {
+              "nombre": "Prometheus",
+              "categoria": "monitorización",
+              "descripcion": "Sistema de monitorización y alertas de código abierto.",
+              "version_sugerida": "2.45.0",
+              "url_docs": "https://prometheus.io/docs/",
+              "por_que": "Monitoriza el rendimiento de la propia infraestructura y aplicaciones, crucial para un sistema de monitorización."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Librería para machine learning en Python, con herramientas para clasificación, regresión y clustering.",
+              "version_sugerida": "^1.3.0",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Se utiliza para entrenar modelos de detección de anomalías y predicción de fallos basados en los datos históricos de los sensores."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "framework",
+              "descripcion": "Package estándar de Go para escribir tests.",
+              "version_sugerida": "go 1.20",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de ingesta, procesamiento y API, asegurando la fiabilidad."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "broker",
+              "descripcion": "Broker MQTT de código abierto, ligero y robusto.",
+              "version_sugerida": "2.0.15",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Actúa como intermediario central para la comunicación entre los dispositivos IoT (sensores de calderas) y el backend de ingesta de datos."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Ingesta de datos de sensores (temperatura, presión, vibración) vía MQTT.",
+          "Almacenamiento eficiente de series temporales en TimescaleDB.",
+          "Detección de anomalías en tiempo real mediante modelos de ML.",
+          "Predicción de fallos inminentes basada en patrones de datos históricos.",
+          "Generación de alertas y notificaciones para personal de mantenimiento.",
+          "Dashboard web para visualización del estado, histórico y diagnósticos."
+        ],
+        "casos_uso": [
+          "Un sensor de vibración en una caldera industrial reporta un aumento anómalo.",
+          "El sistema detecta la anomalía y la clasifica como 'posible desalineación de rodamiento'.",
+          "Se genera una alerta de alta prioridad para el equipo de mantenimiento.",
+          "El dashboard muestra la tendencia de vibración y la predicción de fallo en 72 horas.",
+          "El equipo de mantenimiento programa una revisión preventiva antes de que ocurra la falla."
+        ],
+        "reglas_negocio": [
+          "Los datos de sensores deben ser validados antes de su almacenamiento.",
+          "Las alertas deben tener niveles de severidad (informativa, advertencia, crítica).",
+          "Los modelos de ML deben reentrenarse periódicamente con nuevos datos.",
+          "El sistema debe garantizar la disponibilidad del servicio de monitorización (alta disponibilidad).",
+          "Los datos históricos deben conservarse durante un mínimo de 5 años."
+        ],
+        "por_que_ia": "La IA se utiliza para detectar patrones sutiles en los datos de los sensores que indican un comportamiento anómalo o un fallo inminente, permitiendo el mantenimiento predictivo y evitando paradas no planificadas.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Dispositivos IoT con capacidad de enviar datos vía MQTT (sensores de temperatura, presión, vibración)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia en desarrollo backend con Go.",
+          "Conocimientos de bases de datos de series temporales (TimescaleDB, InfluxDB).",
+          "Comprensión de protocolos de mensajería (MQTT).",
+          "Experiencia con machine learning aplicado a series temporales y detección de anomalías.",
+          "Familiaridad con orquestación de contenedores (Kubernetes)."
+        ],
+        "riesgos": [
+          "Calidad y fiabilidad de los datos de los sensores IoT.",
+          "Precisión de los modelos de ML y necesidad de reentrenamiento constante.",
+          "Escalabilidad del sistema para manejar miles de sensores y flujos de datos masivos.",
+          "Complejidad en la configuración y mantenimiento de la infraestructura (Kubernetes, MQTT broker).",
+          "Seguridad en la transmisión de datos desde dispositivos IoT."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-15T10:00:00Z",
+        "hash_unicidad": "b4864760f41bbf23"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "6568869b6be1d8cf"
+      }
     }
   ],
   "ultimos_hashes": [
-    "715f0d2071edc92d",
-    "221e6a541605eabc",
-    "239a40300e528563",
     "0faeb3363e68d004",
     "464491cc0b94ce31",
     "b5644dc704e90cf9",
@@ -48409,8 +48817,11 @@
     "3c25caac52c35ea0",
     "aa8b97f9b8d6b7a3",
     "58b56efec9fcefb9",
-    "870bd4b4ad316693"
+    "870bd4b4ad316693",
+    "367af6f4a9589006",
+    "efefb01f6184472d",
+    "b4864760f41bbf23"
   ],
-  "total_generados": 349,
-  "fecha_ultima_generacion": "2026-12-23T21:01:26.402230"
+  "total_generados": 352,
+  "fecha_ultima_generacion": "2026-12-24T04:42:59.913974"
 }
