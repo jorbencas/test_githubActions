@@ -49516,10 +49516,142 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "e0b890b8916dd9fa"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f1a9b3c7",
+        "titulo": "Sistema de Gestión de Almacén para Pequeños Talleres de Reparación de Bicicletas",
+        "descripcion_corta": "App móvil offline-first para gestionar inventario de repuestos y herramientas en talleres de bicis, con sincronización automática.",
+        "descripcion_detallada": "Permite a los mecánicos de bicicletas registrar y consultar su inventario de repuestos (ruedas, frenos, cadenas) y herramientas. Funciona offline para usarse en el taller sin conexión. Al recuperar conexión, sincroniza automáticamente los datos con un backend central, actualizando stocks y permitiendo la facturación.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "web"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "csharp",
+          "frameworks": [
+            {
+              "nombre": "MAUI (.NET MAUI)",
+              "categoria": "framework",
+              "descripcion": "Framework para crear aplicaciones nativas multiplataforma para Windows, macOS, iOS y Android.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://learn.microsoft.com/en-us/dotnet/maui/",
+              "por_que": "Permite desarrollar una única base de código para Android e iOS, soportando el modo offline y la interfaz de usuario móvil."
+            },
+            {
+              "nombre": "ASP.NET Core Web API",
+              "categoria": "framework",
+              "descripcion": "Framework para construir APIs web RESTful en .NET.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.microsoft.com/en-us/aspnet/core/web-api/",
+              "por_que": "Backend robusto para la sincronización de datos, gestión de usuarios y lógica de negocio centralizada."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite-net",
+              "categoria": "ORM",
+              "descripcion": "ORM ligero para SQLite en .NET, soporta sincronización.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://github.com/praeclarum/sqlite-net",
+              "por_que": "Permite usar SQLite en el cliente móvil para persistencia offline y sincronización de datos."
+            },
+            {
+              "nombre": "Syncfusion Blazor Components",
+              "categoria": "UI Components",
+              "descripcion": "Componentes UI para Blazor, incluyendo DataGrid y EditForm.",
+              "version_sugerida": "23.x",
+              "url_docs": "https://www.syncfusion.com/blazor-components",
+              "por_que": "Acelera el desarrollo de la interfaz web de administración y visualización de inventario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "relacional",
+              "descripcion": "Base de datos relacional ligera, basada en archivos.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Ideal para persistencia local en la aplicación móvil (offline) y como backend simple si es necesario."
+            },
+            {
+              "nombre": "SQL Server / PostgreSQL",
+              "categoria": "relacional",
+              "descripcion": "Sistema de gestión de bases de datos relacional robusto.",
+              "version_sugerida": "2022 / 15.x",
+              "url_docs": "https://www.microsoft.com/sql-server%20|%20https://www.postgresql.org/",
+              "por_que": "Backend escalable para la sincronización de datos desde múltiples dispositivos móviles."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "xUnit.net",
+              "categoria": "testing framework",
+              "descripcion": "Framework de testing de código abierto para .NET.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://xunit.net/",
+              "por_que": "Permite escribir pruebas unitarias y de integración para la lógica del backend y la capa de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Gestión de inventario de repuestos (alta, baja, modificación, búsqueda).",
+          "Registro de herramientas y su disponibilidad.",
+          "Modo offline: todas las operaciones disponibles sin conexión.",
+          "Sincronización automática de datos al recuperar conexión.",
+          "Escaneo de códigos de barras para rápida identificación de repuestos.",
+          "Dashboard web para visualización centralizada del inventario."
+        ],
+        "casos_uso": [
+          "Un mecánico busca una cadena de repuesto en el móvil mientras atiende a un cliente, incluso sin Wi-Fi.",
+          "Al terminar la jornada, el móvil se conecta y actualiza el stock de cadenas y registra las usadas.",
+          "El encargado del taller ve el inventario total y los niveles bajos de ciertos repuestos en la web.",
+          "Se registra una nueva herramienta y su número de serie, accesible desde cualquier dispositivo sincronizado.",
+          "Se detecta un repuesto que no está en el inventario y se añade rápidamente escaneando su código."
+        ],
+        "reglas_negocio": [
+          "Cada repuesto tiene un código único, nombre, stock mínimo y máximo.",
+          "Las herramientas pueden tener estado (disponible, en uso, en reparación).",
+          "La sincronización solo ocurre cuando hay conexión a internet.",
+          "Los datos offline se marcan temporalmente hasta su confirmación por el backend.",
+          "Se genera una alerta si el stock de un repuesto cae por debajo del mínimo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia con C# y el ecosistema .NET.",
+          "Conocimiento de desarrollo móvil multiplataforma (MAUI).",
+          "Comprensión de bases de datos relacionales y ORMs.",
+          "Nociones de APIs RESTful y sincronización de datos."
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de resolución de conflictos de sincronización.",
+          "Gestión de diferentes versiones de la base de datos móvil.",
+          "Rendimiento de la sincronización con grandes volúmenes de datos.",
+          "Seguridad en la transferencia y almacenamiento de datos.",
+          "Curva de aprendizaje de .NET MAUI para desarrolladores no familiarizados."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-09T10:02:00Z",
+        "hash_unicidad": "db4e0493427ff77a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a97f779c09335749"
+      }
     }
   ],
   "ultimos_hashes": [
-    "7851692959c292a7",
     "532a2dd178661202",
     "ac96137d8579c1d6",
     "5411ebb4c8677086",
@@ -49618,8 +49750,9 @@
     "294212107e35114e",
     "7b1d4f33fc599eca",
     "2db7a52a1a256246",
-    "30bf533ed5777ca7"
+    "30bf533ed5777ca7",
+    "db4e0493427ff77a"
   ],
-  "total_generados": 358,
-  "fecha_ultima_generacion": "2026-12-25T04:25:56.164898"
+  "total_generados": 359,
+  "fecha_ultima_generacion": "2026-12-25T15:26:24.558288"
 }
