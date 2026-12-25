@@ -49388,10 +49388,137 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a7bb5c334d84ecde"
       }
+    },
+    {
+      "proyecto": {
+        "id": "g8h9i0j1",
+        "titulo": "Sistema de Seguimiento de Mantenimiento y Trazabilidad para Flotas de Bicicletas de Alquiler",
+        "descripcion_corta": "App para operarios de bicicletas de alquiler que registra mantenimientos y reparaciones offline; sincroniza para optimizar disponibilidad y vida útil de la flota.",
+        "descripcion_detallada": "Facilita a los técnicos de flotas de alquiler de bicicletas (urbano, turístico) el registro de mantenimientos preventivos y correctivos. La aplicación funciona offline, permitiendo registrar intervenciones, piezas cambiadas y estado de la bicicleta incluso en zonas sin cobertura. Sincroniza con una API central para monitorizar la salud de la flota, planificar servicios y predecir fallos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir APIs con Python 3.7+ basado en tipado estándar de Python.",
+              "version_sugerida": "0.104.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Excelente rendimiento, validación de datos automática con Pydantic y generación de documentación interactiva (Swagger UI), ideal para la API de sincronización."
+            },
+            {
+              "nombre": "Kivy",
+              "categoria": "framework",
+              "descripcion": "Framework de Python para el desarrollo rápido de aplicaciones con interfaces de usuario innovadoras, como las táctiles.",
+              "version_sugerida": "2.2.1",
+              "url_docs": "https://kivy.org/doc/stable/",
+              "por_que": "Permite crear una aplicación móvil multiplataforma (incluyendo Android) con Python, facilitando el desarrollo offline y la interfaz para los técnicos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "El toolkit SQL y ORM de Python más popular.",
+              "version_sugerida": "2.0.23",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una abstracción robusta para interactuar con la base de datos PostgreSQL en el backend."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones basada en anotaciones de tipo de Python.",
+              "version_sugerida": "2.5.3",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Utilizado extensivamente por FastAPI para validar automáticamente los datos de entrada y salida de la API."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional ligera embebida.",
+              "version_sugerida": null,
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Para la persistencia de datos offline en la aplicación móvil Kivy."
+            },
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacionales.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Backend para almacenar la información centralizada de la flota y los registros de mantenimiento."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests unitarios y de integración para la API de FastAPI y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de intervenciones de mantenimiento y reparación (offline)",
+          "Selección de bicicletas y piezas desde listas predefinidas",
+          "Toma de fotos de la intervención (opcional)",
+          "Sincronización de datos con la API central al recuperar conexión",
+          "Visualización del historial de mantenimiento por bicicleta"
+        ],
+        "casos_uso": [
+          "Un técnico se desplaza a una bicicleta averiada en un punto remoto, registra la reparación en su móvil.",
+          "La información de la reparación (piezas usadas, tiempo) se guarda localmente.",
+          "Al llegar al depósito, los datos se sincronizan y la bicicleta pasa a estado 'disponible' o 'en taller'.",
+          "El responsable de flota consulta el historial de una bicicleta para decidir si es rentable repararla o darla de baja."
+        ],
+        "reglas_negocio": [
+          "Cada intervención debe estar asociada a una bicicleta y un técnico.",
+          "Las piezas utilizadas deben ser seleccionadas de un catálogo.",
+          "El estado de la bicicleta se actualiza tras la intervención (en taller, disponible, dada de baja).",
+          "El sistema debe permitir añadir notas o comentarios sobre la intervención.",
+          "Las intervenciones pendientes de sincronizar deben marcarse claramente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo de aplicaciones móviles con Kivy.",
+          "Comprensión de APIs REST y bases de datos SQL.",
+          "Familiaridad con el concepto de desarrollo offline-first."
+        ],
+        "riesgos": [
+          "Limitaciones de Kivy para interfaces muy complejas o nativas.",
+          "Gestión de la persistencia y sincronización de datos offline.",
+          "Escalabilidad de la base de datos PostgreSQL si la flota crece mucho.",
+          "Manejo de diferentes versiones de la app móvil y la API."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-27T10:00:00Z",
+        "hash_unicidad": "30bf533ed5777ca7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e0b890b8916dd9fa"
+      }
     }
   ],
   "ultimos_hashes": [
-    "7473f61902479c97",
     "7851692959c292a7",
     "532a2dd178661202",
     "ac96137d8579c1d6",
@@ -49490,8 +49617,9 @@
     "260eaeaaf7615231",
     "294212107e35114e",
     "7b1d4f33fc599eca",
-    "2db7a52a1a256246"
+    "2db7a52a1a256246",
+    "30bf533ed5777ca7"
   ],
-  "total_generados": 357,
-  "fecha_ultima_generacion": "2026-12-24T21:00:01.176786"
+  "total_generados": 358,
+  "fecha_ultima_generacion": "2026-12-25T04:25:56.164898"
 }
