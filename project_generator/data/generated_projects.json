@@ -49649,11 +49649,274 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a97f779c09335749"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f8e7d6c5b4a3",
+        "titulo": "Sistema de Gestión de Voluntariado y Tareas para Refugios de Animales",
+        "descripcion_corta": "App móvil y web para refugios de animales que coordina voluntarios, asigna tareas de cuidado y registra donaciones de forma eficiente.",
+        "descripcion_detallada": "Los refugios de animales dependen en gran medida de voluntarios y donaciones, pero su gestión puede ser caótica. Esta plataforma centraliza la programación de voluntarios, la asignación de tareas diarias (paseos, limpieza, alimentación), el seguimiento de la disponibilidad y la gestión de donaciones (materiales y monetarias), optimizando los recursos y mejorando el bienestar animal.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "10.3.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular basada en módulos, controladores y servicios, ideal para organizar la lógica del backend y la gestión de usuarios/roles."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir aplicaciones móviles nativas para iOS y Android usando React.",
+              "version_sugerida": "0.74.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar una aplicación móvil multiplataforma con una única base de código, cubriendo las necesidades de los voluntarios en campo."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Biblioteca para construir la interfaz de usuario web para administradores y personal del refugio.",
+              "version_sugerida": "18.3.1",
+              "url_docs": "https://react.dev/",
+              "por_que": "Facilita la creación de interfaces ricas y dinámicas para la gestión detallada del refugio."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos y patrones de diseño.",
+              "version_sugerida": "0.3.20",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Se integra bien con NestJS y permite definir entidades y relaciones de forma clara, simplificando la manipulación de datos."
+            },
+            {
+              "nombre": "Socket.IO",
+              "categoria": "libreria",
+              "descripcion": "Librería para comunicación en tiempo real bidireccional entre navegadores y servidores.",
+              "version_sugerida": "4.7.5",
+              "url_docs": "https://socket.io/",
+              "por_que": "Para notificaciones instantáneas sobre nuevas tareas asignadas o cambios en la programación de voluntarios."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de objetos, potente y escalable.",
+              "version_sugerida": "16.2",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta tipos de datos complejos (ej. JSONB para metadatos de donaciones), transacciones robustas y es ideal para manejar relaciones entre voluntarios, animales y tareas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "26.0.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Simplifica la configuración del entorno de desarrollo y despliegue, asegurando consistencia entre diferentes máquinas."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript con enfoque en simplicidad.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Se integra nativamente con NestJS y React Native, ofreciendo un entorno unificado para tests unitarios y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y gestión de perfiles de voluntarios con roles y disponibilidad.",
+          "Creación y asignación de tareas diarias/semanales a voluntarios.",
+          "Calendario interactivo de asignación de voluntarios.",
+          "Registro de animales con información básica y estado de salud.",
+          "Seguimiento de donaciones (materiales y monetarias) y su impacto.",
+          "Notificaciones push para nuevas asignaciones o recordatorios de tareas."
+        ],
+        "casos_uso": [
+          "Un voluntario ve sus tareas asignadas para hoy en la app móvil y marca 'completado'.",
+          "El administrador del refugio asigna a Juan el paseo de los perros por la mañana.",
+          "Se registra una donación de comida para gatos y se actualiza el inventario.",
+          "El sistema notifica a los voluntarios disponibles cuando surge una tarea urgente.",
+          "Un nuevo voluntario se registra y completa su perfil de disponibilidad."
+        ],
+        "reglas_negocio": [
+          "Un voluntario solo puede ser asignado a tareas para las que tiene rol permitido.",
+          "Las tareas deben ser completadas antes de la medianoche del día asignado.",
+          "Solo los administradores pueden registrar nuevos animales o modificar tareas críticas.",
+          "Las donaciones monetarias se registran con fecha, monto y donante.",
+          "Los voluntarios deben confirmar su asistencia a un turno asignado con 24h de antelación."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia con TypeScript y Node.js.",
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Comprensión de bases de datos relacionales y ORMs.",
+          "Familiaridad con arquitecturas de microservicios o API RESTful."
+        ],
+        "riesgos": [
+          "La adopción por parte de voluntarios con poca experiencia tecnológica.",
+          "Complejidad en la gestión de permisos y roles de usuario.",
+          "Posibles problemas de sincronización de datos entre la app móvil y el backend.",
+          "La carga de trabajo para mantener actualizada la información de los animales."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-23T10:00:01Z",
+        "hash_unicidad": "bc96bfbf5071a588"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "77d2a010462e28c9"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "1a2b3c4d5e6f",
+        "titulo": "Sistema de Gestión de Micro-Eventos y Permisos para Pequeños Ayuntamientos",
+        "descripcion_corta": "Plataforma web para ayuntamientos pequeños que simplifica la solicitud, aprobación y gestión de permisos para micro-eventos locales.",
+        "descripcion_detallada": "Organizar pequeños eventos comunitarios (mercados locales, fiestas de barrio, eventos deportivos escolares) en municipios pequeños suele implicar trámites burocráticos lentos y poco claros. Esta plataforma centraliza el proceso: los ciudadanos/asociaciones solicitan permisos online, los departamentos municipales los revisan y aprueban, y se genera un registro de eventos aprobados, agilizando la vida local.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento escrito en Go.",
+              "version_sugerida": "1.10.0",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Ofrece una excelente performance y un buen manejo de rutas y middleware, adecuado para la API que gestionará las solicitudes de permisos y eventos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM popular para Go, soporta múltiples bases de datos y es fácil de usar.",
+              "version_sugerida": "2.20.0",
+              "url_docs": "https://gorm.io/docs/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL, permitiendo definir modelos de datos y realizar operaciones CRUD de manera eficiente."
+            },
+            {
+              "nombre": "JWT-Go",
+              "categoria": "libreria",
+              "descripcion": "Librería para la generación y validación de JSON Web Tokens (JWT).",
+              "version_sugerida": "4.5.0",
+              "url_docs": "https://github.com/golang-jwt/jwt",
+              "por_que": "Esencial para la autenticación segura de usuarios (ciudadanos, funcionarios) y la autorización de acciones en la API."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional robusto y de código abierto.",
+              "version_sugerida": "16.2",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Permite modelar relaciones complejas entre usuarios, solicitudes, eventos y departamentos municipales, garantizando la integridad de los datos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para contenerizar aplicaciones, facilitando el desarrollo, despliegue y ejecución.",
+              "version_sugerida": "26.0.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura un entorno de desarrollo consistente y simplifica el despliegue en servidores, vital para administraciones públicas con infraestructuras variables."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Suite de testing para Go que provee utilidades para aserciones y mocks.",
+              "version_sugerida": "1.14.5",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Facilita la escritura de tests robustos y mantenibles para la lógica de negocio y la API escrita en Go."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Formulario online para solicitud de permisos de micro-eventos.",
+          "Flujo de trabajo de aprobación multi-departamental.",
+          "Visualización de eventos aprobados en un calendario público.",
+          "Gestión de tipos de eventos y requisitos asociados.",
+          "Notificaciones por email sobre el estado de las solicitudes.",
+          "Módulo de administración para gestionar usuarios y permisos municipales."
+        ],
+        "casos_uso": [
+          "Una asociación vecinal solicita permiso para una feria de artesanía en la plaza del pueblo.",
+          "El departamento de urbanismo revisa la solicitud y la aprueba o solicita más información.",
+          "El departamento de policía aprueba el evento si no interfiere con el tráfico.",
+          "El calendario público muestra la feria de artesanía para informar a los ciudadanos.",
+          "El ayuntamiento genera un listado de todos los eventos del mes para planificación."
+        ],
+        "reglas_negocio": [
+          "Las solicitudes deben presentarse con al menos 15 días de antelación.",
+          "Los eventos no pueden solaparse en el mismo espacio público.",
+          "Cada tipo de evento tiene requisitos de documentación específicos (ej. seguro).",
+          "Solo los funcionarios con rol 'Aprobador' pueden dar el visto bueno final.",
+          "Los eventos de más de 200 personas requieren aprobación adicional de seguridad."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos sólidos de Go y su ecosistema.",
+          "Experiencia con bases de datos relacionales (PostgreSQL).",
+          "Comprensión de flujos de trabajo y gestión de estados.",
+          "Familiaridad con la autenticación y autorización basadas en tokens."
+        ],
+        "riesgos": [
+          "Resistencia al cambio por parte del personal municipal acostumbrado a procesos manuales.",
+          "Complejidad al definir y gestionar los flujos de aprobación para diferentes tipos de eventos.",
+          "La interfaz de usuario debe ser extremadamente simple para usuarios no técnicos.",
+          "Necesidad de integrar con sistemas existentes del ayuntamiento (ej. registro civil)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-04-23T10:00:02Z",
+        "hash_unicidad": "17ef8ab144ad3dd8"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "77d2a010462e28c9"
+      }
     }
   ],
   "ultimos_hashes": [
-    "532a2dd178661202",
-    "ac96137d8579c1d6",
     "5411ebb4c8677086",
     "fb6a0fd0e83aabef",
     "56ecfeebcc6e61f9",
@@ -49751,8 +50014,10 @@
     "7b1d4f33fc599eca",
     "2db7a52a1a256246",
     "30bf533ed5777ca7",
-    "db4e0493427ff77a"
+    "db4e0493427ff77a",
+    "bc96bfbf5071a588",
+    "17ef8ab144ad3dd8"
   ],
-  "total_generados": 359,
-  "fecha_ultima_generacion": "2026-12-25T15:26:24.558288"
+  "total_generados": 361,
+  "fecha_ultima_generacion": "2026-12-25T21:04:48.875114"
 }
