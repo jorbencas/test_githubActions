@@ -49914,12 +49914,383 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "77d2a010462e28c9"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f4a1b2c3",
+        "titulo": "Sistema de Gestión de Micro-Climas para Invernaderos Urbanos Modulares",
+        "descripcion_corta": "App para gestores de micro-invernaderos que monitoriza y ajusta clima localmente, optimizando crecimiento de plantas en entornos urbanos.",
+        "descripcion_detallada": "Solución para pequeños productores urbanos y aficionados que gestionan módulos de invernadero. El sistema monitoriza temperatura, humedad, CO2 y luz, ajustando automáticamente ventilación, riego e iluminación. Permite control remoto vía web y notificaciones de anomalías, asegurando condiciones óptimas para cultivos específicos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web rápido y moderno para construir APIs, ideal para la comunicación entre el backend y los dispositivos IoT.",
+              "version_sugerida": "0.110.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona validación de datos automática (Pydantic) y generación de documentación OpenAPI, simplificando la integración con hardware y frontend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Paho MQTT",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT ligero para Python, esencial para la comunicación en tiempo real con sensores y actuadores IoT.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.eclipse.org/paho/components/python/",
+              "por_que": "Protocolo estándar en IoT para mensajería eficiente y de bajo ancho de banda, permitiendo que los dispositivos envíen lecturas y reciban comandos."
+            },
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y ORM para Python, facilita la interacción con bases de datos relacionales.",
+              "version_sugerida": "2.0.29",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Permite un manejo robusto y seguro de los datos históricos de los sensores y la configuración de los invernaderos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto, potente y escalable.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta tipos de datos temporales (timeseries) y consultas complejas para el análisis de datos climáticos históricos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "infraestructura",
+              "descripcion": "Broker MQTT de código abierto, ligero y robusto.",
+              "version_sugerida": "2.0.19",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Centraliza la mensajería entre los dispositivos IoT y la aplicación backend, manejando la conexión y desconexión de clientes."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing en Python, facilita la escritura de tests simples y complejos.",
+              "version_sugerida": "8.1.1",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite la parametrización de tests para simular diferentes lecturas de sensores y escenarios de control."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de T°, humedad, CO2, luz",
+          "Control automático de ventilación, riego, iluminación",
+          "Perfiles de cultivo personalizables",
+          "Alertas por SMS/email ante condiciones anómalas",
+          "Dashboard web para visualización y control",
+          "API para integración con otros sistemas"
+        ],
+        "casos_uso": [
+          "Un aficionado ajusta el clima de su invernadero doméstico desde el móvil.",
+          "Un pequeño agricultor urbano programa perfiles de cultivo para lechugas hidropónicas.",
+          "El sistema alerta al gestor sobre una bajada de temperatura inesperada.",
+          "Se registran datos históricos para analizar la correlación entre clima y rendimiento del cultivo."
+        ],
+        "reglas_negocio": [
+          "La humedad no debe superar el 90% para el cultivo X.",
+          "La temperatura mínima activa para la ventilación es 25°C.",
+          "Las notificaciones de alerta se envían solo si la condición persiste más de 5 minutos.",
+          "Los perfiles de cultivo solo pueden ser modificados por usuarios administradores."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de datos meteorológicos para contextualización (opcional)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python, APIs REST, MQTT.",
+          "Familiaridad con microcontroladores (ESP32, Raspberry Pi) y sensores IoT.",
+          "Entendimiento básico de protocolos de comunicación IoT."
+        ],
+        "riesgos": [
+          "Problemas de conectividad de red entre dispositivos IoT y el broker.",
+          "Fiabilidad de los sensores IoT en ambientes controlados.",
+          "Escalabilidad del broker MQTT bajo alta concurrencia.",
+          "Seguridad en la comunicación IoT (TLS/SSL)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "e805eb67504f6a73"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "30b25b0b4b99f7c0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g5h6i7j8",
+        "titulo": "Sistema de Gestión de Agendas y Permisos para Bomberos Voluntarios",
+        "descripcion_corta": "App para cuerpos de bomberos voluntarios que facilita la asignación de turnos, la gestión de permisos y la comunicación interna.",
+        "descripcion_detallada": "Diseñada para cuerpos de bomberos voluntarios con recursos limitados. Permite a los jefes de guardia asignar turnos fácilmente, a los bomberos solicitar y gestionar permisos (vacaciones, formaciones) y a la dirección comunicarse con el equipo vía notificaciones push. Prioriza la usabilidad offline y la sincronización rápida al recuperar conexión.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para desarrollo de aplicaciones móviles multiplataforma (iOS/Android) usando React.",
+              "version_sugerida": "0.74.1",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar una única base de código para iOS y Android, ideal para equipos pequeños y presupuestos ajustados."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "10.3.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable (inspirada en Angular) para la API, facilitando la gestión de roles y permisos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "AsyncStorage",
+              "categoria": "libreria",
+              "descripcion": "Almacenamiento simple, sin bloqueo, asíncrono y persistente para React Native.",
+              "version_sugerida": "1.28.0",
+              "url_docs": "https://reactnative.dev/docs/asyncstorage",
+              "por_que": "Necesario para la funcionalidad offline-first, permitiendo guardar datos localmente cuando no hay conexión."
+            },
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples motores de bases de datos.",
+              "version_sugerida": "0.3.20",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la gestión de la base de datos desde NestJS, permitiendo definir modelos de datos claros y seguros."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos SQL ligera, autónoma, de configuración cero y transaccional.",
+              "version_sugerida": "3.45.1",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Ideal para almacenamiento local en dispositivos móviles gracias a su bajo consumo de recursos y facilidad de uso offline."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript, enfocado en simplicidad.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Soporta testing de aplicaciones React Native y APIs, asegurando la calidad del código tanto en el frontend como en el backend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Asignación de turnos y guardias por administradores",
+          "Solicitud y aprobación de permisos (vacaciones, formación)",
+          "Calendario personal y del cuerpo de bomberos",
+          "Notificaciones push para asignaciones y comunicaciones",
+          "Modo offline para consulta de agenda y registro de ausencias",
+          "Sincronización automática al recuperar conectividad"
+        ],
+        "casos_uso": [
+          "Un bombero consulta su próximo turno asignado mientras está en zona sin cobertura.",
+          "Un jefe de guardia asigna un bombero a una guardia de fin de semana.",
+          "Un bombero solicita un día libre para asistir a una formación.",
+          "La dirección envía una alerta de emergencia a todos los bomberos disponibles."
+        ],
+        "reglas_negocio": [
+          "Un bombero no puede solicitar permiso si ya tiene un turno asignado.",
+          "La aprobación de permisos requiere la validación del jefe de guardia.",
+          "Las guardias deben tener al menos 3 bomberos asignados.",
+          "Las notificaciones de emergencia se envían a todos los bomberos activos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos de TypeScript, React Native, Node.js.",
+          "Comprensión de bases de datos SQL y ORMs.",
+          "Experiencia básica con APIs RESTful."
+        ],
+        "riesgos": [
+          "Gestión de conflictos de sincronización de datos offline.",
+          "Complejidad en la lógica de permisos y roles de usuario.",
+          "Adopción por parte de usuarios con baja competencia tecnológica.",
+          "Mantenimiento de la compatibilidad entre versiones de React Native y dependencias."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "01a09eab37a9f0b7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "30b25b0b4b99f7c0"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k9l0m1n2",
+        "titulo": "Sistema de Soporte a la Planificación de Turnos en Pequeños Hospitales Comunitarios",
+        "descripcion_corta": "Herramienta para personal de enfermería que optimiza la asignación de turnos, considerando habilidades y preferencias del personal.",
+        "descripcion_detallada": "Dirigido a coordinadores de enfermería en hospitales comunitarios, este sistema automatiza la creación de horarios de turnos. Considera habilidades específicas (ej. UCI, urgencias), certificaciones, horas máximas de trabajo y preferencias declaradas por el personal, buscando un balance justo y eficiente. Genera el horario semanal y notifica al personal.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento escrito en Go.",
+              "version_sugerida": "1.10.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Ofrece un enrutamiento robusto y middleware útil para construir la API del sistema de planificación."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM moderno para Go, soporta múltiples bases de datos.",
+              "version_sugerida": "2.0.28",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos relacional, permitiendo definir modelos de datos de enfermería y turnos."
+            },
+            {
+              "nombre": "Go-Co-Op",
+              "categoria": "libreria",
+              "descripcion": "Librería para optimización de problemas de asignación y planificación.",
+              "version_sugerida": "v0.1.0",
+              "url_docs": "https://github.com/go-co-op/go-coop",
+              "por_que": "Proporciona algoritmos de optimización para resolver el complejo problema de asignación de turnos de manera eficiente."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusto para almacenar datos de personal, habilidades, preferencias y horarios generados, permitiendo consultas complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.5",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Asegura un entorno de desarrollo y producción consistente, facilitando el despliegue y la gestión de la aplicación."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Algoritmos de Optimización (Metaheurísticas)",
+              "categoria": "ia_ml",
+              "descripcion": "Técnicas como Programación Lineal, Algoritmos Genéticos para resolver problemas complejos de asignación.",
+              "version_sugerida": null,
+              "url_docs": "https://es.wikipedia.org/wiki/Metaheur%C3%ADstica",
+              "por_que": "Necesario para encontrar la mejor solución posible (o una muy buena) dada la gran cantidad de variables y restricciones en la planificación de turnos."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go Testing Package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Go.",
+              "version_sugerida": "go1.22",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de asignación y la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Definición de perfiles de personal con habilidades y certificaciones",
+          "Registro de preferencias horarias y limitaciones (ej. no turnos dobles)",
+          "Motor de optimización para generar horarios eficientes y justos",
+          "Visualización del horario semanal en formato calendario",
+          "Notificación automática al personal sobre su horario asignado",
+          "Gestión de ausencias y sustituciones de emergencia"
+        ],
+        "casos_uso": [
+          "Un coordinador genera el horario semanal en minutos en lugar de horas.",
+          "El sistema evita asignar un turno de UCI a una enfermera sin la certificación requerida.",
+          "Se garantiza que ninguna enfermera trabaje más de 40 horas semanales.",
+          "Una enfermera recibe una notificación push sobre un cambio en su turno."
+        ],
+        "reglas_negocio": [
+          "Cada turno debe tener asignado al menos un enfermero con certificación X.",
+          "No se pueden asignar dos turnos consecutivos a la misma persona sin un descanso mínimo de 8 horas.",
+          "Las solicitudes de cambio de turno deben ser aprobadas por el coordinador.",
+          "Se debe mantener una cobertura mínima de enfermeros por área (ej. 2 en planta, 1 en UCI)."
+        ],
+        "por_que_ia": "La asignación de turnos es un problema de optimización combinatoria complejo (problema de la mochila/asignación). Se usan metaheurísticas para encontrar una solución que equilibre múltiples restricciones (habilidades, preferencias, horas) de forma eficiente, algo que sería inviable manualmente.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia sólida en Go, APIs REST, bases de datos SQL.",
+          "Conocimientos de algoritmos de optimización y estructuras de datos.",
+          "Comprensión de patrones de arquitectura de software (ej. Clean Architecture)."
+        ],
+        "riesgos": [
+          "La complejidad del algoritmo de optimización puede llevar a tiempos de ejecución largos.",
+          "Definir correctamente todas las restricciones y preferencias puede ser difícil.",
+          "La satisfacción del personal con los horarios generados puede variar.",
+          "Escalabilidad del sistema ante un gran número de personal y turnos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "daf1f12e77063947"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "30b25b0b4b99f7c0"
+      }
     }
   ],
   "ultimos_hashes": [
-    "5411ebb4c8677086",
-    "fb6a0fd0e83aabef",
-    "56ecfeebcc6e61f9",
     "b289433e87600fcd",
     "bb2868798735a6b1",
     "80d3aaa2a78bf3bd",
@@ -50016,8 +50387,11 @@
     "30bf533ed5777ca7",
     "db4e0493427ff77a",
     "bc96bfbf5071a588",
-    "17ef8ab144ad3dd8"
+    "17ef8ab144ad3dd8",
+    "e805eb67504f6a73",
+    "01a09eab37a9f0b7",
+    "daf1f12e77063947"
   ],
-  "total_generados": 361,
-  "fecha_ultima_generacion": "2026-12-25T21:04:48.875114"
+  "total_generados": 364,
+  "fecha_ultima_generacion": "2026-12-26T04:24:14.964523"
 }
