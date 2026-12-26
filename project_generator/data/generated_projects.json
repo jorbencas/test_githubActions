@@ -50409,12 +50409,407 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "0b5f146428d9b29b"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Sistema de Gestión de Préstamos de Herramientas Agrícolas Comunitarias",
+        "descripcion_corta": "Plataforma web para agricultores comunitarios que facilita el préstamo y reserva de herramientas agrícolas compartidas, optimizando el uso de recursos.",
+        "descripcion_detallada": "Este sistema permite a los miembros de una cooperativa agrícola o huerto comunitario registrar y gestionar un catálogo de herramientas disponibles para préstamo. Los usuarios pueden ver la disponibilidad, reservar herramientas por períodos definidos y recibir notificaciones. El objetivo es maximizar el aprovechamiento de recursos y reducir la necesidad de compra individual.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno de alto rendimiento para construir APIs con Python, ideal para un backend ágil.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece validación automática de datos con Pydantic y generación de documentación OpenAPI, acelerando el desarrollo de la API."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y ORM para Python, permitiendo interactuar con bases de datos relacionales de forma eficiente.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Abstrae las interacciones con la base de datos, facilitando la gestión de préstamos y usuarios sin escribir SQL crudo."
+            },
+            {
+              "nombre": "python-jose",
+              "categoria": "libreria",
+              "descripcion": "Implementación de JSON Web Encryption (JWE), JSON Web Signature (JOS), JSON Web Algorithms (JWA) y JSON Web Token (JWT) en Python.",
+              "version_sugerida": "3.3.0",
+              "url_docs": "https://python-jose.readthedocs.io/",
+              "por_que": "Permite implementar autenticación y autorización segura para los usuarios de la plataforma mediante tokens JWT."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional de código abierto, robusto y escalable.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta tipos de datos complejos y transacciones ACID, esenciales para la gestión fiable de reservas y la integridad de los datos de herramientas."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que facilita la escritura de tests sencillos y escalables.",
+              "version_sugerida": "7.0.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite crear pruebas unitarias y de integración para la API, asegurando la corrección de la lógica de préstamos y usuarios."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y gestión de inventario de herramientas agrícolas.",
+          "Sistema de reservas y calendario de disponibilidad de herramientas.",
+          "Autenticación y gestión de perfiles de usuario (miembros).",
+          "Notificaciones automáticas sobre reservas y devoluciones.",
+          "Búsqueda y filtrado de herramientas por tipo y disponibilidad."
+        ],
+        "casos_uso": [
+          "Un agricultor reserva un motocultor para el fin de semana.",
+          "Otro agricultor ve que la desbrozadora está prestada y reserva para la semana siguiente.",
+          "El administrador del sistema añade nuevas herramientas al catálogo.",
+          "Un usuario recibe un recordatorio de que debe devolver una herramienta prestada.",
+          "Un usuario consulta el historial de préstamos de una herramienta específica."
+        ],
+        "reglas_negocio": [
+          "Las reservas se confirman solo si la herramienta está disponible.",
+          "Los usuarios deben estar registrados para poder reservar herramientas.",
+          "Se establece una duración máxima por préstamo (ej. 3 días).",
+          "El sistema puede limitar el número de herramientas que un usuario puede tener prestadas simultáneamente.",
+          "Las herramientas deben ser devueltas en el estado en que fueron prestadas (sin daño)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo web.",
+          "Comprensión de APIs RESTful.",
+          "Familiaridad con bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Gestión de conflictos de reservas simultáneas.",
+          "Daños o pérdida de herramientas no cubiertos adecuadamente.",
+          "Adopción lenta por parte de los miembros de la comunidad.",
+          "Mantenimiento y actualización del inventario de herramientas.",
+          "Seguridad de la autenticación de usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "1a0ac2cdcded4b3c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "60e69e70e524528e"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "e5f6a7b8",
+        "titulo": "Asistente Inteligente de Diagnóstico de Plagas para Horticultura Urbana",
+        "descripcion_corta": "App móvil que ayuda a horticultores urbanos a identificar plagas y enfermedades en sus cultivos mediante análisis de imágenes.",
+        "descripcion_detallada": "Horticultores urbanos a menudo carecen de experiencia para identificar problemas en sus plantas. Esta app utiliza IA para analizar fotos de hojas y tallos, sugiriendo posibles plagas o enfermedades y recomendando tratamientos ecológicos. El objetivo es democratizar el conocimiento agronómico y promover prácticas sostenibles.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir apps móviles nativas y multiplataforma usando React.",
+              "version_sugerida": "0.71.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite desarrollar una única base de código para iOS y Android, reduciendo el tiempo y coste de desarrollo."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "9.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura robusta y modular para la API que servirá al modelo de IA y gestionará los datos de los cultivos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TensorFlow.js",
+              "categoria": "libreria",
+              "descripcion": "API de JavaScript para definir, entrenar y ejecutar modelos de Machine Learning en el navegador y Node.js.",
+              "version_sugerida": "4.0.0",
+              "url_docs": "https://www.tensorflow.org/js",
+              "por_que": "Permite ejecutar modelos de inferencia de imágenes localmente en el dispositivo móvil o en el servidor backend."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.2.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las llamadas a la API backend desde la aplicación móvil para enviar imágenes y recibir diagnósticos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos, flexible y escalable.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://www.mongodb.com/docs/",
+              "por_que": "Almacena información de cultivos, diagnósticos y usuarios de forma flexible, ideal para datos semiestructurados."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación de Imágenes",
+              "categoria": "ia_ml",
+              "descripcion": "Modelo de Machine Learning entrenado para identificar patrones visuales en imágenes.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permite clasificar imágenes de plantas para detectar signos de plagas o enfermedades específicas."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript amigable, todo en uno, para proyectos de cualquier tamaño.",
+              "version_sugerida": "29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Facilita la escritura de tests para la lógica de la app móvil y los servicios de la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Captura de imágenes de plantas afectadas por sospecha de plaga/enfermedad.",
+          "Análisis de imagen mediante IA para identificar el problema.",
+          "Sugerencia de posibles plagas o enfermedades con descripción.",
+          "Recomendaciones de tratamientos ecológicos y sostenibles.",
+          "Registro de historial de diagnósticos por cultivo."
+        ],
+        "casos_uso": [
+          "Un usuario toma una foto de hojas amarillentas y la app identifica 'deficiencia de nitrógeno'.",
+          "Otro usuario sube una foto de insectos en un tallo y la app sugiere 'pulgones' y tratamiento con jabón potásico.",
+          "Un usuario consulta el historial para ver qué tratamientos aplicó a su tomate el mes pasado.",
+          "El sistema informa al usuario si la imagen no es lo suficientemente clara para un diagnóstico.",
+          "El usuario puede guardar la información del diagnóstico y las recomendaciones."
+        ],
+        "reglas_negocio": [
+          "El diagnóstico de IA es una sugerencia, no un dictamen médico veterinario.",
+          "Solo se admiten imágenes de plantas de interior o huertos urbanos.",
+          "Los tratamientos recomendados deben ser prioritariamente ecológicos.",
+          "Los usuarios deben aceptar los términos de uso sobre la privacidad de sus fotos.",
+          "Se requiere conexión a internet para el análisis de imágenes por IA."
+        ],
+        "por_que_ia": "La IA es fundamental para analizar las imágenes subidas por los usuarios, identificar patrones visuales de plagas y enfermedades, y ofrecer diagnósticos automatizados que de otra forma requerirían un experto.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Base de datos de plagas y enfermedades de plantas",
+          "API de información sobre tratamientos ecológicos"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia en desarrollo de aplicaciones móviles con React Native.",
+          "Conocimientos de TypeScript y desarrollo de APIs RESTful.",
+          "Comprensión básica de Machine Learning y modelos de clasificación de imágenes.",
+          "Familiaridad con bases de datos NoSQL."
+        ],
+        "riesgos": [
+          "Baja precisión del modelo de IA en casos atípicos o imágenes de baja calidad.",
+          "Dependencia de un modelo de IA entrenado, que puede requerir reentrenamiento.",
+          "Dificultad para obtener un dataset diverso y de alta calidad para el entrenamiento.",
+          "Experiencia de usuario deficiente si la interfaz móvil no es intuitiva.",
+          "Privacidad de las imágenes de los usuarios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:05:00Z",
+        "hash_unicidad": "4132c9627fff7c8c"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "60e69e70e524528e"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f1e2d3c4",
+        "titulo": "Sistema de Gestión de Micro-redes Eléctricas Vecinales con Priorización de Energía Renovable",
+        "descripcion_corta": "Aplicación web que permite a comunidades vecinales gestionar su micro-red eléctrica, priorizando el consumo de energía solar o eólica local.",
+        "descripcion_detallada": "Las micro-redes comunitarias buscan la autosuficiencia energética. Este sistema permite a los vecinos monitorizar la generación y el consumo de energía renovable local (paneles solares, etc.) y balancear la demanda, priorizando el uso de la energía limpia generada in situ y minimizando la dependencia de la red externa.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go con un rendimiento de laтуре de rendimiento.",
+              "version_sugerida": "1.8.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Ideal para construir la API de alta concurrencia que manejará datos de consumo y generación en tiempo real."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "InfluxDB Client (Go)",
+              "categoria": "libreria",
+              "descripcion": "Cliente oficial para interactuar con InfluxDB, una base de datos de series temporales.",
+              "version_sugerida": null,
+              "url_docs": "https://github.com/influxdata/influxdb-client-go",
+              "por_que": "Permite almacenar y consultar eficientemente los datos de series temporales de generación y consumo de energía."
+            },
+            {
+              "nombre": "Gorgonia",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de Deep Learning y cálculo tensorial en Go, inspirada en Theano y TensorFlow.",
+              "version_sugerida": "v1.0.0",
+              "url_docs": "https://gorgonia.org/",
+              "por_que": "Permite implementar modelos de predicción de demanda y optimización de la red de forma nativa en Go."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos de series temporales de código abierto, optimizada para almacenar y consultar datos con marca de tiempo.",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://docs.influxdata.com/",
+              "por_que": "Esencial para manejar la gran cantidad de datos de series temporales generados por los medidores de energía."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de contenedores para desarrollar, enviar y ejecutar aplicaciones.",
+              "version_sugerida": "20.10",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la orquestación de los servicios (API, DB, modelo ML) y asegura un entorno de despliegue consistente."
+            },
+            {
+              "nombre": "Grafana",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de análisis y visualización de métricas, ideal para monitorización.",
+              "version_sugerida": "9.0.0",
+              "url_docs": "https://grafana.com/docs/",
+              "por_que": "Permite crear dashboards visuales interactivos para monitorizar la generación, el consumo y el estado de la micro-red."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Predicción de Series Temporales",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de ML para predecir valores futuros basándose en datos históricos de series temporales.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Optimiza la asignación de recursos prediciendo la demanda de energía y la disponibilidad de fuentes renovables."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go Testing Package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Go.",
+              "version_sugerida": "1.19",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite escribir pruebas unitarias y de integración para la lógica de gestión de la red y los modelos de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de generación y consumo de energía (renovable y externa).",
+          "Predicción de demanda energética y disponibilidad de fuentes renovables.",
+          "Algoritmo de priorización para maximizar el uso de energía renovable local.",
+          "Gestión de perfiles de usuario y permisos dentro de la micro-red.",
+          "Visualización de datos históricos y en tiempo real en dashboards interactivos."
+        ],
+        "casos_uso": [
+          "El sistema predice un pico de demanda solar y ajusta automáticamente el consumo de aparatos no críticos.",
+          "Un usuario consulta su consumo personal y su contribución a la red comunitaria.",
+          "El sistema alerta sobre un desbalance significativo entre generación y demanda.",
+          "Se registra y visualiza la cantidad de energía renovable que la comunidad ha consumido en el último mes.",
+          "El administrador puede configurar umbrales para la priorización de energía."
+        ],
+        "reglas_negocio": [
+          "La energía generada por fuentes renovables locales siempre tiene prioridad.",
+          "Si la demanda supera la generación renovable, se recurre a la red externa.",
+          "Si la generación renovable excede la demanda local, el excedente puede ser vendido a la red externa (si aplica).",
+          "Los usuarios con mayor contribución a la red (ej. paneles solares) pueden tener ciertas prioridades.",
+          "Se debe cumplir con las normativas locales de operación de micro-redes."
+        ],
+        "por_que_ia": "La IA se utiliza para la predicción de series temporales de la demanda energética y la generación de fuentes renovables (solar, eólica), permitiendo una optimización proactiva de la micro-red y la priorización inteligente del uso de energía limpia.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Datos de previsión meteorológica (para estimar generación solar/eólica).",
+          "APIs de tarifas eléctricas de la red externa.",
+          "Estándares de comunicación para medidores inteligentes (ej. Modbus)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia avanzada en Go y desarrollo de sistemas distribuidos.",
+          "Conocimientos sólidos de bases de datos de series temporales (InfluxDB).",
+          "Experiencia con modelos de Machine Learning y predicción de series temporales.",
+          "Comprensión de arquitecturas de microservicios y contenerización (Docker).",
+          "Conocimientos de protocolos de IoT/medición de energía."
+        ],
+        "riesgos": [
+          "Complejidad en la integración con hardware de medidores y fuentes de energía.",
+          "Precisión limitada en las predicciones de IA debido a la variabilidad del clima y el consumo.",
+          "Necesidad de alta disponibilidad y fiabilidad del sistema crítico.",
+          "Escalabilidad para redes con un gran número de usuarios y medidores.",
+          "Seguridad de la red y protección contra ataques cibernéticos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:10:00Z",
+        "hash_unicidad": "c4de4d1b199b5b73"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "60e69e70e524528e"
+      }
     }
   ],
   "ultimos_hashes": [
-    "bb2868798735a6b1",
-    "80d3aaa2a78bf3bd",
-    "44d093904a9d2356",
     "6aae0e52685fcad7",
     "c65eea691c6ed580",
     "92bfbb9564b5c8f3",
@@ -50511,8 +50906,11 @@
     "e805eb67504f6a73",
     "01a09eab37a9f0b7",
     "daf1f12e77063947",
-    "b13e5911ae7b8eae"
+    "b13e5911ae7b8eae",
+    "1a0ac2cdcded4b3c",
+    "4132c9627fff7c8c",
+    "c4de4d1b199b5b73"
   ],
-  "total_generados": 365,
-  "fecha_ultima_generacion": "2026-12-26T14:38:53.029824"
+  "total_generados": 368,
+  "fecha_ultima_generacion": "2026-12-26T19:54:45.465198"
 }
