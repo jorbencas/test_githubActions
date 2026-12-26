@@ -50807,11 +50807,283 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "60e69e70e524528e"
       }
+    },
+    {
+      "proyecto": {
+        "id": "g2h3i4j5",
+        "titulo": "Sistema de Gestión y Trazabilidad de Artesanías Locales para Turismo Cultural",
+        "descripcion_corta": "Web app para que artesanos locales registren sus creaciones, lotes y materiales, permitiendo a turistas y locales conocer la historia detrás de cada pieza.",
+        "descripcion_detallada": "Permite a artesanos locales (cerámica, textiles, madera, etc.) documentar el proceso de creación de sus productos, incluyendo materiales, técnicas y origen, para generar un registro de trazabilidad. Los turistas y compradores pueden escanear un QR o buscar online para ver la historia, el artesano y la procedencia de la pieza, fomentando el turismo cultural y el comercio justo.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web para Python, ligero y flexible.",
+              "version_sugerida": "2.3.0",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para construir la API RESTful de forma rápida y con una curva de aprendizaje suave para un proyecto de alcance limitado."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Mapeador objeto-relacional (ORM) para Python.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Simplifica la interacción con la base de datos relacional, permitiendo definir modelos de datos en Python."
+            },
+            {
+              "nombre": "qrcode",
+              "categoria": "libreria",
+              "descripcion": "Generador de códigos QR para Python.",
+              "version_sugerida": "7.4.2",
+              "url_docs": "https://github.com/lincolnloop/python-qrcode",
+              "por_que": "Permite generar códigos QR para cada producto, enlazando a su página de detalles y trazabilidad."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos SQL ligera, embebida y sin servidor.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Suficiente para almacenar datos de artesanos y productos en un proyecto de pequeña escala, sin necesidad de un servidor de BD externo."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.0.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la creación de pruebas para la API y la lógica de negocio de forma organizada."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de artesanos y sus talleres",
+          "Creación de fichas de productos con detalles de materiales y técnicas",
+          "Generación de códigos QR únicos por producto",
+          "Visualización de la historia y origen del producto escaneando QR",
+          "Buscador de productos por artesano, material o tipo de artesanía",
+          "Gestión de lotes de producción para cada producto"
+        ],
+        "casos_uso": [
+          "Un artesano de cerámica sube fotos y describe el proceso de su última vasija.",
+          "Un turista escanea el código QR de una bufanda y descubre la historia de la tejedora.",
+          "Una tienda de artesanía local busca productos hechos con lana de alpaca.",
+          "Un artesano añade información sobre el origen de la madera utilizada en una talla.",
+          "La plataforma enlaza la ficha de un producto a la página del artesano."
+        ],
+        "reglas_negocio": [
+          "Cada producto debe tener al menos un material principal asociado.",
+          "La información del artesano debe incluir su ubicación geográfica.",
+          "Los códigos QR generados deben ser únicos e irrompibles.",
+          "Solo los artesanos registrados pueden crear y modificar fichas de sus productos.",
+          "Se debe registrar la fecha de creación de cada producto."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Listados de artesanías locales",
+          "Información sobre materiales artesanales"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y Flask",
+          "Comprensión de APIs REST",
+          "Familiaridad con bases de datos SQL"
+        ],
+        "riesgos": [
+          "Baja adopción por parte de artesanos con poca familiaridad tecnológica.",
+          "Calidad y consistencia de la información aportada por los artesanos.",
+          "Gestión de la base de datos de SQLite a medida que crece.",
+          "Mantenimiento de los enlaces de los códigos QR.",
+          "Escalabilidad limitada si la base de datos crece mucho."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "8962629d548ec68a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "acd72b8c5d0d4c9a"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k4l5m6n7",
+        "titulo": "Monitor de Calidad del Aire y Ruido para Comunidades Educativas",
+        "descripcion_corta": "Sistema de sensores IoT y web dashboard para monitorizar niveles de CO2, PM2.5 y ruido en colegios, alertando sobre condiciones no saludables.",
+        "descripcion_detallada": "Despliega sensores de bajo coste en aulas y espacios comunes de colegios para medir CO2, partículas finas (PM2.5) y niveles de ruido. Los datos se envían a una plataforma web centralizada que muestra gráficos en tiempo real, historial y genera alertas automáticas al personal del centro cuando se superan umbrales predefinidos, promoviendo un ambiente de aprendizaje más seguro y saludable.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "datos",
+          "devops",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go.",
+              "version_sugerida": "1.18.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Necesario para manejar un gran volumen de datos de sensores en tiempo real y responder eficientemente a las solicitudes del frontend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "MQTT Client (Paho Go)",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT para Go, un protocolo ligero de mensajería.",
+              "version_sugerida": "1.2.0",
+              "url_docs": "https://github.com/eclipse/paho.mqtt.golang",
+              "por_que": "Protocolo ideal para la comunicación eficiente y de bajo consumo de los dispositivos IoT con el backend."
+            },
+            {
+              "nombre": "TimescaleDB Toolkit",
+              "categoria": "libreria",
+              "descripcion": "Funciones y utilidades para trabajar con TimescaleDB.",
+              "version_sugerida": "null",
+              "url_docs": "https://docs.timescale.com/api/latest/",
+              "por_que": "Optimiza las consultas y análisis de series temporales de datos de sensores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "base_datos",
+              "descripcion": "Extensión de PostgreSQL para series temporales.",
+              "version_sugerida": "2.11.0",
+              "url_docs": "https://docs.timescale.com/",
+              "por_que": "Especializada en el almacenamiento y consulta de grandes volúmenes de datos de series temporales, como los generados por los sensores."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Prometheus",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de monitorización y alertas.",
+              "version_sugerida": "2.45.0",
+              "url_docs": "https://prometheus.io/docs/",
+              "por_que": "Para monitorizar el rendimiento de la API backend y la infraestructura subyacente."
+            },
+            {
+              "nombre": "Grafana",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de análisis y visualización de datos.",
+              "version_sugerida": "10.1.5",
+              "url_docs": "https://grafana.com/docs/",
+              "por_que": "Visualización avanzada de los datos de calidad del aire y ruido, integrando con TimescaleDB y Prometheus."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Detección de Anomalías (Estadística)",
+              "categoria": "ia_ml",
+              "descripcion": "Identificación de patrones inusuales en los datos de series temporales.",
+              "version_sugerida": "null",
+              "url_docs": null,
+              "por_que": "Para identificar eventos de calidad del aire o ruido que se desvían significativamente de la norma y pueden requerir atención inmediata."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete estándar de Go para testing.",
+              "version_sugerida": "null",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Pruebas unitarias y de integración para la API y la lógica de procesamiento de datos."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "ESP32/Raspberry Pi (con sensores)",
+              "categoria": "otros",
+              "descripcion": "Microcontroladores y computadoras de placa única para IoT.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.espressif.com/en/products/devkits/esp32-dev-kit%20|%20https://www.raspberrypi.com/",
+              "por_que": "Plataforma de hardware para desplegar los sensores en las aulas y enviar datos."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Lectura en tiempo real de CO2, PM2.5 y niveles de ruido",
+          "Visualización de datos históricos y en tiempo real en dashboard web",
+          "Configuración de umbrales de alerta personalizados",
+          "Notificaciones por email o SMS al personal del colegio",
+          "Reportes de calidad ambiental por aula y periodo",
+          "Detección de patrones anómalos en la calidad del aire y ruido"
+        ],
+        "casos_uso": [
+          "El director de un colegio recibe una alerta de CO2 elevado en una clase.",
+          "Los profesores pueden ver la calidad del aire en su aula antes de iniciar la clase.",
+          "El departamento de mantenimiento identifica aulas con niveles de ruido consistentemente altos.",
+          "Se genera un reporte mensual de calidad del aire para cumplir con normativas de salud escolar.",
+          "Los padres pueden consultar la calidad del aire general del centro educativo."
+        ],
+        "reglas_negocio": [
+          "El umbral de CO2 para alerta es de 1000 ppm.",
+          "El umbral de PM2.5 para alerta es de 35 µg/m³.",
+          "El umbral de ruido para alerta es de 70 dB.",
+          "Los datos de los sensores se guardan con una granularidad de 1 minuto.",
+          "Las alertas se envían solo si las condiciones anómalas persisten por más de 5 minutos."
+        ],
+        "por_que_ia": "La detección de anomalías en los datos de series temporales permite identificar desviaciones significativas de los patrones normales de calidad del aire y ruido, lo que puede indicar problemas no evidentes y requerir una intervención proactiva para mantener un ambiente saludable.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Normativas de calidad del aire interior",
+          "Estudios sobre el impacto del ruido en el aprendizaje"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia en desarrollo Go y sistemas distribuidos",
+          "Conocimientos de IoT y protocolos de comunicación (MQTT)",
+          "Experiencia con bases de datos de series temporales (TimescaleDB)",
+          "Comprensión de patrones de diseño para microservicios y DevOps"
+        ],
+        "riesgos": [
+          "Coste y mantenimiento de la infraestructura de sensores IoT.",
+          "Fiabilidad y calibración de los sensores de bajo coste.",
+          "Escalabilidad del sistema para soportar un gran número de colegios y sensores.",
+          "Seguridad de los datos transmitidos y almacenados.",
+          "Integración con sistemas de alerta existentes en los colegios."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "2d8022d3409a778f"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "acd72b8c5d0d4c9a"
+      }
     }
   ],
   "ultimos_hashes": [
-    "6aae0e52685fcad7",
-    "c65eea691c6ed580",
     "92bfbb9564b5c8f3",
     "ca0989f0c2d6d4fc",
     "cbf4c27d8e867bfb",
@@ -50909,8 +51181,10 @@
     "b13e5911ae7b8eae",
     "1a0ac2cdcded4b3c",
     "4132c9627fff7c8c",
-    "c4de4d1b199b5b73"
+    "c4de4d1b199b5b73",
+    "8962629d548ec68a",
+    "2d8022d3409a778f"
   ],
-  "total_generados": 368,
-  "fecha_ultima_generacion": "2026-12-26T19:54:45.465198"
+  "total_generados": 370,
+  "fecha_ultima_generacion": "2026-12-26T23:21:45.100204"
 }
