@@ -50288,10 +50288,130 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "30b25b0b4b99f7c0"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f9b2c3d4e5f6a7b8",
+        "titulo": "Sistema de Gestión de Micro-Clas de Yoga con Reserva y Seguimiento de Progreso",
+        "descripcion_corta": "Plataforma web para instructores de yoga independientes: gestiona horarios, reservas de alumnos y su progreso físico y espiritual. Evita overbooking y facilita el seguimiento.",
+        "descripcion_detallada": "Instructores de yoga independientes luchan por gestionar horarios, reservas y el progreso de sus alumnos de forma organizada. Este sistema permite crear clases, definir aforos, gestionar inscripciones, y registrar el avance del alumno en posturas y meditación. Centraliza la comunicación y el seguimiento, liberando al instructor de tareas administrativas.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Interfaz de usuario interactiva y modular para la gestión de clases y alumnos.",
+              "version_sugerida": "^18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Componentes reutilizables para una UI dinámica y fácil de mantener, ideal para gestionar listas de clases y alumnos."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Servidor backend RESTful para la lógica de negocio y acceso a datos.",
+              "version_sugerida": "^4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Framework minimalista y flexible para construir APIs robustas que manejen reservas y datos de usuarios."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones al backend desde el frontend.",
+              "version_sugerida": "^1.4.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica la comunicación entre el frontend React y la API de Express.js para obtener y enviar datos."
+            },
+            {
+              "nombre": "Day.js",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y formato de fechas para horarios y reservas.",
+              "version_sugerida": "^1.11.7",
+              "url_docs": "https://day.js.org/",
+              "por_que": "Facilita la gestión de horarios de clases, fechas de reserva y seguimiento del progreso del alumno."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos para almacenar información de clases, alumnos y progresos.",
+              "version_sugerida": "6.0",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Esquema flexible ideal para datos evolutivos como el progreso del alumno, fácil de escalar para un número creciente de usuarios."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para ejecutar tests unitarios y de integración.",
+              "version_sugerida": "^29.5.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite verificar la lógica del backend y la interactividad del frontend de manera rápida y eficiente."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Creación y gestión de clases de yoga con detalles (nombre, descripción, duración).",
+          "Sistema de reserva de plazas para alumnos con control de aforo.",
+          "Registro de progreso individual del alumno (físico, mental, espiritual).",
+          "Visualización de horarios de clases y disponibilidad.",
+          "Gestión de perfiles de instructor y alumno."
+        ],
+        "casos_uso": [
+          "Un instructor crea una nueva clase de 'Vinyasa Flow' para 10 personas.",
+          "Un alumno reserva su plaza en la clase de 'Meditación Profunda'.",
+          "El instructor registra que un alumno ha mejorado su postura 'Guerrero II'.",
+          "Un alumno consulta su historial de clases y progreso registrado.",
+          "El sistema notifica al instructor si una clase alcanza el aforo máximo."
+        ],
+        "reglas_negocio": [
+          "Una clase no puede exceder su aforo máximo permitido.",
+          "Solo los alumnos registrados pueden reservar una plaza.",
+          "El progreso del alumno solo puede ser actualizado por el instructor.",
+          "Las reservas se cierran 24 horas antes del inicio de la clase.",
+          "Los alumnos pueden cancelar su reserva hasta 12 horas antes de la clase."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de HTML, CSS y JavaScript.",
+          "Comprensión de los principios de desarrollo web frontend y backend.",
+          "Familiaridad con conceptos de bases de datos NoSQL."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión concurrente de reservas (race conditions).",
+          "Diseño de UI/UX poco intuitivo para usuarios no técnicos.",
+          "Escalabilidad de la base de datos MongoDB si el número de usuarios crece exponencialmente.",
+          "Seguridad de los datos personales de los alumnos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-15T10:00:00Z",
+        "hash_unicidad": "b13e5911ae7b8eae"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "0b5f146428d9b29b"
+      }
     }
   ],
   "ultimos_hashes": [
-    "b289433e87600fcd",
     "bb2868798735a6b1",
     "80d3aaa2a78bf3bd",
     "44d093904a9d2356",
@@ -50390,8 +50510,9 @@
     "17ef8ab144ad3dd8",
     "e805eb67504f6a73",
     "01a09eab37a9f0b7",
-    "daf1f12e77063947"
+    "daf1f12e77063947",
+    "b13e5911ae7b8eae"
   ],
-  "total_generados": 364,
-  "fecha_ultima_generacion": "2026-12-26T04:24:14.964523"
+  "total_generados": 365,
+  "fecha_ultima_generacion": "2026-12-26T14:38:53.029824"
 }
