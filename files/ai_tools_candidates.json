@@ -1,5 +1,26 @@
 [
   {
+    "titulo": "authelia/authelia",
+    "enlace": "https://github.com/authelia/authelia",
+    "descripcion": "The Single Sign-On Multi-Factor portal for web apps. OpenID Certified™ and Post-Quantum Cryptography Ready.",
+    "lenguaje": "Go",
+    "estrellas": "30015",
+    "fuente": "GitHub Web",
+    "tipo": "herramienta",
+    "_topics": [
+      "2fa",
+      "authentication",
+      "golang",
+      "homelab",
+      "iam",
+      "identity-provider",
+      "kubernetes",
+      "ldap"
+    ],
+    "_source_type": "github_web",
+    "_query": "topic:homelab stars:>300"
+  },
+  {
     "titulo": "Homebrew/legacy-homebrew",
     "enlace": "https://github.com/Homebrew/legacy-homebrew",
     "descripcion": "💀 The former home of Homebrew/homebrew (deprecated)",
