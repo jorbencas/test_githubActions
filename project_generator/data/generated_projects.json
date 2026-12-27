@@ -51081,12 +51081,462 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "acd72b8c5d0d4c9a"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3b8a1b4",
+        "titulo": "Sistema de Gestión de Cultivos Hidropónicos en Interiores para Hogares",
+        "descripcion_corta": "App para aficionados a la jardinería que automatiza el control de nutrientes y luz en sistemas hidropónicos caseros, optimizando el crecimiento de plantas.",
+        "descripcion_detallada": "Permite a usuarios domésticos gestionar sus cultivos hidropónicos interiores de forma remota. Mediante sensores y actuadores, el sistema ajusta automáticamente la solución nutritiva y la iluminación LED según la fase de crecimiento y tipo de planta. El objetivo es democratizar la hidroponía casera, haciéndola accesible y menos laboriosa para el público general.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Backend API para la gestión de datos de sensores, actuadores y perfiles de cultivo.",
+              "version_sugerida": "0.110.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alta performance con async, validación de datos con Pydantic, generación automática de documentación OpenAPI."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Frontend web para la visualización de datos y control del sistema hidropónico.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Componentizado, declarativo y eficiente para interfaces de usuario interactivas y reactivas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0.29",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Abstracción robusta de base de datos que permite trabajar con modelos Python y consultas complejas."
+            },
+            {
+              "nombre": "Paho MQTT",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT para la comunicación con dispositivos IoT.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://pypi.org/project/paho-mqtt/",
+              "por_que": "Protocolo ligero ideal para la comunicación bidireccional y en tiempo real con microcontroladores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional para almacenar datos históricos de sensores, perfiles de cultivo y configuración.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte robusto para datos temporales, tipos de datos avanzados y transacciones ACID."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "infraestructura",
+              "descripcion": "Broker MQTT para gestionar la comunicación entre la API y los dispositivos IoT.",
+              "version_sugerida": "2.0.19",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Broker MQTT ligero y confiable, adecuado para entornos con recursos limitados y comunicación en tiempo real."
+            },
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización de la API y la base de datos para despliegue y gestión simplificada.",
+              "version_sugerida": "26.0.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Asegura entornos consistentes, facilita el despliegue y la escalabilidad de los servicios."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API y lógica de negocio.",
+              "version_sugerida": "7.4.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Fixtures flexibles, parametrización y un rico ecosistema de plugins para pruebas completas."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "ESP32/ESP8266",
+              "categoria": "otros",
+              "descripcion": "Microcontroladores para la lectura de sensores y control de actuadores.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://www.espressif.com/",
+              "por_que": "Bajo costo, conectividad Wi-Fi integrada y suficientes pines I/O para la automatización de cultivos."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Monitorización remota de pH, EC, temperatura y humedad.",
+          "Control automatizado de bombas de nutrientes y luces LED.",
+          "Perfiles de cultivo personalizables por tipo de planta y fase de crecimiento.",
+          "Alertas de bajo nivel de nutrientes o fallos en equipos.",
+          "Visualización de gráficos históricos de parámetros ambientales."
+        ],
+        "casos_uso": [
+          "Un usuario ajusta el ciclo de luz de sus tomates desde el trabajo.",
+          "El sistema detecta y notifica un nivel bajo de solución nutritiva.",
+          "Se aplica un perfil de crecimiento para lechugas, optimizando el ciclo.",
+          "El usuario revisa la evolución de la temperatura del agua durante la noche.",
+          "Se integran nuevos sensores de CO2 para mejorar la fotosíntesis."
+        ],
+        "reglas_negocio": [
+          "El pH debe mantenerse entre 5.5 y 6.5 para la mayoría de las plantas.",
+          "La EC (conductividad eléctrica) se ajusta según la fase de crecimiento.",
+          "La iluminación LED debe seguir un ciclo de 16h luz / 8h oscuridad.",
+          "Las alertas se envían si los parámetros salen del rango seguro por más de 15 minutos.",
+          "Solo usuarios autenticados pueden modificar la configuración de un cultivo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Documentación de sensores específicos (pH, EC, temperatura).",
+          "Guías de cultivo hidropónico."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y JavaScript.",
+          "Familiaridad con microcontroladores (Arduino/ESP).",
+          "Conceptos básicos de redes (MQTT)."
+        ],
+        "riesgos": [
+          "Fiabilidad de los sensores de bajo costo.",
+          "Latencia en la comunicación MQTT afectando el control en tiempo real.",
+          "Complejidad en la calibración de sensores de pH y EC.",
+          "Seguridad de la conexión IoT y API contra accesos no autorizados.",
+          "Gestión de fallos de red o cortes de energía."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:00:00Z",
+        "hash_unicidad": "3f89670655959a1b"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c3a902eea90e20fe"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g9h8i7j6",
+        "titulo": "Sistema de Gestión de Préstamos y Mantenimiento para Bibliotecas Comunitarias",
+        "descripcion_corta": "Web app para bibliotecas pequeñas que rastrea préstamos de libros, gestiona inventario y planifica mantenimiento de colecciones.",
+        "descripcion_detallada": "Permite a bibliotecarios y voluntarios de pequeñas bibliotecas gestionar eficientemente sus colecciones. Facilita el registro de préstamos y devoluciones, el seguimiento del estado físico de los libros y la programación de tareas de mantenimiento (ej. encuadernación, limpieza). El objetivo es mejorar la experiencia del usuario y la longevidad del acervo bibliográfico.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Node.js",
+              "categoria": "framework",
+              "descripcion": "Entorno de ejecución para el servidor backend API.",
+              "version_sugerida": "20.11.0",
+              "url_docs": "https://nodejs.org/en/docs/",
+              "por_que": "Ecosistema NPM robusto, manejo asíncrono eficiente para operaciones I/O, ideal para APIs RESTful."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista para construir la API RESTful.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Simplifica la creación de rutas, middleware y la gestión de solicitudes HTTP."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Frontend interactivo para la gestión de libros y préstamos.",
+              "version_sugerida": "3.4.1",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Curva de aprendizaje suave, reactividad y un sistema de componentes eficiente para interfaces de usuario dinámicas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Sequelize",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "6.35.2",
+              "url_docs": "https://sequelize.org/",
+              "por_que": "Facilita la definición de modelos, migraciones y consultas a la base de datos relacional."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones desde el frontend a la API.",
+              "version_sugerida": "1.6.7",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las llamadas a la API, manejo de promesas y interceptores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional para almacenar información de libros, usuarios y préstamos.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Fiabilidad, soporte de transacciones y capacidad para manejar datos estructurados de la biblioteca."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API y el frontend.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Integración sencilla, assertions claras y mocking para pruebas unitarias y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de nuevos libros con metadatos (título, autor, ISBN).",
+          "Gestión de usuarios y seguimiento de préstamos activos.",
+          "Sistema de notificaciones para libros vencidos.",
+          "Módulo de inventario y estado de los libros (disponible, prestado, en reparación).",
+          "Programación de tareas de mantenimiento para colecciones."
+        ],
+        "casos_uso": [
+          "Un bibliotecario registra un lote de libros nuevos escaneando ISBNs.",
+          "Un usuario puede ver qué libros tiene prestados y sus fechas de devolución.",
+          "El sistema alerta al bibliotecario sobre libros que llevan más de 6 meses sin ser prestados.",
+          "Se marca un libro como 'en reparación' y se programa su revisión.",
+          "Se genera un informe de libros más prestados del último mes."
+        ],
+        "reglas_negocio": [
+          "Cada libro tiene un identificador único (código de barras/ISBN).",
+          "Un usuario no puede tener más de 5 libros prestados simultáneamente.",
+          "Los préstamos tienen una duración máxima de 3 semanas.",
+          "Los libros marcados como 'perdidos' se eliminan del inventario activo.",
+          "Las tareas de mantenimiento deben ser asignadas a un miembro del personal."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Estándares de catalogación bibliográfica (MARC21 simplificado).",
+          "API de ISBN para obtener metadatos de libros."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos de HTML, CSS y JavaScript.",
+          "Fundamentos de bases de datos relacionales.",
+          "Nociones de desarrollo backend con Node.js."
+        ],
+        "riesgos": [
+          "Escalabilidad limitada para bibliotecas muy grandes.",
+          "Interfaz de usuario poco intuitiva si no se diseña cuidadosamente.",
+          "Dependencia de la correcta entrada de datos por parte del personal.",
+          "Falta de funcionalidades avanzadas de catalogación.",
+          "Gestión de copias múltiples del mismo título de libro."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:01:00Z",
+        "hash_unicidad": "7ed8d5a7bde2dd03"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c3a902eea90e20fe"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1l2m3n4",
+        "titulo": "Plataforma de Gestión de Experiencias de Turismo Rural Colaborativo",
+        "descripcion_corta": "Web app para pequeños alojamientos rurales que coordina experiencias compartidas y optimiza recursos con IA.",
+        "descripcion_detallada": "Facilita a pequeños negocios de turismo rural (casas rurales, agroturismos) la creación y gestión conjunta de experiencias únicas. Permite agrupar reservas de diferentes alojamientos para actividades conjuntas (rutas guiadas, talleres de cocina local), optimizando la ocupación y la oferta. Incorpora IA para sugerir combinaciones de actividades y rutas personalizadas.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Web Framework",
+              "categoria": "framework",
+              "descripcion": "Backend de alto rendimiento para la API RESTful.",
+              "version_sugerida": "1.22.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Rendimiento excepcional, middleware flexible y enrutamiento rápido, esencial para un sistema con múltiples servicios y datos en tiempo real."
+            },
+            {
+              "nombre": "SvelteKit",
+              "categoria": "framework",
+              "descripcion": "Frontend moderno y performante para la interfaz de usuario.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://kit.svelte.dev/",
+              "por_que": "Compilación a vanilla JS, renderizado en servidor (SSR) y optimización de carga, ideal para una experiencia de usuario fluida."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para la interacción con la base de datos PostgreSQL.",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica el acceso a la base de datos con Go, soporta migraciones y relaciones complejas."
+            },
+            {
+              "nombre": "Go-Redis",
+              "categoria": "libreria",
+              "descripcion": "Cliente para interactuar con Redis para caché y colas de tareas.",
+              "version_sugerida": "9.5.0",
+              "url_docs": "https://github.com/go-redis/redis",
+              "por_que": "Acceso rápido a datos para caché de perfiles de usuario y resultados de IA, y para la gestión de colas de procesamiento asíncrono."
+            },
+            {
+              "nombre": "OpenAI Go Client",
+              "categoria": "libreria",
+              "descripcion": "Cliente oficial para interactuar con la API de OpenAI.",
+              "version_sugerida": "1.1.0",
+              "url_docs": "https://github.com/openai/openai-go",
+              "por_que": "Integración sencilla y mantenida para acceder a modelos de lenguaje avanzados para recomendaciones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos principal para almacenar información de alojamientos, usuarios, reservas y experiencias.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Fiabilidad, escalabilidad, soporte para JSONB para datos semi-estructurados y robustez en transacciones."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "bases_datos",
+              "descripcion": "Almacén de datos en memoria para caché y colas de tareas.",
+              "version_sugerida": "7.2",
+              "url_docs": "https://redis.io/",
+              "por_que": "Proporciona baja latencia para datos frecuentemente accedidos y para la gestión de tareas asíncronas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker & Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización y orquestación para despliegue escalable y gestión de microservicios.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://www.docker.com/,%20https://kubernetes.io/",
+              "por_que": "Permite el despliegue robusto, la escalabilidad automática y la gestión de múltiples servicios de forma eficiente."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "GPT-4/GPT-3.5-turbo",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de lenguaje para generar recomendaciones personalizadas de experiencias y rutas.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://platform.openai.com/docs/models",
+              "por_que": "Capacidad para entender y generar texto coherente y relevante, permitiendo crear itinerarios dinámicos y sugerencias basadas en preferencias."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Go para la API y lógica de negocio.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Integrado en el lenguaje, permite escribir pruebas unitarias y de integración de forma eficiente."
+            },
+            {
+              "nombre": "Vitest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para el frontend SvelteKit.",
+              "version_sugerida": "1.4.0",
+              "url_docs": "https://vitest.dev/",
+              "por_que": "Alto rendimiento, compatibilidad con Vite y APIs similares a Jest para pruebas de componentes y E2E."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Catálogo de experiencias turísticas (rutas, talleres, gastronomía).",
+          "Creación de paquetes de experiencias combinando actividades de diferentes alojamientos.",
+          "Motor de recomendación IA para sugerir experiencias personalizadas a los usuarios.",
+          "Gestión de reservas conjuntas y reparto de ingresos entre colaboradores.",
+          "Panel de control para alojamientos con métricas de ocupación y popularidad."
+        ],
+        "casos_uso": [
+          "Un grupo de amigos reserva una ruta de senderismo y una cata de vinos que involucra dos casas rurales.",
+          "La IA sugiere a una familia interesada en gastronomía un paquete de 'Sabores Locales' con visitas a granjas y talleres de cocina.",
+          "Un alojamiento promociona una oferta de fin de semana combinando su estancia con una actividad de barranquismo en un río cercano.",
+          "El sistema calcula automáticamente la distribución de ingresos de una experiencia compartida.",
+          "Un usuario busca experiencias para un fin de semana y recibe recomendaciones basadas en sus intereses previos."
+        ],
+        "reglas_negocio": [
+          "Las experiencias conjuntas requieren un mínimo de 2 participantes para ser confirmadas.",
+          "Los ingresos generados por experiencias compartidas se distribuyen proporcionalmente según el valor de los servicios aportados.",
+          "Los alojamientos colaboradores deben mantener actualizada su oferta de experiencias.",
+          "Las cancelaciones de experiencias conjuntas siguen una política de reembolso escalonada.",
+          "La IA solo recomienda experiencias que estén disponibles y confirmadas para las fechas solicitadas."
+        ],
+        "por_que_ia": "La IA (modelos GPT) se utiliza para generar recomendaciones de experiencias turísticas altamente personalizadas y dinámicas, analizando las preferencias del usuario, la disponibilidad de actividades y la popularidad de las mismas, lo que mejora la experiencia del cliente y la conversión.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [
+          "API de geolocalización para mostrar mapas de rutas.",
+          "Información turística local (oficinas de turismo)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 10,
+        "prerequisitos": [
+          "Experiencia con Go y desarrollo de APIs RESTful.",
+          "Conocimientos de frameworks frontend modernos (Svelte/React/Vue).",
+          "Comprensión de arquitecturas de microservicios y bases de datos distribuidas.",
+          "Familiaridad con servicios de IA (APIs de LLMs)."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de la concurrencia y transacciones distribuidas.",
+          "Dependencia de la calidad y disponibilidad de las APIs de terceros (IA, mapas).",
+          "Desafíos en la orquestación de microservicios y su despliegue.",
+          "Asegurar la consistencia de datos entre diferentes servicios y bases de datos.",
+          "Gestión de la privacidad y seguridad de los datos de usuarios y alojamientos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-05-15T10:02:00Z",
+        "hash_unicidad": "cfeb65e1046e246d"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c3a902eea90e20fe"
+      }
     }
   ],
   "ultimos_hashes": [
-    "92bfbb9564b5c8f3",
-    "ca0989f0c2d6d4fc",
-    "cbf4c27d8e867bfb",
     "4a4d1e2790b85c34",
     "5e4bf4959ca8cf1d",
     "0519e5876f3c826e",
@@ -51183,8 +51633,11 @@
     "4132c9627fff7c8c",
     "c4de4d1b199b5b73",
     "8962629d548ec68a",
-    "2d8022d3409a778f"
+    "2d8022d3409a778f",
+    "3f89670655959a1b",
+    "7ed8d5a7bde2dd03",
+    "cfeb65e1046e246d"
   ],
-  "total_generados": 370,
-  "fecha_ultima_generacion": "2026-12-26T23:21:45.100204"
+  "total_generados": 373,
+  "fecha_ultima_generacion": "2026-12-27T04:01:51.102728"
 }
