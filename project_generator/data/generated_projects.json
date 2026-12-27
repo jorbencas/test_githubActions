@@ -51534,12 +51534,384 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "c3a902eea90e20fe"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Micro-Credenciales Educativas para Formación Profesional",
+        "descripcion_corta": "Plataforma web para emitir y verificar micro-credenciales digitales basadas en competencias, agilizando la acreditación de habilidades específicas.",
+        "descripcion_detallada": "Permite a instituciones educativas y empresas emitir credenciales digitales verificables (badges) por logros de aprendizaje concretos. Los usuarios gestionan su portafolio de credenciales, facilitando su presentación a empleadores. Se integra con sistemas de gestión de aprendizaje (LMS) y plataformas de empleo.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework Node.js escalable para construir APIs eficientes y mantenibles.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura modular (inyección de dependencias) y soporte para TypeScript lo hacen ideal para gestionar la lógica de emisión y verificación de credenciales."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario interactivas.",
+              "version_sugerida": "18.x",
+              "url_docs": "https://react.dev/",
+              "por_que": "Componentes reutilizables para la visualización del portafolio de credenciales y la interfaz de emisión para administradores."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "OpenBadges",
+              "categoria": "libreria",
+              "descripcion": "Estándar abierto para la emisión y verificación de credenciales digitales.",
+              "version_sugerida": "2.1.0",
+              "url_docs": "https://openbadge.org/",
+              "por_que": "Implementa el estándar de facto para asegurar la interoperabilidad y verificabilidad de las micro-credenciales emitidas."
+            },
+            {
+              "nombre": "Auth0",
+              "categoria": "libreria",
+              "descripcion": "Plataforma de identidad como servicio para autenticación y autorización.",
+              "version_sugerida": "null",
+              "url_docs": "https://auth0.com/docs",
+              "por_que": "Simplifica la gestión de usuarios y el control de acceso a la plataforma, crucial para instituciones y usuarios finales."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de objetos.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta estructuras de datos complejas y relaciones, ideal para almacenar información de usuarios, credenciales y metadatos asociados."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Facilita la configuración del entorno de desarrollo y despliegue consistente de la API y la aplicación web."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript con enfoque en simplicidad.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de la API y los componentes de React."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Emisión de micro-credenciales (badges) con metadatos detallados.",
+          "Verificación de la autenticidad de las credenciales emitidas.",
+          "Gestión de portafolios de credenciales por usuario.",
+          "Integración con sistemas LMS para importación de logros.",
+          "API para consulta de credenciales por terceros (ej. empleadores)."
+        ],
+        "casos_uso": [
+          "Un estudiante recibe un badge por completar un curso intensivo de programación.",
+          "Una empresa verifica las credenciales de un candidato en su CV digital.",
+          "Una universidad emite badges por participación en proyectos de investigación.",
+          "Un profesional agrupa sus badges de diferentes fuentes en un único perfil digital.",
+          "Una plataforma de empleo permite a los usuarios adjuntar sus credenciales verificables."
+        ],
+        "reglas_negocio": [
+          "Las credenciales solo pueden ser emitidas por entidades autorizadas.",
+          "Cada credencial debe tener un identificador único y verificable.",
+          "Los metadatos de la credencial deben incluir competencias asociadas y fecha de emisión.",
+          "Los usuarios tienen control sobre qué credenciales comparten públicamente.",
+          "Las credenciales deben ser inmutables una vez emitidas."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "OpenBadges Standard"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de desarrollo backend con Node.js/TypeScript.",
+          "Experiencia con frameworks frontend como React.",
+          "Comprensión de estándares web y APIs RESTful.",
+          "Familiaridad con la gestión de identidades y autenticación."
+        ],
+        "riesgos": [
+          "Adopción lenta del estándar OpenBadges por parte de instituciones.",
+          "Complejidad en la gestión de la verificación distribuida de credenciales.",
+          "Desafíos de escalabilidad si el número de credenciales crece exponencialmente.",
+          "Integración de sistemas heterogéneos (LMS, ERPs) puede ser compleja."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "f3615ec0601c022d"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "48fba3c4656ad803"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "a7b8c9d0e1f2",
+        "titulo": "Sistema de Gestión de Parámetros de Cocción para Hornos de Panadería Artesanal",
+        "descripcion_corta": "App web para que panaderos artesanales registren y optimicen parámetros de cocción (T°, tiempo, humedad) para obtener resultados consistentes.",
+        "descripcion_detallada": "Permite a los panaderos registrar los parámetros exactos de cada horneado (masa madre, tipos de pan, etc.) y asociar fotos del resultado final. El sistema analiza los datos para identificar patrones y sugerir ajustes óptimos, mejorando la calidad y consistencia del producto.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web ligero para Python.",
+              "version_sugerida": "2.3.x",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ideal para un proyecto de alcance limitado, permitiendo una rápida iteración y desarrollo de la API y la interfaz web simple."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para manipulación y análisis de datos.",
+              "version_sugerida": "2.1.x",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Facilita la carga, limpieza y análisis básico de los datos de parámetros de cocción y resultados."
+            },
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Librería de gráficos para JavaScript.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://www.chartjs.org/docs/latest/",
+              "por_que": "Permite visualizar tendencias y comparaciones de parámetros de cocción y resultados en la interfaz web."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Motor de base de datos SQL embebido.",
+              "version_sugerida": "3.4x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Suficiente para un proyecto de alcance pequeño, no requiere servidor y es fácil de integrar con Flask."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests de integración para la API de Flask y pruebas para la lógica de análisis de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de parámetros de cocción (temperatura, humedad, tiempo).",
+          "Asociación de fotos del producto final horneado.",
+          "Historial de horneados por tipo de pan y masa.",
+          "Visualización de tendencias y gráficos de parámetros.",
+          "Sugerencias básicas de ajuste de parámetros."
+        ],
+        "casos_uso": [
+          "Un panadero registra los parámetros de su última hornada de pan de masa madre.",
+          "El panadero revisa las fotos y parámetros de las hornadas exitosas para replicarlas.",
+          "Compara visualmente los resultados de diferentes ajustes de temperatura.",
+          "Identifica qué combinación de tiempo y humedad produjo la mejor corteza.",
+          "Consulta el historial para encontrar la configuración óptima para un nuevo tipo de pan."
+        ],
+        "reglas_negocio": [
+          "Los parámetros de cocción deben ser numéricos y dentro de rangos razonables.",
+          "Cada entrada de horneado debe estar asociada a un tipo de pan o masa.",
+          "Las fotos deben ser en formato JPG o PNG.",
+          "El sistema debe permitir filtrar horneados por fecha y tipo de pan."
+        ],
+        "por_que_ia": "Análisis básico de patrones en los datos de cocción para identificar correlaciones entre parámetros y resultados, sugiriendo ajustes incrementales. No se requiere un modelo complejo, sino algoritmos de análisis de datos simples.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Guías de cocción de pan artesanal"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo web.",
+          "Comprensión de manejo de bases de datos (SQL).",
+          "Familiaridad con librerías de análisis de datos como Pandas."
+        ],
+        "riesgos": [
+          "Subjetividad en la evaluación de la calidad del producto final (fotos).",
+          "Dificultad para generalizar sugerencias de ajuste sin un modelo de IA más avanzado.",
+          "Resistencia al cambio por parte de panaderos acostumbrados a métodos tradicionales.",
+          "La calidad de los datos de entrada depende enteramente del usuario."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:01:00Z",
+        "hash_unicidad": "82ca50529c6e8b0f"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "48fba3c4656ad803"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "a3b4c5d6e7f8",
+        "titulo": "Sistema de Gestión de Reciclaje y Recompensa para Comunidades Residenciales",
+        "descripcion_corta": "App móvil y web que gamifica el reciclaje en condominios, recompensando a los vecinos por depositar materiales en puntos limpios.",
+        "descripcion_detallada": "Los vecinos escanean códigos QR en los contenedores de reciclaje al depositar sus residuos. La app registra la acción y otorga puntos canjeables por descuentos en comercios locales asociados o beneficios comunitarios. Incluye seguimiento de estadísticas de reciclaje a nivel individual y comunitario.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Permite construir la API RESTful de forma eficiente para gestionar el registro de depósitos, usuarios y puntos de recompensa."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "ZXing Go",
+              "categoria": "libreria",
+              "descripcion": "Implementación en Go de la librería ZXing para lectura de códigos QR.",
+              "version_sugerida": "null",
+              "url_docs": "https://github.com/makiuchi-d/zxing-go",
+              "por_que": "Necesaria para la funcionalidad de escaneo de códigos QR en la aplicación móvil y potencialmente en la web."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para desarrollo de aplicaciones móviles multiplataforma.",
+              "version_sugerida": "0.71.x",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite desarrollar la aplicación móvil tanto para Android como para iOS con una única base de código."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de objetos.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto para manejar transacciones de puntos, historial de depósitos y relaciones entre usuarios, contenedores y comercios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Kubernetes",
+              "categoria": "infraestructura",
+              "descripcion": "Orquestador de contenedores para automatizar el despliegue y escalado.",
+              "version_sugerida": "1.27.x",
+              "url_docs": "https://kubernetes.io/docs/home/",
+              "por_que": "Permite gestionar el despliegue escalable de la API y la aplicación web, especialmente si se planea expandir a múltiples comunidades."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete nativo de Go para escritura de tests.",
+              "version_sugerida": "null",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de la API y el manejo de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Escaneo de códigos QR en puntos de reciclaje.",
+          "Registro automático de depósitos y asignación de puntos.",
+          "Canje de puntos por recompensas en comercios asociados.",
+          "Panel de control web para administradores de la comunidad.",
+          "Estadísticas de reciclaje a nivel individual y comunitario.",
+          "Notificaciones push sobre nuevas recompensas o logros."
+        ],
+        "casos_uso": [
+          "Un vecino escanea el código del contenedor de plástico antes de depositarlo.",
+          "El vecino ve su saldo de puntos incrementado en la app móvil.",
+          "El vecino canjea sus puntos por un descuento en la panadería local.",
+          "El administrador del condominio revisa las estadísticas de reciclaje del mes.",
+          "La comunidad celebra alcanzar un objetivo de reciclaje colectivo."
+        ],
+        "reglas_negocio": [
+          "Cada contenedor de reciclaje debe tener un código QR único.",
+          "Los puntos se otorgan solo por depósitos validados a través del escaneo.",
+          "Los comercios deben registrarse y definir sus ofertas de recompensa.",
+          "Los puntos tienen una fecha de caducidad opcional definida por la comunidad.",
+          "El sistema debe prevenir el escaneo múltiple del mismo código en corto tiempo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Estándares de códigos QR",
+          "API de comercios locales (potencial)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia en desarrollo backend con Go.",
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Experiencia con bases de datos relacionales (PostgreSQL).",
+          "Comprensión de APIs RESTful y manejo de códigos QR."
+        ],
+        "riesgos": [
+          "Baja adopción por parte de los vecinos si el sistema es complejo de usar.",
+          "Dificultad para conseguir suficientes comercios locales como socios.",
+          "Mantenimiento de los códigos QR físicos en los contenedores.",
+          "Posibles fraudes o uso indebido del sistema de puntos.",
+          "Escalabilidad de la base de datos si el número de transacciones es muy alto."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "0e5c5dd156a08dc7"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "48fba3c4656ad803"
+      }
     }
   ],
   "ultimos_hashes": [
-    "4a4d1e2790b85c34",
-    "5e4bf4959ca8cf1d",
-    "0519e5876f3c826e",
     "62405b5d5c9e0a0a",
     "8fd4112fa7caeefa",
     "bc12701df7cb735e",
@@ -51636,8 +52008,11 @@
     "2d8022d3409a778f",
     "3f89670655959a1b",
     "7ed8d5a7bde2dd03",
-    "cfeb65e1046e246d"
+    "cfeb65e1046e246d",
+    "f3615ec0601c022d",
+    "82ca50529c6e8b0f",
+    "0e5c5dd156a08dc7"
   ],
-  "total_generados": 373,
-  "fecha_ultima_generacion": "2026-12-27T04:01:51.102728"
+  "total_generados": 376,
+  "fecha_ultima_generacion": "2026-12-27T15:00:43.259522"
 }
