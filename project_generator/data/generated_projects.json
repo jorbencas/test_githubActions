@@ -51909,12 +51909,460 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "48fba3c4656ad803"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Sistema de Gestión de Tareas y Carga de Trabajo para Pescadores Artesanales",
+        "descripcion_corta": "App offline para pescadores que registra capturas, horas de faena y gastos; sincroniza en puerto para facturación y análisis. ",
+        "descripcion_detallada": "Permite a pescadores registrar de forma sencilla y offline sus capturas (especie, peso, precio), horas de trabajo y gastos asociados. Al volver a puerto, sincroniza los datos para generar informes de rentabilidad, controlar stocks y facilitar la facturación a cooperativas o compradores. ",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo multiplataforma para iOS y Android con una única base de código.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una aplicación móvil nativa para pescadores que trabajan en condiciones variables de conectividad."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web Python moderno, rápido (alto rendimiento), basado en estándares Python.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona una API RESTful robusta para la sincronización de datos desde la app móvil y la gestión centralizada."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLite",
+              "categoria": "libreria",
+              "descripcion": "Sistema de gestión de bases de datos ligero, transaccional, basado en archivos.",
+              "version_sugerida": "null",
+              "url_docs": "https://www.sqlite.org/index.html",
+              "por_que": "Ideal para almacenamiento local offline en la aplicación móvil, permitiendo acceso rápido y concurrente."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones con Python type hints.",
+              "version_sugerida": "2.5.3",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Asegura la correcta estructura y tipos de datos recibidos por la API, crucial para la integridad de la información de pesca."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta la estructura relacional de los datos de pesca y permite consultas complejas para análisis posteriores."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Facilita la creación de entornos de desarrollo y producción consistentes para la API y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript enfocado en simplicidad.",
+              "version_sugerida": "29.7.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite testear componentes y lógica de la aplicación React Native de forma aislada y rápida."
+            },
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests para la API de FastAPI, incluyendo fixtures y parametrización."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de capturas, horas y gastos",
+          "Sincronización automática de datos al recuperar conectividad",
+          "Generación de informes de rentabilidad por faena",
+          "Gestión básica de stock de capturas",
+          "Autenticación de usuarios pescadores"
+        ],
+        "casos_uso": [
+          "Un pescador registra su jornada mientras está en alta mar",
+          "El sistema sincroniza los datos al llegar al puerto para su análisis inmediato",
+          "La cooperativa accede a los datos para calcular pagos a los pescadores",
+          "Un pescador revisa la rentabilidad de sus últimas faenas"
+        ],
+        "reglas_negocio": [
+          "Los datos solo se sincronizan en redes Wi-Fi o autorizadas para evitar consumo de datos",
+          "Las capturas deben tener al menos especie y peso",
+          "Los gastos requieren una categoría y un monto",
+          "Los informes de rentabilidad se calculan sobre la base de los datos sincronizados"
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript/TypeScript y React Native",
+          "Entendimiento de APIs RESTful y bases de datos relacionales",
+          "Familiaridad con el ciclo de vida de desarrollo de aplicaciones móviles"
+        ],
+        "riesgos": [
+          "Dependencia de la calidad de la señal en zonas portuarias para la sincronización",
+          "Variabilidad en los dispositivos móviles de los pescadores",
+          "Resistencia al cambio por parte de usuarios poco familiarizados con tecnología",
+          "Manejo de datos sensibles de capturas y precios de mercado"
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-22T10:00:00Z",
+        "hash_unicidad": "8a6cca6cd6bf9f4a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9a593ea86f744751"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "e5f6g7h8",
+        "titulo": "Plataforma Colaborativa de Gestión de Espacios y Actividades para Coworking Híbridos",
+        "descripcion_corta": "Web app para gestionar reservas de escritorios, salas y control de acceso; fomenta la comunidad en coworkings con modelos flexibles.",
+        "descripcion_detallada": "Permite a los usuarios reservar escritorios, salas de reuniones y otros espacios de un coworking. Incluye un sistema de control de acceso (QR/NFC) y un tablón de anuncios/eventos para fomentar la interacción entre miembros. Gestiona membresías y pagos recurrentes para un modelo híbrido (presencial/remoto).",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "microservicio"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go con un enfoque en la velocidad.",
+              "version_sugerida": "1.10.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Ofrece un rendimiento robusto para manejar un alto volumen de solicitudes de reserva y control de acceso en tiempo real."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM (Object Relational Mapper) para Go con soporte para múltiples bases de datos.",
+              "version_sugerida": "2.0",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL, mapeando estructuras Go a tablas de la BD."
+            },
+            {
+              "nombre": "Go-JWT",
+              "categoria": "libreria",
+              "descripcion": "Implementación de JSON Web Tokens (JWT) para Go.",
+              "version_sugerida": "4.5.0",
+              "url_docs": "https://github.com/golang-jwt/jwt",
+              "por_que": "Facilita la autenticación segura de usuarios y la gestión de sesiones en la plataforma de coworking."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos objeto-relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusto para almacenar datos de usuarios, reservas, membresías y logs de acceso, con soporte para JSONB."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "bases_datos",
+              "descripcion": "Almacén de estructuras de datos en memoria de código abierto.",
+              "version_sugerida": "7.2",
+              "url_docs": "https://redis.io/",
+              "por_que": "Usado para caching de datos frecuentemente accedidos y como gestor de colas para tareas asíncronas (ej. notificaciones)."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker Compose",
+              "categoria": "infraestructura",
+              "descripcion": "Herramienta para definir y ejecutar aplicaciones Docker multi-contenedor.",
+              "version_sugerida": "2.23.0",
+              "url_docs": "https://docs.docker.com/compose/",
+              "por_que": "Simplifica la orquestación de los microservicios (API, DBs) durante el desarrollo y despliegue."
+            },
+            {
+              "nombre": "Nginx",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso de alto rendimiento.",
+              "version_sugerida": "1.25.3",
+              "url_docs": "https://nginx.org/",
+              "por_que": "Actúa como balanceador de carga y proxy inverso para los microservicios, manejando SSL y peticiones estáticas."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "GoConvey",
+              "categoria": "testing",
+              "descripcion": "Framework de testing BDD (Behavior-Driven Development) para Go.",
+              "version_sugerida": "v1.0.0",
+              "url_docs": "https://github.com/smartystreets/goconvey",
+              "por_que": "Facilita la escritura de tests descriptivos para la lógica de negocio de la API."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "QR Code Generation Library",
+              "categoria": "otros",
+              "descripcion": "Librería para generar códigos QR programáticamente.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://pkg.go.dev/search?q=qr+code",
+              "por_que": "Necesaria para la funcionalidad de control de acceso mediante códigos QR."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Reserva de escritorios y salas de reuniones",
+          "Generación y validación de códigos QR/NFC para acceso",
+          "Gestión de membresías y suscripciones recurrentes",
+          "Tablón de anuncios y calendario de eventos",
+          "Notificaciones push/email sobre reservas y eventos",
+          "Panel de administración para gestión de espacios y usuarios"
+        ],
+        "casos_uso": [
+          "Un miembro reserva una sala de reuniones para una presentación",
+          "Un nuevo miembro escanea un QR en la entrada para acceder al espacio",
+          "El administrador del coworking publica un evento de networking",
+          "Un usuario recibe una notificación sobre su próxima reserva"
+        ],
+        "reglas_negocio": [
+          "Las reservas de salas tienen una duración máxima configurable",
+          "El control de acceso solo permite la entrada a miembros con membresía activa",
+          "Los espacios se liberan automáticamente si no se accede en un tiempo determinado",
+          "Las membresías se renuevan automáticamente al final del ciclo de facturación"
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia en desarrollo backend con Go",
+          "Conocimiento de arquitecturas de microservicios",
+          "Familiaridad con bases de datos relacionales y NoSQL (Redis)",
+          "Comprensión de protocolos de autenticación (JWT)"
+        ],
+        "riesgos": [
+          "Escalabilidad del sistema de control de acceso bajo alta concurrencia",
+          "Integración con pasarelas de pago externas",
+          "Manejo de la concurrencia en las reservas de espacios limitados",
+          "Complejidad en la gestión de diferentes tipos de membresías y permisos"
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-22T10:00:00Z",
+        "hash_unicidad": "1fd91b09c36449b0"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9a593ea86f744751"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "i9j0k1l2",
+        "titulo": "Sistema de Gestión de Emisiones y Consumo para Flotas de Vehículos Ligeros",
+        "descripcion_corta": "Web app para PYMES que rastrea consumo de combustible y CO2; optimiza rutas y fomenta conducción eficiente.",
+        "descripcion_detallada": "Registra el consumo de combustible y calcula las emisiones de CO2 por vehículo y conductor. Permite la optimización de rutas basadas en estos datos y ofrece reportes de eficiencia. Ideal para flotas de reparto, servicios técnicos o comerciales con vehículos ligeros.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto nivel que fomenta el desarrollo rápido y un diseño limpio y pragmático.",
+              "version_sugerida": "4.2.10",
+              "url_docs": "https://docs.djangoproject.com/",
+              "por_que": "Proporciona una estructura robusta y segura para gestionar datos complejos de flotas y usuarios, con un ORM potente."
+            },
+            {
+              "nombre": "Celery",
+              "categoria": "framework",
+              "descripcion": "Sistema distribuido de colas de tareas.",
+              "version_sugerida": "5.3.1",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Maneja el procesamiento asíncrono de cálculos de emisiones, optimización de rutas y generación de reportes complejos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería de análisis y manipulación de datos.",
+              "version_sugerida": "2.1.4",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Esencial para el procesamiento, análisis y visualización de grandes volúmenes de datos de consumo y emisiones."
+            },
+            {
+              "nombre": "GeoPandas",
+              "categoria": "libreria",
+              "descripcion": "Extensión de Pandas que añade soporte para datos geoespaciales.",
+              "version_sugerida": "0.14.1",
+              "url_docs": "https://geopandas.org/",
+              "por_que": "Permite el manejo de datos geoespaciales para la optimización de rutas y el análisis de trayectos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL con PostGIS",
+              "categoria": "bases_datos",
+              "descripcion": "Extensión espacial para PostgreSQL.",
+              "version_sugerida": "16 / 3.3",
+              "url_docs": "https://postgis.net/",
+              "por_que": "Permite almacenar y consultar eficientemente datos geoespaciales, crucial para la optimización de rutas y análisis de trayectos."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "bases_datos",
+              "descripcion": "Almacén de estructuras de datos en memoria de código abierto.",
+              "version_sugerida": "7.2",
+              "url_docs": "https://redis.io/",
+              "por_que": "Utilizado como broker de mensajes para Celery y para caching de resultados de consultas frecuentes."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "RabbitMQ",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor de mensajería de código abierto.",
+              "version_sugerida": "3.12.x",
+              "url_docs": "https://www.rabbitmq.com/",
+              "por_que": "Actúa como broker para Celery, facilitando la comunicación entre la aplicación web y los workers de procesamiento de datos."
+            },
+            {
+              "nombre": "Grafana",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de análisis y visualización de métricas.",
+              "version_sugerida": "10.3.0",
+              "url_docs": "https://grafana.com/",
+              "por_que": "Permite la creación de dashboards interactivos para visualizar datos de consumo, emisiones y eficiencia de la flota."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Algoritmos de optimización de rutas (ej. VRP)",
+              "categoria": "ia_ml",
+              "descripcion": "Algoritmos para resolver el problema del viajante y sus variantes.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://developers.google.com/maps/documentation/javascript/directions",
+              "por_que": "Fundamentales para calcular las rutas más eficientes, minimizando distancia y tiempo, y por ende el consumo y emisiones."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests robustos para la lógica de negocio, la API y los procesos de datos."
+            },
+            {
+              "nombre": "Coverage.py",
+              "categoria": "testing",
+              "descripcion": "Generador de informes de cobertura de código.",
+              "version_sugerida": "7.0.5",
+              "url_docs": "https://coverage.readthedocs.io/",
+              "por_que": "Asegura que la lógica crítica del cálculo de emisiones y optimización esté bien cubierta por los tests."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de consumo de combustible y tipo de vehículo",
+          "Cálculo automático de emisiones de CO2 por trayecto",
+          "Optimización de rutas para minimizar distancia y consumo",
+          "Generación de informes de eficiencia por vehículo y conductor",
+          "Comparativa de emisiones entre vehículos y conductores",
+          "Integración con sistemas de GPS para seguimiento en tiempo real (opcional)"
+        ],
+        "casos_uso": [
+          "Una empresa de reparto optimiza sus rutas diarias para reducir costes de combustible",
+          "Un gestor de flota identifica los vehículos menos eficientes",
+          "Se generan informes de sostenibilidad para cumplir normativas",
+          "Un conductor recibe feedback sobre su estilo de conducción"
+        ],
+        "reglas_negocio": [
+          "El consumo de combustible se registra por litro o galón",
+          "Las emisiones se calculan usando factores de emisión estándar por tipo de combustible",
+          "La optimización de rutas considera las restricciones de tráfico y horarios",
+          "Los datos de emisiones se archivan por un mínimo de 5 años"
+        ],
+        "por_que_ia": "Los algoritmos de optimización de rutas (como el Problema del Viajante y sus variantes) son fundamentales para minimizar la distancia recorrida, lo cual impacta directamente en la reducción del consumo de combustible y, consecuentemente, de las emisiones de CO2.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de Mapas (Google Maps, Mapbox) para datos de rutas y tráfico",
+          "Bases de datos de factores de emisión de CO2 por tipo de combustible y vehículo"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Sólida experiencia en desarrollo backend con Python y Django",
+          "Conocimientos avanzados de bases de datos geoespaciales (PostGIS)",
+          "Experiencia con sistemas de colas de mensajes (RabbitMQ/Celery)",
+          "Comprensión de algoritmos de optimización y análisis de datos"
+        ],
+        "riesgos": [
+          "Precisión de los datos de consumo ingresados manualmente",
+          "Complejidad y coste de integración con APIs de mapas y GPS",
+          "Escalabilidad del procesamiento de grandes volúmenes de datos de flotas",
+          "Variabilidad en los factores de emisión y modelos de vehículos"
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-22T10:00:00Z",
+        "hash_unicidad": "63ba00c5b78b419a"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "9a593ea86f744751"
+      }
     }
   ],
   "ultimos_hashes": [
-    "62405b5d5c9e0a0a",
-    "8fd4112fa7caeefa",
-    "bc12701df7cb735e",
     "86587f210662ea7d",
     "f0f522d31159faa0",
     "2ae9459e22b8a47c",
@@ -52011,8 +52459,11 @@
     "cfeb65e1046e246d",
     "f3615ec0601c022d",
     "82ca50529c6e8b0f",
-    "0e5c5dd156a08dc7"
+    "0e5c5dd156a08dc7",
+    "8a6cca6cd6bf9f4a",
+    "1fd91b09c36449b0",
+    "63ba00c5b78b419a"
   ],
-  "total_generados": 376,
-  "fecha_ultima_generacion": "2026-12-27T15:00:43.259522"
+  "total_generados": 379,
+  "fecha_ultima_generacion": "2026-12-27T20:19:26.776996"
 }
