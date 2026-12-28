@@ -52804,10 +52804,140 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "7fcfe3882d22df85"
       }
+    },
+    {
+      "proyecto": {
+        "id": "d7a3b1c8",
+        "titulo": "Sistema de Gestión de Inventario y Suministros para Centros de Donación de Sangre",
+        "descripcion_corta": "Web app para centros de donación de sangre para optimizar stock de materiales médicos y kits de donación, reduciendo desperdicios y escasez. ",
+        "descripcion_detallada": "Este sistema permite a los centros de donación de sangre gestionar su inventario de forma eficiente. Captura datos de entrada y salida de suministros (bolsas de sangre, reactivos, material de oficina), genera alertas de bajo stock y predice la demanda futura. El objetivo es asegurar la disponibilidad continua de insumos críticos y minimizar el desperdicio de productos con fecha de caducidad.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y de alto rendimiento para construir APIs.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece validación automática de datos con Pydantic, generación de documentación OpenAPI, y es ideal para APIs asíncronas, crucial para la concurrencia en la gestión de inventarios."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario interactiva y reactiva para la gestión del inventario, con componentes reutilizables y un manejo eficiente del estado de la aplicación."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "Toolkit SQL y Object-Relational Mapper (ORM) para Python.",
+              "version_sugerida": "2.0.25",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Proporciona una forma robusta y flexible de interactuar con la base de datos relacional, facilitando la definición de modelos de datos y consultas complejas para el inventario."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos con type hints de Python.",
+              "version_sugerida": "2.5.3",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Esencial para FastAPI para definir esquemas de datos, validar entradas de API y asegurar la integridad de los datos del inventario antes de almacenarlos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Ofrece fiabilidad, soporte para transacciones ACID, manejo eficiente de grandes volúmenes de datos y escalabilidad, fundamental para un inventario crítico."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Permite empaquetar la aplicación y sus dependencias, asegurando un entorno de desarrollo y producción consistente y facilitando el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests claros y mantenibles para la lógica de negocio y los endpoints de la API, asegurando la calidad y fiabilidad del sistema."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y seguimiento de entradas/salidas de suministros médicos.",
+          "Gestión de lotes y fechas de caducidad para materiales y kits.",
+          "Generación automática de alertas para stock bajo.",
+          "Visualización del estado del inventario mediante dashboards.",
+          "Historial de movimientos de inventario para auditorías."
+        ],
+        "casos_uso": [
+          "El personal del centro registra la recepción de un nuevo lote de bolsas de sangre.",
+          "Se genera una alerta cuando el stock de un tipo de reactivo cae por debajo del umbral mínimo.",
+          "El administrador consulta el historial de movimientos para identificar posibles discrepancias.",
+          "Se planifica la compra de suministros basándose en el consumo histórico y las predicciones.",
+          "El sistema informa sobre los materiales próximos a caducar para su uso prioritario."
+        ],
+        "reglas_negocio": [
+          "Un suministro no puede ser dado de baja si no existe en stock.",
+          "Las alertas de stock bajo se activan cuando la cantidad es menor o igual al umbral definido.",
+          "Los lotes de sangre deben ser retirados del inventario activo una vez pasada su fecha de caducidad.",
+          "Solo usuarios con rol de administrador pueden modificar umbrales de stock.",
+          "Cada movimiento de inventario debe registrar un usuario, fecha y motivo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y JavaScript.",
+          "Comprensión de bases de datos relacionales y ORM.",
+          "Familiaridad con el desarrollo de APIs RESTful.",
+          "Nociones de diseño de interfaces de usuario web."
+        ],
+        "riesgos": [
+          "Integración con sistemas de inventario existentes (si los hay).",
+          "Garantizar la precisión de los datos introducidos por el usuario.",
+          "Escalabilidad para centros de donación con alto volumen de transacciones.",
+          "Cumplimiento de normativas de salud y seguridad de datos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "d7801700216f3902"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "eccace4a2de983f5"
+      }
     }
   ],
   "ultimos_hashes": [
-    "19bfad11182c022e",
     "53b63be00c329cc3",
     "871bb2602ddd7601",
     "8c93455cd4a9616f",
@@ -52906,8 +53036,9 @@
     "63ba00c5b78b419a",
     "69c629948fb46da4",
     "79d012bf5dc07230",
-    "5c3f648fb4dbc8f5"
+    "5c3f648fb4dbc8f5",
+    "d7801700216f3902"
   ],
-  "total_generados": 382,
-  "fecha_ultima_generacion": "2026-12-28T04:32:00.211056"
+  "total_generados": 383,
+  "fecha_ultima_generacion": "2026-12-28T18:28:51.810352"
 }
