@@ -2,6 +2,39 @@
 
 ## Cambios recientes
 
+### Resumen IA por noticia en Telegram con Ollama (local) — 28/12/2026
+- **Objetivo**: antes de enviar cada noticia por Telegram, acceder a su web,
+  extraer el texto y generar **1 resumen** con Ollama → el mensaje pasa a ser
+  **título + resumen + enlace**. Solo el reporte tech de Telegram; `send_email`
+  sigue con Gemini.
+- **Nuevo `utils/common.resumir_noticia_ollama()`**: ping `GET /api/tags` (3 s)
+  → `extraer_texto_articulo()` (fallback: título+fuente) → `POST /api/generate`
+  con `PROMPT_RESUMIR_NOTICIA` (`qwen2.5:1.5b`, temp 0.2, timeout 90 s,
+  respuesta truncada a 255 chars). Respeta `OLLAMA_DISABLED` / `OLLAMA_URL` /
+  `OLLAMA_MODEL`; **cualquier fallo → `None`** → la noticia se envía igual,
+  solo con título + enlace. Se invoca con `asyncio.to_thread` (no bloquea el loop).
+- **`construir_mensaje_noticia(titulo, url, resumen=None)`**: parámetro opcional;
+  sin resumen el formato es idéntico al anterior (tests existentes intactos).
+  Resumen escapado con `html.escape`; variante texto plano incluye el resumen.
+- **Resumen cacheado** en `n['resumen']` del histórico (se persiste con
+  `save_json` al final) → no se regenera si el envío se repite.
+- **Preflight `--check-pending`** en `send_telegram.py`: escribe `pending=N` en
+  `$GITHUB_OUTPUT` y sale **sin efectos secundarios** (no toca la caché de
+  enviados ni el histórico). Usa la nueva **`recopilar_pendientes()`**, la misma
+  función que el envío real (≤24 h por `ts`/`fecha_publicacion` + caché +
+  enlace vivo) → mismos criterios en ambos pasos.
+- **`send_telegram_workflow.yml`**: paso `🔎 Noticias pendientes` (tras restaurar
+  la caché de Telegram) → **solo si `pending != '0'`** se cachea `~/.ollama`
+  (`ollama-qwen2.5-1.5b-v1`), se instala Ollama y se hace pull de
+  `qwen2.5:1.5b` (mismo patrón que `scrape_all_workflow`). **Runs sin noticias →
+  cero instalación de Ollama.** El paso de envío sigue corriendo siempre porque
+  gestiona el audio de voz diario (no usa Ollama).
+- Verificado en local: `--check-pending` → `pending=15` sin modificar archivos;
+  `--dry-run` con Ollama caído → mensaje actual; con Ollama falso → mensaje con
+  resumen. Tests **315 en verde** (+9: formato con resumen, resumen vacío,
+  filtros de `recopilar_pendientes`, `--check-pending` sin efectos y con
+  histórico vacío, `resumir_noticia_ollama` OK/trunca/caído/desactivado).
+
 ### Fuentes ciberseguridad: +2 y `tipo: noticia` en las 8 del usuario — 17/12/2026
 - **Nuevas**: Una Al día (Hispasec) `unaaldia.hispasec.com/feed/`, Escudo Digital `escudodigital.com/feed/`.
 - **Ya existían → `tipo: noticia`** (report tech): BleepingComputer, The Hacker News,

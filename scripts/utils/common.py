@@ -103,6 +103,63 @@ async def resumir_noticia(item: dict, client, max_prompt_chars: int = 3000) -> s
             continue
     return None
 
+def resumir_noticia_ollama(item: dict, max_prompt_chars: int = 3000) -> str | None:
+    """Resumen local con Ollama (qwen2.5) de una noticia.
+
+    Extrae el texto de la web (fallback: título+fuente) y genera 1-2 líneas
+    en español con PROMPT_RESUMIR_NOTICIA. Devuelve None si Ollama no está
+    disponible o falla → el llamante envía solo título + enlace.
+    """
+    import urllib.request
+    if os.environ.get("OLLAMA_DISABLED") == "1":
+        logger.info("ℹ️ Resumen Ollama desactivado por configuración")
+        return None
+    url = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+    model = os.environ.get("OLLAMA_MODEL", "qwen2.5:1.5b")
+
+    # Ping rápido: ¿está Ollama corriendo? Sin generar nada.
+    try:
+        with urllib.request.urlopen(f"{url}/api/tags", timeout=3) as r:
+            r.read()
+    except Exception:
+        logger.info("ℹ️ Ollama no disponible; noticia sin resumen")
+        return None
+
+    texto = extraer_texto_articulo(item.get(ENLACE_KEY, ""), max_chars=max_prompt_chars)
+    if not texto:
+        texto = item.get(TITULO_KEY, "")
+
+    prompt = PROMPT_RESUMIR_NOTICIA.format(
+        titulo=item.get(TITULO_KEY, ""),
+        fuente=item.get(FUENTE_KEY, ""),
+        texto=texto[:max_prompt_chars],
+    )
+    try:
+        req = urllib.request.Request(
+            f"{url}/api/generate",
+            data=json.dumps({
+                "model": model,
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0.2},
+            }).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST")
+        with urllib.request.urlopen(req, timeout=90) as r:
+            resumen = json.loads(r.read().decode()).get("response", "").strip()
+        resumen = re.sub(r'^```[a-z]*\n?|\n?```$', '', resumen).strip()
+        resumen = re.sub(r'\s+', ' ', resumen).strip('"“”«»')
+        if not resumen:
+            return None
+        if len(resumen) > 255:
+            resumen = resumen[:252] + "..."
+        logger.info(f"🦙 Resumen Ollama ({model}): {resumen[:80]}...")
+        return resumen
+    except Exception as e:
+        logger.warning(f"⚠️ Resumen Ollama falló: {e}")
+        return None
+
+
 async def obtener_recap_semanal_ia(
     noticias: list,
     client,

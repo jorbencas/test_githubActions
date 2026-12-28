@@ -222,8 +222,9 @@ public/                       🌐 Gestor de fuentes (web estática)
 | `python -m scripts.publishers.send_email` | Enviar newsletter Mailgun |
 | `python -m scripts.publishers.send_email --dry-run` | Previsualizar email sin enviar |
 | `python -m scripts.publishers.send_retos_email --max-retos 3` | Enviar retos de programación por email |
-| `python -m scripts.publishers.send_telegram` | Enviar notificación Telegram con TTS |
+| `python -m scripts.publishers.send_telegram` | Enviar notificación Telegram (resumen Ollama por noticia) con TTS |
 | `python -m scripts.publishers.send_telegram --dry-run` | Previsualizar Telegram sin enviar |
+| `python -m scripts.publishers.send_telegram --check-pending` | Informa `pending=N` (preflight de Actions, sin enviar) |
 
 ### 💡 Tips de IT
 
@@ -263,7 +264,7 @@ public/                       🌐 Gestor de fuentes (web estática)
 | `movie_scrapers` | Cada 3 h (:15) | El nido + Nueve reinas + Los ilusos |
 | `filmaffinity_calendar` | Lun 06:00 UTC | Cartelera Filmaffinity → Google Calendar + Telegram |
 | `send_email` | Diario 09:00 UTC | Newsletter Mailgun |
-| `send_telegram` | Cada 30 min + 19:00 UTC | **report tech** + TTS (audio diario) |
+| `send_telegram` | Cada 30 min + 19:00 UTC | **report tech** (resumen Ollama si hay pendientes) + TTS (audio diario) |
 | `formulatv_telegram` | Cada 15 min (:05/:20/:35/:50) | Estrenos/series → topic «report img» |
 | `send_retos_email` | Mié/Sáb 10:00 | Retos de programación por email |
 | `clean_news` | 1 Ene/Abr/Jul/Oct | Validación de enlaces |

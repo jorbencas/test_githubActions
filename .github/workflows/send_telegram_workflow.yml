@@ -39,6 +39,27 @@ jobs:
             telegram_voice_sent.json
           key: telegram-cache-${{ github.run_id }}
           restore-keys: telegram-cache-
+      - name: 🔎 Noticias pendientes
+        id: pending
+        run: python -m scripts.publishers.send_telegram --check-pending
+      - name: 🗄️ Restaurar caché del modelo Ollama
+        if: steps.pending.outputs.pending != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/.ollama
+          key: ollama-qwen2.5-1.5b-v1
+      - name: 🦙 Instalar y arrancar Ollama (resúmenes)
+        if: steps.pending.outputs.pending != '0'
+        run: |
+          if ! command -v ollama >/dev/null; then
+            curl -fsSL https://ollama.com/install.sh | sh
+          fi
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -s http://localhost:11434 >/dev/null && break
+            sleep 1
+          done
+          ollama list | grep -q qwen2.5:1.5b || ollama pull qwen2.5:1.5b
       - name: 📊 Actualizar badges del README
         run: python -m scripts.tools.update_readme_badges
       - name: 🤖 Send Telegram
@@ -49,6 +70,7 @@ jobs:
           TG_API_ID: ${{ secrets.TG_API_ID }}
           TG_API_HASH: ${{ secrets.TG_API_HASH }}
           TG_SESSION_STRING: ${{ secrets.TG_SESSION_STRING }}
+          OLLAMA_MODEL: qwen2.5:1.5b
         run: |
           if [ "${{ inputs.force_voice }}" = "true" ]; then
             python -m scripts.publishers.send_telegram --force-voice

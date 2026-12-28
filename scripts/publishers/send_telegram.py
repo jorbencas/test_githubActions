@@ -7,6 +7,7 @@ Uso:
     python send_telegram.py                          # Envía noticias nuevas
     python send_telegram.py --dry-run                # Muestra sin enviar
     python send_telegram.py --force-voice            # Fuerza envío de audio
+    python send_telegram.py --check-pending          # Informa pending=N (Actions)
 """
 import argparse
 import asyncio
@@ -24,7 +25,7 @@ from utils.logging_setup import setup_logging
 from utils.cache import CacheManager, FileCache
 from utils.telegram_client import TelegramClient
 from utils.constants_downloadfile import CONFIG, TELEGRAM_TTS_VOZ, TELEGRAM_TTS_VOZ_EN, TELEGRAM_DASHBOARD_URL, PROMPT_TRADUCIR_TITULOS, ENLACE_KEY, FUENTE_KEY, TITULO_KEY, FECHA_PUB_KEY, F_KEY, ID_VIDEO_KEY, TS_KEY, NOTICIAS_FILENAME, TELEGRAM_SENT_FILENAME, TELEGRAM_VOICE_SENT_FILENAME, LOGS_DIR, LOG_FILES, FUENTES_INGLES
-from utils.common import load_json, save_json
+from utils.common import load_json, save_json, resumir_noticia_ollama
 from utils.fechas import texto_es_reciente, MADRID
 from utils.disponibilidad import filtrar_disponibles, log_descartes
 
@@ -146,17 +147,24 @@ async def traducir_titulo(titulo: str, client) -> str:
     return titulo
 
 
-def construir_mensaje_noticia(titulo: str, url: str) -> tuple:
+def construir_mensaje_noticia(titulo: str, url: str, resumen: str | None = None) -> tuple:
     """Devuelve (html, plano) para una noticia del reporte tech.
 
     - html: parse_mode HTML → «Abrir noticia» es un <a href> azul clicable
       (nunca la URL cruda entre paréntesis).
     - plano: fallback sin parse_mode si Telegram rechaza el HTML.
+    - resumen: opcional (Ollama) → se inserta entre título y enlace.
     """
     titulo = titulo or ""
     url = url or ""
-    html = f'💻 <b>{esc_html(titulo)}</b>\n\n<a href="{esc_html(url, quote=True)}">Abrir noticia</a>'
-    plano = f"💻 {titulo}\n\n{url}"
+    resumen = (resumen or "").strip()
+    enlace_html = f'<a href="{esc_html(url, quote=True)}">Abrir noticia</a>'
+    if resumen:
+        html = f'💻 <b>{esc_html(titulo)}</b>\n\n{esc_html(resumen)}\n\n{enlace_html}'
+        plano = f"💻 {titulo}\n\n{resumen}\n\n{url}"
+    else:
+        html = f'💻 <b>{esc_html(titulo)}</b>\n\n{enlace_html}'
+        plano = f"💻 {titulo}\n\n{url}"
     return html, plano
 
 
@@ -315,33 +323,11 @@ def obtener_timestamp_ultimo_audio() -> datetime | None:
         return None
 
 
-async def run():
-    parser = argparse.ArgumentParser(description="Send Telegram notifications")
-    parser.add_argument("--dry-run", action="store_true", help="Preview without sending")
-    parser.add_argument("--max-items", type=int, default=15, help="Max news to send per run (default 15)")
-    parser.add_argument("--force-voice", action="store_true", help="Force voice message even if already sent today")
-    args = parser.parse_args()
+def recopilar_pendientes(historial: list, max_items: int, log: bool = True) -> list[dict]:
+    """Noticias aptas para enviar: ≤24 h, no enviadas (caché) y enlace vivo.
 
-    if not CONFIG.get("TELEGRAM_TOKEN") or not CONFIG.get("TELEGRAM_CHAT_ID"):
-        logger.warning("⚠️ Configuración de Telegram incompleta. Revisa secrets.")
-        return
-
-    logger.info("📱 Iniciando send_telegram.py")
-    path_json = os.path.join(CONFIG["FOLDER"], NOTICIAS_FILENAME)
-    historial = load_json(path_json)
-    if not historial:
-        logger.info("📭 No hay noticias en el histórico.")
-        return
-
-    try:
-        from google import genai
-        client = genai.Client(api_key=CONFIG.get("GEMINI_KEY"))
-    except Exception as e:
-        logger.warning(f"⚠️ Gemini no disponible ({e}); se usarán títulos originales")
-        client = None
-
-    # Filtrar noticias recientes: publicación ≤24 h (no basta con que se haya
-    # scrapeado hoy) y que no estén en caché
+    Compartido por el envío real y por `--check-pending` para que ambos
+    usen exactamente los mismos criterios."""
     cutoff = datetime.now() - timedelta(hours=24)
     recientes = []
     viejas = 0
@@ -361,17 +347,68 @@ async def run():
                 pass
         if CACHE.is_new(n.get(ENLACE_KEY, "")):
             recientes.append(n)
-    if viejas:
+    if viejas and log:
         logger.info(f"🗓️ {viejas} noticias descartadas: publicadas con más de 24 h.")
 
     # Enlaces vivos: solo se envían noticias cuya URL responde
     recientes, muertos = filtrar_disponibles(recientes, campo=ENLACE_KEY)
-    log_descartes(muertos)
+    if log:
+        log_descartes(muertos)
+    return recientes[:max_items]
+
+
+def _publicar_pending(n_pendientes: int) -> None:
+    """Informa de noticias pendientes a GitHub Actions ($GITHUB_OUTPUT)."""
+    logger.info(f"🔎 Noticias pendientes: {n_pendientes}")
+    print(f"pending={n_pendientes}")
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        with open(gh_out, "a", encoding="utf-8") as f:
+            f.write(f"pending={n_pendientes}\n")
+
+
+async def run():
+    parser = argparse.ArgumentParser(description="Send Telegram notifications")
+    parser.add_argument("--dry-run", action="store_true", help="Preview without sending")
+    parser.add_argument("--max-items", type=int, default=15, help="Max news to send per run (default 15)")
+    parser.add_argument("--force-voice", action="store_true", help="Force voice message even if already sent today")
+    parser.add_argument("--check-pending", action="store_true",
+                        help="Solo informa de noticias pendientes (GITHUB_OUTPUT) y sale")
+    args = parser.parse_args()
+
+    logger.info("📱 Iniciando send_telegram.py")
+    path_json = os.path.join(CONFIG["FOLDER"], NOTICIAS_FILENAME)
+    historial = load_json(path_json)
+
+    # Preflight para Actions: ¿hay algo que enviar? (sin efectos secundarios:
+    # no toca la caché de enviados ni el histórico)
+    if args.check_pending:
+        pendientes = recopilar_pendientes(historial, args.max_items, log=False) if historial else []
+        _publicar_pending(len(pendientes))
+        return
+
+    if not CONFIG.get("TELEGRAM_TOKEN") or not CONFIG.get("TELEGRAM_CHAT_ID"):
+        logger.warning("⚠️ Configuración de Telegram incompleta. Revisa secrets.")
+        return
+
+    if not historial:
+        logger.info("📭 No hay noticias en el histórico.")
+        return
+
+    try:
+        from google import genai
+        client = genai.Client(api_key=CONFIG.get("GEMINI_KEY"))
+    except Exception as e:
+        logger.warning(f"⚠️ Gemini no disponible ({e}); se usarán títulos originales")
+        client = None
+
+    # Filtrar noticias recientes: publicación ≤24 h (no basta con que se haya
+    # scrapeado hoy), que no estén en caché y con enlace vivo
+    nuevos = recopilar_pendientes(historial, args.max_items)
 
     chat_id = CONFIG["TELEGRAM_CHAT_ID"]
     token = CONFIG["TELEGRAM_TOKEN"]
 
-    nuevos = recientes[:args.max_items]
     if nuevos:
         logger.info(f"📰 {len(nuevos)} noticias nuevas para enviar.")
         titulares_enviados = []
@@ -386,7 +423,16 @@ async def run():
                 titulo_es = await traducir_titulo(titulo_original, client)
                 n['traducido'] = True
 
-            mensaje, mensaje_plano = construir_mensaje_noticia(titulo_es, n[ENLACE_KEY])
+            # Resumen IA local (Ollama): se cachea en el propio item para no
+            # regenerarlo si el envío se repite. Sin Ollama → solo título+enlace.
+            resumen = (n.get("resumen") or "").strip()
+            if not resumen:
+                logger.info(f"🦙 Resumiendo con Ollama: {titulo_original[:60]}...")
+                resumen = await asyncio.to_thread(resumir_noticia_ollama, n)
+                if resumen:
+                    n["resumen"] = resumen
+
+            mensaje, mensaje_plano = construir_mensaje_noticia(titulo_es, n[ENLACE_KEY], resumen)
 
             if args.dry_run:
                 print(f"\n{'='*50}")
