@@ -52360,12 +52360,453 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "9a593ea86f744751"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Calidad del Agua para Acuarios Domésticos",
+        "descripcion_corta": "App para acuaristas que monitoriza parámetros clave (pH, amoníaco, nitrito) en tiempo real, alertando de desviaciones para mantener peces sanos.",
+        "descripcion_detallada": "Este sistema permite a los acuaristas mantener un ecosistema acuático saludable. Mediante sensores IoT conectados a un microcontrolador, se miden continuamente parámetros vitales. La plataforma web muestra el estado en tiempo real, históricos y emite notificaciones push si los valores salen de rango, previniendo mortandades masivas.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "mobile"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web asíncrono para construir APIs de alto rendimiento, ideal para la ingesta de datos IoT y la comunicación con la app móvil.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Rendimiento asíncrono para manejar múltiples lecturas de sensores y notificaciones en tiempo real, validación de datos con Pydantic y generación automática de documentación OpenAPI."
+            },
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para desarrollar aplicaciones móviles nativas para iOS y Android desde una única base de código.",
+              "version_sugerida": "0.70.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una app móvil multiplataforma que se comunica con la API backend para mostrar datos en tiempo real y enviar notificaciones push al usuario."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Paho-MQTT",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT ligero para Python, útil para la comunicación con dispositivos IoT.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://pypi.org/project/paho-mqtt/",
+              "por_que": "Protocolo estándar para mensajería M2M y IoT, ideal para que los sensores envíen datos de forma eficiente y de baja latencia al backend."
+            },
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca para manipulación y análisis de datos.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Facilita el procesamiento, análisis y almacenamiento de las series temporales de los parámetros del acuario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta tipos de datos avanzados como JSONB para metadatos de sensores y tiene buen rendimiento para series temporales con extensiones como TimescaleDB."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "broker_mqtt",
+              "descripcion": "Broker MQTT ligero y de código abierto.",
+              "version_sugerida": "2.0.15",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Servidor centralizado para gestionar la comunicación entre los dispositivos IoT y el backend de la aplicación."
+            },
+            {
+              "nombre": "Docker",
+              "categoria": "contenedor",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Simplifica el despliegue y la gestión de los diferentes componentes de la aplicación (API, DB, Broker MQTT)."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.0.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para la API y la lógica de procesamiento de datos."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "ESP32/Raspberry Pi Pico W",
+              "categoria": "microcontrolador_iot",
+              "descripcion": "Microcontroladores con conectividad WiFi para interactuar con sensores.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://www.espressif.com/en/products/microcontrollers/esp32%20|%20https://www.raspberrypi.com/products/raspberry-pi-pico-w/",
+              "por_que": "Plataforma de hardware económica para leer sensores de calidad de agua y enviar datos vía MQTT."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Lectura en tiempo real de pH, amoníaco, nitrito, temperatura.",
+          "Visualización de históricos de parámetros del agua.",
+          "Notificaciones push configurables para valores anómalos.",
+          "Gestión de múltiples acuarios por usuario.",
+          "Registro de cambios de agua y adición de químicos."
+        ],
+        "casos_uso": [
+          "Un acuarista recibe una alerta de pH bajo y puede actuar antes de que los peces sufran estrés.",
+          "El usuario revisa el histórico de nitritos para diagnosticar un problema recurrente.",
+          "Un usuario con varios acuarios puede monitorizarlos todos desde la misma app.",
+          "Añadir manualmente un cambio de agua para correlacionarlo con la mejora de parámetros.",
+          "Configurar umbrales de alerta personalizados según el tipo de acuario (agua dulce, salada, gambario)."
+        ],
+        "reglas_negocio": [
+          "Los sensores deben enviar datos al menos cada 5 minutos.",
+          "Las alertas se disparan si un parámetro se mantiene fuera de rango durante más de 15 minutos.",
+          "Los datos históricos se conservan durante al menos 1 año.",
+          "Un usuario solo puede ver y gestionar sus propios acuarios.",
+          "Los valores de pH deben estar entre 6.0 y 8.5, amoníaco y nitrito por debajo de 0.5 ppm."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de servicios de push notifications (ej. Firebase Cloud Messaging)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos básicos de electrónica y microcontroladores (Arduino/ESP32).",
+          "Comprensión de protocolos de mensajería IoT (MQTT).",
+          "Familiaridad con desarrollo backend (Python/FastAPI) y frontend móvil (React Native)."
+        ],
+        "riesgos": [
+          "Fiabilidad de los sensores de bajo coste.",
+          "Latencia en la comunicación MQTT en redes inestables.",
+          "Complejidad en la calibración de sensores.",
+          "Mantenimiento de la conectividad de los dispositivos IoT.",
+          "Gestión de la persistencia de datos a largo plazo."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "69c629948fb46da4"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "7fcfe3882d22df85"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f6e5d4c3b2a1",
+        "titulo": "Plataforma de Gestión de Compras y Suministros para Pequeños Restaurantes",
+        "descripcion_corta": "WebApp para dueños de restaurantes que simplifica el seguimiento de inventario de ingredientes y la generación de pedidos a proveedores, minimizando desperdicios.",
+        "descripcion_detallada": "Este sistema ayuda a pequeños restaurantes a optimizar sus compras. Permite registrar el inventario de ingredientes, predecir necesidades basadas en el menú y el historial de ventas, y generar automáticamente órdenes de compra para proveedores aprobados. El objetivo es reducir el stock sobrante y asegurar la disponibilidad de productos frescos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "9.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular y escalable (inspirada en Angular) con soporte para microservicios, ideal para la API central y futuras expansiones."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario interactiva y eficiente para la gestión de inventario, pedidos y proveedores."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos relacional, permitiendo definir modelos de datos de forma segura con TypeScript."
+            },
+            {
+              "nombre": "Zod",
+              "categoria": "libreria",
+              "descripcion": "Sistema de validación de esquemas para TypeScript.",
+              "version_sugerida": "3.21.4",
+              "url_docs": "https://zod.dev/",
+              "por_que": "Asegura la integridad de los datos tanto en la API (validación de peticiones) como en el frontend."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusto y escalable para almacenar información de inventario, productos, proveedores y pedidos, con soporte para transacciones ACID."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "contenedor",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Permite empaquetar la API y la base de datos para un despliegue consistente y simplificado."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript con enfoque en simplicidad.",
+              "version_sugerida": "29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Adecuado para testing unitario y de integración en aplicaciones Node.js/React, con buen soporte para TypeScript."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y seguimiento de inventario de ingredientes con fechas de caducidad.",
+          "Generación de predicciones de stock basadas en ventas y menú.",
+          "Creación y envío de órdenes de compra a proveedores.",
+          "Gestión de lista de proveedores y sus productos.",
+          "Alertas de bajo stock y productos próximos a caducar."
+        ],
+        "casos_uso": [
+          "Un chef revisa el inventario y ve que necesita pedir más tomates para la semana.",
+          "El sistema sugiere pedir 5kg de pollo basándose en el menú y las ventas de la semana anterior.",
+          "El dueño genera un pedido consolidado para varios proveedores y lo envía por email.",
+          "Se recibe una alerta de que la leche caduca en 3 días y se prioriza su uso.",
+          "Se añade un nuevo proveedor local y sus productos al catálogo."
+        ],
+        "reglas_negocio": [
+          "El inventario se actualiza automáticamente al registrar una venta o una nueva entrega.",
+          "Las predicciones de stock se recalculan diariamente.",
+          "Las órdenes de compra solo se pueden generar para proveedores activos.",
+          "Los niveles de stock mínimo y máximo se pueden configurar por ingrediente.",
+          "Se debe registrar la unidad de medida para cada ingrediente (kg, L, unidades)."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo backend con Node.js/TypeScript y NestJS.",
+          "Experiencia con desarrollo frontend con React.",
+          "Comprensión de diseño de bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Precisión de las predicciones de stock si las ventas son muy volátiles.",
+          "Adopción por parte de personal no técnico del restaurante.",
+          "Integración con sistemas de punto de venta (POS) existentes.",
+          "Gestión de diferentes unidades de medida y conversiones.",
+          "Mantenimiento de la lista de precios de los proveedores."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "79d012bf5dc07230"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "7fcfe3882d22df85"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Asistente de Diagnóstico y Seguimiento de Pacientes con Enfermedades Crónicas (Diabetes Tipo 2)",
+        "descripcion_corta": "Aplicación para pacientes con Diabetes Tipo 2 que registra mediciones (glucosa, HbA1c), dieta y actividad física, ofreciendo insights y alertas tempranas.",
+        "descripcion_detallada": "Este sistema empodera a pacientes con Diabetes Tipo 2. Permite registrar diariamente niveles de glucosa, HbA1c, ingesta de alimentos (con base de datos de alimentos) y actividad física. Utiliza IA para identificar patrones y predecir riesgos, y notifica al paciente y/o al médico sobre posibles complicaciones o desviaciones significativas.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para Go.",
+              "version_sugerida": "1.18.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Ofrece un enrutamiento rápido y middleware eficiente, ideal para la API que maneja datos sensibles de salud y se comunica con modelos de IA."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "UI toolkit de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "3.7.0",
+              "url_docs": "https://flutter.dev/",
+              "por_que": "Permite desarrollar una experiencia de usuario fluida y nativa en iOS y Android para el registro de datos y visualización de insights."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM completo para Go con soporte para múltiples bases de datos.",
+              "version_sugerida": "1.24.5",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica las operaciones de base de datos, permitiendo definir modelos de dominio para pacientes, mediciones y planes de tratamiento."
+            },
+            {
+              "nombre": "Go-ML",
+              "categoria": "libreria",
+              "descripcion": "Librería para inferencia de modelos de Machine Learning en Go.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://github.com/goml/gobrain",
+              "por_que": "Permite integrar modelos de IA entrenados (ej. para predicción de glucosa) directamente en el backend sin necesidad de servicios externos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "TimescaleDB",
+              "categoria": "base_datos",
+              "descripcion": "Extensión de PostgreSQL para bases de datos de series temporales.",
+              "version_sugerida": "2.11.0",
+              "url_docs": "https://www.timescale.com/",
+              "por_que": "Optimizada para almacenar y consultar grandes volúmenes de datos de series temporales (glucosa, actividad), crucial para el análisis de patrones."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "MinIO",
+              "categoria": "almacenamiento_objetos",
+              "descripcion": "Almacenamiento de objetos compatible con S3, de código abierto.",
+              "version_sugerida": "2023-01-11T21:34:30Z",
+              "url_docs": "https://min.io/",
+              "por_que": "Almacenamiento escalable y de bajo coste para datos de salud no estructurados o modelos de IA entrenados."
+            },
+            {
+              "nombre": "Prometheus & Grafana",
+              "categoria": "monitorizacion",
+              "descripcion": "Stack de monitorización y visualización de métricas.",
+              "version_sugerida": "N/A",
+              "url_docs": "https://prometheus.io/%20|%20https://grafana.com/",
+              "por_que": "Esencial para un sistema senior, monitoriza el rendimiento de la API, la base de datos y los modelos de IA, permitiendo una respuesta rápida a incidentes."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Modelo de Predicción de Glucosa",
+              "categoria": "ia_ml",
+              "descripcion": "Modelo que predice los niveles de glucosa futuros basados en historial, dieta y actividad.",
+              "version_sugerida": "v1.0",
+              "url_docs": null,
+              "por_que": "Permite al paciente anticiparse a hipo/hiperglucemias y tomar medidas preventivas."
+            },
+            {
+              "nombre": "Clasificador de Alimentos",
+              "categoria": "ia_ml",
+              "descripcion": "Modelo que clasifica alimentos y estima su impacto glucémico.",
+              "version_sugerida": "v1.0",
+              "url_docs": null,
+              "por_que": "Facilita el registro de la dieta al permitir al usuario introducir alimentos de forma más libre y obtener su valor nutricional estimado."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Go.",
+              "version_sugerida": "1.8.0",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Proporciona aserciones útiles y mocks para escribir tests robustos para la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de glucosa, HbA1c, medicación, dieta y actividad física.",
+          "Base de datos de alimentos con información nutricional y de índice glucémico.",
+          "Predicción de niveles de glucosa y alertas tempranas de riesgo.",
+          "Generación de informes de progreso para el paciente y el médico.",
+          "Recomendaciones personalizadas de dieta y ejercicio."
+        ],
+        "casos_uso": [
+          "Un paciente registra su comida y la app estima el impacto en su glucosa.",
+          "El sistema alerta al paciente sobre un riesgo elevado de hipoglucemia en las próximas horas.",
+          "El médico revisa el informe de progreso del paciente antes de la consulta.",
+          "El paciente recibe recomendaciones de actividad física basadas en su nivel de glucosa actual.",
+          "La IA detecta un patrón de picos de glucosa post-comida y sugiere ajustes en la dieta."
+        ],
+        "reglas_negocio": [
+          "Los datos de salud son privados y solo accesibles por el paciente y personal médico autorizado.",
+          "Las alertas críticas se envían a ambos (paciente y médico) si se configura así.",
+          "Los niveles de glucosa objetivo son personalizables por el médico.",
+          "La base de datos de alimentos se actualiza periódicamente con información de fuentes fiables.",
+          "El modelo de IA se reentrena trimestralmente con nuevos datos anonimizados."
+        ],
+        "por_que_ia": "La IA es fundamental para identificar patrones complejos en los datos de salud del paciente (glucosa, dieta, actividad) que son difíciles de detectar manualmente. Permite predecir riesgos (hipo/hiperglucemia) y ofrecer recomendaciones personalizadas, mejorando la gestión proactiva de la diabetes Tipo 2 y previniendo complicaciones agudas.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Bases de datos de composición nutricional de alimentos (ej. USDA FoodData Central).",
+          "APIs de servicios de notificación push (ej. Firebase Cloud Messaging)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Sólidos conocimientos de Go y desarrollo de APIs RESTful.",
+          "Experiencia con desarrollo móvil multiplataforma (Flutter).",
+          "Comprensión de bases de datos de series temporales.",
+          "Experiencia en diseño e implementación de modelos de Machine Learning.",
+          "Conocimiento de normativas de privacidad de datos de salud (HIPAA/GDPR)."
+        ],
+        "riesgos": [
+          "Cumplimiento normativo y de privacidad de datos de salud (muy crítico).",
+          "Fiabilidad y precisión de los modelos de IA.",
+          "Aceptación y uso continuado por parte de los pacientes.",
+          "Integración segura con sistemas de salud existentes (EHR/EMR).",
+          "Gestión de la complejidad de los diferentes tipos de diabetes y tratamientos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "ia_generativa",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "5c3f648fb4dbc8f5"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "7fcfe3882d22df85"
+      }
     }
   ],
   "ultimos_hashes": [
-    "86587f210662ea7d",
-    "f0f522d31159faa0",
-    "2ae9459e22b8a47c",
     "19bfad11182c022e",
     "53b63be00c329cc3",
     "871bb2602ddd7601",
@@ -52462,8 +52903,11 @@
     "0e5c5dd156a08dc7",
     "8a6cca6cd6bf9f4a",
     "1fd91b09c36449b0",
-    "63ba00c5b78b419a"
+    "63ba00c5b78b419a",
+    "69c629948fb46da4",
+    "79d012bf5dc07230",
+    "5c3f648fb4dbc8f5"
   ],
-  "total_generados": 379,
-  "fecha_ultima_generacion": "2026-12-27T20:19:26.776996"
+  "total_generados": 382,
+  "fecha_ultima_generacion": "2026-12-28T04:32:00.211056"
 }
