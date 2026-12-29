@@ -53353,11 +53353,330 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "c7a8ce6dddc2909b"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4",
+        "titulo": "Optimizador de Rutas de Recolección de Miel para Apicultores Nómadas",
+        "descripcion_corta": "App móvil para apicultores que optimiza rutas de colmenas según floración y clima, sincronizando datos offline para maximizar producción de miel.",
+        "descripcion_detallada": "Plataforma móvil que ayuda a apicultores nómadas a planificar sus desplazamientos. Utiliza datos meteorológicos y de floración para sugerir las rutas óptimas hacia las colmenas, maximizando la recolección de miel. Funciona offline y sincroniza datos al recuperar conexión, crucial para zonas rurales sin cobertura.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite desarrollar la aplicación móvil multiplataforma (iOS y Android) con una única base de código.",
+              "version_sugerida": "0.73.x",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Ideal para apps móviles con necesidad de buena UI/UX y acceso a funcionalidades nativas, con un ciclo de desarrollo rápido."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web Python para construir APIs RESTful eficientes y robustas.",
+              "version_sugerida": "0.100.x",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona alto rendimiento, validación de datos automática (Pydantic) y generación de documentación OpenAPI, esencial para la API de backend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Expo",
+              "categoria": "libreria",
+              "descripcion": "Plataforma y herramientas para crear apps React Native más rápido, simplificando compilación y testing.",
+              "version_sugerida": "49.x",
+              "url_docs": "https://docs.expo.dev/",
+              "por_que": "Facilita la configuración inicial y el desarrollo de la app móvil, incluyendo la gestión de builds y actualizaciones over-the-air (OTA)."
+            },
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil NoSQL, rápida, offline-first y fácil de sincronizar.",
+              "version_sugerida": "11.x",
+              "url_docs": "https://realm.io/docs/javascript/latest/",
+              "por_que": "Permite el funcionamiento offline de la app, almacenando rutas, datos de colmenas y lecturas, con sincronización bidireccional con el backend."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para el navegador y Node.js.",
+              "version_sugerida": "1.x",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica la comunicación entre la app móvil y la API de backend para la sincronización de datos y la obtención de información externa."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto potente y escalable.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Almacena datos de usuarios, colmenas, floraciones y pronósticos, permitiendo consultas complejas y asegurando la integridad de los datos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción consistentes para la API y la base de datos, facilitando el despliegue."
+            },
+            {
+              "nombre": "Nginx",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor web y proxy inverso de alto rendimiento.",
+              "version_sugerida": "1.25.x",
+              "url_docs": "https://nginx.org/en/docs/",
+              "por_que": "Actúa como proxy inverso para la API de FastAPI, gestionando conexiones, SSL y balanceo de carga si fuese necesario."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript divertido, fácil y con todo incluido.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Para realizar tests unitarios y de integración en la aplicación React Native y en la API de FastAPI."
+            },
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python que hace fácil escribir pruebas.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir pruebas robustas y parametrizadas para la lógica del backend de la API, incluyendo la optimización de rutas."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Generación de rutas de colmenas optimizadas por floración y clima",
+          "Modo offline para registro de datos de recolección y estado de colmenas",
+          "Sincronización automática de datos al recuperar conectividad",
+          "Visualización de mapas con ubicaciones de colmenas y pronósticos",
+          "Registro de producción de miel por colmena y periodo",
+          "Alertas de condiciones climáticas adversas"
+        ],
+        "casos_uso": [
+          "Un apicultor planifica su ruta semanal basándose en la previsión de floración y clima.",
+          "Un apicultor registra la cantidad de miel recolectada en una colmena mientras está sin cobertura.",
+          "La aplicación notifica al apicultor sobre una tormenta inminente en la zona de sus colmenas.",
+          "El apicultor consulta el historial de producción de una colmena específica.",
+          "La aplicación sugiere el mejor momento para mover colmenas a nuevas zonas de pastoreo."
+        ],
+        "reglas_negocio": [
+          "Las rutas se calculan priorizando zonas con floración activa y buen clima.",
+          "Los datos registrados offline se marcan como pendientes de sincronización.",
+          "La sincronización solo ocurre cuando hay conexión a Internet.",
+          "Los datos de floración y clima se actualizan semanalmente desde fuentes externas.",
+          "El usuario debe tener una cuenta para guardar y sincronizar sus datos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de datos meteorológicos (ej. OpenWeatherMap)",
+          "APIs de datos de floración (si existen o se simulan)"
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de React Native y desarrollo móvil.",
+          "Conocimientos de Python y desarrollo de APIs RESTful.",
+          "Comprensión de bases de datos relacionales y consultas SQL.",
+          "Familiaridad con sistemas de control de versiones (Git)."
+        ],
+        "riesgos": [
+          "Disponibilidad y precisión de los datos externos de floración y clima.",
+          "Complejidad en la lógica de optimización de rutas.",
+          "Manejo robusto de la sincronización de datos offline/online.",
+          "Rendimiento de la base de datos con grandes volúmenes de datos de colmenas.",
+          "Adaptación a diferentes dispositivos móviles y versiones de SO."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "8e2c6d2aae88defd"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e4ecccc882ab0c03"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "i8j9k0l1",
+        "titulo": "Sistema de Gestión de Inventario y Caducidad para Pequeñas Farmacias",
+        "descripcion_corta": "App de escritorio y API para farmacias pequeñas, gestionando inventario, lotes, caducidades y alertas automáticas para minimizar pérdidas.",
+        "descripcion_detallada": "Aplicación de escritorio con una API backend para la gestión eficiente del inventario farmacéutico. Se enfoca en el control de lotes y fechas de caducidad, enviando alertas tempranas para prevenir pérdidas económicas y asegurar la disponibilidad de medicamentos.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "desktop",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "csharp",
+          "frameworks": [
+            {
+              "nombre": ".NET MAUI",
+              "categoria": "framework",
+              "descripcion": "Framework multiplataforma para crear aplicaciones de escritorio y móviles nativas con C# y XAML.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.microsoft.com/en-us/dotnet/maui/",
+              "por_que": "Permite desarrollar una aplicación de escritorio (Windows) y potencialmente móvil (Android/iOS) con una sola base de código C#."
+            },
+            {
+              "nombre": "ASP.NET Core Web API",
+              "categoria": "framework",
+              "descripcion": "Framework de alto rendimiento para construir APIs web en .NET.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.microsoft.com/en-us/aspnet/core/web-api/",
+              "por_que": "Proporciona una base robusta y escalable para la API que servirá los datos a la aplicación de escritorio y potencialmente a otras integraciones."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Entity Framework Core",
+              "categoria": "libreria",
+              "descripcion": "ORM de código abierto para .NET, permite trabajar con bases de datos usando C#.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://docs.microsoft.com/en-us/ef/core/",
+              "por_que": "Simplifica el acceso a la base de datos (PostgreSQL) desde las aplicaciones .NET, manejando el mapeo objeto-relacional."
+            },
+            {
+              "nombre": "FluentValidation",
+              "categoria": "libreria",
+              "descripcion": "Librería de validación declarativa para .NET.",
+              "version_sugerida": "11.x",
+              "url_docs": "https://docs.fluentvalidation.net/",
+              "por_que": "Proporciona un sistema robusto y limpio para la validación de datos en la API y la aplicación de escritorio."
+            },
+            {
+              "nombre": "Quartz.NET",
+              "categoria": "libreria",
+              "descripcion": "Servicio de planificación de trabajos para .NET.",
+              "version_sugerida": "3.x",
+              "url_docs": "https://www.quartz-scheduler.net/",
+              "por_que": "Para programar tareas de fondo, como el envío de alertas de caducidad de medicamentos."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Base de datos robusta y escalable, adecuada para almacenar información detallada de inventario, lotes y precios."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para el desarrollo, envío y ejecución de aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Permite empaquetar la API y la base de datos para un despliegue consistente y facilitar la configuración inicial en la farmacia."
+            },
+            {
+              "nombre": "Azure DevOps / GitHub Actions",
+              "categoria": "infraestructura",
+              "descripcion": "Plataformas para la integración continua y entrega continua (CI/CD).",
+              "version_sugerida": null,
+              "url_docs": "https://azure.microsoft.com/en-us/products/devops/",
+              "por_que": "Automatiza el proceso de compilación, testing y despliegue de la aplicación de escritorio y la API."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "xUnit.net",
+              "categoria": "testing",
+              "descripcion": "Framework de testing unitario de código abierto para .NET.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://xunit.net/",
+              "por_que": "Estándar en el ecosistema .NET para escribir pruebas unitarias y de integración robustas."
+            },
+            {
+              "nombre": "Moq",
+              "categoria": "testing",
+              "descripcion": "Librería de mocking para .NET.",
+              "version_sugerida": "4.x",
+              "url_docs": "https://github.com/Moq/moq",
+              "por_que": "Facilita la creación de objetos simulados (mocks) para aislar las dependencias durante las pruebas unitarias."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro detallado de medicamentos con lotes y fechas de caducidad.",
+          "Alertas automáticas para medicamentos próximos a caducar (ej. 30, 60, 90 días).",
+          "Búsqueda avanzada de productos por nombre, código o lote.",
+          "Generación de informes de inventario y pérdidas por caducidad.",
+          "Gestión de precios de compra y venta.",
+          "Sincronización de datos entre la aplicación de escritorio y la API."
+        ],
+        "casos_uso": [
+          "El farmacéutico recibe una alerta de que un lote de paracetamol caduca en 45 días.",
+          "Un cliente pregunta por un medicamento y el sistema muestra la disponibilidad, lote y precio.",
+          "Se genera un informe mensual de los medicamentos que han caducado.",
+          "El sistema ayuda a realizar un inventario físico comparándolo con los registros.",
+          "La API permite la integración con sistemas externos de facturación o gestión de pedidos."
+        ],
+        "reglas_negocio": [
+          "Los medicamentos se dan de baja automáticamente del inventario al registrarse como caducados.",
+          "Las alertas de caducidad se configuran por umbrales personalizables (ej. 30, 60, 90 días).",
+          "Solo personal autorizado puede modificar el inventario o los precios.",
+          "El sistema debe mantener un registro de auditoría de las operaciones críticas.",
+          "Los datos de caducidad y lote son obligatorios para los medicamentos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Base de datos de medicamentos (ej. de un colegio oficial de farmacéuticos, si es accesible y legal)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia sólida en C# y el ecosistema .NET.",
+          "Conocimientos de desarrollo de aplicaciones de escritorio con .NET MAUI.",
+          "Experiencia en diseño e implementación de APIs RESTful.",
+          "Comprensión profunda de bases de datos relacionales y ORM (Entity Framework Core).",
+          "Familiaridad con patrones de diseño y arquitectura limpia."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de la concurrencia de datos entre la app escritorio y la API.",
+          "Requisitos regulatorios estrictos en la gestión de farmacia (dependiendo de la geografía).",
+          "Curva de aprendizaje de .NET MAUI para desarrolladores no familiarizados.",
+          "Integración con sistemas de códigos de barras o lectores RFID.",
+          "Mantenimiento y actualización de la base de datos de medicamentos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:10:00Z",
+        "hash_unicidad": "2a5e80b1cbf20848"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "e4ecccc882ab0c03"
+      }
     }
   ],
   "ultimos_hashes": [
-    "32d71858740d4d22",
-    "95bf16a85f3ed662",
     "c7f23a3ec51410ba",
     "c2bf6c10ac936d59",
     "0ea153c6b4e41789",
@@ -53455,8 +53774,10 @@
     "d7801700216f3902",
     "5f3b58fcc92eed15",
     "fd4943ff847312ff",
-    "499f1e67ddb9bc23"
+    "499f1e67ddb9bc23",
+    "8e2c6d2aae88defd",
+    "2a5e80b1cbf20848"
   ],
-  "total_generados": 386,
-  "fecha_ultima_generacion": "2026-12-29T02:46:43.057507"
+  "total_generados": 388,
+  "fecha_ultima_generacion": "2026-12-29T11:58:18.208063"
 }
