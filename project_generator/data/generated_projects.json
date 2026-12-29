@@ -52935,12 +52935,427 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "eccace4a2de983f5"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Gestor de Rutas de Entrega para Pequeñas Flotas de Reparto de Comida",
+        "descripcion_corta": "App móvil para repartidores que optimiza rutas de entrega en tiempo real, minimizando tiempos y combustible para restaurantes locales.",
+        "descripcion_detallada": "Sistema para optimizar la entrega de comida a domicilio. La app móvil recalcula rutas dinámicamente basándose en tráfico y nuevas órdenes, reduciendo tiempos de espera y costes. Se integra con el sistema de gestión del restaurante para actualizar estados y notificar clientes.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma (iOS/Android) con un único codebase.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite crear una app móvil nativa para iOS y Android con una sola base de código, agilizando el desarrollo y mantenimiento."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Backend API RESTful para la gestión de pedidos, usuarios y lógica de optimización de rutas.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Framework robusto para APIs, con buena organización modular, soporte para TypeScript y patrones de diseño eficientes."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "@react-native-mapbox-gl/maps",
+              "categoria": "libreria",
+              "descripcion": "Integración de mapas interactivos y funcionalidades de geolocalización para la app móvil.",
+              "version_sugerida": "^8.5.0",
+              "url_docs": "https://github.com/react-native-mapbox-gl/maps",
+              "por_que": "Proporciona mapas de alta calidad y funcionalidades de enrutamiento y geocodificación directamente en la app móvil."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para realizar peticiones entre la app móvil y el backend API.",
+              "version_sugerida": "^1.6.0",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica la comunicación HTTP, con características como interceptores y manejo de errores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos relacional para almacenar información de restaurantes, pedidos, repartidores y rutas.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta datos geoespaciales (PostGIS) eficientemente, crucial para la optimización de rutas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenerización de la aplicación backend y la base de datos para un despliegue consistente.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://www.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción idénticos, simplificando la configuración y el despliegue."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación móvil y el backend.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Amplia adopción, fácil configuración y buenas capacidades para testing unitario y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Optimización de rutas multi-parada en tiempo real",
+          "Visualización de rutas en mapa interactivo",
+          "Actualización de estado de entrega en vivo",
+          "Asignación automática de entregas a repartidores",
+          "Notificaciones push para repartidores y clientes",
+          "Registro de historial de entregas"
+        ],
+        "casos_uso": [
+          "Un restaurante recibe un nuevo pedido y la app asigna y actualiza la ruta del repartidor más cercano.",
+          "Un repartidor navega por la ruta optimizada, marcando las entregas como completadas.",
+          "El restaurante monitoriza el progreso de todas las entregas en un dashboard.",
+          "Un cliente recibe una notificación con el tiempo estimado de llegada.",
+          "El sistema recalcula rutas en caso de tráfico inesperado o cancelación de pedido."
+        ],
+        "reglas_negocio": [
+          "Las rutas se optimizan para minimizar distancia y tiempo total.",
+          "Se priorizan entregas con ventanas de tiempo más cortas.",
+          "Los repartidores no pueden reordenar las entregas asignadas manualmente.",
+          "Las nuevas órdenes se añaden a rutas existentes si es logísticamente viable.",
+          "El sistema notifica al restaurante si una entrega excede el tiempo estimado."
+        ],
+        "por_que_ia": "La optimización de rutas con múltiples variables (tráfico, tiempo, capacidad) se beneficia de algoritmos heurísticos avanzados que pueden modelarse como problemas de IA para encontrar soluciones eficientes.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "API de Mapbox (rutas, geocodificación, tráfico)",
+          "API de notificaciones push (FCM/APNS)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Experiencia con desarrollo de APIs RESTful en TypeScript/Node.js.",
+          "Comprensión de algoritmos de optimización y geolocalización.",
+          "Familiaridad con bases de datos relacionales y geoespaciales."
+        ],
+        "riesgos": [
+          "Precisión de los datos de tráfico en tiempo real.",
+          "Consumo de batería en la app móvil debido a la geolocalización constante.",
+          "Escalabilidad del backend para manejar un alto volumen de pedidos y actualizaciones.",
+          "Complejidad en la gestión de casos excepcionales en la optimización de rutas.",
+          "Dependencia de servicios externos de mapas y geolocalización."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:00:00Z",
+        "hash_unicidad": "5f3b58fcc92eed15"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c7a8ce6dddc2909b"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g7h8i9j0k1l2",
+        "titulo": "Plataforma de Gestión de Riesgos y Cumplimiento para Pequeñas Entidades Financieras",
+        "descripcion_corta": "Herramienta web que ayuda a pymes financieras a gestionar riesgos operativos y cumplir normativas regulatorias de forma automatizada.",
+        "descripcion_detallada": "Solución web para pequeñas instituciones financieras (crediticias, de inversión) que automatiza la identificación, evaluación y mitigación de riesgos operativos (fraude, errores humanos, fallos tecnológicos). Genera informes de cumplimiento normativo preconfigurados.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web robusto para construir la interfaz de administración y las APIs.",
+              "version_sugerida": "4.2",
+              "url_docs": "https://docs.djangoproject.com/",
+              "por_que": "Incluye ORM, sistema de autenticación y panel de administración listos para usar, acelerando el desarrollo de funcionalidades complejas."
+            },
+            {
+              "nombre": "Celery",
+              "categoria": "framework",
+              "descripcion": "Sistema de colas de tareas distribuidas para procesar análisis de riesgo y generación de informes asíncronamente.",
+              "version_sugerida": "5.3",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Permite desacoplar tareas pesadas o de larga duración del flujo web principal, mejorando la respuesta y escalabilidad."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Manipulación y análisis de datos para la evaluación de riesgos y la generación de métricas.",
+              "version_sugerida": "2.1",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Fundamental para el procesamiento y análisis de grandes volúmenes de datos financieros y de transacciones."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos para las APIs y la configuración del sistema.",
+              "version_sugerida": "2.5",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Proporciona validación de datos robusta y tipada, esencial para la integridad en sistemas financieros."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Almacenamiento principal de datos transaccionales, de riesgo y de cumplimiento.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Fiabilidad, soporte para transacciones ACID, extensiones como `pgvector` para futuras integraciones de ML."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "RabbitMQ",
+              "categoria": "infraestructura",
+              "descripcion": "Broker de mensajes para Celery, facilitando la comunicación entre los workers y la aplicación principal.",
+              "version_sugerida": "3.11",
+              "url_docs": "https://www.rabbitmq.com/",
+              "por_que": "Sistema de colas robusto y fiable, ideal para la gestión de tareas asíncronas y distribuidas."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos para detección de anomalías y predicción de riesgos crediticios.",
+              "version_sugerida": "1.3",
+              "url_docs": "https://scikit-learn.org/",
+              "por_que": "Proporciona una amplia gama de algoritmos de ML listos para usar en el análisis de riesgos."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación Django y los scripts de análisis de datos.",
+              "version_sugerida": "7.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y flexible, con un ecosistema rico de plugins para testing avanzado."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Módulo de registro y categorización de riesgos operativos.",
+          "Motor de evaluación de riesgos con umbrales configurables.",
+          "Generación automática de informes de cumplimiento normativo (ej. AML, KYC).",
+          "Dashboard de visualización de riesgos y métricas clave (KPIs).",
+          "Sistema de alertas para eventos de riesgo inminentes.",
+          "Integración vía API para ingesta de datos transaccionales."
+        ],
+        "casos_uso": [
+          "Un analista de riesgos configura un nuevo tipo de riesgo operativo y sus métricas asociadas.",
+          "El sistema detecta una transacción sospechosa y genera una alerta para revisión.",
+          "El responsable de cumplimiento genera un informe trimestral para el regulador.",
+          "La dirección revisa el dashboard para evaluar la exposición general al riesgo.",
+          "Se integran datos de un sistema de contabilidad para evaluar riesgos financieros."
+        ],
+        "reglas_negocio": [
+          "Cada riesgo debe tener un responsable asignado.",
+          "Los informes de cumplimiento deben generarse siguiendo plantillas estandarizadas.",
+          "Las alertas se disparan si las métricas de riesgo superan umbrales predefinidos.",
+          "El acceso a la información sensible de riesgos está restringido por roles.",
+          "Los datos históricos de riesgo deben conservarse durante el periodo legalmente requerido."
+        ],
+        "por_que_ia": "Modelos de ML para detectar patrones anómalos en transacciones financieras que podrían indicar fraude o manipulación, y para predecir la probabilidad de incumplimiento de normativas.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de bases de datos regulatorias (si existen y son públicas)",
+          "Fuentes de datos de mercado (opcional)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Profundo conocimiento de arquitectura de software, patrones de diseño y Python.",
+          "Experiencia en desarrollo web con Django y sistemas de colas (Celery).",
+          "Comprensión de conceptos de gestión de riesgos financieros y cumplimiento normativo.",
+          "Habilidad en análisis de datos con Pandas y Machine Learning con Scikit-learn."
+        ],
+        "riesgos": [
+          "Cambios constantes en la normativa regulatoria que requieren actualizaciones frecuentes.",
+          "Complejidad en la integración con sistemas legacy de las entidades financieras.",
+          "Garantizar la seguridad y confidencialidad de los datos sensibles de los clientes.",
+          "Validación y ajuste fino de los modelos de ML para evitar falsos positivos/negativos.",
+          "Rendimiento del sistema al procesar grandes volúmenes de datos transaccionales."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:01:00Z",
+        "hash_unicidad": "fd4943ff847312ff"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c7a8ce6dddc2909b"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "m2n3o4p5q6r7",
+        "titulo": "Sistema de Gestión de Mantenimiento y Consumo para Pequeñas Instalaciones de Energía Renovable",
+        "descripcion_corta": "App móvil y web para técnicos que monitoriza el rendimiento y planifica el mantenimiento de paneles solares y pequeñas turbinas eólicas.",
+        "descripcion_detallada": "Permite a técnicos y propietarios de pequeñas instalaciones de energía renovable (hogares, negocios) registrar datos de consumo/producción, diagnosticar fallos y programar mantenimientos. Facilita la optimización del rendimiento y la vida útil de los equipos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Ionic",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma (iOS/Android) y web progresiva (PWA).",
+              "version_sugerida": "7.x",
+              "url_docs": "https://ionicframework.com/",
+              "por_que": "Permite crear una aplicación única que funciona en web y móvil usando tecnologías web estándar (HTML, CSS, JS)."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Backend API RESTful para la gestión de datos de los dispositivos y usuarios.",
+              "version_sugerida": "4.18",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Framework minimalista y flexible para Node.js, ideal para APIs sencillas y rápidas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Chart.js",
+              "categoria": "libreria",
+              "descripcion": "Visualización de datos de producción y consumo de energía mediante gráficos interactivos.",
+              "version_sugerida": "4.4",
+              "url_docs": "https://www.chartjs.org/",
+              "por_que": "Fácil de integrar para crear gráficos claros y visualmente atractivos en la interfaz web y móvil."
+            },
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP para la comunicación entre la interfaz (web/móvil) y el backend API.",
+              "version_sugerida": "^1.6",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las peticiones HTTP, manejo de respuestas y errores."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos local en la aplicación móvil para datos sin conexión y persistencia.",
+              "version_sugerida": "3",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Ligero, no requiere servidor, ideal para persistencia de datos en dispositivos móviles y aplicaciones de escritorio simples."
+            },
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_de_datos",
+              "descripcion": "Base de datos NoSQL en el backend para almacenar datos de sensores y registros de mantenimiento.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Flexible para almacenar datos de series temporales y registros de eventos de diversos dispositivos."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la aplicación Express.js y la lógica del backend.",
+              "version_sugerida": "^10.2",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Flexible y fácil de configurar para testing unitario y de integración."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro manual de datos de producción y consumo.",
+          "Visualización de históricos de rendimiento en gráficos.",
+          "Creación y asignación de tareas de mantenimiento.",
+          "Notificaciones de recordatorio para mantenimiento preventivo.",
+          "Registro de incidencias y diagnósticos básicos.",
+          "Gestión de inventario de repuestos básicos."
+        ],
+        "casos_uso": [
+          "Un técnico registra la producción de un panel solar al final del día.",
+          "El propietario revisa el gráfico de producción mensual para detectar anomalías.",
+          "Se programa una tarea de limpieza de paneles para la próxima semana.",
+          "El sistema notifica al técnico sobre un mantenimiento programado.",
+          "Se registra una incidencia de bajo rendimiento y se asigna a un técnico."
+        ],
+        "reglas_negocio": [
+          "Los datos de producción deben registrarse al menos una vez al día.",
+          "Las tareas de mantenimiento preventivo se basan en intervalos de tiempo o uso.",
+          "Las incidencias deben tener un nivel de prioridad (baja, media, alta).",
+          "El acceso a la gestión de mantenimiento está restringido a personal autorizado.",
+          "Se debe mantener un historial de todas las intervenciones realizadas."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de servicios meteorológicos (para correlación con producción)",
+          "APIs de fabricantes de equipos (opcional)"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 4,
+        "prerequisitos": [
+          "Conocimientos básicos de desarrollo web (HTML, CSS, JavaScript).",
+          "Experiencia con frameworks como Ionic y Express.js.",
+          "Comprensión de bases de datos (SQL y NoSQL).",
+          "Nociones de gestión de mantenimiento de equipos."
+        ],
+        "riesgos": [
+          "La calidad de los datos depende del registro manual o de la integración con sensores.",
+          "La aplicación móvil puede tener limitaciones de conectividad en ubicaciones remotas.",
+          "La visualización de datos puede volverse compleja con muchas instalaciones.",
+          "La falta de estandarización en los equipos de energía renovable.",
+          "Mantenimiento de la base de datos local en la app móvil."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-01T10:02:00Z",
+        "hash_unicidad": "499f1e67ddb9bc23"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c7a8ce6dddc2909b"
+      }
     }
   ],
   "ultimos_hashes": [
-    "53b63be00c329cc3",
-    "871bb2602ddd7601",
-    "8c93455cd4a9616f",
     "32d71858740d4d22",
     "95bf16a85f3ed662",
     "c7f23a3ec51410ba",
@@ -53037,8 +53452,11 @@
     "69c629948fb46da4",
     "79d012bf5dc07230",
     "5c3f648fb4dbc8f5",
-    "d7801700216f3902"
+    "d7801700216f3902",
+    "5f3b58fcc92eed15",
+    "fd4943ff847312ff",
+    "499f1e67ddb9bc23"
   ],
-  "total_generados": 383,
-  "fecha_ultima_generacion": "2026-12-28T18:28:51.810352"
+  "total_generados": 386,
+  "fecha_ultima_generacion": "2026-12-29T02:46:43.057507"
 }
