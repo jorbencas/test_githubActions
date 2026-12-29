@@ -280,3 +280,104 @@ def test_resumir_noticia_ollama_desactivado(monkeypatch):
     # ni siquiera se intenta conectar
     assert common.resumir_noticia_ollama(
         {"titulo": "T", "fuente": "F", "enlace": "https://e.com/x"}) is None
+
+
+# ── Envío: el título se verifica contra la web del artículo ───────────────
+
+def test_envio_corrige_titulo_largo_y_persiste(tmp_path, monkeypatch):
+    """Título >110 (parrafo/entradilla) → se sustituye por el de la página,
+    se traduce, se recorta a 150 y se guarda en el histórico."""
+    import publishers.send_telegram as st
+    from utils.cache import CacheManager, FileCache
+
+    carpeta = tmp_path / "files"
+    carpeta.mkdir()
+    titulo_largo = "Noticias·28 dic 2026" + "Entradilla de la tarjeta " * 5  # >110
+    item = {"titulo": titulo_largo, "enlace": "https://e.com/n",
+            "ts": datetime.now().isoformat(), "fecha_publicacion": ""}
+    historial_path = carpeta / st.NOTICIAS_FILENAME
+    historial_path.write_text(json.dumps([item]), encoding="utf-8")
+
+    monkeypatch.setattr(st, "CONFIG", {"FOLDER": str(carpeta),
+                                       "TELEGRAM_TOKEN": "t",
+                                       "TELEGRAM_CHAT_ID": "c"})
+    monkeypatch.setattr(st, "CACHE",
+                        CacheManager(FileCache(str(tmp_path / "sent.json")), ttl_hours=168))
+    monkeypatch.setattr(st, "filtrar_disponibles",
+                        lambda items, campo="enlace": (list(items), []))
+    monkeypatch.setattr(st, "extraer_articulo",
+                        lambda url, **kw: {"titulo": "OpenAI lanza GPT-6",
+                                           "texto": "cuerpo de la noticia"})
+
+    async def _traducir(titulo, client):
+        return titulo  # simulamos «ya está en español»
+    monkeypatch.setattr(st, "traducir_titulo", _traducir)
+    monkeypatch.setattr(st, "resumir_noticia_ollama",
+                        lambda n, texto=None: "OpenAI lanza GPT-6 para todos.")
+    enviados = []
+    monkeypatch.setattr(
+        st, "enviar_mensaje",
+        lambda texto, chat_id, token, reply_markup=None, texto_plano=None:
+        (enviados.append(texto) or True))
+    monkeypatch.setattr(st, "hoy_ya_se_envio_voz", lambda: True)  # sin TTS
+    monkeypatch.setattr(sys, "argv", ["send_telegram", "--max-items", "1"])
+
+    asyncio.run(st.run())
+
+    # el mensaje lleva el título real, no la entradilla
+    assert enviados and "OpenAI lanza GPT-6" in enviados[0]
+    assert titulo_largo not in enviados[0]
+    # …y el resumen, y el enlace
+    assert "OpenAI lanza GPT-6 para todos." in enviados[0]
+    assert '<a href="https://e.com/n">Abrir noticia</a>' in enviados[0]
+
+    guardado = json.loads(historial_path.read_text(encoding="utf-8"))
+    assert guardado[0]["titulo"] == "OpenAI lanza GPT-6"
+    assert guardado[0]["traducido"] is True
+    assert guardado[0]["resumen"] == "OpenAI lanza GPT-6 para todos."
+
+
+def test_envio_titulo_corto_no_consulta_la_pagina(tmp_path, monkeypatch):
+    """Título ≤110 sin resumen cacheado: solo se descarga para el resumen
+    (el título no se toca)."""
+    import publishers.send_telegram as st
+    from utils.cache import CacheManager, FileCache
+
+    carpeta = tmp_path / "files"
+    carpeta.mkdir()
+    titulo = "OpenAI lanza GPT-6 para todos"
+    item = {"titulo": titulo, "enlace": "https://e.com/n", "traducido": True,
+            "ts": datetime.now().isoformat(), "fecha_publicacion": ""}
+    historial_path = carpeta / st.NOTICIAS_FILENAME
+    historial_path.write_text(json.dumps([item]), encoding="utf-8")
+
+    monkeypatch.setattr(st, "CONFIG", {"FOLDER": str(carpeta),
+                                       "TELEGRAM_TOKEN": "t",
+                                       "TELEGRAM_CHAT_ID": "c"})
+    monkeypatch.setattr(st, "CACHE",
+                        CacheManager(FileCache(str(tmp_path / "sent.json")), ttl_hours=168))
+    monkeypatch.setattr(st, "filtrar_disponibles",
+                        lambda items, campo="enlace": (list(items), []))
+    llamadas = []
+
+    def _fake_articulo(url, **kw):
+        llamadas.append(url)
+        return {"titulo": "NO DEBERIA USARSE", "texto": "cuerpo"}
+    monkeypatch.setattr(st, "extraer_articulo", _fake_articulo)
+    monkeypatch.setattr(st, "resumir_noticia_ollama",
+                        lambda n, texto=None: "Resumen corto.")
+    enviados = []
+    monkeypatch.setattr(
+        st, "enviar_mensaje",
+        lambda texto, chat_id, token, reply_markup=None, texto_plano=None:
+        (enviados.append(texto) or True))
+    monkeypatch.setattr(st, "hoy_ya_se_envio_voz", lambda: True)
+    monkeypatch.setattr(sys, "argv", ["send_telegram", "--max-items", "1"])
+
+    asyncio.run(st.run())
+
+    assert llamadas == ["https://e.com/n"]  # un solo GET (para el resumen)
+    assert titulo in enviados[0]
+    assert "NO DEBERIA USARSE" not in enviados[0]
+    guardado = json.loads(historial_path.read_text(encoding="utf-8"))
+    assert guardado[0]["titulo"] == titulo  # intacto

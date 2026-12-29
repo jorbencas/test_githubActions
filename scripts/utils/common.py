@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 import requests
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from utils.constants_downloadfile import CONFIG, PROMPT_IMAGEN_TEMPLATE, PROMPT_RESUMIR_NOTICIA, PROMPT_RESUMIR_LOTE, PROMPT_RECAP_SEMANAL, PROMPT_TRADUCIR_TITULOS, FALLBACK_IMAGE_URL, FALLBACK_RECAP_INTRO, ORIGEN_KEY, VAL_RSS, ENLACE_KEY, TITULO_KEY, CATEGORIA_KEY, FUENTE_KEY, BADGE_KEY
+from utils.constants_downloadfile import CONFIG, PROMPT_IMAGEN_TEMPLATE, PROMPT_RESUMIR_NOTICIA, PROMPT_RESUMIR_LOTE, PROMPT_RECAP_SEMANAL, PROMPT_TRADUCIR_TITULOS, FALLBACK_IMAGE_URL, FALLBACK_RECAP_INTRO, ORIGEN_KEY, VAL_RSS, ENLACE_KEY, TITULO_KEY, CATEGORIA_KEY, FUENTE_KEY, BADGE_KEY, TITULO_LARGO, TITULO_MAX
 
 logger = logging.getLogger("scraper")
 
@@ -41,27 +41,92 @@ HEADERS_ARTICLE = {
 }
 
 
-def extraer_texto_articulo(url: str, max_chars: int = 4000) -> str:
-    """Fetch a URL, extract readable text content via BeautifulSoup, return first max_chars chars."""
+def _titulo_valido(titulo: str) -> bool:
+    """¿Parece un título de artículo (no chrome, ni frase suelta, ni párrafo)?"""
+    return bool(titulo) and 15 <= len(titulo) <= 300
+
+
+def extraer_articulo(url: str, max_chars: int = 4000) -> dict:
+    """Descarga la URL una sola vez → {"titulo": título real, "texto": cuerpo}.
+
+    - `titulo`: `<h1>` (article/main) → `og:title` → `<title>` sin el sufijo
+      « | Web» / « - Web». Vacío si no parece un título (15–300 chars).
+    - `texto`: cuerpo legible (mismos selectores que antes).
+    """
+    vacio = {"titulo": "", "texto": ""}
+    if not url:
+        return dict(vacio)
     try:
         r = requests.get(url, timeout=15, headers=HEADERS_ARTICLE)
         r.raise_for_status()
-        soup = BeautifulSoup(r.text, "html.parser")
-        for tag in soup(["script", "style", "nav", "header", "footer", "aside", "noscript"]):
-            tag.decompose()
-        for selector in ["article", "main", ".post-content", ".entry-content", ".article-body",
-                         '[role="main"]', ".content", "#content", ".story-body"]:
-            main = soup.select_one(selector)
-            if main:
-                text = main.get_text(separator=" ", strip=True)
-                break
-        else:
-            text = soup.get_text(separator=" ", strip=True)
-        text = re.sub(r'\s+', ' ', text).strip()
-        return text[:max_chars]
     except Exception as e:
-        logger.debug(f"⚠️ No se pudo extraer texto de {url}: {e}")
-        return ""
+        logger.debug(f"⚠️ No se pudo descargar {url}: {e}")
+        return dict(vacio)
+
+    soup = BeautifulSoup(r.text, "html.parser")
+
+    # ── Título real del artículo ──
+    titulo = ""
+    h1 = soup.select_one("article h1, main h1") or soup.find("h1")
+    if h1:
+        titulo = h1.get_text(" ", strip=True)
+    if not _titulo_valido(titulo):
+        og = soup.find("meta", property="og:title")
+        if og and og.get("content"):
+            titulo = str(og["content"]).strip()
+    if not _titulo_valido(titulo) and soup.title and soup.title.string:
+        # «Título | Nombre de la web» → nos quedamos con la parte izquierda
+        titulo = re.sub(r"\s+(?:\||-|–|—)\s+[^|–—-]{1,60}\s*$", "",
+                        soup.title.string.strip())
+    titulo = re.sub(r"\s+", " ", titulo).strip().strip('"“”«»')
+    if not _titulo_valido(titulo):
+        titulo = ""
+
+    # ── Cuerpo del artículo ──
+    for tag in soup(["script", "style", "nav", "header", "footer", "aside", "noscript"]):
+        tag.decompose()
+    for selector in ["article", "main", ".post-content", ".entry-content", ".article-body",
+                     '[role="main"]', ".content", "#content", ".story-body"]:
+        main = soup.select_one(selector)
+        if main:
+            text = main.get_text(separator=" ", strip=True)
+            break
+    else:
+        text = soup.get_text(separator=" ", strip=True)
+    text = re.sub(r'\s+', ' ', text).strip()
+    return {"titulo": titulo, "texto": text[:max_chars]}
+
+
+def extraer_texto_articulo(url: str, max_chars: int = 4000) -> str:
+    """Fetch a URL, extract readable text content (wrapper de extraer_articulo)."""
+    return extraer_articulo(url, max_chars=max_chars)["texto"]
+
+
+def cortar_titulo(titulo: str, max_chars: int = TITULO_MAX) -> str:
+    """Corta en frontera de palabra + «…» si supera `max_chars`."""
+    titulo = (titulo or "").strip()
+    if len(titulo) <= max_chars:
+        return titulo
+    prefijo = titulo[: max_chars - 1]
+    corte = prefijo.rsplit(" ", 1)[0].rstrip(" ,;:—–-")
+    return (corte or prefijo).rstrip() + "…"
+
+
+def ajustar_titulo(titulo_guardado: str, titulo_pagina: str = "") -> tuple[str, bool]:
+    """Aplica la regla de título al enviar → (título corregido, ¿procede de la página?).
+
+    - ≤ TITULO_LARGO → no se toca.
+    - > TITULO_LARGO → se sustituye por el título de la página si es válido;
+      si no, se conserva el guardado.
+    - En cualquier caso, tope duro TITULO_MAX (corte en palabra).
+    """
+    guardado = (titulo_guardado or "").strip()
+    pagina = (titulo_pagina or "").strip()
+    if len(guardado) <= TITULO_LARGO:
+        return guardado, False
+    if _titulo_valido(pagina):
+        return cortar_titulo(pagina, TITULO_MAX), True
+    return cortar_titulo(guardado, TITULO_MAX), False
 
 
 async def resumir_lote_noticias(noticias: list, client) -> str | None:
@@ -103,12 +168,14 @@ async def resumir_noticia(item: dict, client, max_prompt_chars: int = 3000) -> s
             continue
     return None
 
-def resumir_noticia_ollama(item: dict, max_prompt_chars: int = 3000) -> str | None:
+def resumir_noticia_ollama(item: dict, texto: str | None = None,
+                           max_prompt_chars: int = 3000) -> str | None:
     """Resumen local con Ollama (qwen2.5) de una noticia.
 
-    Extrae el texto de la web (fallback: título+fuente) y genera 1-2 líneas
-    en español con PROMPT_RESUMIR_NOTICIA. Devuelve None si Ollama no está
-    disponible o falla → el llamante envía solo título + enlace.
+    `texto`: cuerpo ya extraído (evita un segundo GET); si es None, se
+    descarga aquí (fallback: título+fuente). Genera 1-2 líneas en español
+    con PROMPT_RESUMIR_NOTICIA. Devuelve None si Ollama no está disponible
+    o falla → el llamante envía solo título + enlace.
     """
     import urllib.request
     if os.environ.get("OLLAMA_DISABLED") == "1":
@@ -125,7 +192,7 @@ def resumir_noticia_ollama(item: dict, max_prompt_chars: int = 3000) -> str | No
         logger.info("ℹ️ Ollama no disponible; noticia sin resumen")
         return None
 
-    texto = extraer_texto_articulo(item.get(ENLACE_KEY, ""), max_chars=max_prompt_chars)
+    texto = extraer_texto_articulo(item.get(ENLACE_KEY, ""), max_chars=max_prompt_chars) if texto is None else texto
     if not texto:
         texto = item.get(TITULO_KEY, "")
 

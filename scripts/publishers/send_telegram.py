@@ -24,8 +24,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from utils.logging_setup import setup_logging
 from utils.cache import CacheManager, FileCache
 from utils.telegram_client import TelegramClient
-from utils.constants_downloadfile import CONFIG, TELEGRAM_TTS_VOZ, TELEGRAM_TTS_VOZ_EN, TELEGRAM_DASHBOARD_URL, PROMPT_TRADUCIR_TITULOS, ENLACE_KEY, FUENTE_KEY, TITULO_KEY, FECHA_PUB_KEY, F_KEY, ID_VIDEO_KEY, TS_KEY, NOTICIAS_FILENAME, TELEGRAM_SENT_FILENAME, TELEGRAM_VOICE_SENT_FILENAME, LOGS_DIR, LOG_FILES, FUENTES_INGLES
-from utils.common import load_json, save_json, resumir_noticia_ollama
+from utils.constants_downloadfile import CONFIG, TELEGRAM_TTS_VOZ, TELEGRAM_TTS_VOZ_EN, TELEGRAM_DASHBOARD_URL, PROMPT_TRADUCIR_TITULOS, ENLACE_KEY, FUENTE_KEY, TITULO_KEY, FECHA_PUB_KEY, F_KEY, ID_VIDEO_KEY, TS_KEY, NOTICIAS_FILENAME, TELEGRAM_SENT_FILENAME, TELEGRAM_VOICE_SENT_FILENAME, LOGS_DIR, LOG_FILES, FUENTES_INGLES, TITULO_LARGO, TITULO_MAX
+from utils.common import load_json, save_json, resumir_noticia_ollama, extraer_articulo, ajustar_titulo, cortar_titulo
 from utils.fechas import texto_es_reciente, MADRID
 from utils.disponibilidad import filtrar_disponibles, log_descartes
 
@@ -414,8 +414,31 @@ async def run():
         titulares_enviados = []
 
         for n in nuevos:
+            url = n[ENLACE_KEY]
             titulo_original = n[TITULO_KEY]
+            resumen = (n.get("resumen") or "").strip()
 
+            # Un solo GET a la web: sirve para verificar el título (si el
+            # guardado no parece título de artículo) y como cuerpo del resumen.
+            articulo = None
+            if len(titulo_original) > TITULO_LARGO or not resumen:
+                articulo = await asyncio.to_thread(extraer_articulo, url)
+
+            # 1) El título debe ser el del artículo, no la entradilla/párrafo
+            pagina = articulo["titulo"] if articulo else ""
+            titulo_nuevo, de_pagina = ajustar_titulo(titulo_original, pagina)
+            if titulo_nuevo != titulo_original:
+                logger.info(
+                    f"✏️ Título corregido ({len(titulo_original)} → {len(titulo_nuevo)} chars): "
+                    f"{titulo_nuevo[:70]}..."
+                )
+                n[TITULO_KEY] = titulo_nuevo
+                titulo_original = titulo_nuevo
+                if de_pagina:
+                    # El título real puede estar en inglés → re-traducir
+                    n["traducido"] = False
+
+            # 2) Traducción al español
             if n.get('traducido'):
                 titulo_es = titulo_original
             else:
@@ -423,16 +446,23 @@ async def run():
                 titulo_es = await traducir_titulo(titulo_original, client)
                 n['traducido'] = True
 
-            # Resumen IA local (Ollama): se cachea en el propio item para no
-            # regenerarlo si el envío se repite. Sin Ollama → solo título+enlace.
-            resumen = (n.get("resumen") or "").strip()
+            # Tope duro tras traducir (persiste el título tal cual se envía)
+            titulo_es = cortar_titulo(titulo_es, TITULO_MAX)
+            if titulo_es != n[TITULO_KEY]:
+                n[TITULO_KEY] = titulo_es
+
+            # 3) Resumen IA local (Ollama) con el texto ya descargado. Se
+            # cachea en el propio item; sin Ollama → solo título + enlace.
             if not resumen:
                 logger.info(f"🦙 Resumiendo con Ollama: {titulo_original[:60]}...")
-                resumen = await asyncio.to_thread(resumir_noticia_ollama, n)
+                resumen = await asyncio.to_thread(
+                    resumir_noticia_ollama, n,
+                    articulo["texto"] if articulo else None,
+                )
                 if resumen:
                     n["resumen"] = resumen
 
-            mensaje, mensaje_plano = construir_mensaje_noticia(titulo_es, n[ENLACE_KEY], resumen)
+            mensaje, mensaje_plano = construir_mensaje_noticia(titulo_es, url, resumen)
 
             if args.dry_run:
                 print(f"\n{'='*50}")

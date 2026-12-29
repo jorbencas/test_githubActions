@@ -20,7 +20,8 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from utils.constants_downloadfile import ALL_KEYWORDS, CATEGORIAS, CONFIG, clasificar_noticia, YT_KEY, RSS_KEY, URL_KEY, TIPO_KEY, SUBTIPO_KEY, SELECTOR_KEY, ORIGEN_KEY, BADGE_KEY, TIPO_VAL_HERRAMIENTA, TIPO_VAL_NOTICIA, TIPO_VAL_VIDEO, TIPO_VAL_SHORTS, TIPO_VAL_LIVE, SUB_VAL_GITHUB, SUB_VAL_GITHUB_TOPIC, SUB_VAL_GITHUB_COLLECTION, SUB_VAL_PRODUCTHUNT, VAL_RSS, VAL_TECH, ENLACE_KEY, FUENTE_KEY, TITULO_KEY, CATEGORIA_KEY, ESTRELLAS_KEY, DESCRIPCION_KEY, LENGUAJE_KEY, REPO_KEY, TS_KEY, F_KEY, FECHA_REAL_KEY, FECHA_PUB_KEY, ID_VIDEO_KEY, IMAGEN_URL_KEY, AVATARS_CACHE_FILENAME
+from utils.constants_downloadfile import ALL_KEYWORDS, CATEGORIAS, CONFIG, clasificar_noticia, YT_KEY, RSS_KEY, URL_KEY, TIPO_KEY, SUBTIPO_KEY, SELECTOR_KEY, ORIGEN_KEY, BADGE_KEY, TIPO_VAL_HERRAMIENTA, TIPO_VAL_NOTICIA, TIPO_VAL_VIDEO, TIPO_VAL_SHORTS, TIPO_VAL_LIVE, SUB_VAL_GITHUB, SUB_VAL_GITHUB_TOPIC, SUB_VAL_GITHUB_COLLECTION, SUB_VAL_PRODUCTHUNT, VAL_RSS, VAL_TECH, ENLACE_KEY, FUENTE_KEY, TITULO_KEY, CATEGORIA_KEY, ESTRELLAS_KEY, DESCRIPCION_KEY, LENGUAJE_KEY, REPO_KEY, TS_KEY, F_KEY, FECHA_REAL_KEY, FECHA_PUB_KEY, ID_VIDEO_KEY, IMAGEN_URL_KEY, AVATARS_CACHE_FILENAME, TITULO_LARGO, TITULO_MAX
+from utils.common import cortar_titulo
 from xml.etree import ElementTree
 
 logger = logging.getLogger("scraper_base")
@@ -232,10 +233,31 @@ class WebExtractor(BaseExtractor):
         items = soup.select(selector)[:10]
 
         for i in items:
-            enlace = urljoin(target, i.get("href", ""))
+            # El href puede estar en el propio elemento, en su ancestro
+            # (selector «h2 dentro de <a>») o en un <a> interno (selector
+            # «<a> que envuelve la tarjeta»).
+            enlace = i.get("href", "")
+            if not enlace:
+                a_anc = i.find_parent("a")
+                a_hijo = i.find("a")
+                enlace = ((a_anc.get("href", "") if a_anc else "")
+                          or (a_hijo.get("href", "") if a_hijo else ""))
+            enlace = urljoin(target, enlace)
             if not enlace or len(enlace) < 10:
                 continue
-            t_raw = i.get_text(strip=True)
+            # Título: si el enlace envuelve la tarjeta entera (título +
+            # entradilla + chrome), preferir el heading interno.
+            t_raw = i.get_text(" ", strip=True)
+            if len(t_raw) > TITULO_LARGO:
+                heading = i.find(["h1", "h2", "h3", "h4"])
+                if heading:
+                    t_heading = heading.get_text(" ", strip=True)
+                    if t_heading:
+                        t_raw = t_heading
+            if len(t_raw) > TITULO_MAX:
+                t_corto = cortar_titulo(t_raw, TITULO_MAX)
+                logger.warning(f"⚠️ Título largo en {nombre} (cortado): {t_corto[:80]}…")
+                t_raw = t_corto
             if len(t_raw) < 5:
                 continue
             is_english = any(x in target for x in ["wired", "verge", "techcrunch", "engadget", "github", "openai", "astro.build"])

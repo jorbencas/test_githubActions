@@ -258,6 +258,13 @@ ID_VIDEO_KEY = "id_video"
 IMAGEN_URL_KEY = "imagen_url_original"
 ULTIMA_VERIF_KEY = "ultima_verificacion"
 
+# ── Reglas de longitud de título ──
+# >110 → el «título» probablemente es la entradilla/paragraph de la página
+# (tarjeta envolviendo el <a>, RSS con subtítulo…): se comprueba contra el
+# título real del artículo. Tope duro: corte en palabra + "…".
+TITULO_LARGO = 110
+TITULO_MAX = 150
+
 # ── Fuentes inglesas para traducción automática ──
 FUENTES_INGLES = [
     "wired", "verge", "techcrunch", "github", "openai", "hacker news",

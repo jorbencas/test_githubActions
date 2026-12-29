@@ -2,6 +2,40 @@
 
 ## Cambios recientes
 
+### Título = título del artículo (no la entradilla) al enviar a Telegram — 29/12/2026
+- **Problema**: a Telegram llegaban «títulos» de 110–362 chars que eran la
+  entradilla/parrafo de la página. Verificado en vivo: Perplexity Blog guardaba
+  `Noticias·28 dic 2026Perplexity Academy: …Free two- to four-minute courses…`
+  (texto de la tarjeta entera) y Tom's Hardware 253 chars (título + subtítulo del
+  RSS). **60 de las 314 noticias de las últimas 24 h** tenían título >110.
+- **Regla** (`TITULO_LARGO = 110`, `TITULO_MAX = 150` en `constants_downloadfile.py`):
+  ≤110 → intacto; >110 → se sustituye por el **título real de la página**
+  (h1 en `article`/`main` → `og:title` → `<title>` sin sufijo « | Web»; válido
+  si tiene 15–300 chars); tope duro **150** cortado en palabra + `…`.
+- **Nuevo `utils/common.extraer_articulo(url)`**: **un solo GET** devuelve
+  `{"titulo", "texto"}` → sirve a la vez para verificar el título y como cuerpo
+  del resumen Ollama (antes eran dos peticiones). `extraer_texto_articulo()` es
+  ahora un wrapper (send_email intacto). Nuevos `cortar_titulo()` y
+  `ajustar_titulo(guardado, pagina) → (título, ¿procede_de_la_página?)`.
+- **`send_telegram`** (bucle): fetch solo si `len(título) > 110` o falta resumen
+  → `ajustar_titulo` → si procede de la página se pone `traducido = False`
+  (el real suele estar en inglés) → traducir → recorte a 150 → resumen Ollama
+  con el texto ya descargado → mensaje. **El título corregido y la traducción
+  se persisten** en `noticias_historico.json` (email/recap también se benefician).
+  Verificado en vivo con la URL de Tom's Hardware: 253 → 149 chars con el
+  título real.
+- **Causa raíz en el scraper** (`WebExtractor.extraer_noticias`): si el `<a>`
+  envuelve la tarjeta, se prefiere el **heading interno** (`h1`–`h4`) como
+  título; el `href` se resuelve también desde el ancestro/descendiente `<a>`
+  (selectores «heading dentro de enlace»); `get_text(" ", …)` evita palabras
+  pegadas; >150 → corte + `⚠️ Título largo`. (El selector de `Perplexity Blog`
+  se deja igual: no se puede verificar su HTML desde local — Cloudflare — y la
+  corrección genérica cubre ambos casos de estructura.)
+- **Tests**: nuevo `tests/test_titulos_noticia.py` (**17**: h1/og/title,
+  sufijo web, errores, cortar/ajustar, heading interno, href desde ancestro,
+  recorte en scraper) + **2 de integración** del envío (corrige y persiste /
+  título corto no toca la página). **334 en verde**.
+
 ### Resumen IA por noticia en Telegram con Ollama (local) — 28/12/2026
 - **Objetivo**: antes de enviar cada noticia por Telegram, acceder a su web,
   extraer el texto y generar **1 resumen** con Ollama → el mensaje pasa a ser
