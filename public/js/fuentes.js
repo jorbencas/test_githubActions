@@ -1,19 +1,29 @@
 /* ═══════════════════════════════════════════════════════════════
-   Gestor de Fuentes — Tech Pulse
-   Lee public/data/fuentes.json (snapshot), permite alta/baja con
-   persistencia en localStorage y export del JSON resultante.
+   Gestor de Fuentes — Tech Pulse (visor de solo lectura)
+   Lee public/data/fuentes.json (snapshot generado desde FUENTES
+   en scripts/utils/constants_sources.py). Sin edición: los
+   cambios se hacen en el repo y la web los muestra al recargar.
    ═══════════════════════════════════════════════════════════════ */
 'use strict';
 
-const LS_KEY = 'fuentes_web_v1';
 const THEME_KEY = 'fuentes_theme';
+const UI_KEY = 'fuentes_ui_v1';
+const OLD_LS_KEY = 'fuentes_web_v1';   // borradores de la vieja versión editable
 const DATA_URL = 'data/fuentes.json';
 
-let original = {};   // snapshot del servidor (para restaurar)
-let state = {};      // estado de trabajo (lo que se ve/exporta)
+let fuentes = {};        // datos del repo (solo lectura)
+let cargadoEn = null;
+
+// Filtros y orden
+let query = '';
 let filterType = 'todas';
 let filterProy = 'todas';
-let query = '';
+let sortMode = 'nombre-az';
+let onlyRss = false;
+let onlyQuick = false;
+
+// Preferencias de UI (vista, grupos plegados) — solo interfaz
+let ui = { view: 'tabla', collapsed: {} };
 
 /* ── Tema ───────────────────────────────────────────────────── */
 const themeBtn = document.getElementById('theme-toggle');
@@ -35,17 +45,41 @@ themeBtn.addEventListener('click', () => {
     applyTheme(saved === 'light' ? 'light' : 'dark');
 })();
 
+/* ── Preferencias de UI ─────────────────────────────────────── */
+function loadUi() {
+    try {
+        const raw = localStorage.getItem(UI_KEY);
+        if (raw) {
+            const data = JSON.parse(raw);
+            if (data && typeof data === 'object') {
+                ui = Object.assign(ui, data);
+                if (!ui.collapsed || typeof ui.collapsed !== 'object') ui.collapsed = {};
+            }
+        }
+    } catch (_) {}
+}
+
+function saveUi() {
+    try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (_) {}
+}
+
+try { localStorage.removeItem(OLD_LS_KEY); } catch (_) {}
+loadUi();
+
 /* ── Utilidades ─────────────────────────────────────────────── */
 const $ = (id) => document.getElementById(id);
 
-function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+}
 
 function toast(msg, kind = 'ok') {
     const el = $('toast');
     el.textContent = msg;
     el.className = 'toast ' + kind;
     el.hidden = false;
-    // forzar reflow para reiniciar la transición
     void el.offsetWidth;
     el.classList.add('show');
     clearTimeout(toast._t);
@@ -53,21 +87,6 @@ function toast(msg, kind = 'ok') {
         el.classList.remove('show');
         setTimeout(() => { el.hidden = true; }, 250);
     }, 2600);
-}
-
-function save() {
-    try { localStorage.setItem(LS_KEY, JSON.stringify({ v: 1, fuentes: state })); }
-    catch (_) { toast('No se pudo guardar en localStorage', 'err'); }
-}
-
-function loadSaved() {
-    try {
-        const raw = localStorage.getItem(LS_KEY);
-        if (!raw) return null;
-        const data = JSON.parse(raw);
-        if (data && data.fuentes && typeof data.fuentes === 'object') return data.fuentes;
-    } catch (_) {}
-    return null;
 }
 
 function primaryUrl(info) {
@@ -100,6 +119,7 @@ const PROYECTOS = {
     cine:         { label: '🎬 Películas/series', cls: 'proy-cine',    aliases: 'cine peliculas pelicula series serie film estrenos television tv' },
     otros:        { label: '📚 Otros/recursos',   cls: 'proy-otros',   aliases: 'otros recursos resources blog' },
 };
+const PROY_ORDER = ['tech', 'herramientas', 'cine', 'otros'];
 
 const CINE_RE = /(^|[^\w])(cines?|pel[ií]culas?|series?|netflix|trailers?|estrenos?|tvmaze|formulatv|sensacine|filmaffinity|filmin|imdb|tmdb)(?![\w])/i;
 
@@ -113,11 +133,7 @@ function proyectoDe(name, info) {
     return 'otros';
 }
 
-function matchesProy(name, info, proy) {
-    if (proy === 'todas') return true;
-    return proyectoDe(name, info) === proy;
-}
-
+/* ── Selección (filtros + orden) ────────────────────────────── */
 function matchesQuery(name, info) {
     if (!query) return true;
     const proy = PROYECTOS[proyectoDe(name, info)];
@@ -125,9 +141,45 @@ function matchesQuery(name, info) {
     return hay.includes(query);
 }
 
-/* ── Estadísticas ───────────────────────────────────────────── */
+function tipoRank(info) {
+    if (matchesType(info, 'web')) return 0;
+    if (matchesType(info, 'rss')) return 1;
+    if (matchesType(info, 'yt')) return 2;
+    if (matchesType(info, 'github')) return 3;
+    if (matchesType(info, 'herramienta')) return 4;
+    return 5;
+}
+
+function comparar(a, b) {
+    const [na, ia] = a, [nb, ib] = b;
+    switch (sortMode) {
+        case 'nombre-za': return nb.localeCompare(na, 'es');
+        case 'tipo': {
+            const ra = tipoRank(ia), rb = tipoRank(ib);
+            return ra !== rb ? ra - rb : na.localeCompare(nb, 'es');
+        }
+        case 'enlace': {
+            const ha = primaryUrl(ia) ? 0 : 1;
+            const hb = primaryUrl(ib) ? 0 : 1;
+            return ha !== hb ? ha - hb : na.localeCompare(nb, 'es');
+        }
+        default: return na.localeCompare(nb, 'es');
+    }
+}
+
+function seleccionadas() {
+    return Object.entries(fuentes).filter(([name, info]) =>
+        matchesType(info, filterType) &&
+        (filterProy === 'todas' || proyectoDe(name, info) === filterProy) &&
+        (!onlyRss || !!info.rss) &&
+        (!onlyQuick || !!info.quick) &&
+        matchesQuery(name, info)
+    ).sort(comparar);
+}
+
+/* ── Estadísticas (totales del repo) ────────────────────────── */
 function renderStats() {
-    const entries = Object.values(state);
+    const entries = Object.values(fuentes);
     const count = (fn) => entries.filter(fn).length;
     const stats = [
         ['Total', entries.length],
@@ -142,16 +194,28 @@ function renderStats() {
         .join('');
 }
 
-/* ── Contadores de la leyenda (div explicativo) ─────────────── */
-function renderLeyenda() {
+/* ── Chips de proyecto (con conteos) ────────────────────────── */
+function renderProyChips() {
     const counts = { tech: 0, herramientas: 0, cine: 0, otros: 0 };
-    for (const name of Object.keys(state)) {
-        counts[proyectoDe(name, state[name])]++;
-    }
-    for (const key of Object.keys(counts)) {
-        const el = document.getElementById('cnt-' + key);
-        if (el) el.textContent = counts[key];
-    }
+    for (const name of Object.keys(fuentes)) counts[proyectoDe(name, fuentes[name])]++;
+
+    const chips = [
+        `<button class="chip${filterProy === 'todas' ? ' active' : ''}" data-proy="todas" type="button" aria-pressed="${filterProy === 'todas'}">Todas <b>${Object.keys(fuentes).length}</b></button>`,
+        ...PROY_ORDER.map((p) => {
+            const meta = PROYECTOS[p];
+            const active = filterProy === p;
+            return `<button class="chip${active ? ' active' : ''}" data-proy="${p}" type="button" aria-pressed="${active}">${meta.label} <b>${counts[p]}</b></button>`;
+        }),
+    ];
+    $('proy-filters').innerHTML = chips.join('');
+
+    $('proy-filters').querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            filterProy = chip.dataset.proy;
+            renderProyChips();
+            render();
+        });
+    });
 }
 
 /* ── Badges ─────────────────────────────────────────────────── */
@@ -164,311 +228,322 @@ function badgesFor(info) {
     if (info.tipo === 'herramienta') out.push('<span class="badge badge-tool">🛠 herramienta</span>');
     if (info.tipo === 'noticia') out.push('<span class="badge badge-news">📰 noticia</span>');
     if (info.quick) out.push('<span class="badge badge-quick">⚡ quick</span>');
+    if (info.solo_tech) out.push('<span class="badge badge-solo">🎯 solo tech</span>');
     if (info.subtipo && info.subtipo !== 'awesome' && !hasSubtipo(info, 'github')) {
         out.push(`<span class="badge badge-sub">${escapeHtml(info.subtipo)}</span>`);
     }
     return out.join('');
 }
 
-function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-    }[c]));
+/* ── Grupos (agrupación por proyecto) ───────────────────────── */
+function urlCell(info) {
+    const url = primaryUrl(info);
+    if (url && isSafeUrl(url)) {
+        return `<a class="f-url" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(url)}" onclick="event.stopPropagation()">${escapeHtml(url)}</a>`;
+    }
+    return '<span class="f-url muted">—</span>';
 }
 
-/* ── Tabla ──────────────────────────────────────────────────── */
-function renderTable() {
-    const tbody = $('tbody');
-    const names = Object.keys(state).filter((n) =>
-        matchesType(state[n], filterType) &&
-        matchesProy(n, state[n], filterProy) &&
-        matchesQuery(n, state[n]));
+function rowHtml(name, info) {
+    return `<tr data-name="${escapeHtml(name)}" tabindex="0" aria-label="${escapeHtml(name)}">
+        <td class="f-name">${escapeHtml(name)}</td>
+        <td class="badges">${badgesFor(info)}</td>
+        <td class="f-url-cell">${urlCell(info)}</td>
+        <td class="col-actions"><button class="btn-detail" type="button" data-detail="${escapeHtml(name)}">Ver →</button></td>
+    </tr>`;
+}
 
-    tbody.innerHTML = '';
-    $('search-count').textContent = names.length === Object.keys(state).length
-        ? `${names.length}`
-        : `${names.length} / ${Object.keys(state).length}`;
+function cardHtml(name, info) {
+    const url = primaryUrl(info);
+    return `<article class="card" data-name="${escapeHtml(name)}" tabindex="0" aria-label="${escapeHtml(name)}">
+        <h4 class="card-name">${escapeHtml(name)}</h4>
+        <div class="badges">${badgesFor(info)}</div>
+        <p class="card-url" title="${escapeHtml(url)}">${url ? escapeHtml(url) : '<span class="muted">sin enlace</span>'}</p>
+    </article>`;
+}
 
+function groupHtml(proy, items) {
+    const meta = PROYECTOS[proy];
+    const collapsed = !!ui.collapsed[proy];
+    const total = Object.keys(fuentes).length;
+    const pct = total ? Math.round((items.length / total) * 100) : 0;
+    const body = ui.view === 'tarjetas'
+        ? `<div class="cards">${items.map(([n, i]) => cardHtml(n, i)).join('')}</div>`
+        : `<div class="table-wrap"><table class="fuentes-table">
+                <thead><tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Tipos</th>
+                    <th scope="col">Enlace</th>
+                    <th scope="col" class="col-actions">Detalle</th>
+                </tr></thead>
+                <tbody>${items.map(([n, i]) => rowHtml(n, i)).join('')}</tbody>
+            </table></div>`;
+
+    return `<section class="group${collapsed ? ' collapsed' : ''}" data-proy="${proy}">
+        <button class="group-head" type="button" aria-expanded="${!collapsed}" data-group="${proy}">
+            <span class="chev" aria-hidden="true">▾</span>
+            <span class="badge proy ${meta.cls}">${meta.label}</span>
+            <span class="group-count">${items.length}</span>
+            <span class="group-meta">${pct}% del total</span>
+        </button>
+        <div class="group-body">${body}</div>
+    </section>`;
+}
+
+function render() {
+    const seleccion = seleccionadas();
+    const total = Object.keys(fuentes).length;
+
+    $('search-count').textContent = seleccion.length === total
+        ? `${total} fuentes`
+        : `Mostrando ${seleccion.length} de ${total} fuentes`;
+
+    const groupsBox = $('groups');
     const emptyBox = $('empty');
-    if (names.length === 0) {
+
+    if (seleccion.length === 0) {
+        groupsBox.innerHTML = '';
         emptyBox.hidden = false;
-        emptyBox.querySelector('p').textContent = Object.keys(state).length === 0
-            ? 'No hay fuentes. Añade la primera con «➕ Añadir fuente».'
-            : 'No hay fuentes que coincidan con la búsqueda.';
+        emptyBox.querySelector('p').textContent = total === 0
+            ? 'El snapshot está vacío.'
+            : 'No hay fuentes que coincidan con los filtros.';
+        updateCollapseBtn();
         return;
     }
     emptyBox.hidden = true;
 
-    const frag = document.createDocumentFragment();
-    for (const name of names) {
-        const info = state[name];
-        const url = primaryUrl(info);
-
-        const tr = document.createElement('tr');
-
-        const tdName = document.createElement('td');
-        tdName.className = 'f-name';
-        tdName.textContent = name;
-        tr.appendChild(tdName);
-
-        const proy = PROYECTOS[proyectoDe(name, info)];
-        const tdProy = document.createElement('td');
-        tdProy.className = 'f-proy';
-        tdProy.innerHTML = `<span class="badge proy ${proy.cls}">${escapeHtml(proy.label)}</span>`;
-        tr.appendChild(tdProy);
-
-        const tdBadges = document.createElement('td');
-        tdBadges.className = 'badges';
-        tdBadges.innerHTML = badgesFor(info);
-        tr.appendChild(tdBadges);
-
-        const tdUrl = document.createElement('td');
-        if (url && isSafeUrl(url)) {
-            const a = document.createElement('a');
-            a.className = 'f-url';
-            a.href = url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            a.title = url;
-            a.textContent = url;
-            tdUrl.appendChild(a);
-        } else {
-            tdUrl.innerHTML = '<span class="f-url">—</span>';
-        }
-        tr.appendChild(tdUrl);
-
-        const tdActions = document.createElement('td');
-        tdActions.className = 'col-actions';
-        const wrap = document.createElement('div');
-        wrap.className = 'row-actions';
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-del';
-        btn.textContent = '🗑 Eliminar';
-        btn.setAttribute('aria-label', `Eliminar ${name}`);
-        attachDelete(btn, name);
-        wrap.appendChild(btn);
-        tdActions.appendChild(wrap);
-        tr.appendChild(tdActions);
-
-        frag.appendChild(tr);
+    const porProy = {};
+    for (const p of PROY_ORDER) porProy[p] = [];
+    for (const par of seleccion) {
+        const proy = proyectoDe(par[0], par[1]);
+        (porProy[proy] || (porProy[proy] = [])).push(par);
     }
-    tbody.appendChild(frag);
+
+    groupsBox.innerHTML = PROY_ORDER
+        .filter((p) => porProy[p] && porProy[p].length > 0)
+        .map((p) => groupHtml(p, porProy[p]))
+        .join('');
+
+    updateCollapseBtn();
 }
 
-function attachDelete(btn, name) {
-    let armed = false;
-    let timer = null;
-    const reset = () => {
-        armed = false;
-        btn.classList.remove('confirming');
-        btn.textContent = '🗑 Eliminar';
-        clearTimeout(timer);
-    };
-    btn.addEventListener('click', () => {
-        if (!armed) {
-            armed = true;
-            btn.classList.add('confirming');
-            btn.textContent = '¿Seguro?';
-            timer = setTimeout(reset, 3000);
-            return;
-        }
-        delete state[name];
-        reset();
-        save();
-        render();
-        toast(`Fuente «${name}» eliminada`, 'ok');
+function updateCollapseBtn() {
+    const anyExpanded = [...document.querySelectorAll('.group')].some((g) => !g.classList.contains('collapsed'));
+    $('btn-collapse-all').textContent = anyExpanded ? '⊟ Plegar todo' : '⊞ Desplegar todo';
+}
+
+/* ── Interacción con los grupos ─────────────────────────────── */
+function toggleGroup(proy, section) {
+    const collapsed = section.classList.toggle('collapsed');
+    ui.collapsed[proy] = collapsed;
+    saveUi();
+    const head = section.querySelector('.group-head');
+    if (head) head.setAttribute('aria-expanded', String(!collapsed));
+    updateCollapseBtn();
+}
+
+$('groups').addEventListener('click', (e) => {
+    const head = e.target.closest('.group-head');
+    if (head) { toggleGroup(head.dataset.group, head.closest('.group')); return; }
+    if (e.target.closest('a')) return;
+    const detail = e.target.closest('[data-detail]');
+    if (detail) { openModal(detail.dataset.detail); return; }
+    const row = e.target.closest('[data-name]');
+    if (row) openModal(row.dataset.name);
+});
+
+$('groups').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('[data-name]');
+    if (row && e.target === row) {
+        e.preventDefault();
+        openModal(row.dataset.name);
+    }
+});
+
+$('btn-collapse-all').addEventListener('click', () => {
+    const groups = [...document.querySelectorAll('.group')];
+    const anyExpanded = groups.some((g) => !g.classList.contains('collapsed'));
+    groups.forEach((g) => {
+        const proy = g.dataset.proy;
+        ui.collapsed[proy] = anyExpanded;
+        g.classList.toggle('collapsed', anyExpanded);
+        const head = g.querySelector('.group-head');
+        if (head) head.setAttribute('aria-expanded', String(!anyExpanded));
     });
-}
+    saveUi();
+    updateCollapseBtn();
+});
 
-function render() {
-    renderStats();
-    renderLeyenda();
-    renderTable();
-}
+/* ── Vista tabla / tarjetas ─────────────────────────────────── */
+document.querySelectorAll('.view-btn').forEach((btn) => {
+    if (btn.dataset.view === ui.view) {
+        document.querySelectorAll('.view-btn').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+        });
+    }
+    btn.addEventListener('click', () => {
+        ui.view = btn.dataset.view;
+        saveUi();
+        document.querySelectorAll('.view-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', String(on));
+        });
+        render();
+    });
+});
 
-/* ── Filtros ────────────────────────────────────────────────── */
+/* ── Filtros del sidebar ────────────────────────────────────── */
 document.querySelectorAll('#type-filters .chip').forEach((chip) => {
     chip.addEventListener('click', () => {
         document.querySelectorAll('#type-filters .chip').forEach((c) => {
             c.classList.remove('active');
-            c.setAttribute('aria-selected', 'false');
+            c.setAttribute('aria-pressed', 'false');
         });
         chip.classList.add('active');
-        chip.setAttribute('aria-selected', 'true');
+        chip.setAttribute('aria-pressed', 'true');
         filterType = chip.dataset.type;
-        renderTable();
+        render();
     });
 });
 
-document.querySelectorAll('#proy-filters .chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-        document.querySelectorAll('#proy-filters .chip').forEach((c) => {
-            c.classList.remove('active');
-            c.setAttribute('aria-selected', 'false');
+document.querySelectorAll('#sort-options .sort-opt').forEach((opt) => {
+    if (opt.dataset.sort === sortMode) {
+        document.querySelectorAll('#sort-options .sort-opt').forEach((o) => {
+            o.classList.toggle('active', o === opt);
+            o.setAttribute('aria-checked', String(o === opt));
         });
-        chip.classList.add('active');
-        chip.setAttribute('aria-selected', 'true');
-        filterProy = chip.dataset.proy;
-        renderTable();
+    }
+    opt.addEventListener('click', () => {
+        sortMode = opt.dataset.sort;
+        document.querySelectorAll('#sort-options .sort-opt').forEach((o) => {
+            const on = o === opt;
+            o.classList.toggle('active', on);
+            o.setAttribute('aria-checked', String(on));
+        });
+        render();
     });
 });
 
+let searchTimer = null;
 $('search').addEventListener('input', (e) => {
-    query = e.target.value.trim().toLowerCase();
-    renderTable();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+        query = e.target.value.trim().toLowerCase();
+        render();
+    }, 120);
 });
 
-/* ── Formulario de alta ─────────────────────────────────────── */
-const form = $('add-form');
-const fTipo = $('f-tipo');
-const fieldUrlWeb = $('field-url-web');
-const fieldUrlYt = $('field-url-yt');
-const fieldSelector = $('field-selector');
-const fUrl = $('f-url');
-const fYt = $('f-yt');
-const fSelector = $('f-selector');
+$('only-rss').addEventListener('change', (e) => { onlyRss = e.target.checked; render(); });
+$('only-quick').addEventListener('change', (e) => { onlyQuick = e.target.checked; render(); });
 
-function syncFormToType() {
-    const t = fTipo.value;
-    fieldUrlWeb.hidden = (t === 'yt');
-    fieldUrlYt.hidden = (t !== 'yt' && t !== 'dual');
-    fieldSelector.hidden = (t === 'yt' || t === 'rss' || t === 'github');
+/* ── Sidebar móvil ──────────────────────────────────────────── */
+const sidebar = $('sidebar');
+const backdrop = $('sidebar-backdrop');
 
-    if (t === 'yt') {
-        fUrl.placeholder = 'https://www.youtube.com/@canal';
-    } else if (t === 'rss') {
-        fUrl.placeholder = 'https://ejemplo.com/feed.xml';
-    } else {
-        fUrl.placeholder = 'https://ejemplo.com/blog';
-    }
-    if (t === 'github') {
-        fUrl.placeholder = 'https://github.com/topics/ia?o=desc&s=stars';
-        fSelector.value = 'article a[href]';
-    }
-    fieldUrlWeb.querySelector('span').textContent =
-        (t === 'rss' ? 'URL del feed *' : 'URL *');
-    fUrl.required = (t !== 'yt');
-    fYt.required = (t === 'yt');
+function setSidebar(open) {
+    sidebar.classList.toggle('open', open);
+    backdrop.hidden = !open;
+    $('btn-filters').setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('no-scroll', open);
 }
 
-fTipo.addEventListener('change', syncFormToType);
-syncFormToType();
-
-$('btn-add').addEventListener('click', () => {
-    form.hidden = !form.hidden;
-    if (!form.hidden) {
-        $('f-nombre').focus();
-        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+$('btn-filters').addEventListener('click', () => setSidebar(!sidebar.classList.contains('open')));
+$('btn-filters-close').addEventListener('click', () => setSidebar(false));
+backdrop.addEventListener('click', () => setSidebar(false));
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) setSidebar(false);
 });
 
-$('btn-cancel').addEventListener('click', () => {
-    form.reset();
-    form.hidden = true;
-    syncFormToType();
-});
+/* ── Modal de detalle ───────────────────────────────────────── */
+const modal = $('detail-modal');
 
-form.addEventListener('submit', (e) => {
-    e.preventDefault();
+function campo(label, value, mono) {
+    if (value === undefined || value === null || value === '' || value === false) return '';
+    const cls = mono ? ' class="mono"' : '';
+    return `<div class="detail-row"><dt>${escapeHtml(label)}</dt><dd${cls}>${escapeHtml(String(value))}</dd></div>`;
+}
 
-    const nombre = $('f-nombre').value.trim();
-    const tipo = fTipo.value;
-    const url = fUrl.value.trim();
-    const yt = fYt.value.trim();
-    const selector = fSelector.value.trim();
+function openModal(name) {
+    const info = fuentes[name];
+    if (!info) return;
 
-    if (!nombre) { toast('El nombre es obligatorio', 'err'); return; }
-    if (state.hasOwnProperty(nombre)) { toast(`Ya existe una fuente llamada «${nombre}»`, 'err'); return; }
+    const proy = PROYECTOS[proyectoDe(name, info)];
+    const url = primaryUrl(info);
 
-    const info = {};
+    let html = `<dl class="detail-list">`;
+    html += `<div class="detail-row"><dt>Fuente</dt><dd class="strong">${escapeHtml(name)}</dd></div>`;
+    html += `<div class="detail-row"><dt>Proyecto</dt><dd><span class="badge proy ${proy.cls}">${proy.label}</span></dd></div>`;
+    html += `<div class="detail-row"><dt>Tipos</dt><dd class="badges">${badgesFor(info) || '<span class="muted">—</span>'}</dd></div>`;
+    html += campo('URL', info.url, true);
+    html += campo('RSS', info.rss, true);
+    html += campo('YouTube', info.yt, true);
+    html += campo('Selector CSS', info.selector, true);
+    html += campo('Categoría', info.tipo);
+    html += campo('Subtipo', info.subtipo);
+    html += campo('Org GitHub', info.org);
+    html += campo('Quick', info.quick ? 'sí' : '');
+    html += campo('Solo tech', info.solo_tech ? 'sí' : '');
+    html += campo('Proyecto (dato)', info.proyecto);
+    html += `</dl>`;
+    $('modal-body').innerHTML = html;
 
-    if (tipo === 'yt') {
-        if (!isSafeUrl(yt)) { toast('La URL de YouTube no es válida', 'err'); return; }
-        info.yt = yt;
-    } else if (tipo === 'rss') {
-        if (!isSafeUrl(url)) { toast('La URL del feed RSS no es válida', 'err'); return; }
-        info.rss = url;
-    } else if (tipo === 'dual') {
-        if (!isSafeUrl(url) || !isSafeUrl(yt)) { toast('Las dos URLs deben ser válidas', 'err'); return; }
-        info.url = url;
-        info.yt = yt;
-        if (selector) info.selector = selector;
-    } else if (tipo === 'github') {
-        if (!isSafeUrl(url)) { toast('La URL no es válida', 'err'); return; }
-        info.url = url;
-        info.selector = selector || 'article a[href]';
-        info.tipo = 'herramienta';
-        info.subtipo = 'github-topic';
-    } else { // web
-        if (!isSafeUrl(url)) { toast('La URL no es válida', 'err'); return; }
-        info.url = url;
-        if (selector) info.selector = selector;
+    let actions = '';
+    if (url && isSafeUrl(url)) {
+        actions += `<a class="btn btn-primary" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Abrir enlace ↗</a>`;
+        actions += `<button class="btn" type="button" id="btn-copy">Copiar enlace</button>`;
     }
+    $('modal-actions').innerHTML = actions;
 
-    // Opciones avanzadas (no aplican a github, que fuerza su propio tipo)
-    if (tipo !== 'github') {
-        const cat = $('f-categoria').value;
-        if (cat) info.tipo = cat;
-        const rss = $('f-rss').value.trim();
-        if (rss && isSafeUrl(rss)) info.rss = rss;
-        const org = $('f-org').value.trim();
-        if (org) info.org = org;
-        if ($('f-quick').checked) info.quick = true;
-        if ($('f-solotech').checked) info.solo_tech = true;
+    const copyBtn = $('btn-copy');
+    if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(url);
+                toast('Enlace copiado', 'ok');
+            } catch (_) {
+                toast('No se pudo copiar', 'err');
+            }
+        });
     }
 
-    state[nombre] = info;
-    save();
-    render();
-    form.reset();
-    form.hidden = true;
-    syncFormToType();
-    toast(`Fuente «${nombre}» añadida (${Object.keys(state).length} en total)`, 'ok');
-});
+    modal.showModal();
+}
 
-/* ── Exportar / Restaurar ───────────────────────────────────── */
-$('btn-export').addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(state, null, 2) + '\n'], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'fuentes.json';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    toast(`fuentes.json descargado (${Object.keys(state).length} fuentes)`, 'ok');
-});
+$('modal-close').addEventListener('click', () => modal.close());
+modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
 
-$('btn-restore').addEventListener('click', () => {
-    if (!window.confirm('¿Descartar los cambios locales y volver al snapshot original?')) return;
-    try { localStorage.removeItem(LS_KEY); } catch (_) {}
-    state = clone(original);
-    render();
-    toast('Snapshot original restaurado', 'ok');
-});
+/* ── Recargar ───────────────────────────────────────────────── */
+function recargar() {
+    toast('Recargando datos del repo…', 'ok');
+    location.reload();
+}
+$('btn-reload').addEventListener('click', recargar);
+$('btn-reload-side').addEventListener('click', recargar);
 
 /* ── Init ───────────────────────────────────────────────────── */
 (async function init() {
     try {
         const resp = await fetch(DATA_URL, { cache: 'no-cache' });
         if (!resp.ok) throw new Error('HTTP ' + resp.status);
-        original = await resp.json();
+        fuentes = await resp.json();
     } catch (err) {
         $('loading').innerHTML = '<span aria-hidden="true">⚠️</span><p>No se pudo cargar data/fuentes.json (' +
             escapeHtml(err.message) + '). ¿Estás abriendo la página en local? Sirve la carpeta con un servidor HTTP.</p>';
         return;
     }
 
-    const saved = loadSaved();
-    state = saved || clone(original);
-
+    cargadoEn = new Date();
     $('loading').hidden = true;
+
+    renderStats();
+    renderProyChips();
     render();
 
-    if (saved) {
-        const n = Object.keys(state).length - Object.keys(original).length;
-        const extra = n > 0 ? ` (+${n} locales)` : n < 0 ? ` (${n} locales)` : '';
-        toast(`Cambios locales cargados: ${Object.keys(state).length} fuentes${extra}`, 'ok');
-    }
+    const fecha = cargadoEn.toLocaleString('es-ES', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    });
+    $('sync-info').textContent = `📦 ${Object.keys(fuentes).length} fuentes · cargadas ${fecha}`;
 })();

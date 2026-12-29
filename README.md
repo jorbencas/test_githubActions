@@ -61,29 +61,37 @@ Cada fuente de `FUENTES` puede llevar un campo `tipo` que decide **qué scraper 
 
 ## 🌐 Gestor de Fuentes (web)
 
-La web ([jorbencasdownloaderdocument.surge.sh](http://jorbencasdownloaderdocument.surge.sh)) es un **gestor de fuentes de scraping** de una sola página:
+La web ([jorbencasdownloaderdocument.surge.sh](http://jorbencasdownloaderdocument.surge.sh)) es un **visor de solo lectura** de las fuentes de scraping de una sola página:
 
 | Función | Detalle |
 |---------|---------|
-| ℹ️ **Contexto** | Div explicativo con qué es el gestor y qué alimenta cada proyecto (newsletter/Telegram, blog, topic «report img»…) con conteos en vivo |
-| 📋 **Lista completa** | Las 766 fuentes de `public/data/fuentes.json` con chips por tipo (🌐 web, ▶️ YouTube, 📡 RSS, 🐙 GitHub, 🛠 herramientas) y por proyecto (📰 Noticias tech, 🛠 Herramientas/dev, 🎬 Películas/series, 📚 Otros); la tabla muestra la columna **Proyecto** |
-| 🔍 **Búsqueda y filtros** | Buscador por nombre/URL/selector/**etiqueta de proyecto** + filtros por tipo y proyecto con contadores en vivo |
-| ➕ **Alta de fuentes** | Formulario (nombre, tipo, URL, selector + opciones avanzadas: categoría, RSS, quick, org) |
-| 🗑 **Baja de fuentes** | Eliminación con confirmación en dos pasos |
-| 💾 **Persistencia local** | Los cambios se guardan en `localStorage`; botón **↺ Restaurar** vuelve al snapshot |
-| ⬇ **Exportar** | Descarga el estado actual como `fuentes.json` |
+| 📋 **Lista agrupada** | Las 766 fuentes de `public/data/fuentes.json` en **secciones colapsables por proyecto** (📰 Noticias tech, 🛠 Herramientas/dev, 🎬 Películas/series, 📚 Otros) con conteo y % por grupo |
+| 🔍 **Búsqueda y filtros** | Sidebar con buscador (nombre/URL/selector), filtros por proyecto y tipo con conteos en vivo, «solo con RSS» y «solo quick» |
+| ↕ **Ordenación** | Nombre A→Z / Z→A, tipo (web · rss · yt…) o «con enlace primero» |
+| 🗂 **Vistas** | Tabla ⇄ tarjetas + **modal de detalle** por fuente (todos los campos, abrir y copiar enlace) |
+| 🔄 **Auto-sync** | Los cambios en `scripts/utils/constants_sources.py` regeneran el snapshot y la web se despliega sola (workflow `fuentes_snapshot`) |
 | 🌗 **Tema** | Dark/light con preferencia guardada |
 
-**Flujo de cambios:** añade/borra en la web → **⬇ Exportar JSON** → reemplaza `public/data/fuentes.json` en el repo → push → el workflow `dashboard_update` despliega a Surge.
+**Flujo de cambios:** edita `FUENTES` en `scripts/utils/constants_sources.py` → push → el workflow `fuentes_snapshot` regenera `public/data/fuentes.json` (conservando las fuentes cine que solo viven en la web) → despliegue automático a Surge → la web lo muestra al recargar (fetch sin caché).
+
+La web **no edita el repo**: es un visor. Para añadir, cambiar o borrar una fuente se toca `constants_sources.py` y el resto fluye solo.
+
+**🔎 Descubrimiento automático** (`fuentes_discovery`, diario): el workflow
+`scripts/tools/discover_fuentes.py` propone fuentes nuevas con 4 estrategias —
+IA (Gemini), blogrolls de las fuentes existentes, dominios repetidos en Hacker
+News y awesome lists de GitHub —, las valida (URL viva + contenido reciente ≤30
+días + score IA ≥7) y manda un **digest a Telegram** con la línea lista para
+pegar en `constants_sources.py`. El historial `files/fuentes_sugeridas.json`
+evita repetir candidatas.
 
 **Estructura:**
 ```
 public/
-├── index.html              ← Gestor de fuentes (una sola página)
-├── css/fuentes.css         ← Temas dark/light + responsive
-├── js/fuentes.js           ← Estado, localStorage, alta/baja, export
+├── index.html              ← Visor de fuentes (una sola página)
+├── css/fuentes.css         ← Design tokens dark/light + responsive
+├── js/fuentes.js           ← Filtros, agrupación, orden, modal (solo lectura)
 └── data/
-    ├── fuentes.json        ← Snapshot de FUENTES (766 fuentes)
+    ├── fuentes.json        ← Snapshot generado desde FUENTES (766 fuentes)
     └── events.json         ← Eventos de la Tech Timeline (la lee scripts/scrape_october_calendar.py)
 ```
 
@@ -177,12 +185,12 @@ scripts/
 └── ai_tools_generator.py         🛠️ Herramientas IA → Report herramientas
 project_generator/           🧩 Generador de proyectos → Telegram (Gemini)
 tests/                        ✅ Suite pytest (306 tests)
-public/                       🌐 Gestor de fuentes (web estática)
-├── index.html                ← Gestor de fuentes (contexto + lista + alta/baja)
-├── css/fuentes.css           ← Temas dark/light + responsive
-├── js/fuentes.js             ← Estado, localStorage, filtros, export
+public/                       🌐 Gestor de fuentes (visor de solo lectura)
+├── index.html                ← Visor: sidebar de filtros + grupos por proyecto + modal
+├── css/fuentes.css           ← Design tokens dark/light + responsive
+├── js/fuentes.js             ← Filtros, agrupación, orden, modal (sin edición)
 └── data/
-    ├── fuentes.json          ← Snapshot de FUENTES (766 fuentes)
+    ├── fuentes.json          ← Snapshot generado desde FUENTES (766 fuentes)
     └── events.json           ← Eventos timeline (los usa scrape_october_calendar.py)
 ```
 
@@ -271,6 +279,8 @@ public/                       🌐 Gestor de fuentes (web estática)
 | `hunt_challenges` | Manual (cron deshabilitado) | Generación de retos con IA |
 | `optimize_images` | Manual (dispatch desde blog) | Optimización de imágenes |
 | `dashboard_update` | Push (`public/**`) | Deploy del gestor de fuentes a Surge |
+| `fuentes_snapshot` | Push (`constants_sources.py`) | Regenera `fuentes.json` y despliega la web |
+| `fuentes_discovery` | Diario 07:30 UTC | **Busca fuentes nuevas** (IA + blogrolls + HN + GitHub) → digest en Telegram |
 | `tests` | Push/PR a master | pytest (306 tests) |
 | `translate_descriptions` | Manual | Traducción de descripciones resources |
 

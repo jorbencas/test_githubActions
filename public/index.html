@@ -7,9 +7,9 @@
     <meta name="theme-color" content="#0b0f1a" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
     <meta name="author" content="Jorge Beneyto Castelló">
-    <meta name="description" content="Gestor de fuentes de scraping de Tech Pulse: lista completa de fuentes con alta y baja en el navegador.">
+    <meta name="description" content="Visor de las fuentes de scraping de Tech Pulse: búsqueda, filtros, agrupación por proyecto y detalle de cada fuente. Se sincroniza solo con el repo.">
     <meta property="og:title" content="Gestor de Fuentes — Tech Pulse">
-    <meta property="og:description" content="Lista de fuentes de scraping con alta y baja (localStorage + export JSON).">
+    <meta property="og:description" content="Visor de solo lectura de las fuentes de scraping, sincronizado automáticamente con el repo.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jorbencasdownloaderdocument.surge.sh">
     <meta property="og:site_name" content="Tech Pulse">
@@ -29,173 +29,119 @@
                 <span class="brand-icon" aria-hidden="true">🛰️</span>
                 <div class="brand-text">
                     <h1>Gestor de Fuentes</h1>
-                    <p>Tech Pulse · alta y baja de fuentes de scraping</p>
+                    <p>Tech Pulse · visor de fuentes de scraping</p>
                 </div>
             </div>
+            <div class="header-stats" id="stats" aria-label="Estadísticas"></div>
             <div class="header-actions">
+                <button id="btn-filters" class="btn btn-ghost btn-filters" type="button" aria-expanded="false" aria-controls="sidebar">☰ Filtros</button>
+                <button id="btn-reload" class="btn btn-ghost" type="button" title="Recargar datos desde el repo" aria-label="Recargar datos">↻</button>
                 <button id="theme-toggle" class="btn btn-ghost" type="button" aria-label="Cambiar tema">🌙</button>
             </div>
         </header>
 
-        <section class="stats" id="stats" aria-label="Estadísticas"></section>
+        <div class="layout">
 
-        <section class="contexto" aria-label="Qué es este gestor">
-            <h2>¿Qué es este gestor?</h2>
-            <p>
-                Aquí se dan de alta y de baja las <strong>fuentes de scraping</strong> que alimentan los
-                proyectos de automatización de <strong>Tech Pulse</strong>. Cada fuente pertenece a un
-                proyecto según para qué se usa:
-            </p>
-            <ul class="leyenda">
-                <li>
-                    <span class="badge proy proy-tech">📰 Noticias tech <b class="leyenda-count" id="cnt-tech">–</b></span>
-                    RSS/web/YouTube que alimentan el <strong>histórico de noticias</strong> → newsletter
-                    por email, avisos en Telegram y el recap semanal del blog.
-                </li>
-                <li>
-                    <span class="badge proy proy-herr">🛠 Herramientas/dev <b class="leyenda-count" id="cnt-herramientas">–</b></span>
-                    GitHub Topics, awesome lists y Product Hunt → se filtran como
-                    <strong>herramientas</strong> hacia los resources del blog.
-                </li>
-                <li>
-                    <span class="badge proy proy-cine">🎬 Películas/series <b class="leyenda-count" id="cnt-cine">–</b></span>
-                    Calendarios de estrenos (FormulaTV, SensaCine, Filmaffinity, TVMaze) → resumen
-                    diario al topic <strong>«report img»</strong> de Telegram. Los scrapers de películas
-                    concretas (El nido, Nueve reinas…) van por separado.
-                </li>
-                <li>
-                    <span class="badge proy proy-otros">📚 Otros/recursos <b class="leyenda-count" id="cnt-otros">–</b></span>
-                    Recursos para el blog y fuentes misceláneas.
-                </li>
-            </ul>
-            <p class="contexto-note">
-                La etiqueta de proyecto se deduce automáticamente de los campos de cada fuente
-                (tipo, URL, nombre). Tus cambios se guardan solo en este navegador.
-            </p>
-        </section>
-
-        <section class="toolbar" aria-label="Herramientas">
-            <div class="search-box">
-                <span class="search-icon" aria-hidden="true">⌕</span>
-                <input type="search" id="search" placeholder="Buscar por nombre, URL o selector…" autocomplete="off" aria-label="Buscar fuentes">
-                <span class="search-count" id="search-count"></span>
-            </div>
-            <div class="chips" id="type-filters" role="tablist" aria-label="Filtrar por tipo">
-                <button class="chip active" data-type="todas" role="tab" aria-selected="true">Todas</button>
-                <button class="chip" data-type="web" role="tab" aria-selected="false">🌐 Web</button>
-                <button class="chip" data-type="yt" role="tab" aria-selected="false">▶️ YouTube</button>
-                <button class="chip" data-type="rss" role="tab" aria-selected="false">📡 RSS</button>
-                <button class="chip" data-type="github" role="tab" aria-selected="false">🐙 GitHub</button>
-                <button class="chip" data-type="herramienta" role="tab" aria-selected="false">🛠 Herramientas</button>
-            </div>
-            <div class="chips" id="proy-filters" role="tablist" aria-label="Filtrar por proyecto">
-                <span class="chips-label">Proyecto:</span>
-                <button class="chip active" data-proy="todas" role="tab" aria-selected="true">Todas</button>
-                <button class="chip" data-proy="tech" role="tab" aria-selected="false">📰 Noticias tech</button>
-                <button class="chip" data-proy="herramientas" role="tab" aria-selected="false">🛠 Herramientas/dev</button>
-                <button class="chip" data-proy="cine" role="tab" aria-selected="false">🎬 Películas/series</button>
-                <button class="chip" data-proy="otros" role="tab" aria-selected="false">📚 Otros/recursos</button>
-            </div>
-            <div class="toolbar-actions">
-                <button id="btn-add" class="btn btn-primary" type="button">➕ Añadir fuente</button>
-                <button id="btn-export" class="btn" type="button" title="Descargar el estado actual como fuentes.json">⬇ Exportar JSON</button>
-                <button id="btn-restore" class="btn" type="button" title="Descartar cambios locales y volver al snapshot original">↺ Restaurar</button>
-            </div>
-        </section>
-
-        <form id="add-form" class="add-form" hidden autocomplete="off">
-            <h2>Nueva fuente</h2>
-            <div class="form-grid">
-                <label class="field">
-                    <span>Nombre *</span>
-                    <input type="text" id="f-nombre" placeholder="Ej: Midudev" required maxlength="80">
-                </label>
-                <label class="field">
-                    <span>Tipo *</span>
-                    <select id="f-tipo">
-                        <option value="web">🌐 Web (scraping)</option>
-                        <option value="yt">▶️ YouTube</option>
-                        <option value="rss">📡 RSS</option>
-                        <option value="dual">🌐 + ▶️ Web con canal YouTube</option>
-                        <option value="github">🐙 GitHub Topic</option>
-                    </select>
-                </label>
-                <label class="field" id="field-url-web">
-                    <span>URL *</span>
-                    <input type="url" id="f-url" placeholder="https://ejemplo.com/blog" required>
-                </label>
-                <label class="field" id="field-url-yt" hidden>
-                    <span>URL YouTube *</span>
-                    <input type="url" id="f-yt" placeholder="https://www.youtube.com/@canal">
-                </label>
-                <label class="field" id="field-selector">
-                    <span>CSS selector <small>(opcional)</small></span>
-                    <input type="text" id="f-selector" placeholder="article a[href]">
-                </label>
-            </div>
-
-            <details class="advanced">
-                <summary>Opciones avanzadas</summary>
-                <div class="form-grid">
-                    <label class="field">
-                        <span>Categoría</span>
-                        <select id="f-categoria">
-                            <option value="">— sin categoría —</option>
-                            <option value="noticia">noticia</option>
-                            <option value="herramienta">herramienta</option>
-                        </select>
-                    </label>
-                    <label class="field">
-                        <span>RSS alternativo <small>(opcional)</small></span>
-                        <input type="url" id="f-rss" placeholder="https://ejemplo.com/feed.xml">
-                    </label>
-                    <label class="field">
-                        <span>Org GitHub <small>(opcional)</small></span>
-                        <input type="text" id="f-org" placeholder="org">
-                    </label>
-                    <label class="field checkbox-field">
-                        <input type="checkbox" id="f-quick">
-                        <span>Quick <small>(scraping ligero, sin IA)</small></span>
-                    </label>
-                    <label class="field checkbox-field">
-                        <input type="checkbox" id="f-solotech">
-                        <span>Solo tech <small>(filtra noticias no tecnológicas)</small></span>
-                    </label>
+            <aside class="sidebar" id="sidebar" aria-label="Filtros y orden">
+                <div class="sidebar-head">
+                    <h2>Filtros</h2>
+                    <button id="btn-filters-close" class="btn btn-ghost btn-filters-close" type="button" aria-label="Cerrar filtros">✕</button>
                 </div>
-            </details>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Guardar fuente</button>
-                <button type="button" id="btn-cancel" class="btn">Cancelar</button>
-            </div>
-        </form>
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">🔍 Buscar</h3>
+                    <div class="search-box">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input type="search" id="search" placeholder="Nombre, URL, selector…" autocomplete="off" aria-label="Buscar fuentes">
+                    </div>
+                </section>
 
-        <main class="list-wrap">
-            <table class="fuentes-table" aria-label="Lista de fuentes">
-                <thead>
-                    <tr>
-                        <th scope="col">Nombre</th>
-                        <th scope="col">Proyecto</th>
-                        <th scope="col">Tipos</th>
-                        <th scope="col">Enlace</th>
-                        <th scope="col" class="col-actions">Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="tbody"></tbody>
-            </table>
-            <div id="empty" class="empty" hidden>
-                <span aria-hidden="true">🔍</span>
-                <p>No hay fuentes que coincidan con la búsqueda.</p>
-            </div>
-            <div id="loading" class="empty"><span class="spinner" aria-hidden="true"></span><p>Cargando fuentes…</p></div>
-        </main>
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">↕ Ordenar</h3>
+                    <div class="sort-list" id="sort-options" role="radiogroup" aria-label="Ordenar por">
+                        <button class="sort-opt active" type="button" data-sort="nombre-az" role="radio" aria-checked="true">Nombre <span>A → Z</span></button>
+                        <button class="sort-opt" type="button" data-sort="nombre-za" role="radio" aria-checked="false">Nombre <span>Z → A</span></button>
+                        <button class="sort-opt" type="button" data-sort="tipo" role="radio" aria-checked="false">Tipo <span>web · rss · yt…</span></button>
+                        <button class="sort-opt" type="button" data-sort="enlace" role="radio" aria-checked="false">Con enlace <span>primero</span></button>
+                    </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Proyecto</h3>
+                    <div class="chips" id="proy-filters" role="group" aria-label="Filtrar por proyecto"></div>
+                </section>
+
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Tipo</h3>
+                    <div class="chips" id="type-filters" role="group" aria-label="Filtrar por tipo">
+                        <button class="chip active" data-type="todas" type="button" aria-pressed="true">Todas</button>
+                        <button class="chip" data-type="web" type="button" aria-pressed="false">🌐 Web</button>
+                        <button class="chip" data-type="yt" type="button" aria-pressed="false">▶️ YouTube</button>
+                        <button class="chip" data-type="rss" type="button" aria-pressed="false">📡 RSS</button>
+                        <button class="chip" data-type="github" type="button" aria-pressed="false">🐙 GitHub</button>
+                        <button class="chip" data-type="herramienta" type="button" aria-pressed="false">🛠 Herramientas</button>
+                    </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <h3 class="sidebar-title">Opciones</h3>
+                    <label class="toggle">
+                        <input type="checkbox" id="only-rss">
+                        <span>Solo con RSS</span>
+                    </label>
+                    <label class="toggle">
+                        <input type="checkbox" id="only-quick">
+                        <span>Solo quick <small>(scraping ligero)</small></span>
+                    </label>
+                </section>
+
+                <section class="sidebar-section sync-box" aria-label="Estado de sincronización">
+                    <p class="sync-line" id="sync-info">Cargando…</p>
+                    <p class="sync-note">Datos sincronizados desde <code>scripts/utils/constants_sources.py</code>. Cada cambio en el repo aparece aquí solo.</p>
+                    <button class="btn btn-block" id="btn-reload-side" type="button">↻ Recargar ahora</button>
+                </section>
+            </aside>
+
+            <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+            <main class="main">
+                <div class="main-bar">
+                    <p class="result-count" id="search-count" aria-live="polite"></p>
+                    <div class="main-actions">
+                        <button class="btn btn-ghost btn-sm" id="btn-collapse-all" type="button">⊟ Plegar todo</button>
+                        <div class="view-toggle" role="group" aria-label="Vista">
+                            <button class="view-btn active" type="button" data-view="tabla" aria-pressed="true" title="Vista de tabla">☰ Tabla</button>
+                            <button class="view-btn" type="button" data-view="tarjetas" aria-pressed="false" title="Vista de tarjetas">▦ Tarjetas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="groups" class="groups"></div>
+
+                <div id="empty" class="empty" hidden>
+                    <span aria-hidden="true">🔍</span>
+                    <p>No hay fuentes que coincidan con los filtros.</p>
+                </div>
+                <div id="loading" class="empty"><span class="spinner" aria-hidden="true"></span><p>Cargando fuentes…</p></div>
+            </main>
+
+        </div>
 
         <footer class="site-footer">
-            <p>Los cambios se guardan solo en <strong>este navegador</strong> (localStorage). Usa <strong>⬇ Exportar JSON</strong> para conservarlos.</p>
-            <p class="muted">Snapshot original: <code>public/data/fuentes.json</code> · <a href="https://github.com/jorbencas/test_githubActions" target="_blank" rel="noopener noreferrer">jorbencas/test_githubActions</a></p>
+            <p>Visor de <strong>solo lectura</strong>: los cambios se hacen en el repo y aquí se actualizan solos.</p>
+            <p class="muted">Snapshot: <code>public/data/fuentes.json</code> (generado desde FUENTES) · <a href="https://github.com/jorbencas/test_githubActions" target="_blank" rel="noopener noreferrer">jorbencas/test_githubActions</a></p>
         </footer>
 
     </div>
+
+    <dialog id="detail-modal" class="modal" aria-labelledby="modal-title">
+        <div class="modal-head">
+            <h2 id="modal-title">Detalle de la fuente</h2>
+            <button class="btn btn-ghost" id="modal-close" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions" id="modal-actions"></div>
+    </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

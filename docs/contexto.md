@@ -2,6 +2,75 @@
 
 ## Cambios recientes
 
+### Descubrimiento automático de fuentes → digest diario en Telegram — 29/12/2026
+- **Nuevo `scripts/tools/discover_fuentes.py`** (+ `fuentes_discovery.yml`,
+  diario 07:30 UTC + dispatch): busca fuentes nuevas **sin intervención** y
+  manda un digest con la línea lista para pegar en `constants_sources.py`
+  (decisión del usuario: las 3 categorías —noticias, herramientas, cine—,
+  entrega por **Telegram**, frecuencia **diaria**).
+- **4 estrategias**: IA (Gemini, con `AI_MODELS` en fallback y prompt con los
+  dominios actuales), blogrolls (enlaces salientes de ~12 fuentes existentes),
+  HN Algolia (dominios con ≥2 menciones en 30 días, API gratis) y GitHub
+  `topic:awesome-list` (patrón de `scrape_ai_tools`).
+- **Validación estricta** (nada entra sin pasarla): dominio/URL no está en
+  `FUENTES` (github.com se compara por ruta completa; el resto por dominio con
+  subdominios) ni en el historial; `verificar_url`; feed descubierto
+  (`rel=alternate` + `/feed`, `/rss`, `/index.xml`…) con **≥2 items ≤30 días**
+  (parse con `xml.etree` stdlib, sin dependencias nuevas) o ≥5 enlaces de
+  artículos en la página; score IA ≥7; top 2 por categoría (máx 6/digest).
+- **Historial** `files/fuentes_sugeridas.json` (commit automático en el
+  workflow, patrón `clean_news`): evita repetir candidatas, se purga a 180
+  días; si luego la añades a FUENTES, el chequeo de dominio la excluye solo.
+- **Digest**: texto plano (URLs con `_` rompen Markdown), secciones por
+  categoría con ⭐score, origen, RSS, validación, «por qué» y la línea
+  `"Nombre": {…},` lista para copiar. Sin `GEMINI_KEY` se omite la estrategia
+  IA y el score queda neutral (7) marcado «sin evaluar IA»; los fallos de una
+  estrategia no tumban el run.
+- **Tests** `tests/test_discover_fuentes.py` (+25, **359 en verde**): normalización/
+  novedad (github por ruta, subdominios, dominios de ruido), feeds RSS/Atom,
+  contenido reciente con `_get` mockeado, historial/prune, snippet (comillas,
+  cine→`proyecto`, noticias→`tipo`), mensaje, `_extraer_json` y filtro por score.
+- **Smoke real** `--dry-run`: 18 candidatas → 7 validadas → 4 en el digest
+  (Compradiccion y Xatakaciencia vías blogroll de Xataka; 2 awesome lists de
+  GitHub), 11 descartes con motivo. Docs: README (tabla + sección) y AGENTS.md.
+
+### Gestor de fuentes: visor read-only con auto-sync + rediseño completo — 29/12/2026
+- **Decisión del usuario**: la web **ya no edita** el repo (el alta/baja desde el
+  navegador podía introducir errores con varias personas tocando cosas) y, si se
+  hace un cambio, **que se actualice solo**. La web pasa a ser un **visor de
+  solo lectura**.
+- **Auto-sync** — nuevo `scripts/tools/gen_fuentes_json.py`
+  (`python -m scripts.tools.gen_fuentes_json`): regenera
+  `public/data/fuentes.json` desde `FUENTES` (`constants_sources.py`)
+  **conservando** las 9 entradas que solo viven en la web (fuentes cine con
+  `"proyecto": "cine"`: FormulaTV, SensaCine, TVMaze, Fotogramas, À Punt,
+  Movistar+…). Verificado: contenido idéntico al snapshot actual (no-op).
+- **Nuevo workflow `.github/workflows/fuentes_snapshot.yml`**: push a `master`
+  que toque `scripts/utils/constants_sources.py` → regenera el snapshot →
+  commit/push → `gh workflow run dashboard_update.yml` para desplegar a Surge
+  (necesario porque el push con `GITHUB_TOKEN` no dispara otros workflows;
+  `workflow_dispatch` sí está exento). `permissions: contents+actions: write`.
+- **Rediseño de la web** (`public/index.html`, `css/fuentes.css`, `js/fuentes.js`
+  reescritos):
+  - **Layout dashboard**: header sticky con stats en vivo + **sidebar** de
+    filtros (buscador con debounce, orden A→Z/Z→A/tipo/enlace, chips de
+    proyecto y tipo con conteos, «solo con RSS», «solo quick», estado de
+    sync + ↻ recargar).
+  - **Agrupación por proyecto**: secciones colapsables (📰 Noticias tech →
+    🛠 Herramientas/dev → 🎬 Películas/series → 📚 Otros) con conteo y % del
+    total; el plegado se persiste en `localStorage` (`fuentes_ui_v1`, solo
+    interfaz: tema, grupos, vista).
+  - **Vistas tabla ⇄ tarjetas** y **modal de detalle** (`<dialog>`) con todos
+    los campos de la fuente + abrir/copiar enlace.
+  - Se elimina el formulario de alta, los botones Exportar/Restaurar y la
+    clave vieja `fuentes_web_v1` (se borra al cargar). Responsive: en móvil
+    el sidebar es un panel deslizante con backdrop.
+- **Docs**: README (sección «Gestor de Fuentes» + tabla de workflows +
+  estructura) y AGENTS.md (bullet de la web + fila `fuentes_snapshot`).
+- **Verificación**: generador no-op, `node`-check vía `esprima` (sintaxis JS
+  válida), servido con `http.server` (HTML/CSS/JS/JSON → 200), IDs JS↔HTML
+  cruzados, pytest 334 en verde.
+
 ### Título = título del artículo (no la entradilla) al enviar a Telegram — 29/12/2026
 - **Problema**: a Telegram llegaban «títulos» de 110–362 chars que eran la
   entradilla/parrafo de la página. Verificado en vivo: Perplexity Blog guardaba

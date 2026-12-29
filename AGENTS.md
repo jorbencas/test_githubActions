@@ -76,7 +76,8 @@ The movie/series scrapers use a shared SOLID engine:
   - SEO: one post per week max (dedup by week slug)
   - News grouped by category before AI processing
 - **Web (gestor de fuentes)** → `public/` (estático) → `dashboard_update.yml` → Surge.sh
-  - La web guarda cambios en `localStorage`; el snapshot `public/data/fuentes.json` es la fuente inicial (se actualiza exportando desde la web)
+  - La web es un **visor de solo lectura** (sin edición): lee `public/data/fuentes.json` con fetch sin caché
+  - `fuentes_snapshot.yml` regenera ese snapshot desde `FUENTES` (`constants_sources.py`) en cada push que lo toque y lanza el deploy → la web se actualiza sola
 - **PR to blog** → `scraper_workflow.yml` (copia auto-news + recursos + imágenes)
 
 ### GitHub Actions workflows
@@ -93,6 +94,8 @@ The movie/series scrapers use a shared SOLID engine:
 | `optimize_images.yml` | Dispatch from blog | Image optimization for blog |
 | `tests.yml` | Push/PR to master | pytest (266 tests) |
 | `dashboard_update.yml` | Push (`public/**`) | Deploy gestor de fuentes a Surge |
+| `fuentes_snapshot.yml` | Push (`constants_sources.py`) | Regenera `fuentes.json` + despliegue web |
+| `fuentes_discovery.yml` | Diario 07:30 UTC | Descubre fuentes nuevas (IA/blogroll/HN/GitHub) → digest Telegram |
 | `movie_scrapers.yml` | Every 6h (:23/:37/:47) | Scrape "Nueve reinas", "Los ilusos", "El nido" → commit JSON |
 
 ### Modular pipeline (each script is independent)

@@ -1,0 +1,49 @@
+name: "[FUENTES] 🔎 Descubrir fuentes candidatas"
+on:
+  schedule:
+    - cron: '30 7 * * *'   # diario 07:30 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: fuentes-discovery
+  cancel-in-progress: true
+
+jobs:
+  descubrir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 🔎 Descubrir + digest por Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TOKEN_API_ID: ${{ secrets.TOKEN_API_ID }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m scripts.tools.discover_fuentes
+
+      - name: 💾 Commit del historial de sugeridas
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add files/fuentes_sugeridas.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios en el historial."
+          else
+            git commit -m "🔎 Historial de fuentes sugeridas [skip ci]"
+            git pull --rebase origin master
+            git push origin master
+          fi

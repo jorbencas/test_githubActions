@@ -1,0 +1,55 @@
+name: "[WEB] 🔄 Sync fuentes.json desde FUENTES"
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'scripts/utils/constants_sources.py'
+  workflow_dispatch:
+
+# Necesario para commitear (contents) y para lanzar el deploy (actions: gh workflow run)
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: fuentes-snapshot
+  cancel-in-progress: false
+
+jobs:
+  regenerar_snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 🔄 Regenerar public/data/fuentes.json
+        run: python -m scripts.tools.gen_fuentes_json
+
+      - name: 📦 Commit + push si hay cambios
+        run: |
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add public/data/fuentes.json
+          if git diff --staged --quiet; then
+            echo "Sin cambios: el snapshot ya estaba sincronizado."
+          else
+            git commit -m "📦 Sync: regenerar fuentes.json desde FUENTES [skip ci]"
+            git pull --rebase origin master
+            git push origin master
+            echo "SNAPSHOT_PUSHED=1" >> "$GITHUB_ENV"
+          fi
+
+      # El push anterior va con GITHUB_TOKEN y no dispara workflows (anti-recursión),
+      # así que lanzamos el deploy explícitamente (workflow_dispatch sí está exento).
+      - name: 🚀 Desplegar la web (Surge)
+        if: env.SNAPSHOT_PUSHED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run dashboard_update.yml --ref master
