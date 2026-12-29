@@ -53674,12 +53674,409 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "e4ecccc882ab0c03"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f8a1b3c4",
+        "titulo": "Sistema de Asignación Dinámica de Tareas para Brigadistas de Emergencia",
+        "descripcion_corta": "App móvil offline para brigadistas que asigna tareas basadas en ubicación y urgencia, sincronizando datos al recuperar conexión, mejorando tiempos de respuesta.",
+        "descripcion_detallada": "Plataforma móvil y API para gestionar brigadistas y asignarles tareas en tiempo real durante emergencias. La app móvil funciona offline, sincronizando datos (ubicación, estado, tareas completadas) cuando hay conectividad. La API centraliza la información y permite la asignación inteligente de recursos. Ideal para equipos de respuesta rápida en zonas con conectividad intermitente.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo de la aplicación móvil multiplataforma para iOS y Android.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Permite un desarrollo rápido y compartido entre plataformas móviles, ideal para la usabilidad offline y sincronización."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework backend robusto y escalable para la API de gestión de brigadistas y tareas.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://nestjs.com/",
+              "por_que": "Proporciona una estructura modular y escalable, con soporte nativo para TypeScript y patrones de diseño modernos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil NoSQL para persistencia de datos offline y sincronización.",
+              "version_sugerida": "^11.0.0",
+              "url_docs": "https://realm.io/",
+              "por_que": "Facilita la gestión de datos locales y la sincronización automática con un backend, crucial para el modo offline."
+            },
+            {
+              "nombre": "Mapbox GL JS",
+              "categoria": "libreria",
+              "descripcion": "Librería para renderizar mapas interactivos y mostrar la ubicación de brigadistas y emergencias.",
+              "version_sugerida": "^2.14.0",
+              "url_docs": "https://docs.mapbox.com/mapbox-gl-js/",
+              "por_que": "Ofrece mapas personalizables y funcionalidades de geolocalización avanzadas, esenciales para la asignación de tareas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional robusta para almacenar información de brigadistas, incidentes y tareas.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporte para datos geoespaciales (PostGIS) y transacciones ACID, garantizando la integridad de los datos críticos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización para desplegar la API y la base de datos de forma consistente.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura entornos de desarrollo y producción idénticos, simplificando el despliegue y la gestión."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API y componentes de la aplicación móvil.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración de forma sencilla y eficiente en TypeScript."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Asignación automática de tareas a brigadistas según proximidad y disponibilidad",
+          "Modo offline en la app móvil con sincronización automática de datos",
+          "Visualización de incidentes y brigadistas en un mapa interactivo",
+          "Actualización de estado de tareas en tiempo real",
+          "Registro de informes post-incidente con fotos y notas"
+        ],
+        "casos_uso": [
+          "Un jefe de bomberos asigna rápidamente brigadistas a un incendio forestal.",
+          "Un paramédico recibe una alerta de emergencia y navega al lugar sin cobertura móvil.",
+          "Un equipo de rescate actualiza el estado de las víctimas mientras está en una zona sin señal.",
+          "La central de emergencias visualiza la ubicación y estado de todos los equipos desplegados.",
+          "Se genera un informe detallado del incidente una vez recuperada la conexión."
+        ],
+        "reglas_negocio": [
+          "Solo los supervisores autorizados pueden asignar tareas de alta prioridad.",
+          "Las tareas se asignan a brigadistas dentro de un radio de 10 km del incidente.",
+          "Los brigadistas deben confirmar la recepción de una tarea en menos de 5 minutos.",
+          "Los datos de ubicación se registran cada 30 segundos cuando la app está activa.",
+          "Los informes completados se validan por un supervisor antes de archivarse permanentemente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de geolocalización (ej. Mapbox, Google Maps)",
+          "Servicios de notificación push (ej. Firebase Cloud Messaging)"
+        ],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos sólidos de TypeScript y desarrollo móvil (React Native)",
+          "Experiencia con bases de datos SQL y NoSQL",
+          "Comprensión de arquitecturas API RESTful"
+        ],
+        "riesgos": [
+          "Complejidad en la sincronización de datos offline/online con posibles conflictos.",
+          "Rendimiento de la geolocalización y el mapa en dispositivos de gama baja.",
+          "Seguridad de los datos sensibles de incidentes y personal.",
+          "Dependencia de servicios de mapas externos y sus costes.",
+          "Adopción por parte de los brigadistas acostumbrados a métodos tradicionales."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "2a148df8ea81cbd3"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c3287f2e53718399"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g9h8i7j6",
+        "titulo": "Plataforma de Gestión de Activos y Mantenimiento para Pequeños Negocios de Hostelería",
+        "descripcion_corta": "Sistema web para registrar equipos (cafeteras, hornos), programar mantenimiento preventivo y registrar incidencias, reduciendo tiempos de inactividad.",
+        "descripcion_detallada": "Una aplicación web SaaS dirigida a pequeños restaurantes y cafeterías para gestionar su inventario de equipos críticos. Permite registrar detalles del equipo, programar mantenimientos preventivos con recordatorios automáticos y documentar averías. El objetivo es minimizar el tiempo de inactividad de equipos esenciales (cafeteras, hornos, TPVs) y optimizar costes de reparación.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Flask",
+              "categoria": "framework",
+              "descripcion": "Microframework web para construir la API RESTful y la lógica de negocio.",
+              "version_sugerida": "2.3",
+              "url_docs": "https://flask.palletsprojects.com/",
+              "por_que": "Ligero y flexible, ideal para un proyecto de alcance reducido, permitiendo una rápida iteración en la API."
+            },
+            {
+              "nombre": "HTMX",
+              "categoria": "framework",
+              "descripcion": "Librería para añadir interactividad al HTML sin necesidad de mucho JavaScript.",
+              "version_sugerida": "1.9",
+              "url_docs": "https://htmx.org/",
+              "por_que": "Simplifica la creación de interfaces de usuario dinámicas para la gestión de equipos y tareas, minimizando la complejidad del frontend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL de forma segura y eficiente.",
+              "version_sugerida": "2.0",
+              "url_docs": "https://www.sqlalchemy.org/",
+              "por_que": "Abstrae las consultas SQL, facilitando la gestión de datos y la prevención de inyecciones SQL."
+            },
+            {
+              "nombre": "APScheduler",
+              "categoria": "libreria",
+              "descripcion": "Planificador de tareas para programar recordatorios de mantenimiento.",
+              "version_sugerida": "3.9",
+              "url_docs": "https://apscheduler.readthedocs.io/",
+              "por_que": "Permite ejecutar funciones periódicamente, como enviar emails de aviso de mantenimiento programado."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos ligera y autocontenida, ideal para un despliegue sencillo.",
+              "version_sugerida": "3.40",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "No requiere un servidor de base de datos separado, facilitando la configuración inicial y el despliegue para pequeños negocios."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API y lógica de negocio.",
+              "version_sugerida": "7.4",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Potente y extensible, facilita la creación de tests unitarios y de integración para la API Flask."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro detallado de equipos con especificaciones técnicas.",
+          "Programación de mantenimientos preventivos con recordatorios por email.",
+          "Registro de incidencias y averías con historial de reparaciones.",
+          "Dashboard con resumen del estado de los equipos críticos.",
+          "Gestión de proveedores de servicios de mantenimiento."
+        ],
+        "casos_uso": [
+          "Un dueño de cafetería programa la limpieza trimestral de su máquina espresso.",
+          "El gerente de un restaurante recibe un email avisando que el horno necesita revisión.",
+          "Se registra una avería en la freidora y se busca historial de reparaciones.",
+          "Se consulta el estado de la nevera principal antes de un evento importante.",
+          "Se añade un nuevo proveedor de servicio técnico para equipos de cocina."
+        ],
+        "reglas_negocio": [
+          "Los mantenimientos preventivos deben programarse con al menos 7 días de antelación.",
+          "Las incidencias se categorizan por urgencia (baja, media, alta).",
+          "Los equipos marcados como 'fuera de servicio' no se consideran disponibles.",
+          "Cada equipo debe tener asociado al menos un proveedor de servicio.",
+          "Solo los usuarios con rol 'administrador' pueden modificar la lista de equipos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Servicio de envío de emails (ej. SendGrid, Mailgun)"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y web",
+          "Comprensión de bases de datos relacionales",
+          "Familiaridad con HTML y CSS"
+        ],
+        "riesgos": [
+          "Baja adopción si la interfaz no es intuitiva para usuarios no técnicos.",
+          "Problemas de configuración del servicio de email para recordatorios.",
+          "Escalabilidad limitada si el negocio crece mucho y necesita más funcionalidades.",
+          "Mantenimiento de la base de datos SQLite si los datos crecen significativamente."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "814b19386488dd94"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c3287f2e53718399"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k1j2i3h4",
+        "titulo": "Sistema de Gestión de Crédito y Riesgo para Cooperativas de Ahorro y Crédito Pequeñas",
+        "descripcion_corta": "API y dashboard para evaluar solicitudes de crédito, calcular riesgo crediticio y gestionar préstamos en cooperativas pequeñas, cumpliendo normativas locales.",
+        "descripcion_detallada": "Una solución backend (API) y un dashboard web para cooperativas de ahorro y crédito de tamaño reducido. Facilita la evaluación automatizada de solicitudes de crédito basándose en criterios definidos (historial, ingresos, etc.) y calcula un score de riesgo. Permite el seguimiento de préstamos y el cumplimiento de normativas financieras locales. Diseñado para ser simple y seguro.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "api",
+          "web",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para construir la API RESTful.",
+              "version_sugerida": "1.18",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Excelente rendimiento y facilidad de uso para crear endpoints API eficientes y robustos."
+            },
+            {
+              "nombre": "Vue.js",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo para construir el dashboard de administración interactivo.",
+              "version_sugerida": "3.2",
+              "url_docs": "https://vuejs.org/",
+              "por_que": "Permite crear interfaces de usuario reactivas y modulares de forma eficiente, integrándose bien con la API."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica las operaciones de base de datos, incluyendo migraciones y manejo de transacciones."
+            },
+            {
+              "nombre": "Go-JWT",
+              "categoria": "libreria",
+              "descripcion": "Librería para manejar tokens JWT para autenticación y autorización segura.",
+              "version_sugerida": "4.3",
+              "url_docs": "https://github.com/golang-jwt/jwt",
+              "por_que": "Esencial para proteger la API y el dashboard, asegurando que solo usuarios autorizados accedan a datos sensibles."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos relacional robusta y segura, adecuada para datos financieros.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Fiabilidad, transacciones ACID, soporte para extensiones (como análisis de datos) y seguridad robusta."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker Compose",
+              "categoria": "infraestructura",
+              "descripcion": "Orquestación de contenedores para el entorno de desarrollo y despliegue.",
+              "version_sugerida": "2.17",
+              "url_docs": "https://docs.docker.com/compose/",
+              "por_que": "Facilita la gestión de la API, la base de datos y el frontend como servicios interconectados."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Suite de testing para Go, con aserciones y mocks.",
+              "version_sugerida": "1.8",
+              "url_docs": "https://pkg.go.dev/github.com/stretchr/testify",
+              "por_que": "Proporciona herramientas para escribir tests unitarios y de integración completos para la lógica Go."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "OpenAPI (Swagger)",
+              "categoria": "otros",
+              "descripcion": "Generación automática de especificaciones de API para documentación y pruebas.",
+              "version_sugerida": "3.0",
+              "url_docs": "https://swagger.io/",
+              "por_que": "Documentación clara y estandarizada de la API, facilitando la integración y el consumo por parte del frontend."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Módulo de registro y validación de solicitudes de crédito.",
+          "Motor de cálculo de riesgo crediticio configurable.",
+          "Gestión del ciclo de vida del préstamo (aprobación, desembolso, pago, cobro).",
+          "Dashboard con métricas clave de cartera y riesgo.",
+          "Generación de informes regulatorios básicos."
+        ],
+        "casos_uso": [
+          "Un analista de crédito evalúa una solicitud de préstamo usando el score de riesgo generado.",
+          "El comité de crédito revisa las solicitudes aprobadas para el mes.",
+          "Un miembro de la cooperativa consulta el estado de su préstamo.",
+          "El gerente supervisa la salud general de la cartera de préstamos a través del dashboard.",
+          "Se genera un informe trimestral de morosidad para la junta directiva."
+        ],
+        "reglas_negocio": [
+          "El score de riesgo se recalcula automáticamente ante cambios en los datos del solicitante.",
+          "Los préstamos con morosidad superior a 90 días se marcan para cobro especial.",
+          "La tasa de interés se ajusta según el nivel de riesgo del solicitante.",
+          "Solo los administradores pueden modificar los parámetros del motor de riesgo.",
+          "Los datos de los socios y préstamos deben encriptarse en reposo y en tránsito."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Regulaciones financieras locales (ej. leyes bancarias, normativas de protección de datos)"
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia avanzada en Go y desarrollo de APIs",
+          "Conocimientos sólidos de bases de datos relacionales y seguridad",
+          "Comprensión de principios de finanzas y gestión de riesgos"
+        ],
+        "riesgos": [
+          "Cumplimiento normativo: cambios en regulaciones pueden requerir actualizaciones frecuentes.",
+          "Seguridad: manejo de datos financieros sensibles exige medidas de seguridad robustas.",
+          "Precisión del modelo de riesgo: un modelo inadecuado puede llevar a pérdidas financieras.",
+          "Integración con sistemas legados de cooperativas existentes.",
+          "Complejidad en la gestión de diferentes tipos de préstamos y sus reglas asociadas."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "c450b44d99f568b5"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "c3287f2e53718399"
+      }
     }
   ],
   "ultimos_hashes": [
-    "c7f23a3ec51410ba",
-    "c2bf6c10ac936d59",
-    "0ea153c6b4e41789",
     "70047bfee0e43e8b",
     "aa0cffc038b566da",
     "d174b5cfda5e0200",
@@ -53776,8 +54173,11 @@
     "fd4943ff847312ff",
     "499f1e67ddb9bc23",
     "8e2c6d2aae88defd",
-    "2a5e80b1cbf20848"
+    "2a5e80b1cbf20848",
+    "2a148df8ea81cbd3",
+    "814b19386488dd94",
+    "c450b44d99f568b5"
   ],
-  "total_generados": 388,
-  "fecha_ultima_generacion": "2026-12-29T11:58:18.208063"
+  "total_generados": 391,
+  "fecha_ultima_generacion": "2026-12-29T19:44:16.168205"
 }
