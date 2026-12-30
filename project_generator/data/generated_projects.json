@@ -54207,11 +54207,270 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "d61288caf4737a6b"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Sistema de Gestión de Comedores Escolares y Alérgenos",
+        "descripcion_corta": "App web para comedores escolares que gestiona menús, inventario y alerta sobre alérgenos para nutricionistas y padres.",
+        "descripcion_detallada": "Plataforma web para nutricionistas escolares que permite definir menús semanales, gestionar inventario de ingredientes y detectar automáticamente posibles alérgenos en las combinaciones. Los padres pueden consultar el menú diario y recibir alertas si algún plato contiene alérgenos registrados para sus hijos.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web robusto para la gestión de la lógica de negocio, modelos de datos y API REST.",
+              "version_sugerida": "4.2.x",
+              "url_docs": "https://docs.djangoproject.com/en/4.2/",
+              "por_que": "Permite un desarrollo rápido y seguro de aplicaciones web complejas con ORM integrado y sistema de autenticación."
+            },
+            {
+              "nombre": "DRF (Django REST framework)",
+              "categoria": "framework",
+              "descripcion": "Toolkit para construir Web APIs sobre Django.",
+              "version_sugerida": "3.14.x",
+              "url_docs": "https://www.django-rest-framework.org/",
+              "por_que": "Facilita la serialización de datos y la creación de endpoints API RESTful necesarios para la comunicación con el frontend."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones.",
+              "version_sugerida": "2.x",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Utilizada para validar la entrada de datos en la API y para definir la estructura de los modelos de datos de alérgenos y menús."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Sistema gestor de bases de datos relacional.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Ofrece robustez, soporte para tipos de datos complejos y extensiones útiles para la gestión de inventarios y relaciones de alérgenos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.x",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Proporciona entornos de desarrollo y producción consistentes, simplificando la configuración y el despliegue de la aplicación."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.x",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Permite escribir tests claros y mantenibles para la lógica de negocio, la API y la detección de alérgenos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Definición y publicación de menús semanales.",
+          "Gestión de inventario de ingredientes con control de stock.",
+          "Sistema de alerta de alérgenos basado en ingredientes.",
+          "Consulta de menú diario y perfil de alérgenos para padres.",
+          "Generación de informes de nutrición y consumo."
+        ],
+        "casos_uso": [
+          "Nutricionista define el menú de la semana y registra alérgenos.",
+          "Sistema alerta al nutricionista si un menú contiene alérgenos críticos.",
+          "Padre consulta el menú del día y verifica si hay alérgenos para su hijo.",
+          "Gestor de inventario recibe alertas de bajo stock de ingredientes.",
+          "Administrador genera informe de consumo de platos por curso."
+        ],
+        "reglas_negocio": [
+          "Un plato solo puede ser agregado al menú si sus ingredientes son compatibles con los alérgenos registrados.",
+          "El inventario de ingredientes se reduce automáticamente al asignar un plato al menú diario.",
+          "Los padres solo pueden ver los menús de los hijos registrados en el sistema.",
+          "Las alertas de alérgenos se activan si el ingrediente está marcado como alérgeno común (gluten, lactosa, frutos secos, etc.).",
+          "El sistema no permite la asignación de menús si el stock de un ingrediente es insuficiente."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Listas de alérgenos comunes y bases de datos de ingredientes (ej. Open Food Facts)."
+        ],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y Django.",
+          "Entendimiento de bases de datos relacionales.",
+          "Conceptos básicos de desarrollo web (HTML, CSS, JS para el frontend)."
+        ],
+        "riesgos": [
+          "Complejidad en la gestión de alérgenos cruzados y la precisión de la base de datos de ingredientes.",
+          "Necesidad de una interfaz de usuario intuitiva para nutricionistas y padres.",
+          "Escalabilidad si el número de escuelas o alumnos es muy alto.",
+          "Cumplimiento de normativas de seguridad alimentaria y protección de datos (GDPR)."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-15T10:00:00Z",
+        "hash_unicidad": "7f9dd21e023f1461"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a77b9b72c8e2b536"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "g1h2i3j4k5l6",
+        "titulo": "Plataforma de Gestión de Invernaderos Domésticos Inteligentes",
+        "descripcion_corta": "App móvil y web para aficionados a la horticultura que monitoriza y controla invernaderos domésticos (luz, riego, temperatura).",
+        "descripcion_detallada": "Sistema integrado que permite a usuarios domésticos monitorizar y controlar sus invernaderos inteligentes a través de una app móvil y una interfaz web. Gestiona automáticamente luz, riego, temperatura y humedad basándose en perfiles de cultivo, con notificaciones y recomendaciones.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Framework para construir apps móviles nativas con React.",
+              "version_sugerida": "0.71.x",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite desarrollar una única base de código para iOS y Android, ideal para un alcance amplio con recursos limitados."
+            },
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework web minimalista para Node.js.",
+              "version_sugerida": "4.18.x",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona una API RESTful simple para la comunicación entre la app móvil, la interfaz web y los dispositivos IoT."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "MQTT.js",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT para Node.js y navegadores.",
+              "version_sugerida": "4.3.x",
+              "url_docs": "https://github.com/mqttjs/MQTT.js",
+              "por_que": "Protocolo ligero ideal para la comunicación entre la API y los microcontroladores del invernadero (ESP32, Raspberry Pi)."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Motor de base de datos SQL embebido.",
+              "version_sugerida": "3.41.x",
+              "url_docs": "https://www.sqlite.org/docs.html",
+              "por_que": "Suficiente para almacenar datos de configuración y lecturas de sensores de un número limitado de invernaderos domésticos."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto",
+              "categoria": "infraestructura",
+              "descripcion": "Broker MQTT ligero y de código abierto.",
+              "version_sugerida": "2.0.x",
+              "url_docs": "https://mosquitto.org/documentation/",
+              "por_que": "Actúa como intermediario central para el intercambio de mensajes entre los dispositivos IoT y la API."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript y TypeScript.",
+              "version_sugerida": "29.x",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración para la lógica de la aplicación móvil y la API."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "ESP32 / Raspberry Pi Pico W",
+              "categoria": "otros",
+              "descripcion": "Microcontroladores con conectividad WiFi.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Plataforma de hardware para leer sensores (temperatura, humedad, luz) y controlar actuadores (luces, bombas de riego)."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Monitorización en tiempo real de luz, temperatura, humedad y riego.",
+          "Control manual y automático de luces y sistema de riego.",
+          "Perfiles de cultivo predefinidos (tomate, lechuga, hierbas).",
+          "Notificaciones push sobre condiciones críticas o necesidad de intervención.",
+          "Visualización de datos históricos y tendencias."
+        ],
+        "casos_uso": [
+          "El usuario recibe una alerta de baja humedad en su invernadero y activa el riego desde la app.",
+          "El sistema enciende automáticamente las luces de crecimiento al anochecer según el perfil del cultivo.",
+          "El usuario consulta el historial de temperatura para entender el crecimiento de sus plantas.",
+          "Se configuran parámetros para un nuevo perfil de cultivo de pimientos.",
+          "La app notifica al usuario que el nivel de agua del depósito de riego está bajo."
+        ],
+        "reglas_negocio": [
+          "La temperatura y humedad se mantienen dentro de rangos definidos por el perfil de cultivo seleccionado.",
+          "El riego se activa solo si la humedad del sustrato está por debajo de un umbral y si no está programado un ciclo de lluvia.",
+          "Las luces se encienden/apagan según el fotoperiodo requerido por el cultivo y la luz ambiental.",
+          "Las notificaciones se envían solo para eventos críticos o cuando se requiere acción del usuario.",
+          "La comunicación con los dispositivos IoT se realiza a través del broker MQTT."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Sensores de temperatura, humedad, luz (ej. DHT22, BH1750).",
+          "Actuadores (relés para luces, bombas de agua).",
+          "Microcontroladores (ESP32, Raspberry Pi Pico W)."
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de TypeScript y React Native.",
+          "Comprensión de protocolos IoT como MQTT.",
+          "Familiaridad con microcontroladores y electrónica básica (opcional, para la parte de hardware).",
+          "Conocimientos básicos de desarrollo backend con Node.js/Express."
+        ],
+        "riesgos": [
+          "Fiabilidad de la conexión WiFi de los dispositivos IoT.",
+          "Complejidad en la configuración inicial del hardware para usuarios no técnicos.",
+          "Seguridad de la comunicación entre dispositivos y la nube.",
+          "Variabilidad en las condiciones ambientales externas que afectan al invernadero."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-02-15T10:02:00Z",
+        "hash_unicidad": "e6324d5d3dad13cb"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "a77b9b72c8e2b536"
+      }
     }
   ],
   "ultimos_hashes": [
-    "aa0cffc038b566da",
-    "d174b5cfda5e0200",
     "242d63d3c9255a1c",
     "b607ae1761ff7410",
     "2b79dda4dfb0acef",
@@ -54309,8 +54568,10 @@
     "2a148df8ea81cbd3",
     "814b19386488dd94",
     "c450b44d99f568b5",
-    "ece39cb75628cded"
+    "ece39cb75628cded",
+    "7f9dd21e023f1461",
+    "e6324d5d3dad13cb"
   ],
-  "total_generados": 392,
-  "fecha_ultima_generacion": "2026-12-30T11:30:38.275096"
+  "total_generados": 394,
+  "fecha_ultima_generacion": "2026-12-30T18:59:10.969078"
 }
