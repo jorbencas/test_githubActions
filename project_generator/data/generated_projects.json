@@ -54074,10 +54074,142 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "c3287f2e53718399"
       }
+    },
+    {
+      "proyecto": {
+        "id": "c3b2a1f6e5d4",
+        "titulo": "Asistente IA para Diagnóstico y Seguimiento de Cultivos de Café",
+        "descripcion_corta": "App móvil con IA que ayuda a pequeños caficultores a identificar enfermedades y plagas en sus cultivos mediante fotos y seguimiento.",
+        "descripcion_detallada": "Proporciona a pequeños caficultores una herramienta móvil para diagnosticar enfermedades y plagas en sus cafetales. El usuario toma una foto de la planta afectada, la IA la analiza y sugiere posibles diagnósticos y tratamientos. Permite el seguimiento del progreso de la enfermedad y la efectividad del tratamiento.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento escrito en Go.",
+              "version_sugerida": "1.21.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Proporciona un enrutamiento rápido y un middleware eficiente para la API que procesará las imágenes y las consultas de diagnóstico."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "Kit de herramientas de UI de Google para crear aplicaciones compiladas nativamente para móvil, web y escritorio desde una única base de código.",
+              "version_sugerida": "3.16.0",
+              "url_docs": "https://flutter.dev/",
+              "por_que": "Permite crear una interfaz de usuario rica y responsiva en la aplicación móvil para la captura de imágenes y visualización de resultados."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "GORM",
+              "categoria": "libreria",
+              "descripcion": "ORM (Object Relational Mapper) para Go con soporte para múltiples bases de datos.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Simplifica la interacción con la base de datos PostgreSQL para almacenar información de cultivos, diagnósticos y tratamientos."
+            },
+            {
+              "nombre": "OpenCV",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de código abierto para visión por computadora y procesamiento de imágenes.",
+              "version_sugerida": "4.8.x",
+              "url_docs": "https://opencv.org/about/",
+              "por_que": "Necesaria para el preprocesamiento de imágenes antes de enviarlas al modelo de IA o para análisis básicos de características de las plantas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Robusto para almacenar datos estructurados de cultivos, diagnósticos, tratamientos y perfiles de usuario, con capacidad para extensiones."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación de Imágenes (CNN)",
+              "categoria": "ia_ml",
+              "descripcion": "Red Neuronal Convolucional para identificar patrones y clasificar imágenes.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Utilizada para detectar y clasificar enfermedades y plagas comunes en los cultivos de café a partir de las fotos proporcionadas por el usuario."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Testify",
+              "categoria": "testing",
+              "descripcion": "Conjunto de herramientas de testing para Go.",
+              "version_sugerida": "1.10.0",
+              "url_docs": "https://github.com/stretchr/testify",
+              "por_que": "Proporciona aserciones y mocks para facilitar la escritura de tests unitarios y de integración para la API y la lógica de negocio en Go."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Captura de fotos de plantas afectadas por plagas o enfermedades.",
+          "Diagnóstico de enfermedades/plagas mediante modelo de IA.",
+          "Sugerencias de tratamientos y medidas preventivas.",
+          "Seguimiento histórico de diagnósticos y tratamientos por planta/parcela.",
+          "Base de conocimiento sobre enfermedades y plagas del café.",
+          "Modo offline para diagnóstico básico (si se despliega modelo localmente)."
+        ],
+        "casos_uso": [
+          "Un caficultor fotografía una hoja con manchas extrañas y la app identifica 'Roja del cafeto'.",
+          "La app sugiere un fungicida específico y la dosis recomendada para tratar la roya.",
+          "El caficultor registra la aplicación del tratamiento y toma nuevas fotos para monitorizar la evolución.",
+          "El agricultor consulta el historial de enfermedades de una parcela específica."
+        ],
+        "reglas_negocio": [
+          "El diagnóstico de IA se basa en un conjunto predefinido de enfermedades y plagas.",
+          "Los tratamientos sugeridos son recomendaciones generales y deben ser validados por un experto local si es posible.",
+          "Los datos de los cultivos y diagnósticos son privados del usuario.",
+          "Se requiere conexión a internet para el diagnóstico principal (servidor IA)."
+        ],
+        "por_que_ia": "La IA (CNN) se utiliza para la clasificación automática de imágenes de plantas de café, identificando enfermedades y plagas específicas. Esto permite a los agricultores obtener diagnósticos rápidos y precisos sin necesidad de un experto presencial, mejorando la toma de decisiones y la salud del cultivo.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [
+          "Dataset de imágenes de enfermedades y plagas del café (ej. PlantVillage, Kaggle)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia sólida con Go y desarrollo backend.",
+          "Conocimientos de Flutter para desarrollo móvil multiplataforma.",
+          "Experiencia en entrenamiento y despliegue de modelos de Machine Learning (visión por computadora).",
+          "Comprensión de bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Calidad y representatividad del dataset de entrenamiento de IA.",
+          "Precisión del modelo de IA en condiciones de iluminación variables y diferentes variedades de café.",
+          "Despliegue y mantenimiento del modelo de IA (local o en la nube).",
+          "Gestión de la latencia en la respuesta de la IA."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "ia_generativa",
+        "fecha_generacion": "2024-02-20T10:02:00Z",
+        "hash_unicidad": "ece39cb75628cded"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "d61288caf4737a6b"
+      }
     }
   ],
   "ultimos_hashes": [
-    "70047bfee0e43e8b",
     "aa0cffc038b566da",
     "d174b5cfda5e0200",
     "242d63d3c9255a1c",
@@ -54176,8 +54308,9 @@
     "2a5e80b1cbf20848",
     "2a148df8ea81cbd3",
     "814b19386488dd94",
-    "c450b44d99f568b5"
+    "c450b44d99f568b5",
+    "ece39cb75628cded"
   ],
-  "total_generados": 391,
-  "fecha_ultima_generacion": "2026-12-29T19:44:16.168205"
+  "total_generados": 392,
+  "fecha_ultima_generacion": "2026-12-30T01:09:32.061252"
 }
