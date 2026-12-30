@@ -28,22 +28,26 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: 🔎 Descubrir + digest por Telegram
+      - name: 🔎 Descubrir + dar de alta en FUENTES
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TOKEN_API_ID: ${{ secrets.TOKEN_API_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        # Sin --telegram: las validadas se añaden solas a constants_sources.py
+        # y el resto (scrapers, web, snapshot) las recoge sin más pasos.
         run: python -m scripts.tools.discover_fuentes
 
-      - name: 💾 Commit del historial de sugeridas
+      - name: 💾 Commit de fuentes añadidas + historial
         run: |
           git config --local user.email "actions@github.com"
           git config --local user.name "GitHub Actions"
-          git add files/fuentes_sugeridas.json
+          git add scripts/utils/constants_sources.py files/fuentes_sugeridas.json
           if git diff --staged --quiet; then
-            echo "Sin cambios en el historial."
+            echo "Sin cambios: nada que dar de alta."
           else
-            git commit -m "🔎 Historial de fuentes sugeridas [skip ci]"
+            # Sin [skip ci]: tocar constants_sources.py debe disparar
+            # fuentes_snapshot.yml (regenera fuentes.json + deploy de la web).
+            git commit -m "🔎 Fuentes añadidas automáticamente por discover_fuentes"
             git pull --rebase origin master
             git push origin master
           fi

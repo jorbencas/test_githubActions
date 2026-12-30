@@ -2,7 +2,46 @@
 
 ## Cambios recientes
 
+### Descubrimiento de fuentes: alta automática en FUENTES (sin Telegram) — 30/12/2026
+- **Decisión del usuario**: el digest de Telegram **no** debe mandarse; las
+  fuentes candidatas **se añaden solas** a `FUENTES`
+  (`scripts/utils/constants_sources.py`) según su categoría, y con eso basta
+  para que se usen. Sustituye al paso manual de «copia la línea y haz push».
+- **Nuevo `insertar_en_constants()`** en `scripts/tools/discover_fuentes.py`:
+  escribe un bloque fechado justo antes del cierre de `FUENTES`, agrupado por
+  las 3 categorías (`# 📰 NOTICIAS TECH` / `# 🛠 HERRAMIENTAS/DEV` /
+  `# 🎬 CINE/SERIES`). Se parsea el archivo con `ast` (no se confía en el
+  `FUENTES` importado al arrancar) y el alta es el único escritor del fichero.
+- **Duplicados**: además de `ya_existe()` (dominio con subdominios, `github.com`
+  por ruta completa, dominios de ruido), se comprueba **el nombre de la clave**
+  (evita `"Xataka"` duplicado) y **`public/data/fuentes.json`**, donde viven las
+  9 fuentes cine (`"proyecto": "cine"`) que no están en `constants_sources.py`
+  — sin esto, `SensaCine`/`FormulaTV` se volvían a proponer cada día. Las 4
+  estrategias y `main` usan ya `fuentes_registradas()` (FUENTES + web).
+- **CRLF preservado**: `constants_sources.py` usa `\r\n`; se lee/escribe con
+  `newline=""` para no convertir el fichero entero a LF (habría reescrito las
+  900 líneas).
+- **Telegram pasa a opcional** (`--telegram`). Por defecto solo imprime el
+  informe en el log del workflow: `✅ Añadidas a …: N` + `↷ Omitidas: M
+  (motivo×n)`, y cada candidata sale como `✔ Añadida:` o `↷ Omitida (motivo):`
+  en lugar de `Pegar:`.
+- **Workflow `fuentes_discovery.yml`**: commitea también
+  `scripts/utils/constants_sources.py` y **sin `[skip ci]`** a propósito —
+  tocar ese fichero dispara `fuentes_snapshot.yml` → regenera `fuentes.json`
+  → deploy a Surge, así la web y los scrapers se enteran solos. El historial
+  `files/fuentes_sugeridas.json` sigue commiteándose igual.
+- **No se guarda el historial si el fallo fue de fichero** (`no se pudo
+  parsear FUENTES`): así el próximo run reintenta en vez de dar las candidatas
+  por vistas.
+- **Tests** `tests/test_discover_fuentes.py` (33 en verde; **367 en verde**
+  con `pytest tests/`): parseo del archivo, alta + dedup (URL, nombre y fuente
+  solo-web), dry-run que no escribe, preservación de CRLF, archivo roto que no
+  se toca e informe con `anadidas`/`omitidas`.
+
 ### Descubrimiento automático de fuentes → digest diario en Telegram — 29/12/2026
+> **Obsoleto desde 30/12/2026**: la entrega por Telegram se sustituyó por el
+> alta automática en `FUENTES` (ver entrada de arriba). Se mantiene como
+> historia de la decisión original.
 - **Nuevo `scripts/tools/discover_fuentes.py`** (+ `fuentes_discovery.yml`,
   diario 07:30 UTC + dispatch): busca fuentes nuevas **sin intervención** y
   manda un digest con la línea lista para pegar en `constants_sources.py`

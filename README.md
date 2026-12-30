@@ -80,9 +80,14 @@ La web **no edita el repo**: es un visor. Para añadir, cambiar o borrar una fue
 `scripts/tools/discover_fuentes.py` propone fuentes nuevas con 4 estrategias —
 IA (Gemini), blogrolls de las fuentes existentes, dominios repetidos en Hacker
 News y awesome lists de GitHub —, las valida (URL viva + contenido reciente ≤30
-días + score IA ≥7) y manda un **digest a Telegram** con la línea lista para
-pegar en `constants_sources.py`. El historial `files/fuentes_sugeridas.json`
-evita repetir candidatas.
+días + score IA ≥7) y **las da de alta sola** en `FUENTES`
+(`scripts/utils/constants_sources.py`), agrupadas por categoría. Deduplica
+contra el archivo en disco **y** contra `public/data/fuentes.json` (donde viven
+las fuentes cine que no están en `constants_sources.py`), así que no repite lo
+ya registrado. El alta es lo que hace que los scrapers las usen y que
+`fuentes_snapshot` actualice la web. El informe por Telegram es opcional
+(`--telegram`); el historial `files/fuentes_sugeridas.json` evita repetir
+candidatas.
 
 **Estructura:**
 ```
@@ -280,7 +285,7 @@ public/                       🌐 Gestor de fuentes (visor de solo lectura)
 | `optimize_images` | Manual (dispatch desde blog) | Optimización de imágenes |
 | `dashboard_update` | Push (`public/**`) | Deploy del gestor de fuentes a Surge |
 | `fuentes_snapshot` | Push (`constants_sources.py`) | Regenera `fuentes.json` y despliega la web |
-| `fuentes_discovery` | Diario 07:30 UTC | **Busca fuentes nuevas** (IA + blogrolls + HN + GitHub) → digest en Telegram |
+| `fuentes_discovery` | Diario 07:30 UTC | **Busca fuentes nuevas** (IA + blogrolls + HN + GitHub) → las añade a `constants_sources.py` |
 | `tests` | Push/PR a master | pytest (306 tests) |
 | `translate_descriptions` | Manual | Traducción de descripciones resources |
 

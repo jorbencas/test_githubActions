@@ -3548,6 +3548,22 @@
     "subtipo": "awesome",
     "selector": "article a[href], li a[href]"
   },
+  "Vidaextra": {
+    "url": "https://vidaextra.com/",
+    "rss": "https://vidaextra.com/index.xml",
+    "tipo": "noticia"
+  },
+  "prompts.chat": {
+    "url": "https://github.com/f/prompts.chat",
+    "selector": "article a[href], li a[href]",
+    "tipo": "herramienta",
+    "subtipo": "awesome"
+  },
+  "Espinof": {
+    "url": "https://www.espinof.com",
+    "rss": "https://www.espinof.com/index.xml",
+    "proyecto": "cine"
+  },
   "FormulaTV Calendario": {
     "url": "https://www.formulatv.com/calendario/series/",
     "subtipo": "estreno",

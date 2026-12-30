@@ -13,15 +13,23 @@ Validación estricta antes de proponer: dominio/URL no está en FUENTES ni en
 el historial, la URL responde y tiene contenido reciente (feed con ≥2 items
 ≤30 días, o ≥5 enlaces de artículos). Puntuación IA ≥7.
 
-Envía un digest por Telegram con la línea lista para pegar en
-`scripts/utils/constants_sources.py`. El historial
-`files/fuentes_sugeridas.json` evita repetir candidatas (se purga a 180 días).
+Las validadas se dan de alta SOLO en `FUENTES`
+(`scripts/utils/constants_sources.py`), agrupadas por categoría y sin duplicar
+lo ya registrado: se comprueba el archivo en disco **y**
+`public/data/fuentes.json`, donde viven las fuentes cine (`"proyecto": "cine"`)
+que no están en `constants_sources.py`. El alta es lo que hace que los
+scrapers las usen (leen `FUENTES`) y que `fuentes_snapshot` actualice la web.
+El digest por Telegram es opcional (`--telegram`).
+El historial `files/fuentes_sugeridas.json` evita repetir candidatas (se purga
+a 180 días).
 
 Uso:
     python -m scripts.tools.discover_fuentes
-    python -m scripts.tools.discover_fuentes --dry-run   # sin enviar ni guardar
+    python -m scripts.tools.discover_fuentes --dry-run   # sin escribir ni enviar
+    python -m scripts.tools.discover_fuentes --telegram  # además, digest a TG
 """
 import argparse
+import ast
 import json
 import re
 import sys
@@ -45,6 +53,8 @@ from utils.disponibilidad import verificar_url  # noqa: E402
 from utils.telegram_client import TelegramClient  # noqa: E402
 
 HISTORIAL_PATH = ROOT / "files" / "fuentes_sugeridas.json"
+CONSTANTS_PATH = ROOT / "scripts" / "utils" / "constants_sources.py"
+FUENTES_WEB_PATH = ROOT / "public" / "data" / "fuentes.json"
 HISTORIAL_DIAS = 180
 UMBRAL_SCORE = 7
 MAX_POR_CATEGORIA = 2
@@ -123,6 +133,34 @@ def urls_conocidas(fuentes: dict) -> set:
     return urls
 
 
+def fuentes_registradas(path: Path = FUENTES_WEB_PATH) -> dict:
+    """Todo lo que ya está dado de alta: `FUENTES` (constants_sources.py) más
+    las entradas que solo viven en la web (`public/data/fuentes.json`), p. ej.
+    las fuentes cine con `"proyecto": "cine"`.
+
+    Sin esto, `SensaCine`/`FormulaTV`… se volverían a proponer cada día porque
+    no están en `constants_sources.py`.
+    """
+    registradas = dict(FUENTES)
+    try:
+        web = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        web = {}
+    if isinstance(web, dict):
+        for nombre, info in web.items():
+            if nombre not in registradas and isinstance(info, dict):
+                registradas[nombre] = info
+    return registradas
+
+
+def dominios_registrados() -> set:
+    return dominios_conocidos(fuentes_registradas())
+
+
+def urls_registradas() -> set:
+    return urls_conocidas(fuentes_registradas())
+
+
 def _mismo_dominio(a: str, b: str) -> bool:
     """Igualdad de dominio teniendo en cuenta subdominios (foo.com vs blog.foo.com)."""
     if not a or not b:
@@ -145,6 +183,17 @@ def ya_existe(url: str, dominios: set, urls: set) -> bool:
     if dom in DOMINIO_RUIDO:
         return True
     return any(_mismo_dominio(dom, conocido) for conocido in dominios)
+
+
+def clave_novedad(url: str) -> str:
+    """Clave de novedad de una URL: ruta completa en `github.com` (misma regla
+    que `ya_existe`) y dominio en el resto.
+
+    Sin esta regla el historial guardaba `github.com` para cualquier repo y
+    bloqueaba TODAS las candidatas de GitHub durante 180 días.
+    """
+    norm = normalizar_url(url)
+    return norm if norm.startswith("github.com") else normalizar_dominio(url)
 
 
 def categoria_fuente(nombre: str, info: dict) -> str:
@@ -259,7 +308,7 @@ def _http_get(url: str, timeout: int = TIMEOUT) -> str:
 
 
 def _dominios_fuente() -> list:
-    dominios = sorted(dominios_conocidos(FUENTES))
+    dominios = sorted(dominios_registrados())
     return dominios[:250]
 
 
@@ -328,6 +377,7 @@ def sugerencias_blogrolls() -> list:
     elegidas = orden[:12]
 
     candidatas, vistos = [], set()
+    dominios, urls = dominios_registrados(), urls_registradas()
     for nombre, info in elegidas:
         cat = categoria_fuente(nombre, info)
         try:
@@ -342,7 +392,7 @@ def sugerencias_blogrolls() -> list:
                 continue
             if _mismo_dominio(dom, normalizar_dominio(info["url"])):
                 continue
-            if ya_existe(href, dominios_conocidos(FUENTES), urls_conocidas(FUENTES)):
+            if ya_existe(href, dominios, urls):
                 continue
             vistos.add(dom)
             candidatas.append({
@@ -371,12 +421,11 @@ def sugerencias_hn() -> list:
         return []
 
     conteo = {}
+    dominios, urls = dominios_registrados(), urls_registradas()
     for hit in datos.get("hits", []):
         enlace = hit.get("url") or ""
         dom = normalizar_dominio(enlace)
-        if not dom or dom in DOMINIO_RUIDO or ya_existe(
-            enlace, dominios_conocidos(FUENTES), urls_conocidas(FUENTES)
-        ):
+        if not dom or dom in DOMINIO_RUIDO or ya_existe(enlace, dominios, urls):
             continue
         if dom.startswith("github.") or dom.endswith(".github.io"):
             continue
@@ -414,6 +463,7 @@ def sugerencias_github() -> list:
 
     limite = datetime.now(timezone.utc) - timedelta(days=180)
     candidatas = []
+    dominios, urls = dominios_registrados(), urls_registradas()
     for repo in items:
         html_url = repo.get("html_url") or ""
         if not html_url:
@@ -421,7 +471,7 @@ def sugerencias_github() -> list:
         pushed = _fecha(repo.get("pushed_at") or "")
         if pushed and pushed < limite:
             continue
-        if ya_existe(html_url, dominios_conocidos(FUENTES), urls_conocidas(FUENTES)):
+        if ya_existe(html_url, dominios, urls):
             continue
         nombre = repo.get("name") or html_url.rsplit("/", 1)[-1]
         candidatas.append({
@@ -551,6 +601,8 @@ def cargar_historial(path: Path = HISTORIAL_PATH) -> dict:
 
 
 def dominios_sugeridos(historial: dict, hoy: datetime = None) -> set:
+    """Claves de novedad (`clave_novedad`) de lo ya propuesto en los últimos
+    `HISTORIAL_DIAS` días. github.com entra por ruta completa."""
     hoy = hoy or datetime.now(timezone.utc)
     limite = hoy - timedelta(days=HISTORIAL_DIAS)
     salidas = set()
@@ -560,7 +612,7 @@ def dominios_sugeridos(historial: dict, hoy: datetime = None) -> set:
         except (KeyError, ValueError):
             continue
         if fecha >= limite:
-            salidas.add(normalizar_dominio(reg.get("url", "")) or reg.get("dominio", ""))
+            salidas.add(clave_novedad(reg.get("url", "")) or reg.get("dominio", ""))
     return {s for s in salidas if s}
 
 
@@ -619,16 +671,139 @@ def snippet_linea(c: dict) -> str:
     return f"    {json.dumps(c.get('nombre', ''), ensure_ascii=False)}: {cuerpo},"
 
 
+# ── Alta automática en constants_sources.py ─────────────────────────────────
+
+def cargar_fuentes_archivo(path: Path = CONSTANTS_PATH) -> dict:
+    """`FUENTES` tal como está AHORA en disco (dict vacío si no se puede leer).
+
+    Se parsea el archivo y no se usa el `FUENTES` importado al arrancar: así la
+    deduplicación es contra el contenido real, aunque el proceso haya arrancado
+    con una versión anterior.
+    """
+    try:
+        arbol = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return {}
+    for nodo in arbol.body:
+        if not isinstance(nodo, ast.Assign):
+            continue
+        if not any(isinstance(t, ast.Name) and t.id == "FUENTES" for t in nodo.targets):
+            continue
+        try:
+            datos = ast.literal_eval(nodo.value)
+        except (ValueError, SyntaxError):
+            return {}
+        return datos if isinstance(datos, dict) else {}
+    return {}
+
+
+def _posicion_cierre(texto: str) -> tuple:
+    """(índice de línea, líneas) del `}` que cierra FUENTES, o (None, líneas)."""
+    lineas = texto.splitlines(keepends=True)
+    for i in range(len(lineas) - 1, -1, -1):
+        if lineas[i].rstrip("\r\n") == "}":
+            return i, lineas
+    return None, lineas
+
+
+def insertar_en_constants(candidatas: list, path: Path = CONSTANTS_PATH,
+                          escribir: bool = True) -> tuple:
+    """Da de alta las candidatas en `FUENTES` (`constants_sources.py`).
+
+    → `(anadidas, omitidas)`: `anadidas` = [nombre], `omitidas` = [(nombre, motivo)].
+
+    Deduplica contra lo ya registrado (archivo en disco + `fuentes.json` de la
+    web): URL/dominio existentes y nombres usados. `escribir=False` (dry-run)
+    devuelve lo que se añadiría sin tocar el archivo.
+    """
+    fallidas = [(c.get("nombre") or "?", "no se pudo leer constants_sources.py")
+                for c in candidatas]
+    try:
+        # newline="" para no normalizar: constants_sources.py usa CRLF.
+        with path.open("r", encoding="utf-8", newline="") as fh:
+            texto = fh.read()
+    except (OSError, UnicodeDecodeError):
+        return [], fallidas
+
+    en_archivo = cargar_fuentes_archivo(path)
+    if not en_archivo:
+        return [], [(c.get("nombre") or "?", "no se pudo parsear FUENTES")
+                    for c in candidatas]
+
+    # Lo ya registrado: el archivo + la web (fuentes cine que no están aquí).
+    registradas = dict(en_archivo)
+    for nombre, info in fuentes_registradas().items():
+        registradas.setdefault(nombre, info)
+    dominios = dominios_conocidos(registradas)
+    urls = urls_conocidas(registradas)
+    nombres = {n.lower() for n in registradas}
+
+    anadidas, omitidas, aceptadas = [], [], []
+    for c in candidatas:
+        nombre = str(c.get("nombre") or "").strip()
+        url = c.get("url", "")
+        if not nombre or not url:
+            omitidas.append((nombre or "?", "sin nombre o url"))
+        elif nombre.lower() in nombres:
+            omitidas.append((nombre, "nombre ya registrado"))
+        elif ya_existe(url, dominios, urls):
+            omitidas.append((nombre, "ya en FUENTES"))
+        else:
+            anadidas.append(nombre)
+            aceptadas.append(c)
+            # Actualiza el índice: 2 candidatas del mismo run tampoco duplican.
+            nombres.add(nombre.lower())
+            dominios.add(normalizar_dominio(url))
+            urls.add(normalizar_url(url))
+
+    if not anadidas or not escribir:
+        return anadidas, omitidas
+
+    i, lineas = _posicion_cierre(texto)
+    if i is None:
+        return [], omitidas + [(n, "no se encontró el cierre de FUENTES")
+                               for n in anadidas]
+
+    nl = "\r\n" if "\r\n" in texto else "\n"
+    fecha = datetime.now(timezone.utc).strftime("%d/%m/%Y")
+    bloque = [nl, f"    # ── 🔎 Descubrimiento automático {fecha} ──{nl}"]
+    for cat, titulo in CATEGORIAS.items():
+        grupo = [c for c in aceptadas if c.get("categoria") == cat]
+        if not grupo:
+            continue
+        bloque.append(f"    # {titulo}{nl}")
+        bloque.extend(snippet_linea(c) + nl for c in grupo)
+
+    with path.open("w", encoding="utf-8", newline="") as fh:
+        fh.write("".join(lineas[:i] + bloque + lineas[i:]))
+    return anadidas, omitidas
+
+
 def construir_mensaje(candidatas: list, validadas: int, revisadas: int,
-                      descartes: list, hoy: datetime = None) -> str:
+                      descartes: list, hoy: datetime = None,
+                      anadidas=(), omitidas=(), escrito: bool = True) -> str:
+    """Informe del run: qué se ha dado de alta en `constants_sources.py` y qué
+    se ha omitido (porque ya estaba registrado)."""
     hoy = hoy or datetime.now(timezone.utc)
     fecha = hoy.strftime("%d/%m/%Y")
+    conjunto_ok = set(anadidas)
+    motivos = dict(omitidas)
+    verbo = "✅ Añadidas a" if escrito else "📝 Se añadirían en"
+    etiqueta_ok = "✔ Añadida" if escrito else "→ Candidata"
     lineas = [
         f"🔎 Fuentes candidatas — {fecha}",
         f"{validadas} validadas de {revisadas} revisadas"
         + (f" · mostrando {len(candidatas)}" if len(candidatas) < validadas else ""),
-        "Para añadir: copia la línea a scripts/utils/constants_sources.py y haz push",
+        f"{verbo} scripts/utils/constants_sources.py: {len(anadidas)}",
     ]
+    if omitidas:
+        conteo = {}
+        for _, motivo in omitidas:
+            conteo[motivo] = conteo.get(motivo, 0) + 1
+        resumen = ", ".join(
+            f"{k}×{v}" for k, v in sorted(conteo.items(), key=lambda kv: -kv[1])
+        )
+        lineas.append(f"↷ Omitidas: {len(omitidas)} ({resumen})")
     for cat, titulo in CATEGORIAS.items():
         grupo = [c for c in candidatas if c.get("categoria") == cat]
         if not grupo:
@@ -646,7 +821,11 @@ def construir_mensaje(candidatas: list, validadas: int, revisadas: int,
                 lineas.append(f'   Valido: {c["detalle"]}')
             if c.get("razon"):
                 lineas.append(f'   Por qué: {c["razon"]}')
-            lineas.append(f"   Pegar: {snippet_linea(c)}")
+            if c.get("nombre") in conjunto_ok:
+                lineas.append(f"   {etiqueta_ok}: {snippet_linea(c)}")
+            else:
+                motivo = motivos.get(c.get("nombre"), "no añadida")
+                lineas.append(f"   ↷ Omitida ({motivo}): {snippet_linea(c)}")
     if descartes:
         motivos = {}
         for _, motivo in descartes:
@@ -661,15 +840,19 @@ def construir_mensaje(candidatas: list, validadas: int, revisadas: int,
 # ── Main ────────────────────────────────────────────────────────────────────
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Descubre fuentes candidatas y envía digest")
+    parser = argparse.ArgumentParser(
+        description="Descubre fuentes candidatas y las añade a constants_sources.py")
     parser.add_argument("--dry-run", action="store_true",
-                        help="sin enviar Telegram ni tocar el historial")
+                        help="sin escribir constants_sources.py ni tocar el historial")
+    parser.add_argument("--telegram", action="store_true",
+                        help="además de añadirlas, enviar el informe por Telegram")
     parser.add_argument("--max-categoria", type=int, default=MAX_POR_CATEGORIA)
     args = parser.parse_args()
 
     print("🔎 Descubriendo fuentes candidatas…")
-    dominios = dominios_conocidos(FUENTES)
-    urls = urls_conocidas(FUENTES)
+    registradas = fuentes_registradas()
+    dominios = dominios_conocidos(registradas)
+    urls = urls_conocidas(registradas)
     historial = cargar_historial()
     sugeridas_previas = dominios_sugeridos(historial)
 
@@ -688,10 +871,10 @@ def main() -> int:
         print(f"  · {nombre}: {len(nuevas)} candidatas")
         crudas.extend(nuevas)
 
-    # Filtro de novedad contra historial previo
+    # Filtro de novedad contra historial previo (github.com por ruta completa)
     nuevas = [
         c for c in crudas
-        if normalizar_dominio(c.get("url", "")) not in sugeridas_previas
+        if clave_novedad(c.get("url", "")) not in sugeridas_previas
     ]
     revisadas = len(nuevas)
 
@@ -710,16 +893,30 @@ def main() -> int:
         seleccion.extend(grupo[:args.max_categoria])
 
     if not seleccion:
-        print("ℹ️  Sin candidatas para el digest de hoy.")
+        print("ℹ️  Sin candidatas nuevas que añadir hoy.")
         if not args.dry_run and revisadas:
             guardar_historial(registrar_sugeridas(historial, crudas))
         return 0
 
-    mensaje = construir_mensaje(seleccion, len(validas), revisadas, descartes)
+    # Alta directa en FUENTES (dry-run: solo calcula, no escribe).
+    anadidas, omitidas = insertar_en_constants(seleccion, escribir=not args.dry_run)
+    mensaje = construir_mensaje(seleccion, len(validas), revisadas, descartes,
+                                anadidas=anadidas, omitidas=omitidas,
+                                escrito=not args.dry_run)
     print("\n" + mensaje + "\n")
 
     if args.dry_run:
-        print("🏁 Dry-run: no se envía ni se guarda el historial.")
+        print("🏁 Dry-run: no se escribe constants_sources.py ni se guarda nada.")
+        return 0
+
+    # No se guarda el historial si el fallo fue de fichero: así el próximo run
+    # vuelve a intentarlo en vez de dar las candidatas por vistas.
+    if not any(m.startswith("no se pudo") for _, m in omitidas):
+        guardar_historial(registrar_sugeridas(historial, crudas))
+        print("💾 Historial actualizado.")
+
+    if not args.telegram:
+        print("ℹ️  Informe por Telegram omitido (usa --telegram para enviarlo).")
         return 0
 
     token, chat = CONFIG.get("TELEGRAM_TOKEN"), CONFIG.get("TELEGRAM_CHAT_ID")
@@ -730,14 +927,11 @@ def main() -> int:
     client = TelegramClient(bot_token=token, chat_id=chat)
     resp = client.send_message(mensaje, parse_mode=None)
     if resp is not None and resp.ok:
-        print(f"✅ Digest enviado a {chat} ({len(seleccion)} candidatas).")
+        print(f"✅ Informe enviado a {chat} ({len(anadidas)} añadidas).")
     else:
         detalle = getattr(resp, "text", "sin respuesta") if resp else "sin token/chat"
         print(f"❌ Telegram: {detalle}")
         return 1
-
-    guardar_historial(registrar_sugeridas(historial, crudas))
-    print("💾 Historial actualizado.")
     return 0
 
 

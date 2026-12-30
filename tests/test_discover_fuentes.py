@@ -1,11 +1,13 @@
 """
 test_discover_fuentes.py — Descubrimiento automático de fuentes (sin red).
 
-Cubre la lógica pura: normalización/novedad contra FUENTES, categorías,
-parseo de feeds (RSS/Atom), contenido reciente (con `_get` mockeado),
-historial de sugeridas, snippet para pegar, mensaje del digest y filtrado
+Cubre la lógica pura: normalización/novedad contra FUENTES + fuentes web,
+categorías, parseo de feeds (RSS/Atom), contenido reciente (con `_get`
+mockeado), historial de sugeridas, snippet, alta automática en
+`constants_sources.py` (dedup + CRLF + dry-run), informe del run y filtrado
 por score.
 """
+import json
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -211,6 +213,27 @@ def test_historial_archivo_temporal(tmp_path):
     assert df.cargar_historial(path) == {"sugeridas": []}
 
 
+def test_clave_novedad_github_por_ruta():
+    assert df.clave_novedad("https://github.com/f/prompts.chat") == "github.com/f/prompts.chat"
+    assert df.clave_novedad("https://vidaextra.com/") == "vidaextra.com"
+    assert df.clave_novedad("") == ""
+
+
+def test_historial_no_bloquea_todos_los_github():
+    """Si github.com cuenta por dominio, un solo repo propuesto bloquea TODAS
+    las candidatas de GitHub durante 180 días (nunca se darían de alta)."""
+    historial = {"sugeridas": [
+        {"url": "https://github.com/f/prompts.chat", "fecha": "2026-12-30"},
+        {"url": "https://vidaextra.com/", "fecha": "2026-12-30"},
+    ]}
+    claves = df.dominios_sugeridos(historial, hoy=AHORA)
+    assert "github.com/f/prompts.chat" in claves
+    assert "github.com" not in claves
+    assert "vidaextra.com" in claves
+    # Otra ruta de github sigue disponible
+    assert "github.com/ripienaar/free-for-dev" not in claves
+
+
 # ── Snippet y mensaje ───────────────────────────────────────────────────────
 
 def test_snippet_noticia():
@@ -252,22 +275,155 @@ def test_construir_mensaje_secciones_y_limites():
          "score": 8, "origen": "github"},
     ]
     msg = df.construir_mensaje(candidatas, validadas=2, revisadas=40,
-                               descartes=[("X", "caída (HTTP 404)")], hoy=AHORA)
+                               descartes=[("X", "caída (HTTP 404)")], hoy=AHORA,
+                               anadidas=["A"], omitidas=[("B", "ya en FUENTES")])
     assert "🔎 Fuentes candidatas — 30/12/2026" in msg
     assert "2 validadas de 40 revisadas" in msg
     assert "mostrando" not in msg                       # se muestran todas
+    assert "✅ Añadidas a scripts/utils/constants_sources.py: 1" in msg
+    assert "↷ Omitidas: 1 (ya en FUENTES×1)" in msg
     assert "📰 NOTICIAS TECH (1)" in msg
     assert "🛠 HERRAMIENTAS/DEV (1)" in msg
     assert "🎬 CINE" not in msg                          # sin candidatas de cine
-    assert "Pegar:" in msg
+    assert "✔ Añadida:" in msg                          # alta hecha, no «pega tú»
+    assert "↷ Omitida (ya en FUENTES):" in msg
     assert "Descartes:" in msg
 
 
-def test_construir_mensaje_indica_mostrando():
+def test_construir_mensaje_dry_run_y_mostrando():
     candidatas = [{"nombre": "A", "url": "https://a.com/", "categoria": "noticias", "score": 9}]
     msg = df.construir_mensaje(candidatas, validadas=7, revisadas=18,
-                               descartes=[], hoy=AHORA)
+                               descartes=[], hoy=AHORA, anadidas=["A"], escrito=False)
     assert "7 validadas de 18 revisadas · mostrando 1" in msg
+    assert "📝 Se añadirían en scripts/utils/constants_sources.py: 1" in msg
+    assert "→ Candidata:" in msg
+
+
+# ── Alta automática en constants_sources.py ─────────────────────────────────
+
+CONSTANTES_EJEMPLO = '''"""Fuentes de prueba."""
+
+FUENTES = {
+    "Xataka": {"url": "https://www.xataka.com/", "tipo": "noticia"},
+    "Awesome Meta": {"url": "https://github.com/sindresorhus/awesome",
+                     "tipo": "herramienta", "subtipo": "awesome"},
+}
+'''
+
+
+def test_cargar_fuentes_archivo(tmp_path):
+    path = tmp_path / "constants_sources.py"
+    path.write_text(CONSTANTES_EJEMPLO, encoding="utf-8")
+    assert set(df.cargar_fuentes_archivo(path)) == {"Xataka", "Awesome Meta"}
+    # Archivo inexistente o ilegible → dict vacío (nunca excepción)
+    assert df.cargar_fuentes_archivo(tmp_path / "no-existe.py") == {}
+    roto = tmp_path / "roto.py"
+    roto.write_text("FUENTES = {esto no es python}", encoding="utf-8")
+    assert df.cargar_fuentes_archivo(roto) == {}
+
+
+def test_fuentes_registradas_incluye_la_web(tmp_path):
+    """Las fuentes cine solo viven en public/data/fuentes.json → también cuentan."""
+    web = tmp_path / "fuentes.json"
+    web.write_text(json.dumps({
+        "SensaCine Estrenos": {"url": "https://www.sensacine.com/peliculas/estrenos/",
+                               "proyecto": "cine"},
+        "SoloWeb": {"url": "https://solo-web.com/"},
+    }), encoding="utf-8")
+    registradas = df.fuentes_registradas(web)
+    assert "SensaCine Estrenos" in registradas
+    assert "SoloWeb" in registradas
+    assert "Xataka" in registradas                    # sigue viniendo de FUENTES
+
+
+def test_fuentes_registradas_web_roto_no_tumba(tmp_path):
+    roto = tmp_path / "fuentes.json"
+    roto.write_text("corrupto", encoding="utf-8")
+    assert set(df.fuentes_registradas(roto)) == set(df.FUENTES)
+
+
+def test_insertar_en_constants_anade_y_deduplica(tmp_path, monkeypatch):
+    path = tmp_path / "constants_sources.py"
+    path.write_text(CONSTANTES_EJEMPLO, encoding="utf-8", newline="\n")
+    monkeypatch.setattr(df, "fuentes_registradas", lambda: {
+        "SensaCine Estrenos": {"url": "https://www.sensacine.com/peliculas/estrenos/",
+                               "proyecto": "cine"},
+    })
+
+    candidatas = [
+        {"nombre": "Ejemplo Blog", "url": "https://ejemplo-blog.com/",
+         "rss": "https://ejemplo-blog.com/feed", "categoria": "noticias"},
+        {"nombre": "awesome-nuevo", "url": "https://github.com/otro/awesome-nuevo",
+         "categoria": "herramientas", "tipo": "herramienta", "subtipo": "awesome",
+         "selector": "article a[href], li a[href]"},
+        {"nombre": "Xataka Dos", "url": "https://www.xataka.com/otra",
+         "categoria": "noticias"},                    # dominio ya registrado
+        {"nombre": "xataka", "url": "https://otro.com/",
+         "categoria": "noticias"},                    # nombre ya usado
+        {"nombre": "SensaCine", "url": "https://www.sensacine.com",
+         "categoria": "cine"},                        # solo en la web
+    ]
+    anadidas, omitidas = df.insertar_en_constants(candidatas, path=path)
+
+    assert anadidas == ["Ejemplo Blog", "awesome-nuevo"]
+    assert dict(omitidas) == {
+        "Xataka Dos": "ya en FUENTES",
+        "xataka": "nombre ya registrado",
+        "SensaCine": "ya en FUENTES",
+    }
+
+    fuentes = df.cargar_fuentes_archivo(path)
+    assert set(fuentes) == {"Xataka", "Awesome Meta", "Ejemplo Blog", "awesome-nuevo"}
+    assert fuentes["Ejemplo Blog"]["rss"] == "https://ejemplo-blog.com/feed"
+    assert fuentes["Ejemplo Blog"]["tipo"] == "noticia"
+    assert fuentes["awesome-nuevo"]["subtipo"] == "awesome"
+
+    texto = path.read_text(encoding="utf-8")
+    assert "# ── 🔎 Descubrimiento automático" in texto
+    assert "# 📰 NOTICIAS TECH" in texto              # agrupado por categoría
+    assert "# 🛠 HERRAMIENTAS/DEV" in texto
+    assert "# 🎬 CINE" not in texto                   # ninguna candidata de cine
+
+
+def test_insertar_en_constants_dry_run_no_escribe(tmp_path):
+    path = tmp_path / "constants_sources.py"
+    path.write_text(CONSTANTES_EJEMPLO, encoding="utf-8", newline="\n")
+    antes = path.read_bytes()
+
+    anadidas, omitidas = df.insertar_en_constants(
+        [{"nombre": "Nuevo", "url": "https://nuevo.com/", "categoria": "noticias"}],
+        path=path, escribir=False,
+    )
+    assert anadidas == ["Nuevo"]
+    assert omitidas == []
+    assert path.read_bytes() == antes                # el archivo no se toca
+
+
+def test_insertar_en_constants_preserva_crlf(tmp_path):
+    """constants_sources.py usa CRLF: el alta no debe convertirlo todo a LF."""
+    path = tmp_path / "constants_sources.py"
+    path.write_bytes(b'FUENTES = {\r\n    "A": {"url": "https://a.com/"},\r\n}\r\n')
+
+    anadidas, _ = df.insertar_en_constants(
+        [{"nombre": "B", "url": "https://b.com/", "categoria": "noticias"}], path=path)
+    assert anadidas == ["B"]
+
+    crudo = path.read_bytes()
+    assert crudo.endswith(b"}\r\n")
+    assert crudo.count(b"\n") == crudo.count(b"\r\n")   # ningún LF «pelado»
+    assert b'"B": {"url": "https://b.com/", "tipo": "noticia"}' in crudo
+
+
+def test_insertar_en_constants_archivo_roto_no_escribe(tmp_path):
+    path = tmp_path / "constants_sources.py"
+    path.write_text("esto no es python", encoding="utf-8")
+    antes = path.read_bytes()
+
+    anadidas, omitidas = df.insertar_en_constants(
+        [{"nombre": "X", "url": "https://x.com/"}], path=path)
+    assert anadidas == []
+    assert omitidas[0][1] == "no se pudo parsear FUENTES"
+    assert path.read_bytes() == antes
 
 
 # ── JSON de la IA y score ───────────────────────────────────────────────────

@@ -899,4 +899,12 @@ FUENTES = {
     #   MarkTechPost / The Decoder / There's An AI For That / Cohere / Awesome LLM / Awesome AI Tools: ya existían
     # - blog.langchain.dev ya cubierto como "LangChain" / "LangChain Blog"; org GitHub = "LangChain Org"
     # - LM Studio org GitHub ya existe; web local = "LM Studio Web"
+
+    # ── 🔎 Descubrimiento automático 30/12/2026 ──
+    # 📰 NOTICIAS TECH
+    "Vidaextra": {"url": "https://vidaextra.com/", "rss": "https://vidaextra.com/index.xml", "tipo": "noticia"},
+    # 🛠 HERRAMIENTAS/DEV
+    "prompts.chat": {"url": "https://github.com/f/prompts.chat", "selector": "article a[href], li a[href]", "tipo": "herramienta", "subtipo": "awesome"},
+    # 🎬 CINE/SERIES
+    "Espinof": {"url": "https://www.espinof.com", "rss": "https://www.espinof.com/index.xml", "proyecto": "cine"},
 }
