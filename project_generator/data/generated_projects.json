@@ -55137,10 +55137,162 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "ab1a51727a295f3d"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f6e5d4c3b2a1",
+        "titulo": "Sistema de Gestión de Energía Renovable Descentralizada para Comunidades Pequeñas",
+        "descripcion_corta": "Web app para comunidades pequeñas que permite monitorizar generación/consumo de energía renovable (solar/eólica) y balancear excedentes/déficits entre vecinos.",
+        "descripcion_detallada": "Aplicación web para la gestión de micro-redes energéticas en pequeñas comunidades. Los usuarios registran sus instalaciones (paneles solares, aerogeneradores) y consumos en tiempo real. El sistema balancea la oferta y la demanda localmente, permitiendo la compra/venta de excedentes entre vecinos para optimizar el uso de energía limpia.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para la API RESTful de gestión de datos y balanceo.",
+              "version_sugerida": "1.18",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Excelente rendimiento y bajo consumo de recursos, crucial para manejar flujos de datos de IoT en tiempo real y APIs de balanceo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "MQTT Client (eclipse-paho)",
+              "categoria": "libreria",
+              "descripcion": "Cliente MQTT para la ingesta de datos en tiempo real desde dispositivos IoT.",
+              "version_sugerida": "1.3",
+              "url_docs": "https://github.com/eclipse/paho.mqtt.golang",
+              "por_que": "Protocolo ligero y eficiente para la comunicación bidireccional con dispositivos de monitorización de energía."
+            },
+            {
+              "nombre": "InfluxDB Client",
+              "categoria": "libreria",
+              "descripcion": "Cliente para interactuar con la base de datos Time Series.",
+              "version_sugerida": null,
+              "url_docs": "https://github.com/influxdata/influxdb-client-go",
+              "por_que": "Optimizado para escribir y leer grandes volúmenes de datos temporales de generación y consumo."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos Time Series para almacenar métricas de generación y consumo de energía.",
+              "version_sugerida": "2.7",
+              "url_docs": "https://docs.influxdata.com/influxdb/v2/",
+              "por_que": "Especializada en series temporales, ofrece alta performance para el ingesta y consulta de datos de IoT."
+            },
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar información de usuarios, instalaciones y reglas de balanceo.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Proporciona consistencia y fiabilidad para datos transaccionales y de configuración de la micro-red."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Mosquitto (MQTT Broker)",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor MQTT para la recepción de datos de los dispositivos IoT.",
+              "version_sugerida": "2.0",
+              "url_docs": "https://mosquitto.org/",
+              "por_que": "Broker MQTT ligero y robusto, estándar de facto para IoT, gestiona la suscripción y publicación de mensajes."
+            },
+            {
+              "nombre": "Prometheus",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de monitorización y alertas para la infraestructura y las aplicaciones.",
+              "version_sugerida": "2.45",
+              "url_docs": "https://prometheus.io/docs/introduction/overview/",
+              "por_que": "Monitoriza el estado de los servicios, el broker MQTT y las métricas de la aplicación, permitiendo la detección de fallos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Paquete estándar de Go para la escritura de tests unitarios y de integración.",
+              "version_sugerida": null,
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Integrado en el lenguaje, permite crear tests eficientes para la lógica de negocio y la API."
+            }
+          ],
+          "otros": [
+            {
+              "nombre": "Grafana",
+              "categoria": "otros",
+              "descripcion": "Plataforma de visualización y análisis de datos para crear dashboards.",
+              "version_sugerida": "10.1",
+              "url_docs": "https://grafana.com/docs/",
+              "por_que": "Permite visualizar los datos de InfluxDB y Prometheus en dashboards interactivos para monitorizar la red energética."
+            }
+          ]
+        },
+        "funcionalidades_clave": [
+          "Registro de usuarios y sus instalaciones de energía renovable.",
+          "Ingesta de datos de generación/consumo en tiempo real vía MQTT.",
+          "Cálculo de balance energético entre usuarios de la misma comunidad.",
+          "Facilitación de transacciones de compra/venta de excedentes de energía.",
+          "Visualización de datos históricos y en tiempo real en dashboards.",
+          "Sistema de alertas sobre desbalances energéticos o fallos de equipos."
+        ],
+        "casos_uso": [
+          "Un usuario con excedente de energía solar vende el sobrante a un vecino que tiene déficit.",
+          "La comunidad monitoriza el estado general de la red energética local en Grafana.",
+          "El sistema alerta a un usuario si su panel solar ha dejado de generar energía.",
+          "Un usuario consulta su historial de generación y consumo para optimizar su uso.",
+          "La plataforma calcula automáticamente el precio de la energía intercambiada basado en oferta/demanda."
+        ],
+        "reglas_negocio": [
+          "La energía solo puede ser balanceada entre usuarios de la misma comunidad registrada.",
+          "El precio de la energía intercambiada se basa en un algoritmo de oferta/demanda predefinido.",
+          "Los dispositivos de monitorización deben reportar datos al menos cada 5 minutos.",
+          "Los usuarios deben tener un balance energético mínimo para poder vender excedentes.",
+          "El sistema debe ser capaz de manejar fallos temporales de conexión de dispositivos."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "APIs de precios de energía de mercado (opcional, para referencia)."
+        ],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 12,
+        "prerequisitos": [
+          "Experiencia avanzada en Go y desarrollo de APIs.",
+          "Conocimientos sólidos de arquitecturas orientadas a eventos y sistemas distribuidos.",
+          "Experiencia con IoT, MQTT y bases de datos Time Series.",
+          "Comprensión de redes eléctricas y conceptos de energía renovable."
+        ],
+        "riesgos": [
+          "Latencia en la ingesta y procesamiento de datos IoT puede afectar el balanceo en tiempo real.",
+          "Seguridad de los dispositivos IoT y la red contra accesos no autorizados.",
+          "Complejidad en la definición y aplicación de las reglas de balanceo y precios.",
+          "Integración con hardware de monitorización de energía heterogéneo.",
+          "Cumplimiento de regulaciones locales sobre micro-redes y comercialización de energía."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-04T10:01:00Z",
+        "hash_unicidad": "3f0c5443773de8b9"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "4c1c7519a31f3644"
+      }
     }
   ],
   "ultimos_hashes": [
-    "d360cdce2521b464",
     "d956898e03b829a8",
     "e24edc54924891bd",
     "976e60ce95fbb4a8",
@@ -55239,8 +55391,9 @@
     "aa9fc372f77d125e",
     "d1ca2047a282acc5",
     "6466e4aa51d1cbc0",
-    "fbafe68f95e865d8"
+    "fbafe68f95e865d8",
+    "3f0c5443773de8b9"
   ],
-  "total_generados": 399,
-  "fecha_ultima_generacion": "2026-12-31T11:53:32.100251"
+  "total_generados": 400,
+  "fecha_ultima_generacion": "2026-12-31T19:27:37.579532"
 }
