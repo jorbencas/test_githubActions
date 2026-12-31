@@ -54892,11 +54892,254 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "f9ed17715a935ab2"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f3a9b1d0",
+        "titulo": "Sistema de Gestión de Inventario y Caducidad para Comedores Comunitarios de Alimentos",
+        "descripcion_corta": "App para comedores que evita desperdicio de alimentos gestionando stock y fechas de caducidad, asegurando frescura y optimizando compras.",
+        "descripcion_detallada": "Solución para comedores comunitarios que rastrea inventario de alimentos perecederos, priorizando su uso antes de caducar. Permite registro rápido de entradas y salidas, alertas de caducidad inminente y sugerencias de compra basadas en el consumo histórico y stock actual, reduciendo el desperdicio y mejorando la planificación.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web de alto rendimiento para construir APIs RESTful.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Proporciona validación de datos automática con Pydantic y generación de documentación OpenAPI, ideal para una API de gestión."
+            },
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "orm",
+              "descripcion": "Toolkit SQL y Object-Relational Mapper para Python.",
+              "version_sugerida": "2.0.23",
+              "url_docs": "https://docs.sqlalchemy.org/en/20/",
+              "por_que": "Permite interactuar con la base de datos de forma segura y portable, mapeando objetos Python a tablas de base de datos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones basada en type hints de Python.",
+              "version_sugerida": "2.5.3",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Usada por FastAPI para validar automáticamente los datos de entrada y salida de la API, asegurando la integridad de la información."
+            },
+            {
+              "nombre": "python-barcode",
+              "categoria": "libreria",
+              "descripcion": "Genera códigos de barras en diferentes formatos.",
+              "version_sugerida": "0.15.0",
+              "url_docs": "https://python-barcode.readthedocs.io/",
+              "por_que": "Permite generar códigos de barras para los productos, facilitando su registro y escaneo rápido en el inventario."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusto para el manejo de inventarios y transacciones, soporta tipos de datos avanzados y escalabilidad."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.3",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración de manera clara y concisa para la API."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de entrada/salida de alimentos por código de barras o manual.",
+          "Alerta de proximidad de caducidad con umbral configurable.",
+          "Sugerencia de pedidos basada en consumo histórico y stock.",
+          "Visualización de stock por categoría y fecha de caducidad.",
+          "Generación de reportes de desperdicio y consumo."
+        ],
+        "casos_uso": [
+          "Un voluntario registra la donación de pan y el sistema le indica que hay pan similar a punto de caducar.",
+          "El encargado recibe una alerta de que las leches caducan en 3 días y decide usarlas prioritariamente.",
+          "El gestor revisa el reporte de desperdicio del mes y ajusta las próximas compras.",
+          "Se escanea un producto al entrar y se asigna automáticamente a la categoría 'Lácteos'.",
+          "Se simula una salida de 5kg de arroz y el sistema actualiza el stock."
+        ],
+        "reglas_negocio": [
+          "Los alimentos se registran con fecha de caducidad.",
+          "Las alertas de caducidad se disparan 72 horas antes de la fecha.",
+          "El sistema prioriza la salida de alimentos con caducidad más próxima (FIFO - First In, First Out).",
+          "Las sugerencias de pedido consideran el stock mínimo definido.",
+          "Los usuarios con rol 'gestor' pueden ver y modificar todos los datos, 'voluntario' solo registra."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 2,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo web.",
+          "Comprensión de conceptos de bases de datos relacionales.",
+          "Familiaridad con APIs RESTful."
+        ],
+        "riesgos": [
+          "Validación incorrecta de fechas de caducidad.",
+          "Problemas de concurrencia en el registro de stock.",
+          "Complejidad en la gestión de diferentes unidades de medida (kg, litros, unidades).",
+          "Resistencia al cambio por parte del personal menos tecnológico."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "6466e4aa51d1cbc0"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ab1a51727a295f3d"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c5a9b1d0",
+        "titulo": "Sistema de Gestión de Horarios y Rotación de Voluntarios en Eventos Masivos",
+        "descripcion_corta": "Optimiza la asignación de voluntarios a tareas y turnos en eventos grandes, considerando disponibilidad y habilidades; reduce conflictos y mejora cobertura.",
+        "descripcion_detallada": "Herramienta para organizadores de eventos que asigna tareas y turnos a voluntarios de forma eficiente. Permite a los voluntarios indicar su disponibilidad y habilidades, y al organizador definir necesidades por área. Genera horarios optimizados, maneja cambios de última hora y notifica a los afectados.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "bot"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP rápido y ligero para Go.",
+              "version_sugerida": "1.21.0",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Alto rendimiento y facilidad de uso para construir la API RESTful que gestiona voluntarios y eventos."
+            },
+            {
+              "nombre": "GORM",
+              "categoria": "orm",
+              "descripcion": "ORM para Go, simplifica la interacción con bases de datos relacionales.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://gorm.io/",
+              "por_que": "Facilita el mapeo de modelos de datos Go a tablas de base de datos, agilizando el desarrollo."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Tgbotapi",
+              "categoria": "libreria",
+              "descripcion": "API para interactuar con el Bot API de Telegram.",
+              "version_sugerida": "6.7.0",
+              "url_docs": "https://pkg.go.dev/github.com/go-telegram-bot-api/telegram-bot-api/v5",
+              "por_que": "Permite la integración con Telegram para enviar notificaciones y recibir confirmaciones de los voluntarios."
+            },
+            {
+              "nombre": "go-playground/validator",
+              "categoria": "libreria",
+              "descripcion": "Librería de validación de datos para Go.",
+              "version_sugerida": "10.15.0",
+              "url_docs": "https://github.com/go-playground/validator",
+              "por_que": "Esencial para validar la información de entrada de voluntarios, eventos y tareas antes de procesarla."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_de_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Adecuado para manejar las relaciones complejas entre eventos, tareas, voluntarios y sus asignaciones."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Go.",
+              "version_sugerida": null,
+              "url_docs": "https://go.dev/doc/tutorial/testing",
+              "por_que": "Integrado en el lenguaje, permite escribir tests unitarios y de integración para la API y la lógica de asignación."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de voluntarios con disponibilidad y habilidades.",
+          "Definición de roles, tareas y necesidades de personal por evento.",
+          "Generación automática de horarios basada en reglas y restricciones.",
+          "Notificaciones vía Telegram para asignaciones y cambios.",
+          "Intercambio y solicitud de turnos entre voluntarios."
+        ],
+        "casos_uso": [
+          "Un voluntario indica que solo puede trabajar el sábado por la mañana y el sistema solo le asigna turnos en ese periodo.",
+          "El organizador define que necesita 3 voluntarios en 'Control de Acceso' el viernes por la tarde.",
+          "El sistema genera un horario para el festival, asignando a cada voluntario su tarea y hora.",
+          "Un voluntario que no puede asistir avisa por Telegram y el bot notifica al organizador y busca reemplazos.",
+          "Dos voluntarios intercambian un turno para cubrirse mutuamente."
+        ],
+        "reglas_negocio": [
+          "Un voluntario no puede ser asignado a dos tareas simultáneamente.",
+          "Las asignaciones deben cumplir con los requisitos mínimos de habilidades para cada tarea.",
+          "El número de voluntarios por tarea no debe exceder la capacidad definida.",
+          "Los voluntarios deben confirmar su asistencia a través de Telegram.",
+          "El sistema bloquea la asignación si un voluntario ya tiene un turno conflictivo."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia sólida con Go y desarrollo backend.",
+          "Conocimientos de bases de datos relacionales y ORMs.",
+          "Familiaridad con la API de Telegram y desarrollo de bots.",
+          "Comprensión de algoritmos de asignación y optimización (básico)."
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de asignación para optimizar múltiples criterios.",
+          "Gestión de la concurrencia al actualizar horarios y notificar.",
+          "Errores en la comunicación con la API de Telegram.",
+          "Dificultad para manejar cambios de última hora de forma dinámica.",
+          "Resistencia de los organizadores a usar una nueva herramienta digital."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "fbafe68f95e865d8"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "ab1a51727a295f3d"
+      }
     }
   ],
   "ultimos_hashes": [
-    "90320208741f4eb7",
-    "2c5d1801ece644d9",
     "d360cdce2521b464",
     "d956898e03b829a8",
     "e24edc54924891bd",
@@ -54994,8 +55237,10 @@
     "e6324d5d3dad13cb",
     "c4af41a2696774ae",
     "aa9fc372f77d125e",
-    "d1ca2047a282acc5"
+    "d1ca2047a282acc5",
+    "6466e4aa51d1cbc0",
+    "fbafe68f95e865d8"
   ],
-  "total_generados": 397,
-  "fecha_ultima_generacion": "2026-12-31T00:52:03.770706"
+  "total_generados": 399,
+  "fecha_ultima_generacion": "2026-12-31T11:53:32.100251"
 }
