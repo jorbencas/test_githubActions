@@ -54468,12 +54468,433 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "a77b9b72c8e2b536"
       }
+    },
+    {
+      "proyecto": {
+        "id": "e7a0f3b1",
+        "titulo": "Sistema de Gestión de Inventario y Rotación de Medicamentos para Farmacias Rurales",
+        "descripcion_corta": "App offline para farmacéuticos rurales que gestiona inventario y rotación de medicamentos, priorizando fechas de caducidad, con sincronización en red.",
+        "descripcion_detallada": "Aplicación móvil para farmacéuticos en zonas rurales que opera offline para gestionar inventario de medicamentos. Prioriza la rotación de stock basada en fechas de caducidad para minimizar pérdidas. Sincroniza datos automáticamente cuando se recupera la conectividad. Facilita la gestión de stock en entornos con conectividad intermitente.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Permite desarrollar la aplicación móvil multiplataforma (iOS/Android) desde una única base de código.",
+              "version_sugerida": "^0.73.0",
+              "url_docs": "https://reactnative.dev/",
+              "por_que": "Ideal para apps móviles con necesidad de funcionamiento offline y sincronización posterior, reduciendo el tiempo de desarrollo."
+            },
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno y rápido para construir la API backend que maneja la sincronización y la lógica de negocio.",
+              "version_sugerida": "0.109.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece validación automática de datos con Pydantic y alto rendimiento asíncrono, crucial para la sincronización eficiente de datos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Realm",
+              "categoria": "libreria",
+              "descripcion": "Base de datos móvil NoSQL que permite el acceso offline y la sincronización.",
+              "version_sugerida": "^10.0.0",
+              "url_docs": "https://realm.io/",
+              "por_que": "Esencial para el funcionamiento offline de la aplicación y para gestionar la replicación de datos con el backend."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones basada en type hints de Python.",
+              "version_sugerida": "2.6.0",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Se integra perfectamente con FastAPI para validar los datos recibidos y enviados, asegurando la integridad."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional robusta y escalable para el backend.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Soporta transacciones ACID para la integridad de los datos y ofrece flexibilidad con tipos de datos como JSONB si fuera necesario."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0.7",
+              "url_docs": "https://docs.docker.com/",
+              "por_que": "Asegura un entorno de desarrollo y producción consistente y simplifica el despliegue de la API y la base de datos."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para JavaScript y React Native.",
+              "version_sugerida": "^29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de la aplicación móvil."
+            },
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests robustos y parametrizados para la API backend."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de entradas y salidas de medicamentos",
+          "Escaneo de códigos de barras para identificación rápida",
+          "Alerta automática de medicamentos próximos a caducar",
+          "Sincronización de datos con el servidor al recuperar conectividad",
+          "Historial de movimientos de inventario",
+          "Gestión de múltiples farmacias (sucursales)"
+        ],
+        "casos_uso": [
+          "Farmacéutico registra la recepción de un nuevo lote de medicamentos mientras está en el almacén sin Wi-Fi.",
+          "El sistema alerta al farmacéutico sobre un medicamento que caduca en 15 días, sugiriendo su venta prioritaria.",
+          "Al regresar a la farmacia con cobertura, los registros del día anterior se suben automáticamente al servidor central.",
+          "Se genera un informe de inventario detallado para auditorías internas.",
+          "El farmacéutico consulta el stock de un medicamento específico desde su dispositivo móvil."
+        ],
+        "reglas_negocio": [
+          "Los medicamentos deben registrarse con su fecha de caducidad.",
+          "El sistema debe priorizar la sugerencia de venta de medicamentos con fecha de caducidad más cercana.",
+          "Las transacciones offline deben validarse contra el inventario del servidor al sincronizar.",
+          "El acceso a la aplicación requiere autenticación segura.",
+          "Se debe mantener un log de auditoría de todas las operaciones de inventario."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de desarrollo móvil con React Native.",
+          "Experiencia con Python y frameworks web como FastAPI.",
+          "Comprensión de bases de datos SQL.",
+          "Familiaridad con el funcionamiento de farmacias y gestión de inventario."
+        ],
+        "riesgos": [
+          "Problemas de sincronización de datos si la conectividad es extremadamente pobre.",
+          "Errores de entrada de datos manuales que afecten la caducidad.",
+          "Complejidad en la gestión de conflictos de datos durante la sincronización.",
+          "Seguridad de los datos sensibles de los medicamentos.",
+          "Adopción por parte de usuarios con baja alfabetización digital."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "c4af41a2696774ae"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "f9ed17715a935ab2"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f3b1a0e7",
+        "titulo": "Plataforma de Optimización de Rotación de Equipos en Gimnasios",
+        "descripcion_corta": "Web app para gimnasios que optimiza la asignación y rotación de equipos de entrenamiento, reduciendo tiempos de espera y maximizando el uso.",
+        "descripcion_detallada": "Sistema web para gerentes de gimnasios que planifica y optimiza la asignación y rotación de equipos de ejercicio. Utiliza datos de uso histórico y reservas para predecir la demanda y sugerir horarios de mantenimiento o reubicación. Reduce cuellos de botella y mejora la experiencia del usuario al minimizar esperas.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "Django",
+              "categoria": "framework",
+              "descripcion": "Framework web Python de alto nivel que fomenta el desarrollo rápido y limpio.",
+              "version_sugerida": "4.2.10",
+              "url_docs": "https://docs.djangoproject.com/en/stable/",
+              "por_que": "Proporciona una estructura robusta para la gestión de usuarios, datos y la API, con ORM y sistema de administración integrados."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "framework",
+              "descripcion": "Librería de machine learning para Python.",
+              "version_sugerida": "1.4.0",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Permite desarrollar modelos predictivos sencillos para estimar la ocupación de equipos."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Librería para análisis y manipulación de datos.",
+              "version_sugerida": "2.2.0",
+              "url_docs": "https://pandas.pydata.org/",
+              "por_que": "Fundamental para la carga, limpieza y análisis de los datos de uso de los equipos."
+            },
+            {
+              "nombre": "APScheduler",
+              "categoria": "libreria",
+              "descripcion": "Planificador de tareas para Python.",
+              "version_sugerida": "3.10.4",
+              "url_docs": "https://apscheduler.readthedocs.io/",
+              "por_que": "Para programar la ejecución periódica de los análisis de datos y la generación de recomendaciones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional robusta y escalable.",
+              "version_sugerida": "16",
+              "url_docs": "https://www.postgresql.org/",
+              "por_que": "Adecuada para almacenar datos de uso, reservas y configuraciones de equipos, con soporte para consultas complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Celery",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de colas de tareas distribuido.",
+              "version_sugerida": "5.3.6",
+              "url_docs": "https://docs.celeryq.dev/",
+              "por_que": "Para ejecutar las tareas de análisis y predicción de forma asíncrona, sin bloquear la interfaz de usuario."
+            },
+            {
+              "nombre": "Redis",
+              "categoria": "infraestructura",
+              "descripcion": "Servidor de estructura de datos en memoria.",
+              "version_sugerida": "7.2.3",
+              "url_docs": "https://redis.io/docs/",
+              "por_que": "Usado como backend de mensajes para Celery y opcionalmente para caching de resultados frecuentes."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Regresión Lineal/Árboles de Decisión",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de ML para predicción de series temporales.",
+              "version_sugerida": null,
+              "url_docs": "https://scikit-learn.org/stable/modules/linear_model.html",
+              "por_que": "Permiten predecir la ocupación futura de los equipos basándose en patrones históricos de uso."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Esencial para asegurar la calidad y fiabilidad de la lógica de negocio y los modelos predictivos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de uso de equipos (manual o por sensores IoT)",
+          "Visualización de ocupación actual y histórica de equipos",
+          "Generación de recomendaciones para rotación y mantenimiento",
+          "Predicción de demanda de equipos por franja horaria/día",
+          "Panel de control para gerentes de gimnasio",
+          "Sistema de alertas para mantenimiento preventivo"
+        ],
+        "casos_uso": [
+          "El gerente ve que la cinta de correr X está saturada a las 18h y propone añadir una hora extra de mantenimiento a las 15h para evitar fallos.",
+          "El sistema predice baja demanda de bicicletas estáticas el martes por la mañana, sugiriendo su reubicación temporal.",
+          "Un usuario recibe una notificación indicando que el equipo deseado estará libre en 10 minutos.",
+          "Se genera un informe mensual sobre el rendimiento y uso de cada equipo.",
+          "El sistema alerta sobre un equipo que está siendo utilizado por encima de su capacidad recomendada."
+        ],
+        "reglas_negocio": [
+          "El tiempo de uso de un equipo se registra al finalizar la sesión del usuario.",
+          "Los equipos deben tener un periodo de descanso/mantenimiento tras X horas de uso continuo.",
+          "La predicción de demanda se recalcula diariamente.",
+          "Los gerentes pueden definir umbrales de ocupación para generar alertas.",
+          "Los datos de uso se anonimizan para proteger la privacidad del usuario."
+        ],
+        "por_que_ia": "Se utiliza para predecir la demanda futura de equipos basándose en patrones históricos de uso, permitiendo una planificación proactiva de la asignación y el mantenimiento.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Sólidos conocimientos de Python y el framework Django.",
+          "Experiencia con librerías de análisis de datos (Pandas) y ML (Scikit-learn).",
+          "Comprensión de arquitecturas de sistemas distribuidos y colas de tareas.",
+          "Conocimientos de bases de datos relacionales."
+        ],
+        "riesgos": [
+          "Precisión insuficiente de los modelos predictivos si los datos son escasos o ruidosos.",
+          "Integración compleja con sistemas de sensores IoT si se decide automatizar el registro de uso.",
+          "Resistencia al cambio por parte del personal del gimnasio.",
+          "Escalabilidad del sistema de análisis si el número de equipos o gimnasios crece significativamente.",
+          "Mantenimiento de la infraestructura de Celery y Redis."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "aa9fc372f77d125e"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "f9ed17715a935ab2"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "d0e1f2a3",
+        "titulo": "Sistema de Gestión de Compras Colaborativas para Pequeñas Comunidades Agrícolas",
+        "descripcion_corta": "App web para cooperativas agrícolas que centraliza y optimiza las compras conjuntas de insumos (semillas, fertilizantes), buscando mejores precios.",
+        "descripcion_detallada": "Plataforma web para pequeñas comunidades o cooperativas agrícolas. Permite a los miembros registrar sus necesidades de insumos (semillas, fertilizantes, etc.). El sistema agrega estas demandas, busca proveedores que ofrezcan descuentos por volumen y facilita la negociación y el pago. Mejora el poder de negociación y reduce costos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "javascript",
+          "frameworks": [
+            {
+              "nombre": "Express.js",
+              "categoria": "framework",
+              "descripcion": "Framework de aplicaciones web minimalista y flexible para Node.js.",
+              "version_sugerida": "4.18.2",
+              "url_docs": "https://expressjs.com/",
+              "por_que": "Proporciona la estructura básica para la API RESTful y el manejo de rutas, ideal para un proyecto de alcance limitado."
+            },
+            {
+              "nombre": "React",
+              "categoria": "framework",
+              "descripcion": "Librería de JavaScript para construir interfaces de usuario.",
+              "version_sugerida": "18.2.0",
+              "url_docs": "https://react.dev/",
+              "por_que": "Permite crear una interfaz de usuario interactiva y modular para la gestión de solicitudes y visualización de ofertas."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Axios",
+              "categoria": "libreria",
+              "descripcion": "Cliente HTTP basado en promesas para navegador y Node.js.",
+              "version_sugerida": "1.6.7",
+              "url_docs": "https://axios-http.com/",
+              "por_que": "Simplifica las llamadas a la API backend desde el frontend React."
+            },
+            {
+              "nombre": "Mongoose",
+              "categoria": "libreria",
+              "descripcion": "Modelado de objetos de MongoDB para Node.js.",
+              "version_sugerida": "8.1.1",
+              "url_docs": "https://mongoosejs.com/",
+              "por_que": "Facilita la interacción con la base de datos MongoDB, definiendo esquemas y validaciones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "MongoDB",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos NoSQL orientada a documentos.",
+              "version_sugerida": "7.0",
+              "url_docs": "https://www.mongodb.com/",
+              "por_que": "Flexible y escalable, adecuada para almacenar datos de solicitudes de insumos y ofertas de proveedores de forma ágil."
+            }
+          ],
+          "infraestructura": [],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Mocha",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript.",
+              "version_sugerida": "10.2.0",
+              "url_docs": "https://mochajs.org/",
+              "por_que": "Permite escribir tests unitarios y de integración para la lógica de la API."
+            },
+            {
+              "nombre": "Chai",
+              "categoria": "testing",
+              "descripcion": "Librería de aserciones para JavaScript.",
+              "version_sugerida": "4.3.10",
+              "url_docs": "https://www.chaijs.com/",
+              "por_que": "Se utiliza junto con Mocha para hacer las aserciones de los tests más expresivas."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de solicitudes de insumos por parte de miembros",
+          "Agregación automática de solicitudes para consolidar volumen",
+          "Búsqueda y listado de proveedores y sus ofertas",
+          "Sistema de votación/aprobación de ofertas por los miembros",
+          "Notificaciones sobre el estado de las solicitudes y compras",
+          "Gestión de usuarios y roles (miembro, administrador)"
+        ],
+        "casos_uso": [
+          "Un agricultor registra su necesidad de 50kg de semilla de maíz.",
+          "El sistema consolida las solicitudes de maíz de 10 agricultores, alcanzando un volumen que permite negociar un mejor precio.",
+          "Un administrador revisa las ofertas de varios proveedores y las presenta a los miembros para su aprobación.",
+          "Los miembros reciben una notificación cuando se aprueba una oferta de fertilizante.",
+          "El sistema genera un resumen de los ahorros obtenidos gracias a las compras conjuntas."
+        ],
+        "reglas_negocio": [
+          "Las solicitudes de insumos deben incluir tipo de insumo, cantidad y fecha deseada.",
+          "Una compra solo se realiza si es aprobada por la mayoría de los miembros activos.",
+          "Los proveedores deben ser registrados y validados por un administrador.",
+          "El sistema debe calcular el ahorro individual y colectivo por cada compra.",
+          "Cada miembro tiene un límite de gasto mensual."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 3,
+        "prerequisitos": [
+          "Conocimientos básicos de JavaScript, Node.js y el framework Express.",
+          "Familiaridad con React para el desarrollo frontend.",
+          "Comprensión de bases de datos NoSQL (MongoDB).",
+          "Entendimiento del funcionamiento de cooperativas agrícolas."
+        ],
+        "riesgos": [
+          "Baja adopción por parte de los miembros si la interfaz no es intuitiva.",
+          "Dificultad para encontrar proveedores dispuestos a negociar con pequeños volúmenes.",
+          "Retrasos en la entrega de insumos que afecten los ciclos de cultivo.",
+          "Conflictos entre miembros sobre la elección de proveedores o productos.",
+          "Falta de estandarización en las unidades de medida de los insumos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-05T10:00:00Z",
+        "hash_unicidad": "d1ca2047a282acc5"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "f9ed17715a935ab2"
+      }
     }
   ],
   "ultimos_hashes": [
-    "242d63d3c9255a1c",
-    "b607ae1761ff7410",
-    "2b79dda4dfb0acef",
     "90320208741f4eb7",
     "2c5d1801ece644d9",
     "d360cdce2521b464",
@@ -54570,8 +54991,11 @@
     "c450b44d99f568b5",
     "ece39cb75628cded",
     "7f9dd21e023f1461",
-    "e6324d5d3dad13cb"
+    "e6324d5d3dad13cb",
+    "c4af41a2696774ae",
+    "aa9fc372f77d125e",
+    "d1ca2047a282acc5"
   ],
-  "total_generados": 394,
-  "fecha_ultima_generacion": "2026-12-30T18:59:10.969078"
+  "total_generados": 397,
+  "fecha_ultima_generacion": "2026-12-31T00:52:03.770706"
 }
