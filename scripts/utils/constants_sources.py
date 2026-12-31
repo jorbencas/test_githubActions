@@ -907,4 +907,8 @@ FUENTES = {
     "prompts.chat": {"url": "https://github.com/f/prompts.chat", "selector": "article a[href], li a[href]", "tipo": "herramienta", "subtipo": "awesome"},
     # 🎬 CINE/SERIES
     "Espinof": {"url": "https://www.espinof.com", "rss": "https://www.espinof.com/index.xml", "proyecto": "cine"},
+
+    # ── 🔎 Descubrimiento automático 31/12/2026 ──
+    # 🎬 CINE/SERIES
+    "3djuegos": {"url": "https://3djuegos.com/", "rss": "https://3djuegos.com/index.xml", "proyecto": "cine"},
 }
