@@ -55714,10 +55714,151 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "dddc393d207e9b84"
       }
+    },
+    {
+      "proyecto": {
+        "id": "1a2b3c4d5e6f",
+        "titulo": "Sistema de Gestión de Partes de Trabajo y Materiales para Brigadas de Mantenimiento Vial",
+        "descripcion_corta": "Para administraciones locales/contratistas: registra partes de trabajo y uso de materiales en mantenimiento vial offline; sincroniza al recuperar conexión.",
+        "descripcion_detallada": "Aplicación móvil (Android) y web para que brigadas de mantenimiento vial registren partes de trabajo (horas, personal, tareas) y uso de materiales (asfalto, señalización) en zonas sin cobertura. La app funciona offline y sincroniza datos automáticamente cuando hay conexión.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "web",
+          "api",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "React Native",
+              "categoria": "framework",
+              "descripcion": "Desarrollo multiplataforma (Android/iOS) para la aplicación móvil.",
+              "version_sugerida": "0.71.x",
+              "url_docs": "https://reactnative.dev/docs/getting-started",
+              "por_que": "Permite desarrollar una única base de código para Android y iOS, facilitando la gestión y el despliegue."
+            },
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Backend robusto para la API y gestión de datos centralizada.",
+              "version_sugerida": "10.x",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Arquitectura modular basada en TypeScript, excelente para construir APIs escalables con patrones como DI y decoradores."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "WatermelonDB",
+              "categoria": "libreria",
+              "descripcion": "Base de datos local reactiva para React Native con sincronización.",
+              "version_sugerida": "0.25.x",
+              "url_docs": "https://nozbe.github.io/WatermelonDB/",
+              "por_que": "Gestiona el almacenamiento offline en el móvil y la sincronización robusta con el backend cuando hay conexión, crucial para trabajos en zonas sin cobertura."
+            },
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript en el backend, para interactuar con la base de datos.",
+              "version_sugerida": "0.2.x",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Proporciona una abstracción de base de datos potente y flexible, facilitando la gestión de entidades y relaciones."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos principal en el backend para almacenar todos los partes y materiales.",
+              "version_sugerida": "15.x",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Fiabilidad, robustez y capacidad para manejar grandes volúmenes de datos y transacciones complejas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker Compose",
+              "categoria": "infraestructura",
+              "descripcion": "Orquestación de servicios para el entorno de desarrollo (backend, DB).",
+              "version_sugerida": "2.x",
+              "url_docs": "https://docs.docker.com/compose/",
+              "por_que": "Simplifica la configuración y el arranque de múltiples servicios (API, DB) en el entorno de desarrollo local."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Cypress",
+              "categoria": "testing",
+              "descripcion": "Testing End-to-End para la aplicación web y API.",
+              "version_sugerida": "12.x",
+              "url_docs": "https://docs.cypress.io/",
+              "por_que": "Permite automatizar pruebas funcionales completas, simulando la interacción del usuario y validando la API."
+            },
+            {
+              "nombre": "React Native Testing Library",
+              "categoria": "testing",
+              "descripcion": "Para testing unitario y de integración de componentes React Native.",
+              "version_sugerida": "13.x",
+              "url_docs": "https://testing-library.com/docs/react-native-testing-library/intro/",
+              "por_que": "Facilita la escritura de tests que se centran en cómo el usuario interactúa con la interfaz, promoviendo buenas prácticas."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro offline de partes de trabajo (horas, personal, tareas)",
+          "Registro offline de materiales consumidos (tipo, cantidad)",
+          "Sincronización automática de datos al recuperar conexión",
+          "Visualización de partes y resúmenes en la interfaz web",
+          "Gestión de brigadas, personal y tipos de materiales",
+          "Marcado geográfico de la ubicación del registro"
+        ],
+        "casos_uso": [
+          "Un operario registra 8 horas de trabajo y el uso de 2 toneladas de asfalto en una carretera rural sin cobertura.",
+          "Al volver a zona con red, la app sincroniza automáticamente el parte y los materiales usados.",
+          "Un supervisor accede a la web para ver el resumen de partes de trabajo de todas las brigadas del día.",
+          "Un operario fotografía un desperfecto y lo adjunta al parte de trabajo.",
+          "El sistema valida que la cantidad de material registrado no exceda el stock disponible (futura extensión)."
+        ],
+        "reglas_negocio": [
+          "Los partes de trabajo deben ser aprobados por un supervisor para ser considerados finales.",
+          "La sincronización solo ocurre cuando hay conexión a internet.",
+          "Los datos registrados offline tienen prioridad sobre los datos del servidor en caso de conflicto (estrategia simple).",
+          "Cada parte debe estar asociado a una tarea de mantenimiento vial específica.",
+          "El personal registrado en un parte debe estar previamente dado de alta en el sistema."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Experiencia con TypeScript, React Native y NestJS.",
+          "Conocimientos de bases de datos relacionales (PostgreSQL).",
+          "Comprensión de arquitecturas cliente-servidor y sincronización de datos.",
+          "Familiaridad con el desarrollo de aplicaciones móviles offline-first."
+        ],
+        "riesgos": [
+          "Complejidad en la lógica de sincronización robusta (manejo de conflictos).",
+          "Rendimiento de la base de datos local en dispositivos móviles con muchos registros.",
+          "Curva de aprendizaje de WatermelonDB para el equipo.",
+          "Posibles problemas de compatibilidad entre versiones de React Native y librerías."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2024-03-12T10:02:00Z",
+        "hash_unicidad": "1d385dc643da69d4"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "399f1be588789a01"
+      }
     }
   ],
   "ultimos_hashes": [
-    "23559a298bc4e8eb",
     "5e5e97bd00574067",
     "707e74e834ce8a33",
     "93d38b8ce97c3ab7",
@@ -55816,8 +55957,9 @@
     "3f0c5443773de8b9",
     "7c348fdb3dde1884",
     "83e7a9cde29acc36",
-    "a2a4710f7675c9eb"
+    "a2a4710f7675c9eb",
+    "1d385dc643da69d4"
   ],
-  "total_generados": 403,
-  "fecha_ultima_generacion": "2027-01-01T12:06:45.287438"
+  "total_generados": 404,
+  "fecha_ultima_generacion": "2027-01-01T21:56:29.481521"
 }
