@@ -55290,12 +55290,433 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "4c1c7519a31f3644"
       }
+    },
+    {
+      "proyecto": {
+        "id": "a1b2c3d4e5f6",
+        "titulo": "Gestor Inteligente de Inventario para Talleres de Reparación de Bicicletas",
+        "descripcion_corta": "App para talleres de bicis que usa IA para predecir stock de repuestos y avisar de baja rotación, reduciendo pérdidas y olvidos.",
+        "descripcion_detallada": "Los talleres de bicis pierden dinero con repuestos infrautilizados o falta de stock crítico. Esta app, inspirada en la idea de 'tuweb.dev' de IA implementando ideas populares, optimiza el inventario. El mecánico registra entradas/salidas y la IA predice necesidades futuras y sugiere pedidos, basándose en historial y tendencias estacionales.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "Framework web moderno para construir APIs con Python, ideal para microservicios y alta concurrencia.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Ofrece validación de datos automática con Pydantic, generación de documentación OpenAPI y excelente rendimiento asíncrono para la API."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Pandas",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca para manipulación y análisis de datos.",
+              "version_sugerida": "2.1.0",
+              "url_docs": "https://pandas.pydata.org/docs/",
+              "por_que": "Esencial para el preprocesamiento de datos de inventario y la preparación para el modelo de predicción."
+            },
+            {
+              "nombre": "Scikit-learn",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de aprendizaje automático para Python.",
+              "version_sugerida": "1.3.0",
+              "url_docs": "https://scikit-learn.org/stable/",
+              "por_que": "Proporciona algoritmos eficientes para el modelo de predicción de stock y la clasificación de rotación."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusta para almacenar datos de inventario, historial de ventas y permitir consultas complejas para el análisis."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma para desarrollar, enviar y ejecutar aplicaciones en contenedores.",
+              "version_sugerida": "24.0",
+              "url_docs": "https://docs.docker.com/compose/",
+              "por_que": "Simplifica el despliegue y la gestión del entorno de desarrollo y producción, aislando dependencias."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de pruebas para Python.",
+              "version_sugerida": "7.4.0",
+              "url_docs": "https://docs.pytest.org/en/stable/",
+              "por_que": "Facilita la escritura de pruebas unitarias y de integración para la API y la lógica de IA."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de entrada/salida de repuestos.",
+          "Predicción de demanda futura de repuestos basada en IA.",
+          "Alertas de stock bajo y de baja rotación.",
+          "Sugerencias de pedidos optimizados.",
+          "Historial de inventario y ventas.",
+          "Dashboard de resumen del estado del inventario."
+        ],
+        "casos_uso": [
+          "Un taller pequeño registra la entrada de 10 cámaras de bicicleta y la salida de 5.",
+          "El sistema predice que la demanda de pastillas de freno aumentará un 20% en primavera.",
+          "El sistema alerta al dueño que 50 cables de freno llevan 1 año sin venderse.",
+          "El dueño recibe una sugerencia de pedido de 8 cadenas de bicicleta.",
+          "El dueño consulta el historial de ventas de cubiertas para planificar próximas compras."
+        ],
+        "reglas_negocio": [
+          "Los repuestos se dan de baja si su rotación es nula en 12 meses.",
+          "El stock mínimo se calcula con un factor de seguridad del 15% sobre la demanda predicha.",
+          "Se requiere confirmación manual para pedidos superiores a 500€.",
+          "Los datos históricos de ventas de más de 3 años no se usan en la predicción.",
+          "Los repuestos se clasifican en 'alta', 'media' o 'baja' rotación."
+        ],
+        "por_que_ia": "La IA predice patrones de demanda complejos y anomalías en la rotación de stock que son difíciles de modelar manualmente, optimizando así el capital inmovilizado en inventario.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos de Python y APIs REST.",
+          "Comprensión básica de modelos de predicción de series temporales.",
+          "Familiaridad con bases de datos relacionales."
+        ],
+        "riesgos": [
+          "La precisión del modelo de IA puede ser baja con datos insuficientes o ruidosos.",
+          "La adopción por parte de mecánicos poco familiarizados con la tecnología.",
+          "Costos inesperados de infraestructura si el volumen de datos crece mucho.",
+          "Integración con sistemas de facturación existentes."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "7c348fdb3dde1884"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "dddc393d207e9b84"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "f6e5d4c3b2a1",
+        "titulo": "Sistema de Monitorización y Alertas para Redes Eléctricas de Comunidades Aisladas",
+        "descripcion_corta": "Monitoriza la salud de micro-redes eléctricas aisladas (ej. rurales, islas), detectando anomalías y prediciendo fallos para asegurar suministro.",
+        "descripcion_detallada": "Las comunidades aisladas dependen de micro-redes a menudo antiguas. Inspirado en 'tuweb.dev' (la IA implementa lo repetido), este sistema monitoriza parámetros (voltaje, frecuencia, carga) en tiempo real. Usa IA para detectar patrones anómalos y predecir posibles fallos antes de que ocurran, asegurando continuidad del servicio.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "datos",
+          "devops"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go.",
+              "version_sugerida": "1.20.0",
+              "url_docs": "https://gin-gonic.com/docs/",
+              "por_que": "Ideal para construir la API de ingesta de datos y la API para consultas de estado, manejando alta concurrencia."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Prometheus client_golang",
+              "categoria": "libreria",
+              "descripcion": "Librería cliente para instrumentar aplicaciones Go con Prometheus.",
+              "version_sugerida": "1.16.0",
+              "url_docs": "https://github.com/prometheus/client_golang",
+              "por_que": "Permite exponer métricas de la red eléctrica y del propio sistema de monitorización para Prometheus."
+            },
+            {
+              "nombre": "InfluxDB client (Telegraf)",
+              "categoria": "libreria",
+              "descripcion": "Cliente para interactuar con bases de datos de series temporales InfluxDB.",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://github.com/influxdata/influxdb-client-go",
+              "por_que": "Facilita la escritura y lectura de datos de series temporales de la red eléctrica en InfluxDB."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "InfluxDB",
+              "categoria": "bases_datos",
+              "descripcion": "Base de datos de series temporales de código abierto.",
+              "version_sugerida": "2.7.0",
+              "url_docs": "https://docs.influxdata.com/",
+              "por_que": "Optimizada para almacenar y consultar grandes volúmenes de datos de series temporales como los de una red eléctrica."
+            },
+            {
+              "nombre": "Prometheus",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de monitorización y alertas de código abierto.",
+              "version_sugerida": "2.45.0",
+              "url_docs": "https://prometheus.io/docs/introduction/overview/",
+              "por_que": "Recopila y almacena métricas expuestas por los nodos de la red, permitiendo consultas y alertas."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Grafana",
+              "categoria": "infraestructura",
+              "descripcion": "Plataforma de análisis y visualización de datos de código abierto.",
+              "version_sugerida": "10.1.0",
+              "url_docs": "https://grafana.com/docs/",
+              "por_que": "Proporciona dashboards interactivos para visualizar el estado de la red y las alertas generadas."
+            },
+            {
+              "nombre": "Telegraf",
+              "categoria": "infraestructura",
+              "descripcion": "Agente de recopilación de datos de series temporales.",
+              "version_sugerida": "1.27.0",
+              "url_docs": "https://docs.influxdata.com/telegraf/v1/",
+              "por_que": "Agente ligero para recopilar métricas de diversos sistemas y enviarlas a InfluxDB."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Detección de Anomalías (LSTM)",
+              "categoria": "ia_ml",
+              "descripcion": "Uso de Redes Neuronales LSTM para identificar patrones anómalos en series temporales.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Permite predecir comportamientos inusuales en voltajes, corrientes o frecuencias que podrían indicar un fallo inminente."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go testing package",
+              "categoria": "testing",
+              "descripcion": "Framework de pruebas nativo de Go.",
+              "version_sugerida": null,
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Para escribir pruebas unitarias y de integración de la API y la lógica de procesamiento de datos."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Ingesta de datos en tiempo real de múltiples nodos de red.",
+          "Visualización del estado de la red en dashboards.",
+          "Detección de anomalías en parámetros eléctricos mediante IA.",
+          "Sistema de alertas configurables (SMS, email) ante eventos críticos.",
+          "Predicción de fallos potenciales basada en patrones históricos.",
+          "Registro histórico de eventos y métricas."
+        ],
+        "casos_uso": [
+          "Un operador de red recibe una alerta SMS por caída de voltaje en el nodo 'Rio Claro'.",
+          "El dashboard muestra picos de carga inusuales en la subestación 'Pueblo Viejo'.",
+          "La IA detecta una vibración anómala en un transformador que podría fallar en 48h.",
+          "El técnico consulta el historial para ver la secuencia de eventos que llevó a un apagón.",
+          "Se configuran alertas para notificar si la frecuencia se desvía más de 0.5Hz."
+        ],
+        "reglas_negocio": [
+          "El voltaje debe mantenerse entre 210V y 230V.",
+          "La frecuencia debe estar entre 49.5Hz y 50.5Hz.",
+          "Las alertas críticas (apagón inminente) se envían por SMS y email.",
+          "Los datos de métricas se conservan durante 1 año.",
+          "La detección de anomalías se reentrena semanalmente."
+        ],
+        "por_que_ia": "Las redes eléctricas aisladas presentan dinámicas complejas y ruidosas. La IA (LSTM) puede identificar sutiles desviaciones y patrones precursores de fallos que serían difíciles de detectar con reglas fijas.",
+        "cliente_ia_sugerido": "local",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 8,
+        "prerequisitos": [
+          "Experiencia en Go y desarrollo de APIs.",
+          "Conocimientos de sistemas de monitorización (Prometheus, Grafana).",
+          "Comprensión de redes eléctricas y sus parámetros.",
+          "Experiencia con bases de datos de series temporales."
+        ],
+        "riesgos": [
+          "La fiabilidad de los sensores en entornos remotos y hostiles.",
+          "La latencia en la comunicación de datos desde nodos aislados.",
+          "La complejidad de la infraestructura de despliegue (varias comunidades).",
+          "La necesidad de personal técnico capacitado para interpretar alertas y actuar."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:01:00Z",
+        "hash_unicidad": "83e7a9cde29acc36"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "dddc393d207e9b84"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "c3b2a1f6e5d4",
+        "titulo": "Plataforma de Gestión de Siniestros para Aseguradoras de Microcréditos Agrícolas",
+        "descripcion_corta": "Simplifica y acelera la gestión de siniestros para aseguradoras de microcréditos agrícolas, usando IA para validación inicial.",
+        "descripcion_detallada": "Las aseguradoras de microcréditos agrícolas enfrentan un alto volumen de siniestros (malas cosechas, plagas) que requieren validación rápida. Inspirada en 'tuweb.dev' (ideas proponidas y IA implementa), esta plataforma agiliza el proceso. Los agricultores suben evidencia (fotos, reportes) y la IA realiza una pre-evaluación, priorizando casos y detectando fraudes potenciales.",
+        "nivel": "senior",
+        "scope": "proyecto",
+        "tipo": [
+          "web",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "typescript",
+          "frameworks": [
+            {
+              "nombre": "NestJS",
+              "categoria": "framework",
+              "descripcion": "Framework progresivo de Node.js para construir aplicaciones del lado del servidor eficientes y escalables.",
+              "version_sugerida": "10.0.0",
+              "url_docs": "https://docs.nestjs.com/",
+              "por_que": "Proporciona una arquitectura modular (similar a Angular/Spring) con soporte para microservicios y una excelente organización del código."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TypeORM",
+              "categoria": "libreria",
+              "descripcion": "ORM para TypeScript y JavaScript que soporta múltiples bases de datos.",
+              "version_sugerida": "0.2.45",
+              "url_docs": "https://typeorm.io/",
+              "por_que": "Facilita la interacción con la base de datos relacional, mapeando objetos a tablas y simplificando las consultas."
+            },
+            {
+              "nombre": "OpenCV (Python bindings)",
+              "categoria": "libreria",
+              "descripcion": "Biblioteca de visión por computadora.",
+              "version_sugerida": "4.8.0",
+              "url_docs": "https://docs.opencv.org/4.x/",
+              "por_que": "Se usará para el análisis de imágenes de cultivos, detectando signos de plagas o enfermedades."
+            },
+            {
+              "nombre": "Langchain (Python)",
+              "categoria": "libreria",
+              "descripcion": "Framework para desarrollar aplicaciones impulsadas por modelos de lenguaje.",
+              "version_sugerida": "0.0.300",
+              "url_docs": "https://python.langchain.com/docs/get_started/introduction",
+              "por_que": "Para procesar informes de siniestros en texto natural y extraer información clave."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "bases_datos",
+              "descripcion": "Sistema de gestión de bases de datos relacional de código abierto.",
+              "version_sugerida": "15.0",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robusta para almacenar datos de siniestros, información de pólizas, agricultores y resultados de validación IA."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "AWS S3",
+              "categoria": "infraestructura",
+              "descripcion": "Servicio de almacenamiento de objetos escalable.",
+              "version_sugerida": null,
+              "url_docs": "https://aws.amazon.com/s3/",
+              "por_que": "Para almacenar de forma segura y accesible las evidencias de los siniestros (fotos, videos, documentos)."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Clasificación de Imágenes (CNN)",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de Redes Neuronales Convolucionales para análisis de imágenes.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Identifica visualmente daños en cultivos, presencia de plagas o enfermedades a partir de las fotos subidas por los agricultores."
+            },
+            {
+              "nombre": "Procesamiento de Lenguaje Natural (LLM)",
+              "categoria": "ia_ml",
+              "descripcion": "Modelos de lenguaje grandes para entender y procesar texto.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Extrae información relevante de los reportes escritos por los agricultores y detecta inconsistencias o posibles fraudes."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Jest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing de JavaScript/TypeScript.",
+              "version_sugerida": "29.0.0",
+              "url_docs": "https://jestjs.io/",
+              "por_que": "Para pruebas unitarias, de integración y end-to-end de la API y la lógica de negocio."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro y carga de evidencias de siniestros (fotos, informes).",
+          "Pre-validación automática de siniestros usando IA (imágenes y texto).",
+          "Priorización de siniestros para revisión humana.",
+          "Detección de patrones sospechosos o fraudulentos.",
+          "Seguimiento del estado del siniestro para el agricultor y la aseguradora.",
+          "Generación de informes consolidados de siniestros."
+        ],
+        "casos_uso": [
+          "Un agricultor sube fotos de su campo afectado por sequía y un informe detallado.",
+          "La IA clasifica las fotos como 'sequía severa' y extrae del informe la superficie afectada.",
+          "El sistema marca el siniestro como 'prioridad alta' por la evidencia clara y el bajo riesgo de fraude.",
+          "Otro agricultor sube fotos de un campo sano con un informe de 'pérdida total'. La IA lo marca como 'sospechoso'.",
+          "El gestor de siniestros revisa los casos marcados por la IA, validando o rechazando las reclamaciones."
+        ],
+        "reglas_negocio": [
+          "Los siniestros con evidencia visual clara de daños climáticos tienen prioridad alta.",
+          "Se requiere al menos 3 fotos que cubran el 80% del área afectada.",
+          "Los informes deben incluir fecha, ubicación y descripción del evento.",
+          "Se rechazan automáticamente siniestros con inconsistencias obvias entre imagen y texto.",
+          "La validación humana es obligatoria para todos los siniestros marcados como 'sospechosos'."
+        ],
+        "por_que_ia": "La IA automatiza la revisión inicial de grandes volúmenes de evidencias (imágenes y texto), acelerando el proceso de validación, reduciendo costos operativos y detectando fraudes de manera más eficiente.",
+        "cliente_ia_sugerido": "openai",
+        "recursos_externos": [],
+        "complejidad_estimada": "alta",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Experiencia en TypeScript/Node.js y desarrollo de APIs.",
+          "Conocimientos de Python para el backend de IA.",
+          "Comprensión de modelos de visión por computadora y PLN.",
+          "Familiaridad con servicios cloud como AWS S3."
+        ],
+        "riesgos": [
+          "La precisión de la IA puede variar según la calidad y variedad de las evidencias.",
+          "La necesidad de reentrenamiento constante de los modelos de IA.",
+          "Resistencia al cambio por parte de los gestores de siniestros.",
+          "Integración con sistemas de gestión de pólizas existentes."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "a2a4710f7675c9eb"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "dddc393d207e9b84"
+      }
     }
   ],
   "ultimos_hashes": [
-    "d956898e03b829a8",
-    "e24edc54924891bd",
-    "976e60ce95fbb4a8",
     "23559a298bc4e8eb",
     "5e5e97bd00574067",
     "707e74e834ce8a33",
@@ -55392,8 +55813,11 @@
     "d1ca2047a282acc5",
     "6466e4aa51d1cbc0",
     "fbafe68f95e865d8",
-    "3f0c5443773de8b9"
+    "3f0c5443773de8b9",
+    "7c348fdb3dde1884",
+    "83e7a9cde29acc36",
+    "a2a4710f7675c9eb"
   ],
-  "total_generados": 400,
-  "fecha_ultima_generacion": "2026-12-31T19:27:37.579532"
+  "total_generados": 403,
+  "fecha_ultima_generacion": "2027-01-01T01:09:37.476503"
 }
