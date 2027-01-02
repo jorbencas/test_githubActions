@@ -55994,11 +55994,283 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "bf6f65f7873ef046"
       }
+    },
+    {
+      "proyecto": {
+        "id": "f0d1a2b3c4",
+        "titulo": "Sistema de Gestión de Inventario y Trazabilidad para Bodegas de Vino Artesanal",
+        "descripcion_corta": "App móvil para pequeños viticultores que registra la uva, fermentación y lotes de vino, con trazabilidad hasta el cliente final.",
+        "descripcion_detallada": "Pequeñas bodegas artesanales pierden control sobre sus lotes de vino debido a procesos manuales. Esta app móvil permite registrar cada etapa (vendimia, vinificación, embotellado) y asignar lotes únicos, generando un historial completo. Permite vincular lotes a clientes o distribuidores, facilitando la trazabilidad y el control de calidad.",
+        "nivel": "semisenior",
+        "scope": "proyecto",
+        "tipo": [
+          "mobile",
+          "api"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "python",
+          "frameworks": [
+            {
+              "nombre": "FastAPI",
+              "categoria": "framework",
+              "descripcion": "API RESTful para la gestión de datos de inventario y trazabilidad.",
+              "version_sugerida": "0.100.0",
+              "url_docs": "https://fastapi.tiangolo.com/",
+              "por_que": "Alto rendimiento con async/await, validación automática de datos con Pydantic y generación de documentación OpenAPI."
+            },
+            {
+              "nombre": "Flutter",
+              "categoria": "framework",
+              "descripcion": "Aplicación móvil multiplataforma para la entrada de datos en bodega y la consulta de trazabilidad.",
+              "version_sugerida": "3.10.0",
+              "url_docs": "https://flutter.dev/docs",
+              "por_que": "Permite crear una única base de código para iOS y Android, ideal para pequeños negocios con recursos limitados."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "SQLAlchemy",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://www.sqlalchemy.org/library.html",
+              "por_que": "Proporciona una abstracción robusta para la base de datos, facilitando la gestión de modelos y relaciones complejas de inventario."
+            },
+            {
+              "nombre": "Pydantic",
+              "categoria": "libreria",
+              "descripcion": "Validación de datos y gestión de configuraciones.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://docs.pydantic.dev/",
+              "por_que": "Esencial para FastAPI, asegura la integridad de los datos recibidos y enviados por la API."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar información de uvas, lotes, vinos y clientes.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Soporta tipos de datos complejos y transacciones ACID, necesarios para mantener la integridad de la trazabilidad del vino."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Docker",
+              "categoria": "infraestructura",
+              "descripcion": "Contenedorización de la aplicación y la base de datos para despliegue y desarrollo.",
+              "version_sugerida": "20.10.0",
+              "url_docs": "https://docs.docker.com/get-started/",
+              "por_que": "Simplifica la configuración del entorno de desarrollo y producción, asegurando consistencia entre máquinas."
+            }
+          ],
+          "ia_ml": [],
+          "testing": [
+            {
+              "nombre": "Pytest",
+              "categoria": "testing",
+              "descripcion": "Framework de testing para la API en Python.",
+              "version_sugerida": "7.0.0",
+              "url_docs": "https://docs.pytest.org/",
+              "por_que": "Facilita la escritura de tests unitarios y de integración, con soporte para fixtures y parametrización."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro detallado de vendimia (uva, fecha, origen)",
+          "Seguimiento de procesos de vinificación y envejecimiento",
+          "Asignación y gestión de lotes de vino únicos",
+          "Trazabilidad de lotes a clientes/distribuidores",
+          "Generación de etiquetas con QR para trazabilidad",
+          "Historial completo por lote de vino"
+        ],
+        "casos_uso": [
+          "Un viticultor registra las uvas de una parcela específica al momento de la cosecha.",
+          "Se documentan los tiempos de maceración y fermentación para un lote particular.",
+          "Al embotellar, se asigna un número de lote único que se vincula a la producción.",
+          "Un cliente escanea el QR de una botella y ve el origen y proceso del vino.",
+          "La bodega consulta el historial completo de un lote para análisis de calidad."
+        ],
+        "reglas_negocio": [
+          "Cada lote de vino debe tener un identificador único.",
+          "El registro de vendimia es obligatorio antes de iniciar la vinificación.",
+          "Un lote embotellado no puede ser modificado en su historial base.",
+          "La trazabilidad debe ser consultable por número de lote.",
+          "Los datos de producción deben ser inmutables una vez registrados."
+        ],
+        "por_que_ia": null,
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "media",
+        "tiempo_estimado_semanas": 5,
+        "prerequisitos": [
+          "Conocimientos básicos de Python y desarrollo móvil.",
+          "Comprensión de bases de datos relacionales.",
+          "Acceso a dispositivos móviles para pruebas."
+        ],
+        "riesgos": [
+          "Resistencia al cambio por parte de viticultores acostumbrados a métodos manuales.",
+          "Complejidad en la gestión de versiones de datos si los procesos cambian.",
+          "Necesidad de una interfaz de usuario muy intuitiva para usuarios no técnicos.",
+          "Costos de mantenimiento de la base de datos y la infraestructura."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "fd78d91145c795ba"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "8119732c71dd7759"
+      }
+    },
+    {
+      "proyecto": {
+        "id": "k4l3m2n1o0",
+        "titulo": "Sistema de Gestión de Mantenimiento y Diagnóstico Remoto para Equipos de Fotografía Profesional",
+        "descripcion_corta": "API y app móvil para fotógrafos profesionales que monitoriza el estado de cámaras y lentes, predice fallos y guía diagnósticos remotos.",
+        "descripcion_detallada": "Los fotógrafos profesionales dependen de equipos costosos que pueden fallar inesperadamente. Esta solución ofrece una API para registrar datos de uso (disparos, horas de uso, ciclos de batería) y una app móvil que permite al técnico diagnosticar problemas remotamente. Utiliza ML para predecir fallos basados en patrones de uso, reduciendo tiempos de inactividad.",
+        "nivel": "senior",
+        "scope": "multiproyecto",
+        "tipo": [
+          "api",
+          "mobile",
+          "ia_ml",
+          "testing"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "rust",
+          "frameworks": [
+            {
+              "nombre": "Actix-web",
+              "categoria": "framework",
+              "descripcion": "Servidor web de alto rendimiento para la API de gestión de equipos.",
+              "version_sugerida": "4.0.0",
+              "url_docs": "https://actix.rs/docs/getting-started",
+              "por_que": "Excelente rendimiento y concurrencia, ideal para manejar un gran volumen de datos de telemetría de equipos."
+            },
+            {
+              "nombre": "Tauri",
+              "categoria": "framework",
+              "descripcion": "Aplicación de escritorio/móvil para diagnóstico remoto y visualización de datos.",
+              "version_sugerida": "1.0.0",
+              "url_docs": "https://tauri.app/v1/guides/getting-started/setup",
+              "por_que": "Permite crear aplicaciones de escritorio y móviles nativas con Rust, ofreciendo seguridad y rendimiento."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "Diesel",
+              "categoria": "libreria",
+              "descripcion": "ORM para interactuar con la base de datos PostgreSQL.",
+              "version_sugerida": "2.0.0",
+              "url_docs": "https://diesel.rs/",
+              "por_que": "Proporciona una abstracción segura y eficiente para el acceso a datos, aprovechando las garantías de seguridad de Rust."
+            },
+            {
+              "nombre": "ndarray",
+              "categoria": "libreria",
+              "descripcion": "Cálculo numérico y manipulación de arrays multidimensionales.",
+              "version_sugerida": "0.15.0",
+              "url_docs": "https://docs.rs/ndarray/latest/ndarray/",
+              "por_que": "Fundamental para el preprocesamiento de datos y la alimentación de modelos de Machine Learning."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "PostgreSQL",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos relacional para almacenar telemetría, historial de mantenimiento y modelos ML.",
+              "version_sugerida": "15",
+              "url_docs": "https://www.postgresql.org/docs/",
+              "por_que": "Robustez, soporte para tipos de datos avanzados y extensiones, necesario para la complejidad de los datos de diagnóstico."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "Prometheus",
+              "categoria": "infraestructura",
+              "descripcion": "Sistema de monitorización y alertas para la API y servicios relacionados.",
+              "version_sugerida": "2.40.0",
+              "url_docs": "https://prometheus.io/docs/introduction/overview/",
+              "por_que": "Estándar de facto para la monitorización de sistemas, permite definir alertas sobre métricas de uso y salud del equipo."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Prophet (con librerías Rust)",
+              "categoria": "ia_ml",
+              "descripcion": "Librería de predicción de series temporales para prever fallos.",
+              "version_sugerida": null,
+              "url_docs": "https://facebook.github.io/prophet/",
+              "por_que": "Especializada en predecir datos con estacionalidad y tendencias, adecuada para patrones de uso de equipos fotográficos."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Rust's built-in testing",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Rust para pruebas unitarias y de integración.",
+              "version_sugerida": null,
+              "url_docs": "https://doc.rust-lang.org/stable/book/ch11-01-writing-tests.html",
+              "por_que": "Integrado en el lenguaje, permite pruebas eficientes y seguras, aprovechando las garantías de memoria de Rust."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Registro de telemetría de cámaras y lentes (disparos, AF, exposición).",
+          "Monitorización del estado de salud de componentes críticos (obturador, sensor).",
+          "Predicción de fallos inminentes basada en modelos ML.",
+          "Guía interactiva para diagnóstico remoto de problemas.",
+          "Generación de informes de uso y mantenimiento.",
+          "Almacenamiento seguro de configuraciones de equipos."
+        ],
+        "casos_uso": [
+          "Un fotógrafo recibe una alerta de que el obturador de su cámara principal podría fallar pronto.",
+          "Un técnico asiste remotamente a un fotógrafo para diagnosticar un problema de enfoque de lente.",
+          "La API registra automáticamente los datos de uso de una cámara conectada.",
+          "Se utiliza el modelo ML para predecir la vida útil restante del sensor de una cámara de alta gama.",
+          "Se genera un informe de mantenimiento preventivo para una flota de equipos."
+        ],
+        "reglas_negocio": [
+          "Los datos de telemetría deben ser anonimizados si son sensibles.",
+          "Las predicciones de fallos deben tener un umbral de confianza mínimo.",
+          "El acceso a diagnósticos remotos requiere autenticación de técnico y fotógrafo.",
+          "El historial de mantenimiento de cada equipo es inmutable.",
+          "La API debe responder en menos de 500ms para telemetría en tiempo real."
+        ],
+        "por_que_ia": "Se utiliza Prophet para modelar y predecir la vida útil de componentes de cámaras (obturador, batería) basándose en patrones históricos de uso y fallos, permitiendo mantenimiento predictivo y reduciendo tiempos de inactividad inesperados.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [],
+        "complejidad_estimada": "muy_alta",
+        "tiempo_estimado_semanas": 10,
+        "prerequisitos": [
+          "Experiencia avanzada en Rust y sistemas de alto rendimiento.",
+          "Conocimientos de Machine Learning y series temporales.",
+          "Comprensión de protocolos de comunicación y APIs RESTful.",
+          "Experiencia con bases de datos relacionales y ORMs."
+        ],
+        "riesgos": [
+          "Dificultad para obtener datos de telemetría precisos y consistentes de diversos modelos de cámaras.",
+          "La complejidad de los diagnósticos remotos puede requerir soporte humano intensivo.",
+          "La precisión de los modelos predictivos depende fuertemente de la calidad y cantidad de datos históricos.",
+          "Seguridad de los datos de los equipos y los fotógrafos."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:00:00Z",
+        "hash_unicidad": "b4d7a3c5f9435231"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "8119732c71dd7759"
+      }
     }
   ],
   "ultimos_hashes": [
-    "707e74e834ce8a33",
-    "93d38b8ce97c3ab7",
     "2d426b840bedb7ac",
     "5743bd170439edc8",
     "07f0dd2c227b22d1",
@@ -56096,8 +56368,10 @@
     "83e7a9cde29acc36",
     "a2a4710f7675c9eb",
     "1d385dc643da69d4",
-    "588bf545356a8654"
+    "588bf545356a8654",
+    "fd78d91145c795ba",
+    "b4d7a3c5f9435231"
   ],
-  "total_generados": 405,
-  "fecha_ultima_generacion": "2027-01-02T04:40:47.379148"
+  "total_generados": 407,
+  "fecha_ultima_generacion": "2027-01-02T15:01:43.074376"
 }
