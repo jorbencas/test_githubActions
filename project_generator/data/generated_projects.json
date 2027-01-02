@@ -55856,10 +55856,147 @@
         "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
         "prompt_hash": "399f1be588789a01"
       }
+    },
+    {
+      "proyecto": {
+        "id": "i8j9k0l1",
+        "titulo": "Monitor de Calidad del Aire y Alertas para Cultivos de Interior",
+        "descripcion_corta": "Sistema para agricultores de interior que monitoriza CO2, humedad y temperatura, enviando alertas y recomendaciones de ajuste.",
+        "descripcion_detallada": "Dispositivo IoT y plataforma web que mide en tiempo real CO2, humedad y temperatura en invernaderos. La IA analiza los datos y predice desviaciones, enviando alertas y sugerencias de ajuste (ej. ventilar, ajustar riego) para optimizar el crecimiento de cultivos.",
+        "nivel": "junior",
+        "scope": "miniproyecto",
+        "tipo": [
+          "mobile",
+          "api",
+          "ia_ml",
+          "datos"
+        ],
+        "tech_stack": {
+          "lenguaje_principal": "go",
+          "frameworks": [
+            {
+              "nombre": "Gin Gonic",
+              "categoria": "framework",
+              "descripcion": "Framework web HTTP de alto rendimiento para Go.",
+              "version_sugerida": "1.9.1",
+              "url_docs": "https://gin-gonic.com/",
+              "por_que": "Ligero y rápido, ideal para la API que recibe datos de los sensores y sirve las recomendaciones de la IA."
+            }
+          ],
+          "librerias": [
+            {
+              "nombre": "TinyGo",
+              "categoria": "libreria",
+              "descripcion": "Compilador Go para microcontroladores y sistemas embebidos.",
+              "version_sugerida": "0.27.0",
+              "url_docs": "https://tinygo.org/",
+              "por_que": "Permite ejecutar código Go en microcontroladores (ej. ESP32) para leer sensores y comunicarse con la API."
+            },
+            {
+              "nombre": "Gocv",
+              "categoria": "libreria",
+              "descripcion": "Bindings de Go para la librería de visión por computadora OpenCV.",
+              "version_sugerida": "0.33.0",
+              "url_docs": "https://gocv.io/",
+              "por_que": "Opcional, para futuras extensiones que analicen el estado visual de las plantas."
+            }
+          ],
+          "bases_datos": [
+            {
+              "nombre": "SQLite",
+              "categoria": "base_datos",
+              "descripcion": "Base de datos SQL ligera y autónoma.",
+              "version_sugerida": "3.43.1",
+              "url_docs": "https://www.sqlite.org/",
+              "por_que": "Suficiente para almacenar datos históricos y configuraciones en un entorno de baja carga, fácil de gestionar."
+            }
+          ],
+          "infraestructura": [
+            {
+              "nombre": "ESP32 (con sensores DHT22/BME280)",
+              "categoria": "infraestructura",
+              "descripcion": "Microcontrolador de bajo coste con Wi-Fi y Bluetooth.",
+              "version_sugerida": null,
+              "url_docs": "https://www.espressif.com/en/products/socs/esp32",
+              "por_que": "Plataforma ideal para leer sensores ambientales y enviar datos vía HTTP/MQTT a la API."
+            }
+          ],
+          "ia_ml": [
+            {
+              "nombre": "Regresión Lineal Simple",
+              "categoria": "ia_ml",
+              "descripcion": "Modelo de ML para predecir valores continuos.",
+              "version_sugerida": null,
+              "url_docs": null,
+              "por_que": "Para predecir tendencias de CO2, humedad y temperatura basadas en patrones históricos y ajustar las recomendaciones básicas."
+            }
+          ],
+          "testing": [
+            {
+              "nombre": "Go Testing Package",
+              "categoria": "testing",
+              "descripcion": "Framework de testing nativo de Go.",
+              "version_sugerida": "1.21",
+              "url_docs": "https://pkg.go.dev/testing",
+              "por_que": "Integrado en el lenguaje, permite escribir tests unitarios para la lógica de la API y las funciones de IA de forma sencilla."
+            }
+          ],
+          "otros": []
+        },
+        "funcionalidades_clave": [
+          "Lectura de datos ambientales (CO2, humedad, temperatura) desde sensores IoT",
+          "Envío de datos en tiempo real a una API backend",
+          "Almacenamiento de datos históricos en base de datos",
+          "Análisis básico de tendencias y predicción de desviaciones (IA)",
+          "Envío de alertas (email/SMS) cuando los parámetros salen de rango",
+          "Recomendaciones simples para ajustar el ambiente del cultivo"
+        ],
+        "casos_uso": [
+          "Un agricultor recibe una alerta: el nivel de CO2 en su invernadero de tomates está bajando peligrosamente.",
+          "El sistema sugiere 'Abrir ventilación 15%' para normalizar los niveles.",
+          "Los datos históricos muestran que la humedad tiende a subir por las noches.",
+          "Se configuran umbrales personalizados para diferentes tipos de cultivo.",
+          "El sistema registra las acciones correctivas tomadas por el agricultor."
+        ],
+        "reglas_negocio": [
+          "Los sensores deben enviar datos al menos cada 5 minutos.",
+          "Las alertas se disparan si un parámetro se mantiene fuera de rango por más de 10 minutos.",
+          "Los rangos óptimos de cada parámetro son configurables por el usuario.",
+          "La IA solo genera recomendaciones si los datos son consistentes durante al menos 1 hora.",
+          "Los datos históricos se conservan durante 1 año."
+        ],
+        "por_que_ia": "La IA, aunque sea básica (regresión lineal), permite anticipar desviaciones en los parámetros ambientales y ofrecer recomendaciones proactivas, mejorando la eficiencia y el rendimiento del cultivo más allá de simples umbrales fijos.",
+        "cliente_ia_sugerido": "none",
+        "recursos_externos": [
+          "Datasheets de sensores DHT22/BME280",
+          "Guías de cultivo para diferentes especies"
+        ],
+        "complejidad_estimada": "baja",
+        "tiempo_estimado_semanas": 6,
+        "prerequisitos": [
+          "Conocimientos básicos de Go y sistemas embebidos.",
+          "Familiaridad con microcontroladores (ESP32) y sensores.",
+          "Comprensión de los parámetros ambientales para cultivos de interior."
+        ],
+        "riesgos": [
+          "Fiabilidad y calibración de los sensores IoT.",
+          "Conectividad intermitente entre el dispositivo y la API.",
+          "Complejidad del entorno de cultivo que un modelo simple no capture.",
+          "Seguridad de la comunicación entre el dispositivo y el backend.",
+          "Limitaciones de memoria y procesamiento en el microcontrolador."
+        ],
+        "ideas_extensión": [],
+        "fuente_inspiracion": "tuweb.dev",
+        "fecha_generacion": "2023-10-27T10:02:00Z",
+        "hash_unicidad": "588bf545356a8654"
+      },
+      "metadata": {
+        "provider": "gemini:gemini-2.5-flash-lite > gemini-2.5-flash > gemini-2.0-flash-lite",
+        "prompt_hash": "bf6f65f7873ef046"
+      }
     }
   ],
   "ultimos_hashes": [
-    "5e5e97bd00574067",
     "707e74e834ce8a33",
     "93d38b8ce97c3ab7",
     "2d426b840bedb7ac",
@@ -55958,8 +56095,9 @@
     "7c348fdb3dde1884",
     "83e7a9cde29acc36",
     "a2a4710f7675c9eb",
-    "1d385dc643da69d4"
+    "1d385dc643da69d4",
+    "588bf545356a8654"
   ],
-  "total_generados": 404,
-  "fecha_ultima_generacion": "2027-01-01T21:56:29.481521"
+  "total_generados": 405,
+  "fecha_ultima_generacion": "2027-01-02T04:40:47.379148"
 }
